@@ -61,6 +61,8 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Verification
 
+Discarding a damaged record now invalidates its open private link without broadcasting the key or goal. See the [cross-tab regression](012-build-and-protect-a-personal-routine.md#cross-tab-recovery) for commands and baseline failures.
+
 Run the two commands above against [control-personal-data.spec.mjs](../../tests/acceptance/control-personal-data.spec.mjs). Each runs at 390 × 844 touch and 1440 × 900 desktop in light and dark. Both use the candidate server, real IndexedDB and disposable Chromium contexts.
 
 - **L2-013.3** — Four failures on the missing private link. Four passes after linking saved goals by opaque fragment. Denied creation and edit show a retry. The old record survives denial. The revised goal survives reload, opening the link, searching for Body scan and going Back. Boolean checks cover both in-memory markers, IndexedDB keys and exact record shape, web storage, cookies, requests, WebSocket sends, URLs, history, console, errors, beacons, analytics and worktree files outside Git internals and dependencies.

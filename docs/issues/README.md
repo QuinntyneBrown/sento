@@ -59,11 +59,11 @@ The [implementation plan](implementation-plan.md) lists only work to build. Jour
 - [014 — Skip reflection and carry practice into a draft](014-skip-reflection-and-carry-practice-into-a-draft.md) · J03 · 1d · Candidate passes. Blocked through 013 on approved exercises.
 - [015 — Add a lesson exercise to a saved plan](015-add-a-lesson-exercise-to-a-saved-plan.md) · J02 · 1d · Candidate passes. Blocked through 014 on approved exercises.
 - [016 — Count, reverse and finish personal practice](016-count-reverse-and-finish-personal-practice.md) · J04 · 2d · Candidate passes. Blocked through 013 on approved exercises.
-- [017 — Reopen and revise one of two similar plans](017-reopen-and-revise-one-of-two-similar-plans.md) · J06 · 2d · Candidate verified with synthetic progress. Awaiting 016.
+- [017 — Reopen and revise one of two similar plans](017-reopen-and-revise-one-of-two-similar-plans.md) · J06 · 2d · Verified with 016 controls. Awaiting approved exercises.
 - [018 — Keep goals within the original browser profile](018-keep-goals-within-the-original-browser-profile.md) · J13 · 2d · Candidate privacy checks pass. Awaiting 017 and 010 sign-off.
 - [019 — Cancel or confirm deletion of one plan](019-cancel-or-confirm-deletion-of-one-plan.md) · J18 · 1d · Candidate verified. Blocked through 017 on approved content.
-- [020 — Retry aborted plan changes exactly once](020-retry-aborted-plan-changes-exactly-once.md) · J14 · 2d · Candidate verified with isolated deletion. Awaiting 019 and approved exercises.
-- [021 — Quarantine and discard only a damaged record](021-quarantine-and-discard-only-a-damaged-record.md) · J21 · 1d · Candidate discard checks pass. Awaiting 020.
+- [020 — Retry aborted plan changes exactly once](020-retry-aborted-plan-changes-exactly-once.md) · J14 · 2d · Verified with the 019 dialog. Awaiting approved exercises.
+- [021 — Quarantine and discard only a damaged record](021-quarantine-and-discard-only-a-damaged-record.md) · J21 · 1d · Discard and cross-tab recovery pass with 020. Awaiting approved exercises.
 
 ### [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md)
 

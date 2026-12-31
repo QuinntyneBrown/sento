@@ -39,10 +39,10 @@ function applyPlan(store, original, desired, ready) {
   const read = store.get(desired.id);
   read.onsuccess = () => {
     try {
-      const current = JSON.stringify(read.result);
+      const current = read.result;
       // A peer may have applied the identical intent since the abort.
-      if (current !== JSON.stringify(desired)) {
-        if (current !== JSON.stringify(original)) return;
+      if (!sameSnapshot(current, desired)) {
+        if (!sameSnapshot(current, original)) return;
         if (original) store.put(desired);
         else store.add(desired);
       }

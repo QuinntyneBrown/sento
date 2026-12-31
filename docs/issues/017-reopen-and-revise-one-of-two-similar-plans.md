@@ -69,7 +69,9 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Verification
 
-The commands above run `tests/acceptance/manage-a-plan.spec.mjs` against the static candidate at 390 × 844 touch and 1440 × 900 desktop in light and dark themes. All personal data is synthetic. The page objects use real plan creation. Until 016 lands, the fixture sets opposite checks on the two records in IndexedDB before closing the browser.
+A failed edit keeps its retained checks and retry when another tab deletes a different plan. See the [cross-tab regression](012-build-and-protect-a-personal-routine.md#cross-tab-recovery) for commands and baseline failures.
+
+The commands above run `tests/acceptance/manage-a-plan.spec.mjs` against the static candidate at 390 × 844 touch and 1440 × 900 desktop in light and dark themes. All personal data is synthetic. The page objects use real plan creation. The 016 controls set opposite checks on the two plans before closing the browser.
 
 | Criterion | Observed failure | Passing rerun |
 | --- | --- | --- |
@@ -81,7 +83,7 @@ The implementing-issues and implementing-incrementally skills guided this flow. 
 
 Before integration with 015, regression checks passed with `npm test` (3 viewer tests) and `npx playwright test` (204 tests including all implemented acceptance cases). The integrated suite also runs the lesson chooser and exercises its shared transaction helper.
 
-**Remaining checks.** Repeat the commands above using the real 016 progress controls. The dependency chain through 013 and 006 also awaits approved exercises. Follow 004 to verify the approved files, manifest, signed inventory and reviewer key before repeating on admitted content. J06 remains at 0% of two days pending prerequisite evidence. Human design and accessibility review remain separate.
+**Remaining checks.** The dependency chain through 013 and 006 also awaits approved exercises. Follow 004 to verify the approved files, manifest, signed inventory and reviewer key before repeating on admitted content. J06 remains at 0% of two days pending prerequisite evidence. Human design and accessibility review remain separate.
 
 ## Notes
 

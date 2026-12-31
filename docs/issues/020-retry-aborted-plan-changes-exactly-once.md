@@ -61,6 +61,8 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Verification
 
+A refresh used to clear the retry button. Two retry activations after a sibling deletion now commit one revision. See the [cross-tab regression](012-build-and-protect-a-personal-routine.md#cross-tab-recovery) for commands and baseline failures.
+
 Run the two commands above against [retry-an-action.spec.mjs](../../tests/acceptance/retry-an-action.spec.mjs). Playwright starts the native JavaScript candidate at 390 × 844 with touch and 1440 × 900 with a mouse, in light and dark themes. Synthetic P and Q share the same IndexedDB store. The [fault adapter](../../tests/acceptance/write-fault.mjs) aborts a real transaction after the mutation request succeeds but before commit. It supplies SecurityError and QuotaExceededError separately on the abort event. This simulates the two failure reasons without changing browser permissions or filling a disk.
 
 | Criterion | Initial failure | Passing rerun |
@@ -68,7 +70,7 @@ Run the two commands above against [retry-an-action.spec.mjs](../../tests/accept
 | L2-021.1 | On 318cca6 the editor already retained drafts. All 24 create, edit and lesson-add cases lacked recovery guidance for full storage. The eight progress cases exposed the same gap after integrating 958a276. | 40 passed. The original records and progress survive. No success appears. The current view retains the proposed change and focuses retry. |
 | L2-021.2 | All 24 original cases hid the alert before commit, as did eight progress cases. Eight additional cases showed an error or conflict when another tab had already saved the exact draft. | 48 passed. Two synchronous activations leave retry disabled and the error visible during the write. Exactly one mutation commits on the original key. Reload confirms both the intended change and the untouched sibling. An identical peer save requires zero additional mutations. |
 
-**Deletion.** The isolated confirmation fixture supplied the missing 019 dialog and delete request. All 16 cases passed using the candidate recovery control. Repeat with the real confirmation dialog after 019 integrates.
+**Deletion.** All 16 deletion cases now exercise the real 019 confirmation dialog, including storage guidance and a disabled retry during commit.
 
 **Preparation.** Implementing-issues and implementing-incrementally guided the checklist and acceptance tests. Engineering-requirements linked L1-009 to L2-021. Writing-html-mocks and extracting-design-systems covered Save failed, Add to plan, Update failed and Delete failed on the Sento canvas. The failed chooser derives from Add to plan. The four linked alerts fit both themes at 360, 390, 768, 1280 and 1440 pixels. Checks passed for 148 mocks, 63 design pages and 192 contrast pairs. Writing-software-design-documents clarified when to disable retry and clear the error. The candidate has no Angular, build, type-check or lint step. Both criteria run in the browser.
 

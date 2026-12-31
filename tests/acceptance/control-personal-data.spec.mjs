@@ -377,3 +377,25 @@ matrix(() => {
     }
   });
 });
+
+matrix(() => {
+  test('L2-014.2 Private link forgets a damaged plan after confirmed discard', async ({ page, origin, context }) => {
+    const view = await setup(page, origin);
+    const peer = new ProfilePlans(await context.newPage(), origin);
+    await peer.open(peer.route(p.id));
+    await expect(peer.goals).toHaveText(p.goal);
+    await records(page, [{ ...p, items: [null] }]);
+    await view.reload();
+    await view.requestDiscard();
+    await view.confirmation.cancel();
+    await expect(peer.goals).toHaveText(p.goal);
+    await view.requestDiscard();
+    await view.confirmation.discard();
+    await expect(view.status.message).toContainText('discarded');
+    await expect(peer.recovery.message).toHaveText('Plan unavailable in this browser profile.');
+    await expect(peer.rows).toHaveCount(0);
+    await peer.recovery.returnToPlans();
+    await expect(peer.items).toHaveText(['Switch seats']);
+    expect(await records(page)).toEqual([q]);
+  });
+});

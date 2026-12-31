@@ -61,6 +61,8 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Verification
 
+Confirmed deletion refreshes other tabs without clearing an unrelated failed edit. See the [cross-tab regression](012-build-and-protect-a-personal-routine.md#cross-tab-recovery) for commands and baseline failures.
+
 Run the two commands above against [control-personal-data.spec.mjs](../../tests/acceptance/control-personal-data.spec.mjs). Playwright serves the candidate at 390 × 844 touch and 1440 × 900 desktop in light and dark. The fixtures insert two synthetic plans with equal goals into IndexedDB. The learner checks Body scan in P through the real progress control.
 
 - **L2-014.1** — All four cases failed without Delete plan at `39d1be9`. After integrating 017 at `318cca6`, the numbered plan still lacked the action. All four passed after adding the dialog. Cancel and Escape return focus to the opener. Reopening both cards after reload verifies summaries, individual checks and unchanged records.

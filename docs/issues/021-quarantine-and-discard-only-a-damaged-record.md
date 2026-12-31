@@ -53,6 +53,8 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Verification
 
+A stale retry used to overwrite a row with an extra undefined field. The write now reports conflict. Confirmed discard clears the stale draft and private link. See the [cross-tab regression](012-build-and-protect-a-personal-routine.md#cross-tab-recovery) for commands and baseline failures.
+
 **L2-021.3** — Run the command above against [retry-an-action.spec.mjs](../../tests/acceptance/retry-an-action.spec.mjs). Each case runs on the candidate at 390 × 844 touch and 1440 × 900 desktop in both themes with synthetic IndexedDB records.
 
 - On `958a276` Q already opened. Eight tests failed because the generic unavailable card lacked the warning and discard action. All eight passed after integrating 018 and implementing the dialog. Cancel and Escape restore focus. Denial and an abort after the delete request leave both records intact. Reconfirming removes only the selected key. Q reopens checked after reload.
@@ -63,7 +65,7 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 **Regression command.** Run `npx playwright test --output=../sento-021-results` from the workspace checkout. The default output location exposed a race when the privacy audit scanned a disappearing Chromium cache entry during L2-013.3. Keeping transient browser profiles outside the checkout preserves all worktree assertions.
 
-**Pending integration.** The 020 candidate supplies the confirmation object and write fault adapter. Its deletion cases still use a fixture pending 019. Repeat the recovery suite after 019 integrates and the approved exercises clear 004 and 006. J21 remains at 0% of one day until prerequisite sign-off. Human design and assistive technology reviews remain separate.
+**Pending integration.** The 020 candidate supplies the confirmation object and write fault adapter. Its deletion cases now use the 019 dialog. Repeat the recovery suite after approved exercises clear 004 and 006. J21 remains at 0% of one day until prerequisite sign-off. Human design and assistive technology reviews remain separate.
 
 ## Notes
 

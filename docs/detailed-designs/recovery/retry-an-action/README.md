@@ -72,3 +72,11 @@ The Sento web app accesses resource and plan adapters through HTTPS and IndexedD
 `L2-021` — Retry compares the requested change with saved state. An abort retains the proposed change.
 
 ![Retry an interrupted action — Failed writes and damaged records](diagrams/sequence-l2-021.png)
+
+### Revision recovery across tabs
+
+A removal notification carries no learner data. Re-read the list after either
+kind of committed removal. Keep an unrelated editor's failed intent and retry
+control intact. Reset an editor whose target disappeared. Compare the complete
+IndexedDB snapshot inside the retry transaction, including unexpected fields
+whose value is undefined. A changed row must survive for explicit review.

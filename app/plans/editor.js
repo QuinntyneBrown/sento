@@ -131,11 +131,15 @@ export function showEditor(cards, source) {
     removal?.cancel();
   }, { signal });
 
+  function notifyRemoval() {
+    if (!signal.aborted) changes.postMessage('refresh');
+  }
+
   function render(records) {
     if (removal && !records.some(record => record.id === removal.id)) removal.cancel();
     let number = 0;
     saved.replaceChildren(...records.map(record => {
-      if (!validPlan(record)) return damagedCard(record, saved, result);
+      if (!validPlan(record)) return damagedCard(record, saved, result, notifyRemoval);
       return planCard(record, titles, ++number, source ? null : edit, refresh, goal, remove);
     }));
     if (!records.length) saved.textContent = 'No plans yet.';
@@ -149,12 +153,15 @@ export function showEditor(cards, source) {
       if (records === undefined) return;
       if (records === null) return refresh();
       render(records);
-      changes.postMessage('refresh');
+      notifyRemoval();
       result.textContent = 'Plan deleted. Your other work is unchanged.';
       result.focus();
     });
   }
 
+  // List reads must not replace a failed edit's retry or validation messages.
+  const readAlert = alert.cloneNode(false);
+  saved.before(readAlert);
   let refreshQueued = false;
   async function refresh(draft) {
     if (pending) {
@@ -175,8 +182,12 @@ export function showEditor(cards, source) {
         queueMicrotask(() => goal.focus());
         return;
       }
-      alert.replaceChildren();
-      alert.hidden = true;
+      readAlert.replaceChildren();
+      readAlert.hidden = true;
+      if (draft) {
+        alert.replaceChildren();
+        alert.hidden = true;
+      }
       const updated = !!editing;
       if (draft && source) {
         source = null;
@@ -192,7 +203,7 @@ export function showEditor(cards, source) {
     } catch {
       if (!draft) saved.textContent = 'Couldn’t load plans.';
       const message = draft ? 'Plan not saved. Your draft is still here.' : 'Couldn’t read saved plans.';
-      showWriteFailure(alert, message, () => refresh(draft));
+      showWriteFailure(draft ? alert : readAlert, message, () => refresh(draft));
     } finally {
       saved.hidden = false;
       form.hidden = false;
@@ -231,7 +242,7 @@ export function validPlan(record, titles) {
     new Set(record.items.map(item => item.id)).size === record.items.length;
 }
 
-function damagedCard(record, saved, result) {
+function damagedCard(record, saved, result, notifyRemoval) {
   const card = document.querySelector('#damaged').content.firstElementChild.cloneNode(true);
   const dialog = card.querySelector('dialog');
   dialog.setAttribute('aria-description', dialog.querySelector('p').textContent);
@@ -262,6 +273,7 @@ function damagedCard(record, saved, result) {
       }
       dialog.close();
       card.remove();
+      notifyRemoval();
       if (!saved.childElementCount) saved.textContent = 'No plans yet.';
       result.textContent = 'Unreadable record discarded. Your other plans are unchanged.';
       result.focus();

@@ -277,3 +277,61 @@ matrix(() => {
     expect(await records(page)).toEqual(repaired.filter(row => row.id !== other.id));
   });
 });
+
+matrix(() => {
+  test('L2-021.2 pending revision survives deletion of another plan', async ({ page, origin, context }) => {
+    const editor = new PlanEditor(page, origin);
+    const plans = new PlansPage(page, origin);
+    const peer = new RemovalPage(await context.newPage(), origin);
+    const fault = new WriteFault(page);
+    await editor.open();
+    await records(page, [checked, q]);
+    await plans.reload();
+    await plans.openPlan(0);
+    await plans.edit(0);
+    await editor.enter(revised.goal);
+    await fault.install('QuotaExceededError');
+    await editor.saveChanges();
+    await expect(editor.recovery.retry).toBeFocused();
+    await peer.visit();
+    await peer.openPlan(1);
+    await peer.requestQ();
+    await peer.confirmation.confirm();
+    await expect(peer.status.message).toContainText('Plan deleted');
+    await expect(plans.main).not.toContainText(q.goal);
+    await expect(editor.recovery.retry).toBeVisible();
+    await fault.restore();
+    expect(await editor.recovery.retryTwice()).toEqual({ visible: true, disabled: true });
+    await expect(editor.result).toHaveText('Changes saved.');
+    expect((await fault.inspect()).committed).toEqual([{ method: 'put', key: p.id }]);
+    await plans.reload();
+    expect(await records(page)).toEqual([{ ...checked, goal: revised.goal }]);
+  });
+
+  test('L2-021.3 pending revision cannot overwrite damage and discard clears stale draft', async ({ page, origin, context }) => {
+    const editor = new PlanEditor(page, origin);
+    const plans = new PlansPage(page, origin);
+    const peer = new RemovalPage(await context.newPage(), origin);
+    await editor.open();
+    await records(page, [p, q]);
+    await plans.reload();
+    await plans.openPlan(0);
+    await plans.edit(0);
+    await editor.enter(revised.goal);
+    await editor.abortOnce('put');
+    await editor.saveChanges();
+    await expect(editor.recovery.retry).toBeFocused();
+    await records(page, [{ ...p, unexpected: undefined }]);
+    await editor.recovery.restore();
+    await expect(editor.recovery.message).toContainText('Plan changed');
+    await peer.visit();
+    await expect(peer.warning).toBeVisible();
+    await expect(peer.main).not.toContainText(p.goal);
+    await peer.requestDiscard();
+    await peer.confirmation.discard();
+    await expect(peer.status.message).toContainText('discarded');
+    await expect(editor.goal).toHaveValue('');
+    await expect(plans.goals).toHaveText([q.goal]);
+    expect(await records(page)).toEqual([q]);
+  });
+});
