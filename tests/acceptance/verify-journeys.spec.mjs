@@ -1,7 +1,11 @@
 // Acceptance Test — Complete learner journeys
-// Traces to: L2-024.1, L2-024.2, L2-024.3
+// Traces to: L2-024.1, L2-024.2, L2-024.3, L2-025.1, L2-025.2, L2-025.3, L2-025.4
 // Description: Follow visible links in fresh profiles and reopen the same browser data after recovery.
-import { expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { auditEvidence } from '../../tools/publication/evidence.mjs';
+import { signedEvidence } from '../../tools/publication/admission.mjs';
+import { generateKeyPairSync, sign } from 'node:crypto';
+import { writeFileSync } from 'node:fs';
 import { matrix, persistent } from './practice-fixture.mjs';
 import { HomePage } from './home-page.mjs';
 import { DiscoveryPage } from './discovery-page.mjs';
@@ -21,14 +25,14 @@ matrix(() => {
     const library = new DiscoveryPage(page, origin);
     const guide = new OutlinePage(page, origin);
     await home.visit();
-    await home.link('Explore topics').click();
+    await home.choose('Explore topics');
     await library.select('Name emotions');
     await expect(library.title).toHaveText('Name emotions');
     await expect(library.count).toHaveText('3 results');
     await library.search('zz404');
     await expect(library.count).toHaveText('0 results');
     await expect(library.empty).toBeVisible();
-    await library.recovery.clear.click();
+    await library.recovery.clearSearch();
     await expect(library.input).toHaveValue('');
     await expect(library.count).toHaveText('12 results');
     await library.select('Name emotions');
@@ -36,12 +40,12 @@ matrix(() => {
     await expect(lesson.title).toHaveText(steps[0]);
     await expect(lesson.example).toContainText('Your shoulders lift as you wait to speak.');
     await home.home();
-    await home.link('Browse guided plans').click();
+    await home.choose('Browse guided plans');
     await guide.choose('View outline · Know your signals');
     await expect(guide.count).toHaveText('0 of 7 complete');
-    await guide.start.click();
+    await guide.startPlan();
     await expect(guide.title).toHaveText(steps[0]);
-    await guide.complete.click();
+    await guide.markComplete();
     await expect(guide.count).toHaveText('1 of 7 complete');
 
     const player = new PlayerPanel(lesson);
@@ -74,7 +78,7 @@ matrix(() => {
     const resumed = new OutlinePage(fresh, origin);
     const exercise = new ExercisePage(fresh, origin);
     await returning.visit();
-    await returning.resume.click();
+    await returning.resumePlans();
     await resumed.choose('Resume · Know your signals');
     for (let i = 1; i < steps.length; i++) {
       await expect(resumed.title).toHaveText(steps[i]);
@@ -83,7 +87,7 @@ matrix(() => {
         await exercise.complete();
         await expect(resumed.count).toHaveText(i + ' of 7 complete');
       }
-      await resumed.complete.click();
+      await resumed.markComplete();
       await expect(resumed.count).toHaveText((i + 1) + ' of 7 complete');
       if (i < 6) await resumed.choose('Next · ' + steps[i + 1]);
     }
@@ -106,12 +110,12 @@ matrix(() => {
     const revision = 'Name a feeling before replying';
     const partial = '1 of 2 complete · 50%';
     await home.visit();
-    await home.link('Build a personal plan').click();
+    await home.choose('Build a personal plan');
     await editor.enter('   ');
     await editor.save();
     await expect(editor.goal).toHaveAccessibleDescription(/Enter a goal/);
     await expect(editor.goalError).toHaveAttribute('href', '#goal');
-    await editor.goalError.click();
+    await editor.followError();
     await expect(editor.goal).toBeFocused();
     await expect(plans.empty).toBeVisible();
     await editor.enter(goal);
@@ -158,7 +162,7 @@ matrix(() => {
     const saved = new RemovalPage(fresh, origin);
     const edit = new PlanEditor(fresh, origin);
     await returning.visit();
-    await returning.resume.click();
+    await returning.resumePlans();
     await expect(saved.goals).toHaveText([revision]);
     await expect(saved.progress).toHaveAccessibleName(partial);
     await saved.openPlan(0);
@@ -174,7 +178,7 @@ matrix(() => {
     await expect(saved.progress).toHaveAccessibleName(partial);
     const plan = saved.plan(revision);
     const practice = new ExercisePage(fresh, origin);
-    await plan.practice('Switch seats').click();
+    await plan.startPractice('Switch seats');
     await expect(practice.title).toHaveText('Switch seats');
     await practice.complete();
     await practice.myPlans();
@@ -194,4 +198,94 @@ matrix(() => {
     await expect(saved.empty).toBeVisible();
     await expect(saved.rows).toHaveCount(0);
   });
+});
+
+function sample() {
+  const code = 'L2-018.1';
+  const file = 'access.spec.mjs';
+  const revision = 'a'.repeat(40);
+  const source = '// Acceptance Test — keyboard\n// Traces to: ' + code +
+    '\n// Description: navigate\ntest("L2-018.1 keyboard", async () => { await expect(view.title).toBeVisible(); });';
+  const plan = [{ id: '040', browser: true, deps: [], criteria: [{ code, file }] }];
+  const cases = ['390 light', '390 dark', '1440 light', '1440 dark'].map(device =>
+    ({ file, title: code + ' keyboard', device, passed: true }));
+  const evidence = { revision, version: 'candidate', cases: structuredClone(cases),
+    readiness: true, viewer: true,
+    history: { [code]: { file, command: "npx playwright test access.spec.mjs -g 'L2-018.1'",
+      failure: 'assertion', observed: 'Focus stayed on the previous view', rerun: true } },
+    reviews: Object.fromEntries(['accessibility', 'devices', 'design', 'assertions', 'editorial', 'operations']
+      .map(name => [name, { approved: true, reviewer: 'fixture', notes: name + ' notes', criteria: [code] }])) };
+  return { code, file, revision, plan, cases, evidence, version: 'candidate',
+    sources: { [file]: source }, minima: { [file]: 1 } };
+}
+
+test('L2-025.1 require discovery and complete trace headers', () => {
+  const input = sample();
+  const { code, file, sources } = input;
+  expect(auditEvidence({ ...input, cases: [] })[code]).toContain('coverage');
+  expect(auditEvidence({ ...input, sources: { [file]: sources[file].slice(30) } })[code]).toContain('header');
+  expect(auditEvidence(input)).toEqual({});
+});
+
+test('L2-025.2 bind observed assertion, rerun and regressions to this revision', () => {
+  const input = sample();
+  const { evidence, code } = input;
+  evidence.history[code].failure = 'setup';
+  expect(auditEvidence(input)[code]).toContain('history');
+  evidence.history[code].failure = 'assertion';
+  evidence.revision = 'b'.repeat(40);
+  expect(auditEvidence(input)[code]).toContain('regression');
+  evidence.revision = input.revision;
+  expect(auditEvidence(input)).toEqual({});
+});
+
+test('L2-025.3 reject misplaced browser work, skips, sleeps and removed expectations', () => {
+  const input = sample();
+  const { sources, file, code } = input;
+  for (const fault of ['page.locator("h1")', 'page.click("a")', 'page.waitForTimeout(100)', 'test.skip()']) {
+    expect(auditEvidence({ ...input, sources: { [file]: sources[file] + fault } })[code]).toContain('source');
+  }
+  sources['view.mjs'] = 'expect(title).toBeVisible()';
+  expect(auditEvidence(input)[code]).toContain('source');
+  delete sources['view.mjs'];
+  expect(auditEvidence(input)).toEqual({});
+  const weak = sources[file].replace('expect(view.title).toBeVisible()', 'expect(true).toBe(true)');
+  expect(auditEvidence({ ...input, sources: { [file]: weak } })[code]).toContain('source');
+  sources[file] = sources[file].replace('await expect(view.title).toBeVisible();', '');
+  expect(auditEvidence(input)[code]).toContain('source');
+});
+
+test('L2-025.4 require attached reviews, each device and non-browser rationale', () => {
+  const input = sample();
+  const { evidence, code, plan } = input;
+  const notes = evidence.reviews.accessibility;
+  delete evidence.reviews.accessibility;
+  expect(auditEvidence(input)[code]).toContain('accessibility');
+  evidence.reviews.accessibility = notes;
+  evidence.reviews.devices.criteria = [];
+  expect(auditEvidence(input)[code]).toContain('devices');
+  evidence.reviews.devices.criteria.push(code);
+  const last = evidence.cases.pop();
+  expect(auditEvidence(input)[code]).toContain('coverage');
+  evidence.cases.push(last);
+  expect(auditEvidence(input)).toEqual({});
+  plan[0].browser = false;
+  expect(auditEvidence(input)[code]).toContain('scope');
+});
+
+test('L2-025.4 reject changes to a signed review and missing editorial evidence', ({}, info) => {
+  const input = sample();
+  const { privateKey, publicKey } = generateKeyPairSync('ed25519');
+  const paths = ['bundle', 'signature', 'key'].map(name => info.outputPath(name));
+  const bytes = Buffer.from(JSON.stringify(input.evidence));
+  writeFileSync(paths[0], bytes);
+  writeFileSync(paths[1], sign(null, bytes, privateKey));
+  writeFileSync(paths[2], publicKey.export({ type: 'spki', format: 'pem' }));
+  expect(signedEvidence(...paths)).toEqual(input.evidence);
+  writeFileSync(paths[0], Buffer.concat([bytes, Buffer.from(' ')]));
+  expect(() => signedEvidence(...paths)).toThrow('Invalid acceptance signature');
+
+  const lesson = JSON.parse(JSON.stringify(input).replaceAll(input.code, 'L2-004.1'));
+  delete lesson.evidence.reviews.editorial;
+  expect(auditEvidence(lesson)[lesson.code]).toEqual(['editorial']);
 });

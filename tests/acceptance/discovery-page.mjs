@@ -2,6 +2,10 @@ import { LessonPage } from './release-pages.mjs';
 import { AppShell } from './app-shell.mjs';
 
 export class DiscoveryPage extends AppShell {
+  nextPage() { return this.next.click(); }
+  previousPage() { return this.previous.click(); }
+  refreshResults() { return this.refresh.click(); }
+  formItems = this.main.locator('form > *');
   constructor(page, origin) {
     super(page, origin);
     this.titles = this.main.getByRole('heading', { level: 3 });

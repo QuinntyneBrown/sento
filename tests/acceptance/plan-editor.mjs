@@ -2,6 +2,7 @@ import { ConfirmDialog } from './deletion-peer.mjs';
 import { AppShell } from './app-shell.mjs';
 
 export class PlanEditor extends AppShell {
+  followError() { return this.goalError.click(); }
   constructor(page, origin, guided = false) {
     super(page, origin);
     this.path = guided ? '/guides/signals' : '/plans';
@@ -12,6 +13,9 @@ export class PlanEditor extends AppShell {
     this.selected = this.main.locator('form').getByRole('checkbox', { checked: true });
     this.result = this.main.locator('#result');
     this.form = this.main.locator('form');
+    this.formAlert = this.form.getByRole('alert');
+    this.formStatus = this.form.getByRole('status');
+    this.cancelButton = this.form.getByRole('button', { name: 'Cancel' });
     this.goalError = this.form.getByRole('link', { name: 'Enter a goal.' });
   }
   open() { return super.open(this.origin + this.path); }
@@ -96,6 +100,13 @@ export class PersonalPlanPage extends AppShell {
     return {
       row,
       open: () => row.getByRole('button', { name: /^Open plan / }).click(),
+      mark(name) { return this.box(name).check(); },
+      reverse(name) { return this.box(name).uncheck(); },
+      toggle(name, touch = false) { return touch ? this.box(name).tap() : this.box(name).click(); },
+      refreshPlan() { return this.refresh.click(); },
+      createAnother() { return this.another.click(); },
+      reviewExercise() { return this.review.click(); },
+      startPractice(name) { return this.practice(name).click(); },
       notice: new StatusNotice(row, true),
       badge: row.locator('.tag'),
       refresh: row.getByRole('button', { name: 'Refresh' }),
@@ -124,6 +135,8 @@ export class PlansPage extends PersonalPlanPage {
   openPlan(index) {
     return this.opener(index).click();
   }
+  mark(index, name) { return this.checkState(index, name).check(); }
+  enterPlan(index) { return this.opener(index).press('Enter'); }
   toggle(index, name) { return this.checkState(index, name).click(); }
   checkState(index, name) {
     return this.rows.nth(index).getByRole('checkbox', { name });
@@ -141,6 +154,12 @@ export class StatusNotice {
 }
 
 export class RemovalPage extends PlansPage {
+  clearAll() { return this.clear.click(); }
+  createPlan() { return this.createPersonal.click(); }
+  browsePlans() { return this.browseGuides.click(); }
+  progressBars = this.main.getByRole('progressbar');
+  browseGuides = this.main.getByRole('link', { name: 'Browse guided plans' });
+  createPersonal = this.main.getByRole('link', { name: 'Create personal plan' });
   clear = this.main.getByRole("button", { name: "Clear all data" });
   constructor(page, origin) {
     super(page, origin, 'Retry deletion');
@@ -152,6 +171,7 @@ export class RemovalPage extends PlansPage {
   }
   visit() { return this.open(this.origin + '/plans'); }
   completeP() { return this.checkState(0, 'Body scan').check(); }
+  enterDelete() { return this.remove.press('Enter'); }
   request() { return this.remove.click(); }
   requestQ() { return this.q.getByRole('button', { name: 'Delete plan' }).click(); }
   holdConnection() {

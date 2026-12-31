@@ -75,7 +75,7 @@ async function saveGoal(page, origin, goal) {
 async function revise(plans, record, goal, audit) {
   const editor = new PlanEditor(plans.page, plans.origin);
   await plans.openPlan(0);
-  await plans.checkState(0, bodyScan.title).check();
+  await plans.mark(0, bodyScan.title);
   await expect.poll(async () => await plans.progress.getAttribute('aria-label') === '1 of 1 complete · 100%').toBe(true);
   const completed = { ...record, items: [{ id: bodyScan.id, done: true }] };
   expect(await audit(completed)).toEqual(clean);
@@ -409,8 +409,8 @@ matrix(() => {
     const plans = new RemovalPage(page, origin);
     const guide = new OutlinePage(await page.context().newPage(), origin);
     await guide.visit();
-    await guide.start.click();
-    await guide.complete.click();
+    await guide.startPlan();
+    await guide.markComplete();
     await expect(guide.count).toHaveText('1 of 7 complete');
     await editor.open();
     await editor.create('Notice a signal');
@@ -422,13 +422,13 @@ matrix(() => {
     await home.visit();
     await expect(home.resume).toBeVisible();
     await expect(plans.clear).toBeVisible();
-    await plans.clear.click();
+    await plans.clearAll();
     await expect(plans.confirmation.dialog).toContainText(/permanently.*personal.*guided/i);
     await plans.confirmation.cancel();
     await expect(plans.clear).toBeFocused();
-    await plans.clear.click();
+    await plans.clearAll();
     await editor.denyTransaction();
-    await plans.confirmation.clear.click();
+    await plans.confirmation.confirmClear();
     await expect(plans.recovery.message).toContainText('Nothing was removed');
     await editor.abortOnce('clear');
     await plans.recovery.restore();
@@ -504,6 +504,7 @@ matrix(() => {
       await ui.authenticate(job.url, job.maintainer);
       await ui.open(job.url);
       expect((await page.content()).includes(job.maintainer)).toBe(false);
+      job.attachReviews();
       await ui.publish();
       await expect(ui.status).toContainText('Release approved');
       expect(readFileSync(job.store + '/live', 'utf8')).toMatch(/^[a-f0-9]{64}$/);
@@ -582,6 +583,7 @@ matrix(() => {
       await ui.open(job.url);
       await expect(ui.approve).toBeEnabled();
       writeFileSync(report, '{}');
+      job.attachReviews();
       await ui.publish();
       expect(readFileSync(live, "utf8")).toBe("previous");
       await expect(ui.approve).toBeDisabled();
@@ -607,6 +609,7 @@ matrix(() => {
       }
       job.prepare();
       await ui.recovery.restore();
+      job.attachReviews();
       await ui.publish();
       await expect(ui.status).toContainText('Release approved');
     } finally { job.server.close(); }

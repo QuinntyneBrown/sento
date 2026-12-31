@@ -100,7 +100,7 @@ matrix(() => {
     await library.open();
     await library.select(topic);
     await expect(library.titles).toHaveText(firstPage);
-    await library.next.click();
+    await library.nextPage();
     await expect(library.titles).toHaveText(emotions);
     await library.card('What is this feeling?').open();
     await expect(lesson.title).toHaveText('What is this feeling?');
@@ -110,7 +110,7 @@ matrix(() => {
     await expect(library.count).toHaveText('15–18 of 18 results');
     await expect(library.titles).toHaveText(emotions);
     await expect(library.card('What is this feeling?').link).toBeFocused();
-    await library.previous.click();
+    await library.previousPage();
     await expect(library.titles).toHaveText(firstPage);
 
     await library.open();
@@ -171,18 +171,18 @@ matrix(() => {
     const lesson = await card.open();
     await expect(lesson.title).toHaveText(title);
     await expect(lesson.explore).toBeVisible();
-    await lesson.explore.click();
+    await lesson.browseTopics();
     await expect(card.link).toBeFocused();
     await card.open();
     const exercise = await lesson.follow(hasTouch);
     await exercise.complete();
-    await exercise.explore.click();
+    await exercise.browseTopics();
     await expect(library.title).toHaveText('Name emotions');
     await expect(library.titles).toHaveText([title]);
     await expect(card.link).toBeFocused();
     await library.search('zz404');
     await expect(library.count).toHaveText('0 results');
-    await library.recovery.clear.click();
+    await library.recovery.clearSearch();
     await expect(library.count).toHaveText('12 results');
     await expect(library.input).toBeFocused();
   });
@@ -272,7 +272,7 @@ matrix(() => {
     await expect(library.links).toHaveCount(0);
     await expect(library.recovery.clear).toBeVisible();
     expect(await library.counts()).toEqual(['0 results']);
-    await library.recovery.clear.click();
+    await library.recovery.clearSearch();
     await expect(library.count).toHaveText('6 results');
     await expect(library.empty).toBeHidden();
     await expect(library.topic('All topics')).toHaveAttribute('aria-pressed', 'true');
@@ -298,7 +298,7 @@ matrix(() => {
     await expect(library.title).toHaveText('Name emotions');
     await expect(library.titles).toHaveText(subset);
     await expect(article.link).toBeFocused();
-    await library.recovery.clear.click();
+    await library.recovery.clearSearch();
     await expect(library.count).toHaveText('7 results');
   });
 });
@@ -325,7 +325,7 @@ matrix(() => {
       ['What is this feeling?', 'What is this feeling?'], ['Body scan', 'Body scan'],
       ['Feelings in focus', 'Feelings in focus']
     ]) {
-      await home.link(label).click();
+      await home.choose(label);
       await expect(home.title).toHaveText(title);
       if (label === 'Search lessons') {
         await expect(library.input).toBeFocused();
@@ -352,13 +352,13 @@ matrix(() => {
     const editor = new PlanEditor(page, origin);
     await editor.open();
     await expect(plans.empty).toBeVisible();
-    await expect(plans.main.getByRole('progressbar')).toHaveCount(0);
-    const start = plans.main.getByRole('link', { name: 'Browse guided plans' });
+    await expect(plans.progressBars).toHaveCount(0);
+    const start = plans.browseGuides;
     await expect(start).toBeVisible();
-    await start.click();
+    await plans.browsePlans();
     await expect(plans.title).toHaveText('Learn at your pace');
     await plans.myPlans();
-    await plans.main.getByRole('link', { name: 'Create personal plan' }).click();
+    await plans.createPlan();
     await expect(editor.goal).toBeFocused();
   });
 
@@ -374,24 +374,24 @@ matrix(() => {
         await editor.create(goal);
       } else {
         await guide.visit();
-        await guide.start.click();
+        await guide.startPlan();
         await expect(guide.title).toHaveText('What is this feeling?');
       }
       await home.visit();
       await expect(home.resume).toBeVisible();
       expect(await new ProfilePlans(page, origin).privateDetailsAbsent([goal])).toBe(true);
-      await home.resume.click();
+      await home.resumePlans();
       await expect(page).toHaveURL(origin + '/plans#saved');
       if (kind === 'personal') await expect(plans.goalNamed(goal)).toBeVisible();
       else {
         await expect(guide.resume).toBeVisible();
         await expect(plans.empty).toBeHidden();
-        await guide.resume.click();
+        await guide.resumePlan();
         await expect(guide.title).toHaveText('What is this feeling?');
         await guide.myPlans();
       }
-      await plans.clear.click();
-      await plans.confirmation.clear.click();
+      await plans.clearAll();
+      await plans.confirmation.confirmClear();
       await expect(plans.empty).toBeVisible();
       await home.home();
       await expect(home.title).toHaveText('Make room for what you feel.');

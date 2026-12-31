@@ -2,6 +2,7 @@
 // Traces to: L2-006.1, L2-006.2, L2-006.3, L2-005.3, L2-007.1, L2-007.2, L2-007.3, L2-025
 // Description: Observe actual presented frames and the media clock from user activation.
 export class PlayerPanel {
+  openTranscript() { return this.transcript.click(); }
   constructor(lesson) {
     this.page = lesson.page;
     this.video = lesson.main.locator('video');

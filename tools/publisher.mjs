@@ -1,3 +1,4 @@
+import { admissionFailures } from './publication/admission.mjs';
 import { securityFailures } from './publication/security.mjs';
 import { randomUUID } from 'node:crypto';
 import { localTLS, listen } from './loopback.mjs';
@@ -43,7 +44,7 @@ function render(path, { failures, records, version }, approved) {
     <h1>Review lesson rights</h1><div class="split">${cards}</div>
     ${blocked ? `<div class="warn" role="alert">Release blocked. ${escape(failures.join(', '))}.
       Check proof, permission dates and visible credit.</div>`
-      : `<div class="notice" role="status">${approved ? 'Release approved' : 'Evidence complete'} · ${version}</div>`}
+      : `<div class="notice" role="status">${approved ? 'Release approved' : 'Evidence complete for inventory and security'} · ${version}</div>`}
     <form action="${path}"><button class="outline">${blocked ? 'Preview corrected record' : 'Review again'}</button></form>
     <form method="post" action="${path}?approve=${version}">
       <button class="primary" ${blocked || approved ? 'disabled' : ''}>Approve release</button>
@@ -51,7 +52,7 @@ function render(path, { failures, records, version }, approved) {
 }
 
 // The trusted job supplies all paths. The browser can only preview or approve this candidate.
-export async function startPublisher({ inputs, proof, store, security }) {
+export async function startPublisher({ inputs, proof, store, security, acceptance = {} }) {
   if (inputs.length !== 5 || !proof || !store) throw new Error('Missing release inputs');
   const path = '/' + randomUUID();
   let preview;
@@ -85,6 +86,9 @@ export async function startPublisher({ inputs, proof, store, security }) {
     try {
       const review = ReleaseGate.review(...inputs, proof);
       review.failures.push(...securityFailures(security, review));
+      if (approve && review.snapshot.has('catalog.json')) {
+        review.failures.push(...admissionFailures(review.version, acceptance));
+      }
       if (approve && !review.failures.length && preview !== review.version) {
         review.failures.push('Candidate changed. Review again');
       }

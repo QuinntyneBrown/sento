@@ -309,12 +309,12 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
         const origin = 'http://127.0.0.1:' + server.address().port;
         const lesson = new LessonPage(page, origin);
         const credits = new CreditsPage(page, origin);
-        const label = page.getByText('Local example data · Not approved for release', { exact: true });
+        const label = lesson.candidateLabel;
         try {
           expect((await lesson.open(origin)).status()).toBe(200);
           await expect(page).toHaveURL(origin + '/');
           await expect(label).toBeVisible();
-          await lesson.main.getByRole('link', { name: 'What is this feeling?' }).click();
+          await lesson.readBodyCues();
           await expect(page).toHaveURL(origin + '/lesson/body-cues');
           await expect(lesson.title).toHaveText('What is this feeling?');
           await expect(label).toBeVisible();

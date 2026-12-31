@@ -4,8 +4,10 @@
 import { AppShell } from './app-shell.mjs';
 
 export class HomePage extends AppShell {
+  resumePlans() { return this.resume.click(); }
   visit() { return this.open(this.origin + '/'); }
   home() { return this.page.getByRole('banner').getByRole('link', { name: 'Sento home' }).click(); }
+  choose(name) { return this.link(name).click(); }
   link(name) { return this.main.getByRole('link', { name, exact: true }); }
   resume = this.link('Resume my plans');
   denyOnce() {

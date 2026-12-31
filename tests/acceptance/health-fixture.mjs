@@ -1,6 +1,7 @@
 // Acceptance Test — controlled operator rehearsal
 // Traces to: L2-023.1, L2-023.2, L2-023.3
 // Description: Intercept selected resource reads before the candidate and advance its worker clock.
+import { AppShell } from './app-shell.mjs';
 import { createServer } from 'node:http';
 import { candidate } from '../../tools/candidate.mjs';
 import { listen } from '../../tools/loopback.mjs';
@@ -43,4 +44,10 @@ export async function rehearsal(page) {
     },
     close() { health.server.close(); edge.closeAllConnections(); edge.close(); }
   };
+}
+
+export class HealthPage extends AppShell {
+  history = this.main.getByRole('listitem');
+  alerts = this.main.getByRole('alert');
+  refresh() { return this.main.getByRole('button', { name: 'Refresh' }).click(); }
 }

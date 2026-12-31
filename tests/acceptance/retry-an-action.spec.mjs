@@ -351,11 +351,11 @@ matrix(() => {
         const lesson = new LessonPage(page, origin, undefined, 'Retry ' + label.toLowerCase());
         const player = new PlayerPanel(lesson);
         await guide.visit(id);
-        await guide.start.click();
+        await guide.startPlan();
         await player.block(extension);
         for (let i = 0; i < steps; i++) {
-          await guide.complete.click();
-          await guide.next.click();
+          await guide.markComplete();
+          await guide.advance();
         }
         const count = steps + ' of 7 complete';
         await expect(guide.count).toHaveText(count);
@@ -393,7 +393,7 @@ matrix(() => {
         expect(requests.every(path => path.endsWith('.' + extension))).toBe(true);
         await expect(page).toHaveURL(url);
         await expect(guide.count).toHaveText(count);
-        await guide.outline.click();
+        await guide.showOutline();
         await expect(guide.count).toHaveText(count);
       });
     }
@@ -420,7 +420,7 @@ matrix(() => {
       if (back) await library.back();
       else {
         await expect(library.refresh).toBeVisible();
-        await library.refresh.click();
+        await library.refreshResults();
       }
       await expect(library.recovery.retry).toBeFocused();
       await expect(library.recovery.message).toContainText('couldn’t load the library');
@@ -440,10 +440,10 @@ matrix(() => {
     const guide = new OutlinePage(page, origin);
     const lesson = new LessonPage(page, origin);
     await guide.visit();
-    await guide.start.click();
-    await guide.complete.click();
+    await guide.startPlan();
+    await guide.markComplete();
     await page.route('**/focus.json', route => route.fulfill({ status: 404 }), { times: 1 });
-    await guide.next.click();
+    await guide.advance();
     await expect(lesson.recovery.message).toContainText('Lesson unavailable');
     await expect(lesson.discover).toBeVisible();
     await expect(guide.outline).toBeVisible();
@@ -458,8 +458,8 @@ matrix(() => {
     const lesson = new LessonPage(page, origin);
     const library = new DiscoveryPage(page, origin);
     await guide.visit();
-    await guide.start.click();
-    await guide.complete.click();
+    await guide.startPlan();
+    await guide.markComplete();
     await expect(guide.count).toHaveText('1 of 7 complete');
     for (const explore of [false, true]) {
       await guide.visit('signals/missing-step?release=v1');
@@ -468,11 +468,11 @@ matrix(() => {
       await expect(guide.outline).toBeVisible();
       await expect(lesson.discover).toBeVisible();
       if (explore) {
-        await lesson.discover.click();
+        await lesson.discoverLessons();
         await expect(library.titles.first()).toBeVisible();
         await guide.browse();
         await guide.choose('View outline · Know your signals');
-      } else await guide.outline.click();
+      } else await guide.showOutline();
       await expect(guide.count).toHaveText('1 of 7 complete');
       await expect(guide.rows.filter({ hasText: '✓' })).toHaveCount(1);
     }

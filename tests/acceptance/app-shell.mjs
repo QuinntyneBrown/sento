@@ -15,6 +15,7 @@ export class AppShell {
 }
 
 class RecoveryPanel {
+  clearSearch() { return this.clear.click(); }
   constructor(main, retryLabel) {
     this.message = main.getByRole('alert');
     this.returnLink = main.getByRole('link', { name: 'Return to my plans' });

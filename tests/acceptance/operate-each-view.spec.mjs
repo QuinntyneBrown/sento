@@ -1,8 +1,8 @@
 // Acceptance Test — Operate each view
-// Traces to: L2-018.1–4, L2-017.1–3, L2-019.1–4
+// Traces to: L2-017.1, L2-017.2, L2-017.3, L2-018.1, L2-018.2, L2-018.3, L2-018.4, L2-019.1, L2-019.2, L2-019.3, L2-019.4
 // Description: Exercise real candidate routes, focus order and live changes with synthetic plans.
 import { measure, scan } from './visual-audit.mjs';
-import { views } from './access-views.mjs';
+import { views, AccessView } from './access-views.mjs';
 import { expect } from '@playwright/test';
 import { matrix, test } from './practice-fixture.mjs';
 import { PlanEditor, RemovalPage } from './plan-editor.mjs';
@@ -12,10 +12,11 @@ import { PlayerPanel } from './player-panel.mjs';
 import { rehearsal } from './health-fixture.mjs';
 
 async function reach(page, target) {
+  const access = new AccessView(page);
   await target.waitFor();
   for (let i = 0; i < 32; i++) {
     if (await target.evaluate(el => el === document.activeElement)) break;
-    await page.keyboard.press('Tab');
+    await access.press('Tab');
   }
   await expect(target).toBeFocused();
   await expect(target).toBeInViewport();
@@ -53,65 +54,68 @@ async function journeys(page, origin, activate) {
     }
     await activate(guide.complete);
     await expect(guide.count).toHaveText(step + ' of 7 complete');
-    await activate(step < 7 ? guide.next : guide.main.getByText('View completed plan'));
+    await activate(step < 7 ? guide.next : guide.completedLink);
   }
-  await expect(guide.main.getByText('Plan complete', { exact: true })).toBeVisible();
+  await expect(guide.completedTitle).toBeVisible();
 }
 
 matrix(() => {
   test.use({ ignoreHTTPSErrors: true });
   test('L2-018.1 keyboard through both plans and out of the player', async ({ page, origin }) => {
+    const access = new AccessView(page);
     await journeys(page, origin, async (target, key = 'Enter', immediate) => {
-      if (immediate) await page.keyboard.press('Tab');
-      else if (key === 'seek') await page.keyboard.press('Shift+Tab');
+      if (immediate) await access.press('Tab');
+      else if (key === 'seek') await access.press('Shift+Tab');
       else await reach(page, target);
       await expect(target).toBeFocused();
-      if (key === 'type') await page.keyboard.type('Observe a pause');
+      if (key === 'type') await access.type('Observe a pause');
       else if (key === 'seek') {
-        await page.keyboard.press('ArrowRight');
+        await access.press('ArrowRight');
         await expect.poll(() => target.evaluate(el => el.valueAsNumber)).toBeGreaterThan(0);
-      } else await page.keyboard.press(key);
+      } else await access.press(key);
     });
   });
 
   test('L2-018.2 wrap modal focus, escape, reopen and delete', async ({ page, origin }) => {
+    const access = new AccessView(page);
     const editor = new PlanEditor(page, origin);
     const plans = new RemovalPage(page, origin);
     await editor.open();
     await editor.create('Observe');
-    await plans.opener(0).press('Enter');
+    await plans.enterPlan(0);
     const modal = plans.confirmation;
-    await plans.remove.press('Enter');
+    await plans.enterDelete();
     await expect(modal.cancelButton).toBeFocused();
-    await page.keyboard.press('Shift+Tab');
+    await access.press('Shift+Tab');
     await expect(modal.confirmButton).toBeFocused();
-    await page.keyboard.press('Tab');
+    await access.press('Tab');
     await expect(modal.cancelButton).toBeFocused();
     await modal.escape();
     await expect(plans.remove).toBeFocused();
-    await page.keyboard.press('Enter');
-    await modal.confirmButton.press('Enter');
+    await access.press('Enter');
+    await modal.enterConfirm();
     await expect(plans.empty).toBeVisible();
   });
 
   test('L2-018.3 navigable landmarks and accessible names', async ({ page, origin }) => {
+    const access = new AccessView(page);
     const view = new OutlinePage(page, origin);
     for (const path of ['/', '/explore', '/guides', '/guides/signals', '/lesson/body-cues',
       '/lesson/focus', '/exercise/body-scan', '/plans', '/lesson/missing']) {
       await view.open(origin + path);
       await expect(view.title).toHaveAccessibleName(/\S/);
-      await expect(page.getByRole('navigation', { name: 'Primary' })).toBeVisible();
+      await expect(access.navigation).toBeVisible();
       await expect(view.main).toHaveCount(1);
       expect(await view.main.ariaSnapshot()).toContain('heading');
-      await expect(page.locator('img:not([alt]), svg:not([aria-hidden=true]):not([aria-label])')).toHaveCount(0);
-      for (const control of await page.locator('a[href]:visible, button:visible, textarea:visible, input:visible, progress:visible').all())
+      await expect(access.missingAlternatives).toHaveCount(0);
+      for (const control of await access.namedControls.all())
         await expect(control).toHaveAccessibleName(/\S/);
     }
     const health = await rehearsal(page);
     try {
       await view.open(health.url);
       await expect(view.title).toHaveText('Delivery health');
-      await expect(page.locator('meta[http-equiv=refresh]')).toHaveCount(0);
+      await expect(access.refresh).toHaveCount(0);
     } finally { health.close(); }
   });
 
@@ -126,9 +130,9 @@ matrix(() => {
     const editor = new PlanEditor(page, origin);
     await editor.open();
     await editor.save();
-    await expect(editor.form.getByRole('alert')).toContainText('Enter a goal.');
+    await expect(editor.formAlert).toContainText('Enter a goal.');
     await expect(editor.goal).toHaveAccessibleDescription(/Enter a goal/);
-    await expect(editor.form.getByRole('status')).toHaveCount(0);
+    await expect(editor.formStatus).toHaveCount(0);
     await editor.result.evaluate(el => {
       window.saves = [];
       new MutationObserver(records => window.saves.push(...records.map(r => r.target.textContent)))
@@ -141,7 +145,7 @@ matrix(() => {
     expect(await page.evaluate(() => window.saves)).toEqual(['Plan saved.']);
     const guide = new OutlinePage(page, origin);
     await guide.visit();
-    await guide.start.click();
+    await guide.startPlan();
     await guide.complete.waitFor();
     const count = await guide.count.elementHandle();
     await count.evaluate(el => {
@@ -149,7 +153,7 @@ matrix(() => {
       new MutationObserver(records => window.updates.push(...records.map(r => r.target.textContent)))
         .observe(el, { childList: true });
     });
-    await guide.complete.click();
+    await guide.markComplete();
     await expect(guide.count).toHaveText('1 of 7 complete');
     expect(await count.evaluate(el => el.isConnected && el.getAttribute('aria-live'))).toBe('polite');
     expect(await page.evaluate(() => window.updates)).toEqual(['1 of 7 complete']);
@@ -186,18 +190,19 @@ matrix(() => {
   });
 
   test('L2-017.2 single column lists and form actions below 576', async ({ page, origin }) => {
+    const access = new AccessView(page);
     const library = new DiscoveryPage(page, origin);
     const player = new PlayerPanel(library);
     for (const width of [320, 575]) {
       await page.setViewportSize({ width, height: 640 });
       await library.open();
       await library.links.first().waitFor();
-      for (const items of [library.links, library.main.locator('form > *')]) {
+      for (const items of [library.links, library.formItems]) {
         const rows = await items.evaluateAll(els => els.map(el => el.getBoundingClientRect()));
         expect(rows.length).toBeGreaterThan(1);
         rows.slice(1).forEach((row, i) => expect(row.top).toBeGreaterThanOrEqual(rows[i].bottom));
       }
-      await page.goto(origin + '/lesson/focus');
+      await access.visit(origin + '/lesson/focus');
       await player.play.waitFor();
       expect(await page.evaluate(bounds)).toEqual([]);
     }
@@ -217,7 +222,7 @@ matrix(() => {
         await expect(editor.goal).toHaveValue(goal);
         await expect(editor.exercise).toBeChecked();
         if (width < 576) {
-          const cancel = editor.form.getByRole('button', { name: 'Cancel' });
+          const cancel = editor.cancelButton;
           const submit = await editor.submit.boundingBox();
           expect((await cancel.boundingBox()).y).toBeGreaterThanOrEqual(submit.y + submit.height);
         }
@@ -239,43 +244,44 @@ matrix(() => {
 matrix(() => {
   test.use({ ignoreHTTPSErrors: true });
   test('L2-019.1 L2-019.2 contrast, focus, status text and touch sizes', async ({ page, origin }, info) => {
+    const access = new AccessView(page);
     test.setTimeout(90000);
     await views(page, origin, info, async state => {
       expect.soft(await page.evaluate(measure), state).toEqual({ small: [], contrast: [] });
-      if (state === 'invalid') await expect(page.getByRole('alert')).toContainText('Enter a goal');
-      if (state === 'complete') await expect(page.locator('article .tag')).toHaveText('Complete');
-      const controls = page.locator('dialog[open] button:enabled, body:not(:has(dialog[open])) :is(button:enabled,a[href],textarea,input:enabled,summary):not(.skip)');
+      if (state === 'invalid') await expect(access.alert).toContainText('Enter a goal');
+      if (state === 'complete') await expect(access.badge).toHaveText('Complete');
+      const controls = access.controls;
       const seen = new Set();
       for (const control of await controls.all()) {
         const kind = await control.evaluate(el => el.checkVisibility() && !el.closest('[inert]') &&
           el.parentElement.className + el.localName + el.className + el.type);
         if (!kind || seen.has(kind)) continue;
         seen.add(kind);
-        await page.keyboard.press('Tab');
-        await control.focus();
-        await control.hover();
+        await access.press('Tab');
+        await access.focusControl(control);
+        await access.hoverControl(control);
         expect.soft((await page.evaluate(measure)).contrast, state + ' ' + kind).toEqual([]);
       }
     });
   });
 
   test('L2-019.2 finish both plans and seek by tap or click', async ({ page, origin, hasTouch }) => {
+    const access = new AccessView(page);
     await journeys(page, origin, async (target, action) => {
-      if (hasTouch) await target.tap();
-      else await target.click();
-      if (action === 'type') await target.fill('Observe a pause');
+      await access.activate(target, action, hasTouch);
       if (action === 'seek') {
         await expect.poll(() => target.evaluate(el => el.valueAsNumber)).toBeGreaterThan(8);
-        await expect(page.locator('video')).toHaveJSProperty('paused', true);
+        await expect(access.video).toHaveJSProperty('paused', true);
       }
     });
   });
 
   test('L2-019.3 reduced motion before entry, explicit playback only', async ({ page, origin }) => {
+    const access = new AccessView(page);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const guide = new OutlinePage(page, origin);
     for (const path of ['/', '/explore', '/plans', '/guides/signals', '/lesson/focus', '/lesson/pause']) {
-      await page.goto(origin + path);
+      await access.visit(origin + path);
       await guide.title.waitFor();
       expect(await page.evaluate(() => document.getAnimations().map(a => a.playState))).toEqual([]);
       expect(await page.evaluate(() => getComputedStyle(document.body).getPropertyValue('--duration-slow').trim())).toBe('0ms');

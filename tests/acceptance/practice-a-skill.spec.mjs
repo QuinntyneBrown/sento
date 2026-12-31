@@ -251,7 +251,7 @@ matrix(() => {
         await exercise.open(id);
       }
       await exercise.complete();
-      await exercise.explore.click();
+      await exercise.browseTopics();
       await expect(new DiscoveryPage(page, origin).title).toHaveText('Find a lesson');
       expect(await editor.plans()).toHaveLength(3);
     });
@@ -342,6 +342,9 @@ matrix(() => {
       await review.recovery.restore();
       await expect(review.approve).toBeEnabled();
       await expect(review.status).toContainText('Evidence complete');
+      await review.publish();
+      await expect(review.recovery.message).toContainText('Missing or invalid acceptance evidence', { timeout: 1500 });
+      await expect(review.approve).toBeDisabled();
       const library = new DiscoveryPage(page, origin);
       await library.open();
       await expect(library.titles).toHaveCount(catalog.cards.length);

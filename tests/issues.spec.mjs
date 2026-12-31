@@ -1,3 +1,6 @@
+// Acceptance Test — issues
+// Traces to: L2-025.1
+// Description: Browse issue mappings, dependencies and completion states.
 import { test as base, expect } from '@playwright/test';
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { once } from 'node:events';

@@ -27,11 +27,11 @@ matrix(() => {
     await expect(plan.progress).toHaveAccessibleName('0 of 2 complete · 0%');
     await plans.reload();
     await plan.open();
-    await plan.box('Body scan').check();
+    await plan.mark('Body scan');
     await expect(plan.progress).toHaveAccessibleName('1 of 2 complete · 50%');
     const link = plan.practice('Take one breath');
     await expect(link).toHaveAttribute('href', '/exercise/take-one-breath');
-    await link.click();
+    await plan.startPractice('Take one breath');
     await plans.reload();
     await expect(exercise.title).toHaveText('Take one breath');
     await exercise.complete();
@@ -39,13 +39,13 @@ matrix(() => {
     await plan.open();
     await expect(plan.box('Body scan')).toBeChecked();
     await expect(plan.box('Take one breath')).not.toBeChecked();
-    await plan.box('Take one breath').check();
+    await plan.mark('Take one breath');
     await expect(plan.badge).toHaveText('Complete');
     await lesson.openArticle('body-cues');
     await lesson.myPlans();
     await plan.open();
     await expect(plan.progress).toHaveAccessibleName('2 of 2 complete · 100%');
-    await plan.box('Body scan').uncheck();
+    await plan.reverse('Body scan');
     await expect(plan.badge).toHaveText('In progress');
     await plans.reload();
     await plan.open();
@@ -294,7 +294,7 @@ async function prepare(editor, plans, single = false) {
   }
   for (const [index, name] of (single ? ['Body scan'] : ['Body scan', 'Switch seats']).entries()) {
     await plans.openPlan(index);
-    await plans.checkState(index, name).check();
+    await plans.mark(index, name);
     await expect(plans.progress.nth(index)).toHaveAccessibleName(single ? '1 of 1 complete · 100%' : '1 of 2 complete · 50%');
   }
 }
@@ -446,15 +446,15 @@ matrix(() => {
     await second.open();
     await expect(second.progress).toHaveAccessibleName('0 of 3 complete · 0%');
     await expect(p.box('Body scan')).toBeVisible();
-    await p.box('Body scan').check();
+    await p.mark('Body scan');
     await expect(p.notice.message).toHaveText('1 of 3 complete · 33%');
-    await second.box('Body scan').check();
+    await second.mark('Body scan');
     await expect(second.notice.message).toHaveText('1 of 3 complete · 33%');
     await plans.reload();
     await p.open();
     await expect(p.progress).toHaveAccessibleName('1 of 3 complete · 33%');
     await expect(p.box('Body scan')).toBeChecked();
-    await p.box('Body scan').uncheck();
+    await p.reverse('Body scan');
     await expect(p.notice.message).toHaveText('0 of 3 complete · 0%');
     await plans.reload();
     await p.open();
@@ -466,7 +466,7 @@ matrix(() => {
     const { editor, plans, p } = await practice(page, origin);
     await editor.denyTransaction();
     await expect(p.box('Body scan')).toBeVisible();
-    await p.box('Body scan').click();
+    await p.toggle('Body scan');
     await expect(plans.recovery.message).toContainText('Progress not saved');
     await expect(p.box('Body scan')).not.toBeChecked();
     await expect(p.row).toContainText('0 of 3 complete · 0%');
@@ -482,9 +482,9 @@ matrix(() => {
 });
 
 async function twoDone(p) {
-  await p.box('Body scan').check();
+  await p.mark('Body scan');
   await expect(p.notice.message).toHaveText('1 of 3 complete · 33%');
-  await p.box('Compare two moments').check();
+  await p.mark('Compare two moments');
   await expect(p.notice.message).toHaveText('2 of 3 complete · 67%');
 }
 
@@ -492,9 +492,9 @@ matrix(() => {
   test('L2-011.2 reversing completion survives reload', async ({ page, origin }) => {
     const { plans, p } = await practice(page, origin);
     await twoDone(p);
-    await p.box('Take one breath').check();
+    await p.mark('Take one breath');
     await expect(p.notice.message).toHaveText('3 of 3 complete · 100%');
-    await p.box('Take one breath').uncheck();
+    await p.reverse('Take one breath');
     await expect(p.notice.message).toHaveText('2 of 3 complete · 67%');
     await plans.reload();
     await p.open();
@@ -512,22 +512,22 @@ matrix(() => {
     const stale = other.plan('P');
     await stale.open();
     await expect(stale.row).toContainText('2 of 3 complete · 67%');
-    await p.box('Take one breath').check();
+    await p.mark('Take one breath');
     await expect(p.notice.message).toHaveText('3 of 3 complete · 100%');
-    await stale.box('Body scan').click();
+    await stale.toggle('Body scan');
     await expect(other.recovery.message).toContainText('Plan changed');
-    await stale.refresh.click();
+    await stale.refreshPlan();
     await expect(stale.notice.message).toHaveText('3 of 3 complete · 100%');
     await expect(stale.box('Body scan')).toBeChecked();
-    await stale.box('Take one breath').uncheck();
+    await stale.reverse('Take one breath');
     await expect(stale.notice.message).toHaveText('2 of 3 complete · 67%');
     await plans.reload();
     await p.open();
     await expect(p.badge).toHaveText('In progress');
     await expect(p.notice.message).toHaveText('2 of 3 complete · 67%');
-    await p.box('Take one breath').check();
+    await p.mark('Take one breath');
     await expect(p.badge).toHaveText('Complete');
-    await p.another.click();
+    await p.createAnother();
     await expect(new PlanEditor(page, origin).goal).toBeFocused();
   });
 
@@ -539,24 +539,24 @@ matrix(() => {
     await q.open();
     const original = (await editor.plans()).find(plan => plan.goal === 'Q');
     await expect(q.row).toContainText('0 of 3 complete · 0%');
-    await p.box('Take one breath').check();
+    await p.mark('Take one breath');
     await expect(p.notice.message).toHaveText('3 of 3 complete · 100%');
     await expect(p.review).toBeVisible();
     await expect(p.another).toBeVisible();
-    await p.box('Take one breath').uncheck();
+    await p.reverse('Take one breath');
     await expect(p.badge).toHaveText('In progress');
     await expect(p.another).toBeHidden();
     await expect(p.review).toBeHidden();
-    await p.box('Take one breath').check();
+    await p.mark('Take one breath');
     await expect(p.badge).toHaveText('Complete');
     await expect(p.progress).toHaveAccessibleName('3 of 3 complete · 100%');
     await expect(q.row).toContainText('0 of 3 complete · 0%');
     expect(await plans.fits()).toBe(true);
-    await p.review.click();
+    await p.reviewExercise();
     await expect(plans.title).toHaveText('Body scan');
     await plans.reloadPlans();
     await p.open();
-    await p.another.click();
+    await p.createAnother();
     await expect(editor.goal).toBeFocused();
     await expect(editor.goal).toHaveValue('');
     await expect(editor.exercise).not.toBeChecked();
@@ -578,11 +578,11 @@ matrix(() => {
   test('L2-011.2 abort after put keeps the completed plan until retry', async ({ page, origin }) => {
     const { plans, p, editor } = await practice(page, origin);
     await twoDone(p);
-    await p.box('Take one breath').check();
+    await p.mark('Take one breath');
     await expect(p.badge).toHaveText('Complete');
     const before = await editor.plans();
     await editor.abortOnce('put');
-    await p.box('Take one breath').click();
+    await p.toggle('Take one breath');
     await expect(plans.recovery.message).toContainText('Progress not saved');
     await expect(p.box('Take one breath')).toBeChecked();
     await expect(p.notice.message).toHaveText('3 of 3 complete · 100%');

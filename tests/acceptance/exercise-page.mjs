@@ -1,6 +1,7 @@
 import { AppShell } from './app-shell.mjs';
 
 export class ExercisePage extends AppShell {
+  browseTopics() { return this.explore.click(); }
   constructor(page, origin) {
     super(page, origin);
     this.add = this.main.getByRole('link', { name: 'Add to plan' })

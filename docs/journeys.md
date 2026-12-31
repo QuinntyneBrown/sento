@@ -26,4 +26,4 @@
 | Verify both learner journeys | J24 verifies [guided recovery](issues/044-complete-guided-learning-across-a-media-outage.md#verification) on the candidate. The [personal journey](issues/045-complete-a-personal-plan-through-a-failed-edit.md#verification) covers an aborted edit, restart, replacement, completion and deletion. Prerequisite reviews remain open. | 0% | 3 |
 | Detect delivery outages | Verify local outage alerts, aggregate metrics and two-probe recovery before operator review. | 0% | 3 |
 | Check performance under load | Measure [cold entries, search and saved progress](issues/038-meet-cold-load-and-interaction-budgets.md#verification) and [concurrent public reads](issues/039-sustain-concurrent-public-reads.md#verification) on an isolated candidate. | 0% | 3 |
-| Audit release evidence | Match each criterion to passing tests and required reviews before release. | 0% | 2 |
+| Audit release evidence | [046](issues/046-reject-incomplete-release-evidence.md) audits candidate coverage. Independent reviews remain outstanding. | 0% | 2 |

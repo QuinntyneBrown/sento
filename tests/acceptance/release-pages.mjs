@@ -5,6 +5,12 @@ import { ExercisePage } from './exercise-page.mjs';
 import { AppShell } from './app-shell.mjs';
 
 export class LessonPage extends AppShell {
+  browseTopics() { return this.explore.click(); }
+  discoverLessons() { return this.discover.click(); }
+  readBodyCues() { return this.bodyCues.click(); }
+  beginActivity() { return this.activity.click(); }
+  candidateLabel = this.page.getByText('Local example data · Not approved for release', { exact: true });
+  bodyCues = this.main.getByRole('link', { name: 'What is this feeling?' });
   discover = this.main.getByRole("link", { name: "Explore lessons" });
   explore = this.page.getByRole('banner').getByRole('link', { name: /explore/i });
   example = this.main.locator('section p');

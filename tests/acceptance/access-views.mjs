@@ -145,3 +145,27 @@ export async function views(page, origin, info, inspect) {
     await inspect('credits');
   } finally { article.server.close(); }
 }
+
+export class AccessView {
+  constructor(page) {
+    this.page = page;
+    this.navigation = page.getByRole('navigation', { name: 'Primary' });
+    this.missingAlternatives = page.locator('img:not([alt]), svg:not([aria-hidden=true]):not([aria-label])');
+    this.namedControls = page.locator('a[href]:visible, button:visible, textarea:visible, input:visible, progress:visible');
+    this.refresh = page.locator('meta[http-equiv=refresh]');
+    this.alert = page.getByRole('alert');
+    this.badge = page.locator('article .tag');
+    this.controls = page.locator('dialog[open] button:enabled, body:not(:has(dialog[open])) :is(button:enabled,a[href],textarea,input:enabled,summary):not(.skip)');
+    this.video = page.locator('video');
+  }
+  focusControl(target) { return target.focus(); }
+  hoverControl(target) { return target.hover(); }
+  async activate(target, action, touch) {
+    if (touch) await target.tap();
+    else await target.click();
+    if (action === 'type') await target.fill('Observe a pause');
+  }
+  press(key) { return this.page.keyboard.press(key); }
+  type(text) { return this.page.keyboard.type(text); }
+  visit(url) { return this.page.goto(url); }
+}

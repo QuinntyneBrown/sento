@@ -1,3 +1,6 @@
+// Acceptance Test — design-tokens
+// Traces to: L2-019.1
+// Description: Check shared tokens and dark theme exports.
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 

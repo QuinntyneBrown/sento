@@ -1,3 +1,6 @@
+// Acceptance Test — design-system
+// Traces to: L2-017.1, L2-018.1, L2-019.1
+// Description: Exercise responsive components, focus and both themes.
 import { test, expect } from '@playwright/test';
 import { readFileSync, readdirSync } from 'node:fs';
 import { spawn } from 'node:child_process';

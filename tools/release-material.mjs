@@ -1,3 +1,4 @@
+import { admissionFailures } from './publication/admission.mjs';
 import { securityFailures } from './publication/security.mjs';
 import { completeCurriculum } from './publication/curriculum.mjs';
 import { checkRendition } from './publication/illustration.mjs';
@@ -113,7 +114,10 @@ if (import.meta.main) {
     }
     const review = ReleaseGate.review(...args.slice(0, 5), args[6], args[5] === '--launch');
     const { failures } = review;
-    if (args[5] === '--launch') failures.push(...securityFailures(process.env.SENTO_SECURITY_REPORT, review));
+    if (args[5] === '--launch') {
+      failures.push(...securityFailures(process.env.SENTO_SECURITY_REPORT, review));
+      failures.push(...admissionFailures(review.version, process.env));
+    }
     if (failures.length) throw new Error('Blocked assets: ' + failures.join(', '));
   } catch (error) {
     console.error(error.message);

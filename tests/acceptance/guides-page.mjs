@@ -9,6 +9,14 @@ export class GuidesPage extends AppShell {
 }
 
 export class OutlinePage extends GuidesPage {
+  startPlan() { return this.start.click(); }
+  markComplete() { return this.complete.click(); }
+  advance() { return this.next.click(); }
+  showOutline() { return this.outline.click(); }
+  resumePlan() { return this.resume.click(); }
+  undoStep() { return this.uncheck.click(); }
+  completedLink = this.main.getByText('View completed plan');
+  completedTitle = this.main.getByText('Plan complete', { exact: true });
   rows = this.main.getByRole('listitem');
   uncheck = this.main.getByRole('button', { name: 'Uncheck step' });
   reviews = this.main.getByRole('link', { name: /^Review ·/ });

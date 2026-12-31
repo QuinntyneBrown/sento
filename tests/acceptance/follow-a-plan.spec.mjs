@@ -60,7 +60,7 @@ matrix(() => {
     await guide.visit();
     await expect(guide.main).toContainText('Saved in this browser only');
     await guide.deny();
-    await guide.start.click();
+    await guide.startPlan();
     await expect(guide.recovery.message).toContainText('Allow storage');
     await expect(guide.main).toContainText('0 of 7 complete');
     await guide.interrupt();
@@ -69,7 +69,7 @@ matrix(() => {
     await guide.recovery.retryTwice();
     await expect(lesson.title).toHaveText(first);
     await expect(lesson.main).toContainText('Step 1 of 7');
-    await guide.outline.click();
+    await guide.showOutline();
     await expect(guide.title).toHaveText('Know your signals');
     await expect(guide.start).toHaveCount(0);
   });
@@ -79,7 +79,7 @@ matrix(() => {
     const lesson = new LessonPage(page, origin);
     const player = new PlayerPanel(lesson);
     await guide.visit();
-    await guide.start.click();
+    await guide.startPlan();
     await expect(lesson.title).toHaveText(first);
     await expect(guide.complete).toBeVisible();
     await guide.deny();
@@ -93,11 +93,11 @@ matrix(() => {
     await guide.recovery.retryTwice();
     await expect(guide.next).toHaveText('Next · Feelings in focus');
     await expect(guide.count).toHaveText('1 of 7 complete');
-    await guide.next.click();
+    await guide.advance();
     await expect(player.play).toBeVisible();
     await expect(lesson.title).toHaveText(signals[1]);
     await expect(lesson.main).toContainText('Step 2 of 7');
-    await guide.outline.click();
+    await guide.showOutline();
     await expect(guide.count).toHaveText('1 of 7 complete');
     await expect(guide.rows.filter({ hasText: '✓' })).toHaveCount(1);
     await expect(guide.rows.first()).toContainText('✓');
@@ -107,11 +107,11 @@ matrix(() => {
   test('L2-008.4 follow the second sequence in order without skipping', async ({ page, origin }) => {
     const guide = new OutlinePage(page, origin);
     await guide.visit('empathy');
-    await guide.start.click();
+    await guide.startPlan();
     await expect(guide.title).toHaveText(first);
     await guide.visit('empathy/try-pause');
     await expect(guide.recovery.message).toContainText('Plan unavailable');
-    await guide.outline.click();
+    await guide.showOutline();
     await guide.choose('Continue · ' + first);
     for (const [index, title] of empathy.entries()) {
       await expect(guide.title).toHaveText(title);
@@ -129,17 +129,17 @@ matrix(() => {
     const page = await restart();
     const guide = new OutlinePage(page, origin);
     await guide.visit('empathy');
-    await guide.start.click();
+    await guide.startPlan();
     await expect(guide.title).toHaveText(first);
     await guide.visit();
-    await guide.start.click();
+    await guide.startPlan();
     await expect(guide.title).toHaveText(first);
     const peer = new OutlinePage(await page.context().newPage(), origin);
     await peer.open(page.url());
     await expect(peer.complete).toBeVisible();
-    await guide.complete.click();
+    await guide.markComplete();
     await expect(guide.count).toHaveText('1 of 7 complete');
-    await peer.complete.click();
+    await peer.markComplete();
     await expect(peer.count).toHaveText('1 of 7 complete');
     const fresh = new OutlinePage(await restart(), origin);
     await fresh.browse();
@@ -163,7 +163,7 @@ matrix(() => {
       await guide.choose('Review · ' + title);
       await expect(guide.title).toHaveText(title);
       await expect(guide.uncheck).toBeVisible();
-      await guide.outline.click();
+      await guide.showOutline();
       await expect(guide.count).toHaveText('7 of 7 complete');
     }
     await guide.choose('Create a personal plan');
@@ -177,7 +177,7 @@ matrix(() => {
     await guide.choose('Review · Feelings in focus');
     await expect(guide.count).toHaveText('7 of 7 complete');
     await guide.deny();
-    await guide.uncheck.click();
+    await guide.undoStep();
     await expect(guide.recovery.message).toContainText('Allow storage');
     await guide.interrupt();
     await guide.recovery.retryTwice();
@@ -185,12 +185,12 @@ matrix(() => {
     await expect(guide.count).toHaveText('7 of 7 complete');
     await guide.recovery.retryTwice();
     await expect(guide.count).toHaveText('6 of 7 complete');
-    await guide.outline.click();
+    await guide.showOutline();
     await expect(guide.reviews).toHaveCount(6);
     await expect(guide.count).toHaveText('6 of 7 complete');
     await guide.choose('Continue · Feelings in focus');
     await expect(guide.main).toContainText('Step 2 of 7');
-    await guide.complete.click();
+    await guide.markComplete();
     await guide.choose('View completed plan');
     await expect(guide.count).toHaveText('7 of 7 complete');
   });
@@ -200,15 +200,15 @@ matrix(() => {
     const lesson = new LessonPage(page, origin);
     const player = new PlayerPanel(lesson);
     await guide.visit();
-    await guide.start.click();
-    await guide.complete.click();
-    await guide.next.click();
-    await player.transcript.click();
+    await guide.startPlan();
+    await guide.markComplete();
+    await guide.advance();
+    await player.openTranscript();
     await expect(lesson.activity).toBeVisible();
     await expect(guide.count).toHaveText('1 of 7 complete');
-    await guide.complete.click();
+    await guide.markComplete();
     await expect(guide.count).toHaveText('2 of 7 complete');
-    await lesson.activity.click();
+    await lesson.beginActivity();
     await expect(lesson.title).toHaveText('Body scan');
     await expect(guide.main).toContainText('Step 3 of 7');
     await expect(guide.count).toHaveText('2 of 7 complete');

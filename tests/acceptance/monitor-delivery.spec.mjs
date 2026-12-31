@@ -3,8 +3,7 @@
 // Description: Measure cold entries and painted interactions. Advance a minute per real loopback probe round, inspect transitions and aggregate sinks.
 import { expect } from '@playwright/test';
 import { matrix, test } from './practice-fixture.mjs';
-import { rehearsal } from './health-fixture.mjs';
-import { AppShell } from './app-shell.mjs';
+import { rehearsal, HealthPage } from './health-fixture.mjs';
 import { publicReads } from './public-reads.mjs';
 import { accepts, rank, readSummary } from '../../tools/performance.mjs';
 import { HomePage } from './home-page.mjs';
@@ -12,12 +11,6 @@ import { GuidesPage } from './guides-page.mjs';
 import { PlanEditor, PersonalPlanPage } from './plan-editor.mjs';
 import { DiscoveryPage } from './discovery-page.mjs';
 import { shaped, evidence, seeded, painted } from './performance-page.mjs';
-
-class HealthPage extends AppShell {
-  history = this.main.getByRole('listitem');
-  alerts = this.main.getByRole('alert');
-  refresh() { return this.main.getByRole('button', { name: 'Refresh' }).click(); }
-}
 
 const paths = ['/catalog.json', '/content/v1/body-cues.json', '/content/v1/focus.mp4'];
 const classes = ['Catalogue', 'Articles', 'Video delivery'];
@@ -192,7 +185,7 @@ matrix(() => {
       const box = plan.box('Body scan');
       for (let i = 0; i < 100; i++) {
         const expected = i % 2 ? '0 of 2 complete · 0%' : '1 of 2 complete · 50%';
-        toggle.push(await painted(plan.notice.message, expected, () => hasTouch ? box.tap() : box.click()));
+        toggle.push(await painted(plan.notice.message, expected, () => plan.toggle('Body scan', hasTouch)));
         await expect(plan.progress).toHaveAccessibleName(expected);
         await expect(box).toBeChecked({ checked: i % 2 === 0 });
       }

@@ -76,3 +76,13 @@ Run L2-024.1 and L2-024.3 together in one persistent profile per matrix cell. Bl
 ### Personal restart boundary
 
 Enter through Build a personal plan. Follow the validation link, correct the goal and check one of two exercises. Abort a personal put after request success and compare the pending draft with a separate view of committed progress. Retry the goal change once storage returns. Keep the revised card open so the learner can verify individual checks immediately. Restart through Resume my plans and replace only the unfinished exercise. Complete the new selection, confirm deletion and reload the empty list.
+
+### Release decision
+
+Use Playwright discovery for executable identities, including parameterized titles.
+Join live results to the issue path, criterion and device. Inspect spec headers
+and page boundaries, then compare assertion counts with reviewed minima.
+Keep semantic assertion review independent of these mechanical checks.
+A trusted reviewer signs the evidence for the exact inventory version and Git
+revision. Recheck at launch and before local catalogue promotion. Isolated
+rights packets and development runs cannot authorize a launch.

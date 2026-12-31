@@ -60,15 +60,30 @@ Non-browser scope — The auditor inspects test sources and evidence files. Brow
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. N/A — The auditor inspects test sources and evidence files. Browser results are required inputs.
-- [ ] 4. N/A — The auditor inspects test sources and evidence files. Browser results are required inputs.
-- [ ] 5. N/A — The auditor inspects test sources and evidence files. Browser results are required inputs.
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. N/A — The auditor inspects test sources and evidence files. Browser results are required inputs.
+- [x] 4. N/A — The auditor inspects test sources and evidence files. Browser results are required inputs.
+- [x] 5. N/A — The auditor inspects test sources and evidence files. Browser results are required inputs.
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
 
 ## Notes
 
 Parent — [043 — Prove both journeys before release](043-prove-both-journeys-before-release.md). J27 in [journeys](../journeys.md) — Audit release evidence. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Verification
+
+Starting at 4a4d047, the four mapped checks failed to obtain criterion
+diagnostics for absent mapping, setup failure, misplaced browser work and
+missing accessibility review. The isolated publisher also accepted an
+otherwise complete catalogue without acceptance evidence. The corrected
+checks exercise rejection and restoration, including signature tampering,
+editorial omission, device gaps and local promotion with isolated test keys.
+
+Run the commands above, then unfiltered `npm run readiness` and `npm test`
+on the same clean commit. The [audit procedure](readiness.md#final-candidate-audit--046)
+records each result and enumerates the independent inputs. Steps 3–5 are N/A
+for this evidence audit. Keep 046, its parent and J27 open pending the signed
+release history and reviews, approved distribution and real-device reruns.

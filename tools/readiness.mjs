@@ -1,34 +1,10 @@
 import { ReleaseGate } from './release-material.mjs';
-import { readFileSync } from 'node:fs';
-import { relative } from 'node:path';
-
-const read = file => readFileSync(file, 'utf8');
-const devices = ['390 light', '390 dark', '1440 light', '1440 dark'];
-
-export function readPlan() {
-  const rows = [];
-  for (const line of read('docs/issues/implementation-plan.md').split('\n')) {
-    if (!line.includes('`docs/issues/')) continue;
-    const [, order, link, , , dependencies] = line.split('|').map(cell => cell.trim());
-    const file = link.slice(1, -1);
-    const [, id] = file.match(/^docs\/issues\/(\d{3})-[\w-]+\.md$/);
-    const deps = dependencies === 'None' ? [] : dependencies.split(', ');
-    if (+order !== rows.length + 1 || rows.some(row => row.id === id) ||
-        deps.some(dep => !rows.some(row => row.id === dep))) throw Error('Invalid order or dependency at ' + id);
-    const issue = read(file);
-    const criteria = issue.split(/^### (?=L2-)/m).slice(1).map(section => {
-      const code = section.split('\n')[0].trim();
-      const command = section.match(/npx playwright test (tests\/acceptance\/[\w-]+\.spec\.mjs) -g '(L2-\d{3}\.\d+)'/);
-      if (command?.[2] !== code) throw Error('Check acceptance mapping in ' + file);
-      return { code, file: command[1] };
-    });
-    if (!criteria.length) throw Error('Missing criteria in ' + file);
-    rows.push({ id, file, deps, criteria, browser: !/^Non-browser scope/m.test(issue),
-      checked: /^- \[x\] 7\./m.test(issue) });
-  }
-  if (rows.length !== 39) throw Error('Expected 39 planned slices');
-  return rows;
-}
+import { writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { describeTest } from './publication/inventory.mjs';
+import { readPlan } from './publication/plan.mjs';
+import { auditEvidence, devices, repositorySources } from './publication/evidence.mjs';
+export { readPlan };
 
 export function assess(plan, cases) {
   const available = new Set();
@@ -71,12 +47,23 @@ export default class Readiness {
 
   onEnd(result) {
     const cases = this.tests.map(t => ({
-      file: relative(process.cwd(), t.location.file),
-      title: t.title,
-      device: t.titlePath().map(part => part.replace(/ × \d+/, '')).find(part => devices.includes(part)),
+      ...describeTest(t),
       passed: t.expectedStatus === 'passed' && t.results.length === 1 && t.results[0].status === 'passed'
     }));
-    const report = assess(readPlan(), cases);
+    const plan = readPlan();
+    const report = assess(plan, cases);
+    const revision = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+    const evidence = { revision, cases, readiness: result.status === 'passed' && cases.every(c => c.passed) };
+    const issues = auditEvidence({ plan, cases, revision, evidence, ...repositorySources() });
+    const defects = Object.entries(issues).filter(([, errors]) =>
+      errors.some(error => ['coverage', 'header', 'scope', 'source'].includes(error)));
+    if (defects.length) {
+      evidence.readiness = false;
+      console.error('Acceptance defects:', defects);
+    }
+    if (process.env.SENTO_RESULTS) {
+      writeFileSync(process.env.SENTO_RESULTS, JSON.stringify({ ...evidence, issues }, null, 2), { flag: 'wx' });
+    }
     for (const [index, row] of report.rows.entries()) {
       const state = row.waiting.length ? 'wait for ' + row.waiting.join(', ') :
         row.missing.length ? 'develop or repair' : row.checked ? 'candidate' : 'isolated / integrate';
@@ -86,7 +73,7 @@ export default class Readiness {
     const gaps = reviewInputs(process.env);
     console.log(gaps.length ? 'Rights inputs pending: ' + gaps.join(', ') : 'Inventory check passed.');
     console.log('Release held. See docs/issues/readiness.md for evidence and admission checks.');
-    if (result.status !== 'passed' || cases.some(c => !c.passed) ||
+    if (defects.length || result.status !== 'passed' || cases.some(c => !c.passed) ||
         report.rows.some(row => row.checked && row.missing.length)) {
       console.error('Incomplete regression evidence. Resolve failed, skipped or missing checks before publishing.');
       return { status: 'failed' };

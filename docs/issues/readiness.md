@@ -91,3 +91,55 @@ transcripts, design and assistive technology reviews, supported-device
 attestations, maintainer and service target confirmation and the final
 revision evidence required by 046. Even a valid inventory cannot attest to
 those reviews. Keep publication disabled pending the complete audit.
+
+## Final candidate audit · 046
+
+The 39 paths now have executable candidate checks, including the ten-minute
+039 local load window and both 044–045 restarts. The earlier reconciliation
+describes a historical baseline. Run from a clean checkout. No approval is
+inferred from the issue checkboxes or the synthetic publisher.
+
+Set `SENTO_RESULTS` to a new writable JSON filename outside the repository
+for `npm run readiness`. The reporter records the Git revision, live case IDs,
+files, titles, device groups and single-attempt outcomes. The issues map lists
+missing evidence for each criterion. Any source, header, scope or coverage
+defect fails development. Inspect the assertion minima in
+`tools/publication/assertions.json` when adding checks. Compare actual
+outcomes with the previous suite in review. Counts alone cannot detect a
+weaker matcher. Keep all assertions and require signed review of their meaning.
+
+For launch, the trusted review job must also supply `SENTO_SECURITY_REPORT`
+and these three paths outside the distribution and checkout. Pass the same
+three acceptance paths as the publisher's `acceptance` object. The inventory
+preview checks the material and security report. Catalogue approval repeats
+those checks and enforces acceptance before changing the local pointer.
+The launch command above applies the same acceptance gate. A standalone
+rights check cannot certify a launch.
+
+- `SENTO_ACCEPTANCE` points to UTF-8 JSON containing the unfiltered
+  `revision`, `cases` and successful `readiness` from the reporter.
+  Include `viewer: true` only after a successful `npm test` on that revision.
+  Use the reviewed inventory digest shown in the publisher as `version`.
+  Admission compares the full list with fresh Playwright discovery at HEAD.
+- Add `history` keyed by each full criterion ID. Each entry needs the spec
+  `file`, exact issue `command`, `failure: "assertion"`, a nonempty
+  `observed` description of the expected missing behavior and `rerun: true`
+  backed by the passing rerun. Reconcile historical logs independently.
+  Setup failures and reconstructed guesses are inadmissible.
+- Add `reviews` with named attachments. Each includes `reviewer`, actual
+  `notes`, an array of full `criteria` IDs and an explicit `approved: true`.
+  Require `assertions` for every criterion. Browser criteria also need
+  `accessibility` (keyboard and speech logs), `devices` (supported hardware)
+  and `design` (both themes, pinned and derived states). Include `editorial`
+  for L2-001–009, 016 and 024, covering lessons, credits, captions, transcripts
+  and audible actions. Require `operations` for L2-022–023, covering roles,
+  service targets, replica measurements and alert recovery.
+- `SENTO_ACCEPTANCE_SIGNATURE` is a detached Ed25519 signature of the exact
+  JSON bytes. `SENTO_ACCEPTANCE_KEY` is the independently trusted review
+  public key. Obtain it separately from the candidate. Verify reviewer
+  authority and the underlying records before signing. Test keys, example
+  reviews and emulation cannot establish independent approval.
+
+All restricted inputs and these independent reviews remain outstanding.
+Recheck approved content, launch security findings, both journeys and service
+budgets on the selected release build before signing. Keep release on hold.
