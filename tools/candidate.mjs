@@ -63,7 +63,6 @@ export function candidate({ secure = false, preview = true, videoFixture = false
     id: 'LAND-01', channel: 'web', edit: 'resize', svg: resize
   }, { imagePath: previewIllustration });
   if (preview && !art.approved) throw new Error(art.id + ': ' + art.reason);
-  const label = '<p class="notice preview-disclosure">Local example data · Not approved for release</p>';
   const serve = secure ? handler => secureServer(localTLS(), handler) : createServer;
   return serve(async (request, response) => {
     if (secure) {
@@ -81,7 +80,7 @@ export function candidate({ secure = false, preview = true, videoFixture = false
         .end(`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width">
           <title>Media credits · Sento</title><link rel="stylesheet" href="/tokens.css">
           <link rel="stylesheet" href="/components.css"><link rel="stylesheet" href="/reader.css">
-          <body class="sento">${label}<main class="narrow">${art.credits}</main></body></html>`);
+          <body class="sento"><main class="narrow">${art.credits}</main></body></html>`);
     }
     if (discoveryFixture && path === '/catalog.json') {
       return response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(discoveryFixture.catalogue));
@@ -110,7 +109,7 @@ export function candidate({ secure = false, preview = true, videoFixture = false
           const figure = /^\/lesson\/body-cues\/?$/.test(path)
             ? `<template id="local-art">${art.figure}</template>` : '';
           const html = body.toString().replace('<video class=', '<video data-pause-cover="' + previewPauseCover + '" class=');
-          return response.end(html.replace('<main ', () => label + figure + '<main '));
+          return response.end(html.replace('<main ', () => figure + '<main '));
         }
         return response.end(body);
       }

@@ -37,11 +37,12 @@ its temporary issues afterwards.
 
 ## Ranked delivery
 
-The [implementation plan](implementation-plan.md) lists only work to build. Journey IDs count data rows in [journeys](../journeys.md) from J01. Epic effort rolls up its children. The viewer also counts two completed preparation days outside the original 65-day estimate and one day each for 047, 048 and 049.
+The [implementation plan](implementation-plan.md) lists only work to build. Journey IDs count data rows in [journeys](../journeys.md) from J01. Epic effort rolls up its children. The viewer also counts two completed preparation days outside the original 65-day estimate and one day each for 047, 048, 049 and 050.
 
 - [001 — Review every Sento interface from disk](001-html-mocks.md)
 - [002 — Browse Sento’s design system](002-design-system.md)
 - [049 — Deploy the latest build locally](049-deploy-locally.md) · J28 · 1d · Completed
+- [050 — Remove the local preview notice](050-remove-preview-notice.md) · J28 · 1d · Completed
 
 ### [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md)
 

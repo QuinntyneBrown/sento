@@ -19,7 +19,10 @@ The entry point in `tools/candidate.mjs` prints the address returned by `redirec
 once both loopback ports are listening. HTTP on 4322 redirects to HTTPS on 4323.
 The candidate reads mapped files on each request and disables caching. Saved static
 edits appear on refresh. Restart for server changes. Ctrl+C stops both listeners.
-Local example data stays outside the release process.
+Local example data stays outside the release process. The server leaves the learner
+layout intact on static pages and generated credits. The article illustration template
+and video poster remain local additions. Neither requires a visible status notice.
+The shared lesson inset sets the distance between the header and video metadata.
 
 ![Local deployment sequence](diagrams/local.png)
 
@@ -33,6 +36,7 @@ Tests run in `tests/acceptance/verify-journeys.spec.mjs` unless otherwise indica
 | `L2-024.2` | Given the same device matrix, when each runs the personal journey, then the spec verifies invalid input, correction, exercise selection, creation, partial progress, failed save, retry, restart, revision, completion and confirmed deletion. | Personal journey on P. Assert linked error, corrected goal, partial count, failed edit, retry, restart, replacement, full count and absence after delete. |
 | `L2-024.3` | Given an interrupted video request on each device, when the learning spec opens the transcript and retries after restoration, then it verifies visible transcript text, resumed playback and preserved step count. | Interrupt G video after first check. Check transcript before restoring response, moving time after retry and one completed step. |
 | `L2-024.4` | Run the local deployment command after editing an asset. | `deploy-locally.spec.mjs` checks the printed origin, redirect, home and edited bytes. |
+| `L2-024.5` | Follow local links and open a video without the preview notice. | `release-material.spec.mjs` checks absence, credits and spacing in both themes on phone and desktop. |
 | `L2-025.1` | Given a planned implementation slice, when tests are reviewed before production edits, then every included criterion maps to an executable test by L2 ID and criterion number and each test file header contains Acceptance Test, Traces to with L2 IDs and Description. | Parse fixture suite with missing mapping then missing header. Verify both block and corrected suite enumerates all tests. |
 | `L2-025.2` | Given new behavior, when tests run before and after implementation, then evidence records path, command, expected failure on missing behavior, passing rerun and passing regressions on the final revision. | Submit setup failure then assertion failure and passing reruns. Check report rejects setup and binds final regression SHA. |
 | `L2-025.3` | Given browser tests, when reviewed, then page and component objects own locators and actions, specs assert visible outcomes and no fixed sleeps, skipped cases or weakened assertions exist. | Review sample with locator in spec, assertion in object, sleep, skip and removed expectation. Reject each then verify corrected suite. |

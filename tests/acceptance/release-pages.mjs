@@ -36,16 +36,11 @@ export class LessonPage extends AppShell {
   tabFromEntry() { return this.page.keyboard.press('Tab'); }
 
   async previewVideoInset() {
-    const [header, notice, metadata] = await Promise.all([
+    const [header, metadata] = await Promise.all([
       this.page.getByRole('banner').boundingBox(),
-      this.candidateLabel.boundingBox(),
       this.main.locator('.lesson-meta').boundingBox(),
     ]);
-    return {
-      inset: metadata.y - header.y - header.height,
-      disclosureFits: notice.y >= header.y + header.height &&
-        notice.y + notice.height <= metadata.y,
-    };
+    return metadata.y - header.y - header.height;
   }
 
   async videoMetadataAligned() {

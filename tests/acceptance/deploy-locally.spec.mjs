@@ -1,5 +1,5 @@
 // Acceptance Test — local deployment
-// Traces to: L2-024.4
+// Traces to: L2-024.4, L2-024.5
 // Description: Verify npm startup and the current checkout over HTTP and HTTPS.
 import { test, expect } from '@playwright/test';
 import { spawn } from 'node:child_process';
@@ -33,7 +33,7 @@ test('L2-024.4 deploy the latest local files', async ({ request }, info) => {
     expect(redirect.headers().location).toBe('https://127.0.0.1:4323/');
     const home = await request.get(url);
     expect(home.ok()).toBe(true);
-    expect(await home.text()).toContain('Local example data');
+    expect(await home.text()).toBe(await readFile(join(cwd, 'app/home.html'), 'utf8'));
     const script = await request.get(url + '/home.js');
     expect(await script.text()).toBe(await readFile(asset, 'utf8'));
   } finally {

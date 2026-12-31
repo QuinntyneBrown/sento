@@ -1,5 +1,5 @@
 // Acceptance Test — reconcile a signed release inventory
-// Traces to: L2-016.1, L2-016.2 and L2-016.3 (L1-007)
+// Traces to: L2-016.1, L2-016.2 and L2-016.3 (L1-007), L2-024.5 (L1-011)
 // Description: Check build files before any browser view exists, then correct rejected assets. Inspect visible attribution and revalidate before atomic approval.
 import { test, expect } from '@playwright/test';
 import { createHash, generateKeyPairSync, sign } from 'node:crypto';
@@ -84,7 +84,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
   for (const colorScheme of ['light', 'dark']) {
     test.describe(`${width} × ${height} ${colorScheme}`, () => {
       test.use({ viewport: { width, height }, hasTouch: width === 390, colorScheme });
-      test('L2-016.2 — render approved art in the secure preview', async ({ browser }) => {
+      test('L2-016.2 L2-024.5 — render approved art in the secure preview', async ({ browser }) => {
         const server = candidateServer({ secure: true });
         const nonPreview = candidateServer({ secure: true, preview: false });
         const context = await browser.newContext({
@@ -96,7 +96,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           const page = await context.newPage();
           const lesson = new LessonPage(page);
           const response = await lesson.open(origin + '/lesson/body-cues?release=v1');
-          await expect(lesson.candidateLabel).toBeVisible();
+          await expect(lesson.candidateLabel).toHaveCount(0);
           await expect(lesson.image).toHaveJSProperty('naturalWidth', 220);
           await expect(lesson.caption).toContainText(grant.credit);
           const image = new URL(await lesson.image.evaluate(element => element.currentSrc));
@@ -110,10 +110,9 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           await expect(new CreditsPage(page).title).toHaveText('Media credits');
           await lesson.open(origin + '/lesson/pause?release=v1');
           await expect(lesson.title).toHaveText('A moment to pause');
-          await expect(lesson.candidateLabel).toBeVisible();
+          await expect(lesson.candidateLabel).toHaveCount(0);
           expect(await lesson.videoMetadataAligned()).toBe(true);
-          const { inset, disclosureFits } = await lesson.previewVideoInset();
-          expect(disclosureFits).toBe(true);
+          const inset = await lesson.previewVideoInset();
           expect(inset).toBeCloseTo(Math.min(56, Math.max(24, width * 0.04)), 1);
           const player = new PlayerPanel(lesson);
           const coverPath = '/assets/pause-cover.svg';
@@ -347,7 +346,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
   for (const colorScheme of ['light', 'dark']) {
     test.describe(`${width} × ${height} ${colorScheme}`, () => {
       test.use({ viewport: { width, height }, hasTouch: width === 390, colorScheme });
-      test('L2-016.2 — follow local credits back to private practice', async ({ page }) => {
+      test('L2-016.2 L2-024.5 — follow local credits back to private practice', async ({ page }) => {
         const { candidate } = await import('../../tools/candidate.mjs');
         const { once } = await import('node:events');
         const server = candidate().listen(0, '127.0.0.1');
@@ -359,11 +358,11 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
         try {
           expect((await lesson.open(origin)).status()).toBe(200);
           await expect(page).toHaveURL(origin + '/');
-          await expect(label).toBeVisible();
+          await expect(label).toHaveCount(0);
           await lesson.readBodyCues();
           await expect(page).toHaveURL(origin + '/lesson/body-cues');
           await expect(lesson.title).toHaveText('What is this feeling?');
-          await expect(label).toBeVisible();
+          await expect(label).toHaveCount(0);
           await expect(lesson.caption).toContainText(grant.credit);
           await expect(lesson.caption).toBeVisible();
           await expect(lesson.image).toHaveJSProperty('naturalWidth', 220);
@@ -371,14 +370,14 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           await lesson.readCredits();
           await expect(credits.title).toHaveText('Media credits');
           await expect(credits.notice).toContainText(grant.notice);
-          await expect(label).toBeVisible();
+          await expect(label).toHaveCount(0);
           expect(await credits.fits()).toBe(true);
           await credits.returnToLesson();
           await expect(page).toHaveURL(origin + '/lesson/body-cues');
           await expect(lesson.caption).toBeVisible();
           const exercise = await lesson.follow(width === 390);
           await expect(exercise.title).toHaveText('Body scan');
-          await expect(label).toBeVisible();
+          await expect(label).toHaveCount(0);
           await expect(exercise.controls).toHaveCount(0);
           await exercise.complete();
           await expect(exercise.status).toHaveText('Practice finished.');

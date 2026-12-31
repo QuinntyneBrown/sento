@@ -27,4 +27,4 @@
 | Detect delivery outages | Verify local outage alerts, aggregate metrics and two-probe recovery before operator review. | 0% | 3 |
 | Check performance under load | Measure [cold entries, search and saved progress](issues/038-meet-cold-load-and-interaction-budgets.md#verification) and [concurrent public reads](issues/039-sustain-concurrent-public-reads.md#verification) on an isolated candidate. | 0% | 3 |
 | Audit release evidence | [046](issues/046-reject-incomplete-release-evidence.md) audits candidate coverage. Independent reviews remain outstanding. | 0% | 2 |
-| Deploy locally | [049](issues/049-deploy-locally.md) runs the current checkout for local review. | 100% | 1 |
+| Deploy locally | [049](issues/049-deploy-locally.md) runs the current checkout for local review. [050](issues/050-remove-preview-notice.md) removes the preview notice. | 100% | 2 |
