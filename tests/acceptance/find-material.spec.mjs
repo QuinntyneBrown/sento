@@ -188,8 +188,8 @@ matrix(() => {
   });
 
   const plans = [
-    ['Know your signals', 'signals', 'Name emotions · Notice patterns · Self-regulation', 'spot a pattern'],
-    ['Listen with care', 'empathy', 'Name emotions · Practice empathy · Self-regulation · Reflection', 'another perspective'],
+    ['Know your signals', 'signals', 'Name emotions · Notice patterns · Self-regulation', 'find patterns'],
+    ['Listen with care', 'empathy', 'Name emotions · Practice empathy · Self-regulation · Reflection', 'reflect on the exchange'],
   ];
 
   test('L2-002.1 reject broken guide references and recover the full index', async ({ page, origin }) => {
@@ -357,20 +357,19 @@ import { OutlinePage } from './guides-page.mjs';
 
 matrix(() => {
   test.use({ discovery: false });
-  test('L2-001.1 home opens every learning path and both previews', async ({ page, origin }) => {
+  test('L2-001.1 home opens every learning path', async ({ page, origin }) => {
     const home = new HomePage(page, origin);
     const library = new DiscoveryPage(page, origin);
     const guide = new OutlinePage(page, origin);
     expect((await home.visit()).status()).toBe(200);
-    await expect(home.main).toContainText('Self-awareness');
+    await expect(home.main).toContainText('Notice what’s happening inside you, put a name to it and choose how to respond.');
     await expect(home.main).toContainText('Emotional intelligence');
     await expect(home.resume).toBeHidden();
     expect(await home.fits()).toBe(true);
     for (const [label, title] of [
       ['Explore topics', 'Find a lesson'], ['Search lessons', 'Find a lesson'],
-      ['Build a personal plan', 'Build your plan'], ['Browse guided plans', 'Learn at your pace'],
-      ['What is this feeling?', 'What is this feeling?'], ['Body scan', 'Body scan'],
-      ['Feelings in focus', 'Feelings in focus']
+      ['Build a personal plan', 'Build your plan'], ['Follow a guided plan', 'Learn at your pace'],
+      ['Name a feeling', 'What is this feeling?'], ['Try a short exercise', 'Body scan']
     ]) {
       await home.choose(label);
       await expect(home.title).toHaveText(title);
@@ -380,7 +379,7 @@ matrix(() => {
         await expect(library.card('What is this feeling?').link).toBeVisible();
       }
       if (label === 'Build a personal plan') await expect(new PlanEditor(page, origin).goal).toBeFocused();
-      if (label === 'Browse guided plans') {
+      if (label === 'Follow a guided plan') {
         for (const name of ['Know your signals', 'Listen with care']) {
           await guide.choose(name);
           await expect(guide.title).toHaveText(name);

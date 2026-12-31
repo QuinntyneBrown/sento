@@ -90,3 +90,11 @@ The L2-008.1 empty-index regression replaced only the guides array in the
 candidate response. It failed in both themes on phone and desktop at the
 Plan unavailable heading. The corrected case checks the empty copy and
 follows the action to a populated Explore result list.
+
+## Guided layout parity
+
+The plan index, outline and step pages follow their HTML mocks. The index uses
+illustrated cards. The outline numbers each step, shows its time and keeps the
+format available to assistive technology. Totals come from the catalogue, so
+they differ from the illustrative 24 and 21 minutes. Listen with care keeps
+its shared first step.

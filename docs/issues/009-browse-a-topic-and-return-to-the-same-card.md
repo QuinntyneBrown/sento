@@ -103,3 +103,11 @@ uses synthetic data. Repeat with admitted material and independent accessibility
 On the 390 light candidate, `npx playwright test tests/acceptance/find-material.spec.mjs -g '390 light.*(search embedded|browse all five)'` failed before the repair. Name emotions listed three resources and omitted both plans. Verify all five exact topic sets, plan metadata, outline navigation, Back focus and retry after an invalid step.
 
 The integrated cases now pass on 390 touch and 1440 desktop in both themes. Explore indexes 12 resources and two validated plans. Isolated discovery tests retain their separate flat catalogue. Rerun the discovery and practice commands above plus the guided and restart suites, full readiness and viewer checks. Development evidence only. Existing approval dependencies remain open.
+
+## Library layout parity
+
+Cards show their leading topic, format and time with the approved arrow. Plans
+are filed under the topic most of their steps teach, and every topic remains
+in the card's accessible text. Refresh results is an icon beside Clear all. An
+edition without lessons shows its own message and Refresh. The search
+placeholder keeps the design system's higher contrast.

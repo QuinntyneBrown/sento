@@ -31,6 +31,22 @@ matrix(() => {
     expect(await lesson.fits()).toBe(true);
   });
 
+  test('L2-006.1 a standalone video ends with practice and the outline side by side', async ({ page, origin }) => {
+    const lesson = new LessonPage(page, origin);
+    for (const id of ['pause', 'focus']) {
+      await lesson.open(origin + '/lesson/' + id + '?release=v1');
+      await expect(lesson.outline).toBeVisible();
+      const [practice, back] = [await lesson.anyActivity.boundingBox(), await lesson.outline.boundingBox()];
+      expect(practice.height).toBeGreaterThanOrEqual(44);
+      if (page.viewportSize().width > 390) {
+        expect(Math.abs(back.y - practice.y)).toBeLessThanOrEqual(1);
+        expect(back.x).toBeGreaterThan(practice.x + practice.width);
+      }
+      const video = await new PlayerPanel(lesson).video.boundingBox();
+      expect(practice.y).toBeGreaterThanOrEqual(video.y + video.height);
+    }
+  });
+
   test('L2-006.3 choose a starting point before the first play', async ({ page, origin }) => {
     const lesson = new LessonPage(page, origin);
     const player = new PlayerPanel(lesson);
@@ -86,7 +102,7 @@ matrix(() => {
         await expect(player.play).toBeVisible();
         if (repair) {
           await player.activate(player.play);
-          await expect(lesson.recovery.message).toContainText('Video unavailable');
+          await expect(lesson.recovery.message).toContainText('This video couldn’t load.');
           await expect(player.video).toHaveJSProperty('paused', true);
           await expect(player.retry).toBeFocused();
           await expect(lesson.title).toHaveText(title);
@@ -150,15 +166,15 @@ matrix(() => {
       const player = new PlayerPanel(lesson);
       await player.block('mp4');
       await lesson.open(origin + '/lesson/' + id);
-      await expect(lesson.activity).toBeHidden();
+      await expect(lesson.activity).toBeVisible();
       await player.activate(player.transcript);
       await expect(player.paragraphs).toHaveCount(5);
       await expect(lesson.activity).toBeVisible();
       await expect(player.video).toHaveJSProperty('currentTime', 0);
       await player.activate(player.transcript);
-      await expect(lesson.activity).toBeHidden();
+      await expect(lesson.activity).toBeVisible();
       await player.activate(player.play);
-      await expect(lesson.recovery.message).toContainText('Video unavailable');
+      await expect(lesson.recovery.message).toContainText('This video couldn’t load.');
       await player.activate(player.transcript);
       await expect(lesson.activity).toHaveAttribute('href', '/exercise/' + exerciseId + '?release=v1');
       expect(await lesson.fits()).toBe(true);
@@ -182,7 +198,7 @@ matrix(() => {
       await expect(player.state).toHaveText('Paused');
       const midpoint = await player.duration() / 2;
       expect(before).toBeLessThan(midpoint);
-      await expect(lesson.activity).toBeHidden();
+      await expect(lesson.activity).toBeVisible();
       await expect(player.seek).toBeVisible();
       await player.moveForward(hasTouch);
       await expect(player.video).toHaveJSProperty('seeking', false);
@@ -203,7 +219,7 @@ matrix(() => {
       expect(await lesson.fits()).toBe(true);
       await player.activate(player.replay);
       await expect(player.pause).toBeVisible();
-      await expect(lesson.activity).toBeHidden();
+      await expect(lesson.activity).toBeVisible();
       await expect(player.state).toHaveText('Playing');
       await expect.poll(() => player.time()).toBeGreaterThan(0);
       expect(await player.time()).toBeLessThan(1);
@@ -285,7 +301,7 @@ matrix(() => {
       await player.block('mp4');
       await lesson.open(origin + '/lesson/' + id);
       await player.activate(player.play);
-      await expect(lesson.recovery.message).toContainText('Video unavailable');
+      await expect(lesson.recovery.message).toContainText('This video couldn’t load.');
       await expect(player.transcript).toBeVisible();
       await player.activate(player.transcript);
       await expect(player.paragraphs).toHaveText(script);

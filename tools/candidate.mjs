@@ -9,13 +9,13 @@ import { grant, resize } from '../tests/candidate/illustration.mjs';
 
 const previewPauseCover = '/assets/pause-cover.svg';
 const previewIllustration = '/preview/landscape.svg';
-const pauseCredits = `<h1>Media credits</h1>
+const lessonCredits = (id, title) => `<h1>Media credits</h1>
   <article class="panel stack">
-    <h2>A moment to pause</h2>
+    <h2>${title}</h2>
     <p>Original Sento candidate video, preview illustration, captions, and transcript.</p>
     <p class="notice">Local example data · Not approved for release</p>
   </article>
-  <a class="primary credits-return" href="/lesson/pause?release=v1">Back to lesson<svg aria-hidden="true"
+  <a class="primary credits-return" href="/lesson/${id}?release=v1">Back to lesson<svg aria-hidden="true"
     width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
     stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>`;
 
@@ -23,6 +23,7 @@ const assets = new Map([
   ['/', 'app/home.html'],
   ['/header.js', 'app/header.js'],
   ['/home.js', 'app/home.js'],
+  ['/view.js', 'app/view.js'],
   ['/sequences.mjs', 'app/sequences.mjs'],
   ['/plans/chooser.js', 'app/plans/chooser.js'],
   ['/guides.js', 'app/guides.js'],
@@ -110,7 +111,8 @@ export function candidate({ secure = false, preview = true, videoFixture = false
         if (extname(file) === '.mp4') return sendClip(request, response, body);
         if (preview && path === '/credits') {
           const lesson = new URLSearchParams(request.url.split('?')[1]).get('lesson');
-          const credits = lesson === 'pause' ? pauseCredits : art.credits;
+          const title = { pause: 'A moment to pause', focus: 'Feelings in focus' }[lesson];
+          const credits = title ? lessonCredits(lesson, title) : art.credits;
           const html = body.toString()
             .replace('<title>Loading lesson · Sento</title>', '<title>Media credits · Sento</title>')
             .replace('<script type="module" src="/reader.js"></script>', '')
@@ -120,12 +122,7 @@ export function candidate({ secure = false, preview = true, videoFixture = false
         if (preview && extname(file) === '.html') {
           const figure = /^\/lesson\/body-cues\/?$/.test(path)
             ? `<template id="local-art">${art.figure}</template>` : '';
-          let html = body.toString().replace('<video class=', '<video data-pause-cover="' + previewPauseCover + '" class=');
-          if (/^\/lesson\/pause\/?$/.test(path)) {
-            const cover = await readFile(new URL('../app/pause-cover.svg', import.meta.url), 'utf8');
-            html = html.replace('</video>', () => '</video>' +
-              cover.replace('<svg ', '<svg class="art pause-preview-cover" aria-hidden="true" '));
-          }
+          const html = body.toString().replace('<video class=', '<video data-pause-cover="' + previewPauseCover + '" class=');
           return response.end(html.replace('<main ', () => figure + '<main '));
         }
         return response.end(body);

@@ -1,6 +1,8 @@
 .sento a.card {
   background: var(--swatch-ffcfaa);
   color: var(--swatch-163f36);
+  font-weight: 600;
+  line-height: 1.3;
   text-decoration: none;
 }
 
@@ -14,10 +16,6 @@
   text-underline-offset: 0.2em;
 }
 
-.sento .card small {
-  font: var(--text-body);
-}
-
 .sento form[role="search"] {
   align-items: end;
   gap: var(--space-3);
@@ -26,7 +24,6 @@
 .sento form[role="search"] label {
   display: grid;
   flex: 1 1 var(--measure-215px);
-  gap: var(--space-2);
 }
 
 .sento [data-catalogue-loading] h2 {
@@ -41,4 +38,18 @@
 
 .sento .library-loading .skeleton {
   height: var(--measure-88px);
+}
+
+.sento main:not([data-catalogue-empty]) :is(#unpublished, #recheck),
+.sento [data-catalogue-empty] > :not(h1, #unpublished, #recheck),
+.sento main:has(#failure:not([hidden])) > .between > .row,
+.sento :is([role="group"], .grid, #pages):empty {
+  display: none;
+}
+
+.sento main:has(#failure:not([hidden])) > .between { position: absolute; }
+
+@media (max-width: 575px) {
+  .sento form[role="search"].row { gap: var(--space-2); }
+  .sento form[role="search"] button { justify-self: start; }
 }

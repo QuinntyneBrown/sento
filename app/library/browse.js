@@ -1,3 +1,4 @@
+import { icon, node } from '../view.js';
 import { sequences } from '../sequences.mjs';
 
 const main = document.querySelector('main');
@@ -6,6 +7,9 @@ const filters = document.querySelector('[role=group]');
 const count = document.querySelector('[role=status]');
 const grid = document.querySelector('.grid');
 const pages = document.querySelector('#pages');
+const failure = document.querySelector('#failure');
+const form = document.querySelector('form');
+const submit = form.querySelector('button');
 const pageSize = 14;
 const formats = { article: 'Article', exercise: 'Exercise', video: 'Video', guide: 'Plan' };
 
@@ -26,22 +30,22 @@ function resourceLink(card, topics, release) {
   const routes = { article: 'lesson', video: 'lesson', exercise: 'exercise', guide: 'guides' };
   const link = document.createElement('a');
   link.className = 'card';
-  link.dataset.topic = card.topics[0];
+  link.dataset.topic = card.lead ?? card.topics[0];
   link.href = `/${routes[card.format]}/${card.id}?release=${release}`;
 
   const tags = document.createElement('span');
   tags.className = 'tag';
-  tags.textContent = card.topics.map(key => topics[key]).join(' · ');
+  // Show the leading topic. Assistive technology still hears every topic.
+  const lead = card.topics.indexOf(card.lead ?? card.topics[0]);
+  const names = card.topics.map(key => topics[key]);
+  const others = (names, before, after) => names.length
+    ? [node('span', before + names.join(' · ') + after, 'visually-hidden')] : [];
+  tags.append(...others(names.slice(0, lead), '', ' · '), names[lead], ...others(names.slice(lead + 1), ' · ', ''));
   const title = document.createElement('h3');
   title.textContent = card.title;
   const footer = document.createElement('span');
   footer.className = 'row between';
-  const detail = document.createElement('small');
-  detail.textContent = formats[card.format] + ' · ' + card.minutes + ' min';
-  const arrow = document.createElement('span');
-  arrow.setAttribute('aria-hidden', 'true');
-  arrow.textContent = '→';
-  footer.append(detail, arrow);
+  footer.append(formats[card.format] + ' · ' + card.minutes + ' min', icon('arrow'));
   link.append(tags, title, footer);
   return link;
 }
@@ -51,14 +55,23 @@ function keyOf(card) {
   return card.format + ':' + card.id;
 }
 
+// A plan is filed under the topic that most of its steps teach.
+function leadingTopic(steps) {
+  const counts = new Map();
+  for (const topic of steps.flatMap(step => step.card.topics)) counts.set(topic, (counts.get(topic) ?? 0) + 1);
+  return [...counts].reduce((best, entry) => entry[1] > best[1] ? entry : best)[0];
+}
+
 function showLibrary(catalog, appliedQuery) {
   const { topics, release } = catalog;
   const plans = catalog.guides === undefined ? [] : sequences(catalog, { allowEmpty: true });
   const cards = catalog.cards.concat(plans.map(({ id, title, objective, steps, minutes }) => ({
     id, title, format: 'guide', summary: objective, minutes,
     topics: [...new Set(steps.flatMap(step => step.card.topics))],
+    lead: leadingTopic(steps),
   })));
   filters.replaceChildren();
+  main.toggleAttribute('data-catalogue-empty', !cards.length);
   cards.sort((a, b) => a.title.localeCompare(b.title, 'en') || (a.id < b.id ? -1 : 1));
 
   const index = cards.map(card => ({
@@ -66,7 +79,6 @@ function showLibrary(catalog, appliedQuery) {
     fields: [card.title, card.summary, ...card.topics.map(key => topics[key])]
       .map(field => field.toLowerCase()),
   }));
-  const form = document.querySelector('form');
   const input = form.querySelector('input');
   let searchIds = null;
   let selected = '';
@@ -85,11 +97,7 @@ function showLibrary(catalog, appliedQuery) {
   function select(topic, page = 0, trigger) {
     selected = topic;
     heading.textContent = topics[topic] || 'Find a lesson';
-    for (const button of filters.children) {
-      const active = button.value === topic;
-      button.setAttribute('aria-pressed', String(active));
-      button.className = active ? 'active' : 'outline';
-    }
+    press(topic);
     const matches = cards.filter(card =>
       (!topic || card.topics.includes(topic)) && (!searchIds || searchIds.has(keyOf(card))));
     const position = matches.findIndex(card => keyOf(card) === trigger);
@@ -141,7 +149,9 @@ function showLibrary(catalog, appliedQuery) {
     searchIds = matches(appliedQuery);
     select(selected);
   };
-  document.querySelector('#refresh').onclick = () => load(appliedQuery);
+  for (const id of ['refresh', 'recheck']) {
+    document.getElementById(id).onclick = () => load(appliedQuery);
+  }
   const clear = document.querySelector('#clear');
   lock(false);
   clear.onclick = () => {
@@ -167,16 +177,45 @@ function showLibrary(catalog, appliedQuery) {
   };
 }
 
-function lock(disabled) {
-  for (const control of document.querySelectorAll('form input, form button, #refresh, #clear, [role=group] button')) {
-    control.disabled = disabled;
+function press(topic) {
+  for (const button of filters.children) {
+    const active = button.value === topic;
+    button.setAttribute('aria-pressed', String(active));
+    button.className = active ? 'active' : 'outline';
   }
 }
 
-async function load(appliedQuery) {
+function lock(disabled) {
+  for (const id of ['refresh', 'clear']) document.getElementById(id).disabled = disabled;
+}
+
+// Hold topic and search choices made before the catalogue arrives.
+function hold(appliedQuery) {
+  const pending = { query: appliedQuery };
+  for (const button of filters.children) {
+    button.onclick = () => {
+      pending.topic = button.value;
+      press(button.value);
+    };
+  }
+  form.onsubmit = event => {
+    event.preventDefault();
+    pending.query = form.querySelector('input').value.trim().toLowerCase();
+    if (!failure.hidden) load(pending.query, pending.topic);
+  };
+  return pending;
+}
+
+async function load(appliedQuery, topic) {
+  const pending = hold(appliedQuery);
+  pending.topic = topic;
+  submit.className = 'primary';
   window.onpageshow = null;
   lock(true);
   main.toggleAttribute('data-catalogue-loading', true);
+  main.removeAttribute('data-catalogue-empty');
+  failure.hidden = true;
+  failure.replaceChildren();
   grid.replaceChildren();
   pages.replaceChildren();
   document.querySelector('#empty').hidden = true;
@@ -186,12 +225,21 @@ async function load(appliedQuery) {
     if (!response.ok) throw new Error();
     const index = await response.json();
     if (!validIndex(index)) throw new Error();
-    showLibrary(index, appliedQuery);
+    if (pending.topic !== undefined && pending.topic !== (history.state?.topic ?? '')) {
+      history.replaceState({ topic: pending.topic }, '');
+    }
+    showLibrary(index, pending.query);
   } catch {
     count.textContent = '';
-    grid.replaceChildren(document.querySelector('#error').content.cloneNode(true));
-    const retry = grid.querySelector('button');
-    retry.onclick = () => load(appliedQuery);
+    failure.replaceChildren(document.querySelector('#error').content.cloneNode(true));
+    failure.hidden = false;
+    const retry = failure.querySelector('button');
+    if (!navigator.onLine) {
+      failure.querySelector('strong').textContent = 'You’re offline. Your topic and search are still here.';
+      retry.textContent = 'Retry search';
+    }
+    submit.className = 'outline';
+    retry.onclick = () => load(pending.query, pending.topic);
     retry.focus();
   } finally {
     main.removeAttribute('data-catalogue-loading');

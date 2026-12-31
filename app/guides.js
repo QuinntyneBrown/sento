@@ -1,24 +1,12 @@
+import { banner, icon, landscape, link, node, progressBar, row } from './view.js';
 import { formats, sequences } from './sequences.mjs';
 import { disclosure } from './plans/disclosure.js';
 import { guidedPlan } from './plans/storage.js';
 
 const main = document.querySelector('main');
 
-function node(tag, label, style = '') {
-  const el = document.createElement(tag);
-  el.textContent = label;
-  el.className = style;
-  return el;
-}
-
 function url(guide, step) {
   return '/guides/' + guide.id + (step ? '/' + step.id : '') + '?release=' + guide.release;
-}
-
-function link(label, href, style = 'outline') {
-  const a = node('a', label, style);
-  a.href = href;
-  return a;
 }
 
 function heading(title) {
@@ -28,12 +16,17 @@ function heading(title) {
   return h;
 }
 
-function action(label, save, style = 'primary') {
-  const box = node('div', '', 'stack');
+// Keep the failure above its action so the retry explains itself.
+function failure() {
   const error = node('div', '', 'warn');
   error.setAttribute('role', 'alert');
   error.hidden = true;
+  return error;
+}
+
+function action(label, save, error, style = 'primary', size = 19) {
   const button = node('button', label, style);
+  if (style === 'primary') button.append(icon('arrow', size));
   button.onclick = async () => {
     button.disabled = true;
     try {
@@ -46,91 +39,111 @@ function action(label, save, style = 'primary') {
       button.focus();
     }
   };
-  box.append(error, button);
-  return box;
+  return button;
 }
 
 function progressText(guide, saved) {
   return (saved?.length ?? 0) + ' of ' + guide.steps.length + ' complete';
 }
 
-function count(guide, saved) {
-  const label = node('strong', progressText(guide, saved));
-  label.dataset.count = '';
-  return label;
+export function guideProgress(guide, saved) {
+  const total = guide.steps.length, done = saved?.length ?? 0;
+  const label = node('strong');
+  const count = node('span', progressText(guide, saved));
+  count.dataset.count = '';
+  label.append(count, ' · ' + Math.round(100 * done / total) + '%');
+  const box = node('div', '', 'stack');
+  box.append(label, progressBar(done, total, 'Completed steps'));
+  return box;
 }
 
 function session(guide, step, saved) {
   const position = guide.steps.indexOf(step) + 1;
+  const back = link('Back to outline', url(guide), 'quiet');
   let practice;
   return {
     card: step.card,
-    practice(link, id) {
-      practice = { link, id, standalone: link.href };
+    position: `Step ${position} of ${guide.steps.length}`,
+    back(style = 'quiet') {
+      back.className = style;
+      return back;
     },
-    show() {
-      const bar = node('div', '', 'row');
-      bar.append(link('Outline', url(guide)),
-        node('strong', guide.title + ' · Step ' + position + ' of ' + guide.steps.length));
-      const controls = node('div', '', 'stack');
-      const progress = count(guide, saved);
+    practice(activity, id) {
+      practice = { link: activity, id, standalone: activity.href };
+    },
+    // Return the live count, any failure and one row of step actions.
+    controls(...extra) {
+      const progress = node('strong', progressText(guide, saved), 'visually-hidden');
+      progress.dataset.count = '';
       progress.setAttribute('aria-live', 'polite');
-      function render(checked) {
+      const error = failure();
+      const actions = row();
+      function render(checked, changed) {
         progress.textContent = progressText(guide, checked);
-        controls.replaceChildren();
+        progress.classList.toggle('visually-hidden', !changed);
+        error.hidden = true;
         const done = checked.includes(step.id);
         const next = guide.steps.find(item => !checked.includes(item.id));
+        // Reviewing a finished step offers only its reversal until something changes.
         if (practice) {
           practice.link.href = done && next?.card.id === practice.id
             ? url(guide, next) : practice.standalone;
         }
-        if (done) {
-          controls.append(next ? link('Next · ' + next.card.title, url(guide, next), 'primary')
-            : link('View completed plan', url(guide), 'primary'));
-        } else if (next !== step) {
-          controls.append(link('Continue · ' + next.card.title, url(guide, next), 'primary'));
+        back.href = url(guide) + (changed && done ? '&saved=step' : '');
+        const items = [];
+        if (done && next && changed) items.push(link('Next · ' + next.card.title, url(guide, next), 'primary'));
+        else if (done && changed) items.push(link('View completed plan', url(guide), 'primary'));
+        else if (!done && next !== step) {
+          actions.replaceChildren(link('Continue · ' + next.card.title, url(guide, next), 'primary'), ...extra);
           return;
         }
-        controls.append(action(done ? 'Uncheck step' : 'Mark step complete', async () => {
+        items.push(action(done ? 'Uncheck this step' : 'Mark complete', async () => {
           const updated = await guidedPlan(guide, { step: step.id, done: !done });
-          render(updated);
-          controls.querySelector('a, button').focus();
-        }, done ? 'outline' : 'primary'));
+          render(updated, true);
+          actions.querySelector('a, button').focus();
+        }, error, items.length ? 'outline' : 'primary'));
+        actions.replaceChildren(...items, ...extra);
       }
       render(saved);
-      main.prepend(bar);
-      main.append(progress, controls);
+      return [progress, error, actions];
     }
   };
 }
 
 export async function openGuide(catalog, id, occurrence) {
   const guides = sequences(catalog, { allowEmpty: !id });
+  main.classList.toggle('narrow', !!id);
   if (!id) {
     const title = heading('Learn at your pace');
     if (guides.length === 0) {
       main.replaceChildren(title,
         node('p', 'No guided plans are published yet. Start with a single lesson.'),
-        link('Explore lessons', '/explore', 'primary'));
+        link('Explore lessons', '/explore', 'primary', false));
       return;
     }
-    main.replaceChildren(node('span', 'Guided learning', 'tag'), title);
-    for (const guide of guides) {
-      const card = node('section', '', 'panel stack');
-      card.append(node('span', guide.summary, 'tag'), node('h2', guide.title),
-        node('p', guide.objective), link('View outline · ' + guide.title, url(guide)));
+    const cards = node('div', '', 'split');
+    main.replaceChildren(node('span', 'Guided learning', 'tag'), title,
+      node('p', 'Short readings, videos and exercises. Come back to the next step whenever you’re ready.'), cards);
+    for (const [index, guide] of guides.entries()) {
+      const card = node('section', '', 'card guide-card');
+      card.dataset.topic = index % 2 ? 'empathy' : 'patterns';
+      const open = link('View outline ', url(guide), 'row');
+      open.setAttribute('aria-label', 'View outline · ' + guide.title);
+      open.append(icon('arrow'));
+      card.append(landscape(index % 2 ? 'empathy' : 'patterns'), node('span', guide.summary, 'tag'),
+        node('h2', guide.title), open);
       try {
         const saved = await guidedPlan(guide);
         if (saved) {
           const next = guide.steps.find(step => !saved.includes(step.id));
-          card.append(count(guide, saved), next
+          card.append(guideProgress(guide, saved), next
             ? link('Resume · ' + guide.title, url(guide, next), 'primary')
             : node('strong', 'Plan complete'));
         }
       } catch {
         card.append(node('p', 'Progress unavailable. Check browser storage and reopen the outline.', 'warn'));
       }
-      main.append(card);
+      cards.append(card);
     }
     return;
   }
@@ -145,31 +158,50 @@ export async function openGuide(catalog, id, occurrence) {
     if (!saved || (step !== current && !saved.includes(step.id))) throw Error('Unavailable step');
     return session(guide, step, saved);
   }
-  const list = node('ol', '', 'panel');
+  const list = node('ol', '', 'stack steps');
+  list.setAttribute('role', 'list');
   for (const { id, card } of steps) {
-    const mark = saved?.includes(id) ? '✓ ' : '';
-    const row = node('li', `${mark}${card.title} · ${formats[card.format]} · ${card.minutes} min`, 'line');
-    if (mark) row.append(' ', link('Review · ' + card.title, url(guide, { id })));
-    list.append(row);
+    const done = saved?.includes(id);
+    const item = node('li', '', 'line row between');
+    const name = done ? link(card.title, url(guide, { id }), 'quiet') : node('span', '', 'quiet');
+    if (done) {
+      name.setAttribute('aria-label', 'Review · ' + card.title);
+      name.prepend(icon('check'));
+      item.append(node('span', '✓ ', 'visually-hidden'));
+    } else name.append(node('span', card.title, 'ordinal'));
+    // The format stays available to assistive technology beside the visible time.
+    const time = node('span');
+    time.append(node('span', ` · ${formats[card.format]} · `, 'visually-hidden'), card.minutes + ' min');
+    item.append(name, time);
+    list.append(item);
   }
-  const progress = node('progress', '');
-  progress.max = steps.length;
-  progress.value = saved?.length ?? 0;
-  progress.setAttribute('aria-label', 'Completed steps');
+  const outline = node('section', '', 'panel stack');
+  outline.append(node('h2', current ? 'Your steps' : 'Review steps'), list);
   main.replaceChildren(node('span', 'Guided plan · ' + guide.summary, 'tag'), heading(guide.title),
-    node('p', guide.objective), count(guide, saved), progress);
+    node('p', guide.objective), guideProgress(guide, saved));
+  // Acknowledge a step once, on the way back from it.
+  const params = new URLSearchParams(location.search);
+  const justSaved = params.get('saved') === 'step';
+  if (justSaved) history.replaceState(history.state, '', url(guide));
+  function acknowledge(label) {
+    const notice = banner('notice', 'check', label);
+    notice.setAttribute('role', 'status');
+    main.append(notice);
+  }
   if (!saved) {
-    main.append(disclosure(), action('Start · ' + steps[0].card.title, async () => {
+    const error = failure();
+    main.append(disclosure(), error, action('Start · ' + steps[0].card.title, async () => {
       const started = await guidedPlan(guide, 'start');
       location.assign(url(guide, steps.find(step => !started.includes(step.id))));
-    }));
+    }, error, 'primary', 24));
   } else if (current) {
-    main.append(link('Continue · ' + current.card.title, url(guide, current), 'primary'));
+    if (justSaved) acknowledge('Step complete. Your place is saved.');
+    main.append(link((justSaved ? 'Next · ' : 'Resume · ') + current.card.title, url(guide, current), 'primary', 24));
   } else {
-    main.append(node('strong', 'Plan complete', 'notice'),
-      link('Create a personal plan', '/plans', 'primary'));
+    acknowledge('Plan complete. Revisit any step or build your own practice.');
+    main.append(link('Start a personal plan', '/plans', 'primary'));
   }
-  main.append(node('h2', 'Your steps'), list);
+  main.append(outline);
 }
 
 // Show only guides started in this profile, including an unfinished first step.

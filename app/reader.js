@@ -1,4 +1,5 @@
 import { validExercise, showPractice } from './exercise/practice.js';
+import { landscape, link, node, row } from './view.js';
 
 const main = document.querySelector('main');
 const hasText = value => typeof value === 'string' && value.trim().length > 0;
@@ -55,40 +56,45 @@ async function exercise(catalog, id) {
   return result;
 }
 
-function element(tag, text, className = '') {
-  const node = document.createElement(tag);
-  node.className = className;
-  node.textContent = text;
-  return node;
+// Every lesson opens with its return route and its place in the library or plan.
+function lessonLead(...items) {
+  const lead = row(...items);
+  lead.classList.add('between', 'lesson-meta');
+  return lead;
 }
 
-function lessonMeta(label) {
-  const row = element('div', '', 'row between lesson-meta');
-  const explore = element('a', 'Back to explore');
-  explore.href = '/explore';
-  row.append(element('span', label, 'tag'), explore);
-  return row;
+function backToExplore() {
+  return link('Back to explore', '/explore', 'quiet');
 }
 
-function practiceLink(activity, release, session) {
-  const link = element('a', 'Try ' + activity.title, 'primary');
-  link.href = `/exercise/${activity.id}?release=${release}`;
-  session?.practice(link, activity.id);
-  return link;
+function practiceLink(activity, release) {
+  return link('Try ' + activity.title, `/exercise/${activity.id}?release=${release}`, 'primary');
 }
 
-function articleView(body, activity, release, session) {
-  const panel = document.querySelector('#example').content.cloneNode(true);
+function watchLink(catalog, topic) {
+  const videos = catalog.cards.filter(card => card.format === 'video');
+  const video = videos.find(card => card.topics.includes(topic)) ?? videos[0];
+  return video ? [link('Watch a lesson', `/lesson/${video.id}?release=${catalog.release}`)] : [];
+}
+
+function articleView(body, topic) {
+  const panel = document.querySelector('#example').content.firstElementChild.cloneNode(true);
   panel.querySelector('h2').textContent = body.exampleTitle;
   panel.querySelector('p').textContent = body.example;
-  const art = document.querySelector('#local-art');
-  if (art) panel.append(art.content.cloneNode(true));
-  return [element('p', body.objective), panel, element('h2', 'Try this'),
-    element('p', body.practice), practiceLink(activity, release, session)];
+  const licensed = document.querySelector('#local-art');
+  panel.append(licensed ? licensed.content.cloneNode(true) : landscape(topic));
+  return [node('p', body.objective), panel, node('h2', 'Try this'), node('p', body.practice)];
+}
+
+// Open the outline of a plan that teaches this lesson.
+function outlineLink(catalog, id) {
+  const guide = catalog.guides?.find(guide => guide.steps?.some(step => step.resource === id));
+  return guide && validId(guide.id)
+    ? [link('Back to outline', `/guides/${guide.id}?release=${catalog.release}`)] : [];
 }
 
 async function openLesson(retrying = false) {
-  const status = element('div', 'Loading lesson…');
+  const status = node('div', 'Loading lesson…');
   status.setAttribute('role', 'status');
   main.replaceChildren(status);
   let [, route, id, occurrence] = location.pathname.split('/');
@@ -132,36 +138,45 @@ async function openLesson(retrying = false) {
       const activity = await exercise(catalog, id);
       document.title = activity.card.title + ' · Sento';
       const chooser = pinned && params.get('from') !== 'practice' ? await import('./plans/chooser.js') : null;
-      showPractice(activity.body, chooser?.planButton(activity.card, catalog));
+      showPractice(activity.body, chooser?.planButton(activity.card, catalog), session);
     } else if (catalog.cards.some(card => card.id === id && card.format === 'video')) {
       const { card, body } = await resource(catalog, id, 'video');
       if (!Number.isSafeInteger(body.seconds) || body.seconds <= 0 ||
           Math.ceil(body.seconds / 60) !== card.minutes) throw new Error('Invalid duration');
       const { player } = await import('./player.js');
       const activity = await exercise(catalog, body.exerciseId);
-      const panel = player(card.title, body, practiceLink(activity.card, catalog.release, session));
-      if (!guided && id === 'pause' && panel.querySelector('video').dataset.pauseCover) {
-        panel.querySelector('details').after(document.querySelector('#pause-credits').content.cloneNode(true));
-      }
-      const heading = element('h1', card.title);
+      const practice = practiceLink(activity.card, catalog.release);
+      const panel = player(card.title, body, practice, session);
+      const format = 'Video lesson · ' + card.minutes + ' min';
+      const heading = node('h1', card.title);
       heading.tabIndex = -1;
       document.title = card.title + ' · Sento';
-      main.replaceChildren(lessonMeta('Video lesson · ' + card.minutes + ' min'),
-        heading, panel);
+      main.replaceChildren(lessonLead(node('span', session ? session.position + ' · ' + format : format, 'tag'),
+        backToExplore()), heading, panel);
+      const outline = session ? [session.back('outline')] : outlineLink(catalog, id);
+      if (session) {
+        session.practice(practice, activity.card.id);
+        main.append(...session.controls(practice, ...outline));
+      } else {
+        main.append(row(practice, ...outline));
+      }
     } else {
       const { card, body } = await resource(catalog, id, 'article');
       if (![body.objective, body.exampleTitle, body.example, body.practice].every(hasText)) {
         throw new Error('Incomplete article');
       }
       const activity = await exercise(catalog, body.exerciseId);
-      const label = `${catalog.topics[card.topics[0]]} · Article · ${card.minutes} min`;
+      const topic = card.topics[0];
       document.title = card.title + ' · Sento';
-      const heading = element('h1', card.title);
+      const heading = node('h1', card.title);
       heading.tabIndex = -1;
-      main.replaceChildren(element('span', label, 'tag'), heading,
-        ...articleView(body, activity.card, catalog.release, session));
+      const watch = watchLink(catalog, topic);
+      main.replaceChildren(
+        lessonLead(session?.back() ?? backToExplore(), node('span', session?.position ?? catalog.topics[topic], 'tag')),
+        node('span', 'Article · ' + card.minutes + ' min', 'tag'), heading, ...articleView(body, topic));
+      main.append(...session ? session.controls(...watch)
+        : [row(practiceLink(activity.card, catalog.release), ...watch)]);
     }
-    session?.show();
     const directVideo = !guided && main.querySelector('video');
     if (retrying || (!directVideo && document.activeElement === document.body)) {
       main.querySelector('h1')?.focus();
@@ -176,7 +191,7 @@ async function openLesson(retrying = false) {
         ? 'Lesson unavailable. Your progress hasn’t changed.'
         : 'Plan unavailable. Check your connection and browser storage. Your progress hasn’t changed.';
       if (occurrence) {
-        const outline = element('a', 'Outline', 'outline');
+        const outline = node('a', 'Back to outline', 'outline');
         outline.href = location.pathname.split('/').slice(0, 3).join('/') + location.search;
         view.append(outline);
       }
@@ -190,7 +205,7 @@ async function openLesson(retrying = false) {
         'Lesson unavailable. Try again or go back to the previous page.';
     }
     if (guided || route === 'lesson') {
-      const explore = element('a', 'Explore lessons', 'outline');
+      const explore = node('a', 'Explore lessons', 'outline');
       explore.href = '/explore';
       view.append(explore);
     }

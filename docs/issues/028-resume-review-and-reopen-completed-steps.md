@@ -80,3 +80,11 @@ Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-
 The extra L2-005.3 case initially opened standalone practice without step three.
 After explicit completion the transcript link now follows the matching next
 exercise within the guide. The four device and theme combinations pass.
+
+## Outline states
+
+Returning from a saved step acknowledges it once and names the next step.
+Later visits offer Resume. A finished plan shows one completion notice, the
+review links and Start a personal plan. Step pages lead with Back to outline
+and the step position. A completed step opened for review offers only Uncheck
+this step until something changes.

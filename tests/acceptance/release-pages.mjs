@@ -10,15 +10,18 @@ export class LessonPage extends AppShell {
   readBodyCues() { return this.bodyCues.click(); }
   beginActivity() { return this.activity.click(); }
   candidateLabel = this.page.getByText('Local example data · Not approved for release', { exact: true });
-  bodyCues = this.main.getByRole('link', { name: 'What is this feeling?' });
+  bodyCues = this.main.getByRole('link', { name: 'Name a feeling' });
   discover = this.main.getByRole("link", { name: "Explore lessons" });
   explore = this.page.getByRole('banner').getByRole('link', { name: /explore/i });
   example = this.main.locator('section p');
-  reading = this.main.locator('h1, h2, p, a');
+  reading = this.main.locator('h1, h2, p, a.primary');
   constructor(page, origin, exerciseTitle = 'Body scan', retryLabel) {
     super(page, origin, retryLabel);
     this.activity = this.main.getByRole('link', { name: 'Try ' + exerciseTitle, exact: true });
-    this.topic = this.main.locator('.tag').first();
+    this.anyActivity = this.main.getByRole('link', { name: /^Try / });
+    this.outline = this.main.getByRole('link', { name: 'Back to outline' });
+    this.topic = this.main.locator('.lesson-meta .tag');
+    this.format = page.locator('main > .tag');
   }
   openArticle(id) {
     return this.page.goto(this.origin + '/lesson/' + id);

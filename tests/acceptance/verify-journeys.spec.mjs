@@ -40,7 +40,7 @@ matrix(() => {
     await expect(lesson.title).toHaveText(steps[0]);
     await expect(lesson.example).toContainText('Your shoulders lift as you wait to speak.');
     await home.home();
-    await home.choose('Browse guided plans');
+    await home.choose('Follow a guided plan');
     await guide.choose('View outline · Know your signals');
     await expect(guide.count).toHaveText('0 of 7 complete');
     await guide.startPlan();
@@ -54,7 +54,7 @@ matrix(() => {
     await expect(lesson.title).toHaveText(steps[1]);
     await player.shape();
     await player.activate(player.play);
-    await expect(lesson.recovery.message).toContainText('Video unavailable');
+    await expect(lesson.recovery.message).toContainText('This video couldn’t load.');
     await player.activate(player.read);
     const speech = 'Guide: Before a talk, your heart beats faster.';
     await expect(player.paragraphs.first()).toBeVisible();
@@ -84,8 +84,8 @@ matrix(() => {
       await expect(resumed.title).toHaveText(steps[i]);
       await expect(resumed.count).toHaveText(i + ' of 7 complete');
       if ([2, 4, 6].includes(i)) {
-        await exercise.complete();
-        await expect(resumed.count).toHaveText(i + ' of 7 complete');
+        await expect(exercise.steps.first()).toBeVisible();
+        await expect(exercise.finish).toHaveCount(0);
       }
       await resumed.markComplete();
       await expect(resumed.count).toHaveText((i + 1) + ' of 7 complete');
@@ -95,7 +95,7 @@ matrix(() => {
     await expect(resumed.title).toHaveText('Know your signals');
     await expect(resumed.main).toContainText('Plan complete');
     await expect(resumed.count).toHaveText('7 of 7 complete');
-    await expect(resumed.reviews).toHaveText(steps.map(title => 'Review · ' + title));
+    await expect(resumed.reviews).toHaveText(steps);
   });
 });
 

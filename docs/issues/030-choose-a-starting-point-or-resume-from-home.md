@@ -76,3 +76,9 @@ Run find-material and release-material, then npm run readiness and npm test. The
 ## Notes
 
 Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J12 in [journeys](../journeys.md) — Choose where to start. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Home layout parity
+
+Home uses the approved introduction, three starting cards and a quiet personal
+plan link. A returning learner sees Resume my plans in place of Explore topics.
+The L2-001.1 check reads the everyday explanation and follows every start.

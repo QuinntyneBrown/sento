@@ -153,7 +153,8 @@ matrix(() => {
       const lesson = new LessonPage(page, origin, name);
       await lesson.openArticle(id);
       await expect(lesson.title).toHaveText(title);
-      await expect(lesson.topic).toHaveText(topic + ' · Article · 4 min');
+      await expect(lesson.topic).toHaveText(topic);
+      await expect(lesson.format).toHaveText('Article · 4 min');
       const example = lesson.example;
       await expect(example).toBeVisible();
       const text = await example.innerText();

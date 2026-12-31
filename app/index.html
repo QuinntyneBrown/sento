@@ -34,15 +34,15 @@
         <video class="art" playsinline preload="none">
           <track kind="captions" srclang="en" label="English">
         </video>
-        <span class="playback-status" role="status">Paused</span>
+        <span class="playback-status visually-hidden" role="status">Paused</span>
       </div>
       <input type="range" aria-label="Seek" min="0" step="0.1" value="0">
       <div class="row full player-controls">
         <button class="transport" type="button" aria-label="Play">
           <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path data-transport="Play" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>
-            <path data-transport="Pause" d="M9 4H6v16h3zM18 4h-3v16h3z" hidden/>
-            <path data-transport="Replay" d="M3 12a9 9 0 1 1 9 9 9 9 0 0 1-6.7-3M3 4v8h8" hidden/>
+            <g data-transport="Pause" hidden><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></g>
+            <path data-transport="Replay" d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5" hidden/>
           </svg>
         </button>
         <span role="timer"></span>
@@ -64,29 +64,25 @@
           </svg>
         </button>
       </div>
-      <div class="warn row" role="alert" hidden>
-        Video unavailable. Read the transcript or try again.
-        <button type="button">Retry playback</button>
-        <button class="outline" type="button" data-read>Read transcript</button>
+      <div class="stack" data-video-error hidden>
+        <div class="warn row" role="alert"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><strong>This video couldn’t load. Read the transcript or try again.</strong></div>
+        <div class="row">
+          <button class="outline" type="button">Retry playback</button>
+          <button class="outline" type="button" data-read>Read transcript</button>
+        </div>
       </div>
     </section>
-    <div class="warn row" role="alert" data-caption-error hidden>
-      Captions unavailable.
-      <button class="primary" type="button">Retry captions</button>
-    </div>
+    <div class="notice row" data-ended aria-hidden="true" hidden><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><strong>End of lesson. Replay or try the exercise.</strong></div>
+    <div class="warn row" role="alert" data-caption-error hidden><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><strong>Captions unavailable. The transcript is still available.</strong></div>
+    <button class="primary" type="button" data-caption-retry hidden>Retry captions<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
     <div data-restored aria-live="polite"></div>
     <details class="panel">
       <summary><strong>Transcript</strong></summary>
       <div aria-live="polite"></div>
-      <div class="warn row" role="alert" hidden>
-        Transcript unavailable.
-        <button class="primary" type="button">Retry transcript</button>
-      </div>
       <div data-text></div>
     </details>
-  </template>
-  <template id="pause-credits">
-    <a class="lesson-credits" href="/credits?lesson=pause">Media credits</a>
+    <div class="warn row" role="alert" data-transcript-error hidden><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><strong>Transcript unavailable. You can still use captions.</strong></div>
+    <button class="primary" type="button" data-transcript-retry hidden>Retry transcript<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
   </template>
   <template id="example">
     <section class="split panel">
@@ -95,27 +91,29 @@
         <h2></h2>
         <p></p>
       </div>
-      <svg aria-hidden="true" class="art" viewBox="0 0 440 330">
-        <path d="M28 210C28 90 109 8 220 8S411 96 411 210v86H28Z" fill="var(--swatch-d6ddfa)" />
-        <circle cx="222" cy="147" fill="var(--swatch-ff7544)" r="82" />
-        <path d="M10 176Q116 115 246 204T430 211V305H10Z" fill="var(--swatch-ffbe75)" />
-        <path d="M8 277Q82 273 211 205T432 154V305H8Z" fill="var(--swatch-518574)" />
-        <path d="M8 209Q126 194 247 255T432 272V305H8Z" fill="var(--swatch-163f36)" />
-        <path d="M235 184Q342 197 243 226T293 305H175Q112 252 214 226T235 184" fill="var(--swatch-fff4d8)" />
-        <g fill="var(--swatch-163f36)" transform="translate(354 56)">
-          <path d="M0 0Q3 29 25 31Q3 33 0 62Q-2 33-25 31Q-2 29 0 0" />
-          <circle cx="30" cy="5" r="5" />
-        </g>
-        <g fill="none" stroke="var(--swatch-163f36)" stroke-linecap="round" stroke-width="5">
-          <path d="M65 248Q99 183 74 100" />
-        </g>
-        <g fill="var(--swatch-163f36)">
-          <ellipse cx="68" cy="104" rx="12" ry="30" transform="rotate(-28 68 104)" />
-          <ellipse cx="104" cy="134" rx="13" ry="32" transform="rotate(40 104 134)" />
-          <ellipse cx="58" cy="162" rx="15" ry="32" transform="rotate(-48 58 162)" />
-        </g>
-      </svg>
     </section>
+  </template>
+  <template id="art">
+    <svg aria-hidden="true" class="art" viewBox="0 0 440 330">
+      <path d="M28 210C28 90 109 8 220 8S411 96 411 210v86H28Z" fill="var(--sky)" />
+      <circle cx="222" cy="147" fill="var(--swatch-ff7544)" r="82" />
+      <path d="M10 176Q116 115 246 204T430 211V305H10Z" fill="var(--swatch-ffbe75)" />
+      <path d="M8 277Q82 273 211 205T432 154V305H8Z" fill="var(--swatch-518574)" />
+      <path d="M8 209Q126 194 247 255T432 272V305H8Z" fill="var(--swatch-163f36)" />
+      <path d="M235 184Q342 197 243 226T293 305H175Q112 252 214 226T235 184" fill="var(--swatch-fff4d8)" />
+      <g fill="var(--swatch-163f36)" transform="translate(354 56)">
+        <path d="M0 0Q3 29 25 31Q3 33 0 62Q-2 33-25 31Q-2 29 0 0" />
+        <circle cx="30" cy="5" r="5" />
+      </g>
+      <g fill="none" stroke="var(--swatch-163f36)" stroke-linecap="round" stroke-width="5">
+        <path d="M65 248Q99 183 74 100" />
+      </g>
+      <g fill="var(--swatch-163f36)">
+        <ellipse cx="68" cy="104" rx="12" ry="30" transform="rotate(-28 68 104)" />
+        <ellipse cx="104" cy="134" rx="13" ry="32" transform="rotate(40 104 134)" />
+        <ellipse cx="58" cy="162" rx="15" ry="32" transform="rotate(-48 58 162)" />
+      </g>
+    </svg>
   </template>
   <template id="damaged">
     <div class="warn stack">

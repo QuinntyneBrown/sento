@@ -4,6 +4,8 @@
 import { AppShell } from './app-shell.mjs';
 
 export class GuidesPage extends AppShell {
+  cards = this.main.locator('.guide-card');
+  landscapes = this.cards.locator('svg.art');
   browse() { return this.open(this.origin + '/guides'); }
   choose(title) { return this.main.getByRole('link', { name: title }).click(); }
   browseLessons() { return this.choose('Explore lessons'); }
@@ -25,9 +27,9 @@ export class OutlinePage extends GuidesPage {
   resumePlan() { return this.resume.click(); }
   undoStep() { return this.uncheck.click(); }
   completedLink = this.main.getByText('View completed plan');
-  completedTitle = this.main.getByText('Plan complete', { exact: true });
+  completedTitle = this.main.getByRole('status').getByText('Plan complete. Revisit any step or build your own practice.', { exact: true });
   rows = this.main.getByRole('listitem');
-  uncheck = this.main.getByRole('button', { name: 'Uncheck step' });
+  uncheck = this.main.getByRole('button', { name: 'Uncheck this step' });
   reviews = this.main.getByRole('link', { name: /^Review ·/ });
   resume = this.main.getByRole('link', { name: /^Resume ·/ });
   async finish(titles) {
@@ -40,12 +42,12 @@ export class OutlinePage extends GuidesPage {
     await this.complete.click();
     await this.choose('View completed plan');
   }
-  complete = this.main.getByRole('button', { name: 'Mark step complete' });
+  complete = this.main.getByRole('button', { name: 'Mark complete' });
   next = this.main.getByRole('link', { name: /^Next ·/ });
   count = this.main.locator('[data-count]');
   twice(button) { return button.evaluate(el => { el.click(); el.click(); }); }
   start = this.main.getByRole('button', { name: /^Start/ });
-  outline = this.main.getByRole('link', { name: 'Outline', exact: true });
+  outline = this.main.getByRole('link', { name: 'Back to outline', exact: true });
   visit(id = 'signals') { return this.open(this.origin + '/guides/' + id); }
   deny() {
     return this.page.evaluate(() => {

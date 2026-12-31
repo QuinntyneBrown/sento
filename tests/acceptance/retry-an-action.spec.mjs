@@ -366,7 +366,7 @@ matrix(() => {
           await player.activate(player.captions);
           await player.activate(player.transcript);
         }
-        await expect(lesson.recovery.message).toContainText(label + ' unavailable');
+        await expect(lesson.recovery.message).toContainText(label === 'Video' ? 'This video couldn’t load.' : label + ' unavailable');
         if (label === 'Video') {
           await expect(player.read).toBeVisible();
           await player.activate(player.read);
@@ -413,7 +413,10 @@ matrix(() => {
       for (const placeholder of await library.placeholders.all()) {
         await expect(placeholder).toBeVisible();
       }
-      await expect(library.input).toBeDisabled();
+      // Choices made while loading apply once the catalogue is ready.
+      await library.select('Practice empathy');
+      await library.search('point');
+      await expect(library.topic('Practice empathy')).toHaveAttribute('aria-pressed', 'true');
       await expect(library.refresh).toBeHidden();
     } finally {
       release();
@@ -421,7 +424,27 @@ matrix(() => {
     await expect(library.input).toBeEnabled();
     await expect(library.placeholders.first()).toBeHidden();
     await expect(library.refresh).toBeVisible();
-    await expect(library.count).toHaveText(/results$/);
+    await expect(library.titles).toHaveText(['Another point of view']);
+    await expect(library.title).toHaveText('Practice empathy');
+    await expect(library.count).toHaveText('1 result');
+  });
+
+  test('L2-020.1 keep the topic and search while offline', async ({ page, origin, context }) => {
+    const library = new DiscoveryPage(page, origin);
+    await library.open();
+    await library.select('Name emotions');
+    await library.search('feeling');
+    const found = await library.titles.allTextContents();
+    await context.setOffline(true);
+    await library.refreshResults();
+    await expect(library.recovery.message).toHaveText('You’re offline. Your topic and search are still here.');
+    await expect(library.title).toHaveText('Name emotions');
+    await expect(library.input).toHaveValue('feeling');
+    await expect(library.topic('Name emotions')).toHaveAttribute('aria-pressed', 'true');
+    await context.setOffline(false);
+    await library.retrySearch();
+    await expect(library.titles).toHaveText(found);
+    await expect(library.topic('Name emotions')).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('L2-020.1 retry filtered discovery in place and on Back', async ({ page, origin }) => {

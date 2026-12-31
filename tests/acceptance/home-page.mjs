@@ -8,7 +8,8 @@ export class HomePage extends AppShell {
   visit() { return this.open(this.origin + '/'); }
   home() { return this.page.getByRole('banner').getByRole('link', { name: 'Sento home' }).click(); }
   choose(name) { return this.link(name).click(); }
-  link(name) { return this.main.getByRole('link', { name, exact: true }); }
+  // Starting cards read their format and time before the title.
+  link(name) { return this.main.getByRole('link', { name: new RegExp('(^| min )' + name + '$') }); }
   resume = this.link('Resume my plans');
   denyOnce() {
     return this.page.addInitScript(() => {

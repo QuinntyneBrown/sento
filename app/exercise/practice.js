@@ -8,10 +8,11 @@ export function validExercise(item) {
     Array.isArray(item.actions) && item.actions.length > 0 && item.actions.every(text);
 }
 
-export function showPractice(item, planButton) {
+export function showPractice(item, planButton, session) {
   const view = document.querySelector('#practice').content.cloneNode(true);
   view.querySelector('h1').textContent = item.title;
-  view.querySelector('#skill').textContent = item.skill;
+  view.querySelector('#skill').textContent = session?.position ?? item.skill;
+  if (session) view.querySelector('.between a').replaceWith(session.back());
   view.querySelector('#duration').textContent = 'Practice · ' + item.minutes + ' min';
   view.querySelector('#purpose').textContent = item.purpose;
   const list = view.querySelector('ol');
@@ -35,5 +36,6 @@ export function showPractice(item, planButton) {
     finish.replaceWith(finished);
     status.focus();
   });
+  if (session) finish.replaceWith(...session.controls());
   main.replaceChildren(view);
 }

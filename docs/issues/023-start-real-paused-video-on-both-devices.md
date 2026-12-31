@@ -164,3 +164,20 @@ is available, including when the learner seeks before playing. The native
 poster, actual timing, and live playback status remain available. The
 L2-024.5 secure-preview regression exercises the transition on both
 journey viewports and themes.
+
+## Lesson actions
+
+The [pause mock](../mocks/pages/video/pause.html) places the named practice and
+a route to the plan outline below Media credits. Standalone lessons now use
+that row, so practice no longer waits for the transcript or the end of the
+video. A plan step still leads with Mark complete and reveals practice after
+reading or watching. Both example videos show the approved cover until a frame
+is decoded, and both link to their media credits.
+
+The live playback status stays announced. It is visible while a clip loads.
+The ended, caption, transcript and playback failures use the layouts from
+their HTML states, with every retry intact.
+
+At 1440 px in light mode the pause page went from 120,197 differing pixels to
+562 and matches the reference height. The remainder is the real twenty-second
+clock and the one-minute label.

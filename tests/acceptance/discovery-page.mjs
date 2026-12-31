@@ -4,6 +4,7 @@ import { AppShell } from './app-shell.mjs';
 export class DiscoveryPage extends AppShell {
   nextPage() { return this.next.click(); }
   previousPage() { return this.previous.click(); }
+  retrySearch() { return this.main.getByRole('button', { name: 'Retry search' }).click(); }
   refreshResults() { return this.refresh.click(); }
   formItems = this.main.locator('form > *');
   constructor(page, origin) {
@@ -71,7 +72,7 @@ class Card {
       has: library.page.getByRole('heading', { name: title, exact: true }),
     });
     this.topics = this.link.locator('.tag');
-    this.details = this.link.locator('small');
+    this.details = this.link.locator('.between');
   }
 
   async open() {

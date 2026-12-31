@@ -1,17 +1,21 @@
+import { icon, landscape, node } from './view.js';
+
 function time(seconds) {
   return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
 }
 
-export function player(title, { id, release, seconds }, activity) {
+export function player(title, { id, release, seconds }, activity, session) {
   const panel = document.querySelector('#video').content.cloneNode(true);
   const video = panel.querySelector('video');
   const seek = panel.querySelector('input');
   seek.max = seconds;
-  activity.hidden = true;
-  panel.append(activity);
+  // A plan step leads with its own completion action.
+  activity.hidden = !!session;
   const state = panel.querySelector('[role=status]');
   const clock = panel.querySelector('[role=timer]');
-  const error = panel.querySelector('[role=alert]');
+  const error = panel.querySelector('[data-video-error]');
+  const stage = [panel.querySelector('.player-stage'), seek, panel.querySelector('.player-controls')];
+  const ended = panel.querySelector('[data-ended]');
   const play = panel.querySelector('.transport');
   const retry = error.querySelector('button');
   const icons = play.querySelectorAll('[data-transport]');
@@ -30,26 +34,46 @@ export function player(title, { id, release, seconds }, activity) {
   mute.onclick = () => { video.muted = !video.muted; };
   const source = '/content/' + release + '/' + id;
   video.setAttribute('aria-label', title);
-  const cover = panel.querySelector('.pause-preview-cover');
+  // Only the example-data preview marks its videos for the approved cover.
+  let cover;
+  if (video.dataset.pauseCover) {
+    cover = landscape(id === 'pause' ? 'regulate' : 'emotions');
+    cover.classList.add('pause-preview-cover');
+    video.after(cover);
+    const credits = document.createElement('a');
+    credits.className = 'lesson-credits';
+    credits.href = '/credits?lesson=' + id;
+    credits.textContent = 'Media credits';
+    panel.append(credits);
+  }
   video.poster = (id === 'pause' && video.dataset.pauseCover) || source + '.png';
   if (cover) video.addEventListener('loadeddata', () => cover.remove(), { once: true });
   const notice = panel.querySelector('[data-restored]');
   function restored(label) {
-    notice.className = label ? 'notice' : '';
-    notice.textContent = label ? label + ' restored. Your progress is unchanged.' : '';
+    notice.replaceChildren();
+    notice.className = label ? 'notice row' : '';
+    if (label) notice.append(icon('check'), node('strong', label + ' restored. Your progress is unchanged.'));
   }
-  captions(panel, video, source, restored);
+  captions(panel, video, source, restored, activity);
   const details = panel.querySelector('details');
   error.querySelector('[data-read]').onclick = () => {
     details.open = true;
     details.querySelector('summary').focus();
   };
   function updateActivity() {
+    if (!session) return;
     const reading = details.open && details.querySelector('[data-text] p');
     activity.hidden = !video.ended && !reading;
   }
-  transcript(details, source, id, release, updateActivity, restored);
+  transcript(panel, details, source, id, release, updateActivity, restored, activity);
   video.src = source + '.mp4';
+
+  // The live status announces every change. Loading also shows over the stage.
+  function report(label) {
+    state.textContent = label;
+    state.classList.toggle('visually-hidden', label !== 'Loading…');
+    ended.hidden = !video.ended || label === 'Loading…';
+  }
 
   function update() {
     clock.textContent = time(video.currentTime) + ' / ' + time(seconds);
@@ -69,14 +93,14 @@ export function player(title, { id, release, seconds }, activity) {
       restored('Video');
       retrying = false;
     }
-    state.textContent = 'Playing';
+    report('Playing');
     transport('Pause');
   };
   video.onpause = video.onended = video.onseeked = () => {
     update();
     updateActivity();
     if (!error.hidden || !video.paused) return;
-    state.textContent = video.ended ? 'End of lesson. Replay or try the exercise.' : 'Paused';
+    report(video.ended ? 'End of lesson. Replay or try the exercise.' : 'Paused');
     transport(video.ended ? 'Replay' : 'Play');
   };
   function failed() {
@@ -84,8 +108,8 @@ export function player(title, { id, release, seconds }, activity) {
     retrying = false;
     seek.disabled = true;
     updateActivity();
-    state.textContent = 'Stopped';
-    play.hidden = true;
+    report('Stopped');
+    for (const part of stage) part.hidden = true;
     error.hidden = false;
     retry.focus();
   }
@@ -93,7 +117,7 @@ export function player(title, { id, release, seconds }, activity) {
   function start() {
     if (video.ended) video.currentTime = 0;
     updateActivity();
-    state.textContent = 'Loading…';
+    report('Loading…');
     transport('Pause');
     video.play().catch(reason => {
       if (reason.name !== 'AbortError') failed();
@@ -102,7 +126,7 @@ export function player(title, { id, release, seconds }, activity) {
   play.onclick = () => video.paused ? start() : video.pause();
   retry.onclick = () => {
     error.hidden = true;
-    play.hidden = false;
+    for (const part of stage) part.hidden = false;
     play.focus();
     retrying = true;
     video.load();
@@ -111,11 +135,17 @@ export function player(title, { id, release, seconds }, activity) {
   return panel;
 }
 
-function captions(panel, video, source, restored) {
+// A visible retry leads, so practice steps back to the outline style.
+function emphasize(activity) {
+  const retrying = document.querySelector('main :is([data-caption-retry], [data-transcript-retry]):not([hidden])');
+  activity.className = retrying ? 'outline' : 'primary';
+}
+
+function captions(panel, video, source, restored, activity) {
   const toggle = panel.querySelector('.caption-control');
   const indicator = panel.querySelector('[data-caption-state]');
   const error = panel.querySelector('[data-caption-error]');
-  const retry = error.querySelector('button');
+  const retry = panel.querySelector('[data-caption-retry]');
   let track = video.querySelector('track');
 
   function reflect() {
@@ -127,7 +157,8 @@ function captions(panel, video, source, restored) {
   function failed() {
     restored();
     track.track.mode = 'disabled';
-    error.hidden = false;
+    error.hidden = retry.hidden = false;
+    emphasize(activity);
     reflect();
   }
 
@@ -140,7 +171,8 @@ function captions(panel, video, source, restored) {
   }
 
   function restore() {
-    error.hidden = true;
+    error.hidden = retry.hidden = true;
+    emphasize(activity);
     const previous = track;
     track = previous.cloneNode();
     previous.onload = previous.onerror = null;
@@ -163,11 +195,11 @@ function captions(panel, video, source, restored) {
   reflect();
 }
 
-function transcript(details, source, id, release, updateActivity, restored) {
+function transcript(panel, details, source, id, release, updateActivity, restored, activity) {
   const text = details.querySelector('[data-text]');
   const status = details.querySelector('[aria-live]');
-  const error = details.querySelector('[role=alert]');
-  const retry = error.querySelector('button');
+  const error = panel.querySelector('[data-transcript-error]');
+  const retry = panel.querySelector('[data-transcript-retry]');
 
   async function load() {
     if (retry.disabled || text.childElementCount) return;
@@ -189,12 +221,16 @@ function transcript(details, source, id, release, updateActivity, restored) {
       updateActivity();
       if (!error.hidden) {
         restored('Transcript');
+        details.hidden = false;
         if (details.open) details.querySelector('summary').focus();
       }
-      error.hidden = true;
+      error.hidden = retry.hidden = true;
+      emphasize(activity);
     } catch {
       restored();
-      error.hidden = false;
+      details.hidden = true;
+      error.hidden = retry.hidden = false;
+      emphasize(activity);
     } finally {
       retry.disabled = false;
       status.textContent = '';

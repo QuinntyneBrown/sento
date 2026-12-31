@@ -16,11 +16,26 @@ const empathy = [first, 'Another point of view', 'Switch seats', 'A moment to pa
   'Take one breath', 'Looking back with care', 'One small discovery'];
 
 matrix(() => {
+  test('L2-008.1 guide cards and numbered outlines follow the approved layout', async ({ page, origin }) => {
+    const guide = new OutlinePage(page, origin);
+    await guide.browse();
+    await expect(guide.cards).toHaveCount(2);
+    await expect(guide.landscapes.first()).toBeVisible();
+    const [left, right] = await guide.cards.evaluateAll(all => all.map(el => el.getBoundingClientRect().toJSON()));
+    if (page.viewportSize().width >= 992) expect(right.top).toBe(left.top);
+    else expect(right.top).toBeGreaterThanOrEqual(left.bottom);
+    await guide.choose('Know your signals');
+    await expect(guide.rows).toHaveCount(7);
+    const numbers = await guide.rows.evaluateAll(rows => rows.map(row =>
+      getComputedStyle(row.querySelector('.ordinal'), '::before').content));
+    expect(numbers).toEqual(Array(7).fill('counter(step) " "'));
+  });
+
   test('L2-008.1 ordered previews include exercise time', async ({ page, origin }) => {
     const guide = new OutlinePage(page, origin);
     for (const [title, objective, titles, formats] of [
-      ['Know your signals', 'Name a feeling', signals, 'aveaeae'],
-      ['Listen with care', 'Consider another perspective', empathy, 'aaeveae']
+      ['Know your signals', 'Connect body cues', signals, 'aveaeae'],
+      ['Listen with care', 'Practice perspective', empathy, 'aaeveae']
     ]) {
       await guide.browse();
       await expect(guide.title).toHaveText('Learn at your pace');
@@ -125,7 +140,7 @@ matrix(() => {
     await guide.visit('empathy/try-pause');
     await expect(guide.recovery.message).toContainText('Plan unavailable');
     await guide.showOutline();
-    await guide.choose('Continue · ' + first);
+    await guide.choose('Resume · ' + first);
     for (const [index, title] of empathy.entries()) {
       await expect(guide.title).toHaveText(title);
       await expect(guide.count).toHaveText(index + ' of 7 complete');
@@ -179,7 +194,7 @@ matrix(() => {
       await guide.showOutline();
       await expect(guide.count).toHaveText('7 of 7 complete');
     }
-    await guide.choose('Create a personal plan');
+    await guide.choose('Start a personal plan');
     await expect(new PlansPage(page, origin).title).toHaveText('Build your plan');
   });
 
@@ -201,7 +216,7 @@ matrix(() => {
     await guide.showOutline();
     await expect(guide.reviews).toHaveCount(6);
     await expect(guide.count).toHaveText('6 of 7 complete');
-    await guide.choose('Continue · Feelings in focus');
+    await guide.choose('Resume · Feelings in focus');
     await expect(guide.main).toContainText('Step 2 of 7');
     await guide.markComplete();
     await guide.choose('View completed plan');

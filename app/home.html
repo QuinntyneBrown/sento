@@ -30,13 +30,12 @@
   <main id="main" tabindex="-1" aria-busy="true">
     <section class="hero split">
       <div class="stack">
-        <span class="tag">Emotional intelligence</span>
+        <span class="tag">Emotional intelligence · 01 / 05</span>
         <h1>Make room for what you feel.</h1>
-        <p>Self-awareness starts with noticing how you feel. Maybe your jaw tightens when someone interrupts you. Can you name the frustration?</p>
-        <p>Emotional intelligence helps you use that clue to choose a response, like taking a breath and asking to finish your thought.</p>
+        <p>Notice what’s happening inside you, put a name to it and choose how to respond. Start with a few quiet minutes.</p>
         <div class="row">
-          <a id="resume" class="primary" href="/plans#saved" hidden>Resume my plans</a>
-          <a class="primary" href="/explore">Explore topics</a>
+          <a id="resume" class="primary" href="/plans#saved" hidden>Resume my plans<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <a id="topics" class="primary" href="/explore">Explore topics<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           <a class="outline" href="/explore#search">Search lessons</a>
         </div>
         <div class="warn stack" hidden>
@@ -67,24 +66,21 @@
     </section>
     <div class="row between">
       <h2>Where would you like to start?</h2>
-      <div class="row">
-        <a class="outline" href="/guides">Browse guided plans</a>
-        <a class="outline" href="/plans#goal">Build a personal plan</a>
-      </div>
+      <a class="quiet" href="/plans#goal">Build a personal plan</a>
     </div>
     <div class="grid">
-      <div class="card">
-        <span class="tag" id="read">Read · 4 min</span>
-        <h3><a href="/lesson/body-cues" aria-describedby="read">What is this feeling?</a></h3>
-      </div>
-      <div class="card">
-        <span class="tag" id="watch">Watch · 1 min</span>
-        <h3><a href="/lesson/focus" aria-describedby="watch">Feelings in focus</a></h3>
-      </div>
-      <div class="card">
-        <span class="tag" id="try">Practice · 3 min</span>
-        <h3><a href="/exercise/body-scan" aria-describedby="try">Body scan</a></h3>
-      </div>
+      <a class="card" href="/lesson/body-cues" data-card="read">
+        <span class="row between"><span class="tag">Read · 4 min</span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <h3>Name a feeling</h3>
+      </a>
+      <a class="card" href="/guides" data-card="learn">
+        <span class="row between"><span class="tag">Learn · 22 min</span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <h3>Follow a guided plan</h3>
+      </a>
+      <a class="card" href="/exercise/body-scan" data-card="practice">
+        <span class="row between"><span class="tag">Practice · 3 min</span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <h3>Try a short exercise</h3>
+      </a>
     </div>
   </main>
 </body>
