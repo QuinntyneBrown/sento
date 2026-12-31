@@ -68,3 +68,7 @@ The Sento maintainer tools accesses candidate and test evidence through Isolated
 `L2-025` — The report joins test IDs to evidence for one revision. A missing result leaves the criterion open.
 
 ![Verify both journeys — Acceptance evidence](diagrams/sequence-l2-025.png)
+
+### Guided restart boundary
+
+Run L2-024.1 and L2-024.3 together in one persistent profile per matrix cell. Block only MP4 requests after checking the article. Keep the transcript open through retry. Announce restored video in the existing polite notice on actual playback. Reload and restart before checking the video so the resume target and prior count are independently observable. Follow the remaining steps through the completed outline.

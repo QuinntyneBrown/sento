@@ -44,7 +44,12 @@ export function player(title, { id, release, seconds }, activity) {
   video.onloadedmetadata = () => { seek.disabled = false; };
   seek.oninput = () => { video.currentTime = seek.valueAsNumber; };
   video.ontimeupdate = update;
+  let retrying = false;
   video.onplaying = () => {
+    if (retrying) {
+      restored('Video');
+      retrying = false;
+    }
     state.textContent = 'Playing';
     play.textContent = 'Pause';
   };
@@ -56,6 +61,8 @@ export function player(title, { id, release, seconds }, activity) {
     play.textContent = video.ended ? 'Replay' : 'Play';
   };
   function failed() {
+    restored();
+    retrying = false;
     seek.disabled = true;
     updateActivity();
     state.textContent = 'Stopped';
@@ -78,6 +85,7 @@ export function player(title, { id, release, seconds }, activity) {
     error.hidden = true;
     play.hidden = false;
     play.focus();
+    retrying = true;
     video.load();
     start();
   };

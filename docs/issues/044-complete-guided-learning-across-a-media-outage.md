@@ -50,15 +50,21 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
 - [ ] 3. Magic Patterns design confirmed (UI)
 - [ ] 4. HTML mocks match the design (UI)
 - [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
 
 ## Notes
 
 Parent — [043 — Prove both journeys before release](043-prove-both-journeys-before-release.md). J24 in [journeys](../journeys.md) — Verify both learner journeys. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Verification
+
+On 07fd251 the combined L2-024.1 and L2-024.3 case above failed in all four Chromium configurations. The first check survived playback recovery, but the live restoration notice remained empty. The player now reports recovery only on playback and clears stale feedback on failure. The same assertions passed on touch-emulated 390 × 844 and desktop 1440 × 900 in both themes, including decoded frames, live cue, transcript, reload, profile restart and all seven review links.
+
+Run either mapped command for the combined case, then `npm run readiness` and `npm test` on the commit. Steps 3–4 await independent review of the existing restored state. Step 5 is N/A because the existing notice and tokens are reused. Keep 044 open pending 029 content and rights evidence and 042 review.

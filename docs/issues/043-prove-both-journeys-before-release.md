@@ -33,7 +33,7 @@ Run both journeys on fresh profiles. Initially the report accepts a missing devi
 
 ## Slices
 
-- [ ] [044 — Complete guided learning across a media outage](044-complete-guided-learning-across-a-media-outage.md) — L2-024.1, L2-024.3
+- [ ] [044 — Complete guided learning across a media outage](044-complete-guided-learning-across-a-media-outage.md) — L2-024.1, L2-024.3 verified on candidate, awaiting 029 and 042 reviews
 - [ ] [045 — Complete a personal plan through a failed edit](045-complete-a-personal-plan-through-a-failed-edit.md) — L2-024.2
 - [ ] [046 — Reject incomplete release evidence](046-reject-incomplete-release-evidence.md) — L2-025.1, L2-025.2, L2-025.3, L2-025.4
 
