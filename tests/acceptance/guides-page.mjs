@@ -10,6 +10,10 @@ export class GuidesPage extends AppShell {
 
 export class OutlinePage extends GuidesPage {
   rows = this.main.getByRole('listitem');
+  complete = this.main.getByRole('button', { name: 'Mark step complete' });
+  next = this.main.getByRole('link', { name: /^Next ·/ });
+  count = this.main.locator('[data-count]');
+  twice(button) { return button.evaluate(el => { el.click(); el.click(); }); }
   start = this.main.getByRole('button', { name: /^Start/ });
   outline = this.main.getByRole('link', { name: 'Outline', exact: true });
   visit(id = 'signals') { return this.open(this.origin + '/guides/' + id); }

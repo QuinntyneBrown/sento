@@ -115,21 +115,27 @@ export function discardRecord(record, signal) {
   });
 }
 
-export function guidedPlan(guide, start = false) {
-  return transact(start ? 'readwrite' : 'readonly', store => {
+export function guidedPlan(guide, intent) {
+  return transact(intent ? 'readwrite' : 'readonly', store => {
     const read = store.get(guide.id);
     let saved;
     read.onsuccess = () => {
       try {
         saved = read.result;
-        if (saved === undefined && start) {
+        if (saved === undefined && intent === 'start') {
           saved = [];
           store.put(saved, guide.id);
         }
         if (saved !== undefined && (!Array.isArray(saved) ||
             new Set(saved).size !== saved.length ||
             !Array.from(saved).every(id => guide.steps.some(step => step.id === id)))) {
-          store.transaction.abort();
+          throw Error('Invalid progress');
+        }
+        if (intent?.step && !saved.includes(intent.step)) {
+          const current = guide.steps.find(step => !saved.includes(step.id));
+          if (current?.id !== intent.step) throw Error('Step out of order');
+          saved.push(intent.step);
+          store.put(saved, guide.id);
         }
       } catch {
         store.transaction.abort();

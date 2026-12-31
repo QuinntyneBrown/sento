@@ -1,6 +1,7 @@
 // Acceptance Test — Follow a guided plan
-// Traces to: L2-008.1, L2-008.2, L2-008.3
+// Traces to: L2-008.1, L2-008.2, L2-008.3, L2-008.4
 // Description: Preview both sequences and recover an interrupted first save.
+import { PlayerPanel } from './player-panel.mjs';
 import { expect } from '@playwright/test';
 import { matrix, test } from './practice-fixture.mjs';
 import { OutlinePage } from './guides-page.mjs';
@@ -70,5 +71,56 @@ matrix(() => {
     await guide.outline.click();
     await expect(guide.title).toHaveText('Know your signals');
     await expect(guide.start).toHaveCount(0);
+  });
+
+  test('L2-008.4 L2-021.1 L2-021.2 recover once and advance to the video', async ({ page, origin }) => {
+    const guide = new OutlinePage(page, origin);
+    const lesson = new LessonPage(page, origin);
+    const player = new PlayerPanel(lesson);
+    await guide.visit();
+    await guide.start.click();
+    await expect(lesson.title).toHaveText(first);
+    await expect(guide.complete).toBeVisible();
+    await guide.deny();
+    await guide.twice(guide.complete);
+    await expect(guide.recovery.message).toContainText('Allow storage');
+    await guide.interrupt();
+    await guide.recovery.retryTwice();
+    await expect(guide.recovery.retry).toBeEnabled();
+    await expect(guide.count).toHaveText('0 of 7 complete');
+    await expect(guide.next).toHaveCount(0);
+    await guide.recovery.retryTwice();
+    await expect(guide.next).toHaveText('Next · Feelings in focus');
+    await expect(guide.count).toHaveText('1 of 7 complete');
+    await guide.next.click();
+    await expect(player.play).toBeVisible();
+    await expect(lesson.title).toHaveText(signals[1]);
+    await expect(lesson.main).toContainText('Step 2 of 7');
+    await guide.outline.click();
+    await expect(guide.count).toHaveText('1 of 7 complete');
+    await expect(guide.rows.filter({ hasText: '✓' })).toHaveCount(1);
+    await expect(guide.rows.first()).toContainText('✓');
+    expect(await guide.fits()).toBe(true);
+  });
+
+  test('L2-008.4 follow the second sequence in order without skipping', async ({ page, origin }) => {
+    const guide = new OutlinePage(page, origin);
+    await guide.visit('empathy');
+    await guide.start.click();
+    await expect(guide.title).toHaveText(first);
+    await guide.visit('empathy/try-pause');
+    await expect(guide.recovery.message).toContainText('Plan unavailable');
+    await guide.outline.click();
+    await guide.choose('Continue · ' + first);
+    for (const [index, title] of empathy.entries()) {
+      await expect(guide.title).toHaveText(title);
+      await expect(guide.count).toHaveText(index + ' of 7 complete');
+      expect(await guide.fits()).toBe(true);
+      await guide.twice(guide.complete);
+      await expect(guide.count).toHaveText((index + 1) + ' of 7 complete');
+      if (index < 6) await guide.choose('Next · ' + empathy[index + 1]);
+    }
+    await guide.choose('View completed plan');
+    await expect(guide.count).toHaveText('7 of 7 complete');
   });
 });

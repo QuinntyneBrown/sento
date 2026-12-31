@@ -83,6 +83,42 @@ function action(label, save) {
   return box;
 }
 
+function count(guide, saved) {
+  const label = node('strong', (saved?.length ?? 0) + ' of ' + guide.steps.length + ' complete');
+  label.dataset.count = '';
+  return label;
+}
+
+function session(guide, step, saved) {
+  const position = guide.steps.indexOf(step) + 1;
+  return {
+    card: step.card,
+    show() {
+      const bar = node('div', '', 'row');
+      bar.append(link('Outline', url(guide)),
+        node('strong', guide.title + ' · Step ' + position + ' of ' + guide.steps.length));
+      const controls = node('div', '', 'stack');
+      function render(checked) {
+        controls.replaceChildren(count(guide, checked));
+        if (checked.includes(step.id)) {
+          const next = guide.steps.find(item => !checked.includes(item.id));
+          controls.append(next ? link('Next · ' + next.card.title, url(guide, next), 'primary')
+            : link('View completed plan', url(guide), 'primary'));
+        } else {
+          controls.append(action('Mark step complete', async () => {
+            const updated = await guidedPlan(guide, { step: step.id });
+            render(updated);
+            controls.querySelector('a').focus();
+          }));
+        }
+      }
+      render(saved);
+      main.prepend(bar);
+      main.append(controls);
+    }
+  };
+}
+
 export async function openGuide(catalog, id, occurrence) {
   const guides = sequences(catalog);
   if (!id) {
@@ -99,35 +135,32 @@ export async function openGuide(catalog, id, occurrence) {
   if (!guide) throw Error('Unknown guide');
   const saved = await guidedPlan(guide);
   const { steps } = guide;
+  const current = steps.find(step => !saved?.includes(step.id));
   if (occurrence) {
     const step = steps.find(item => item.id === occurrence);
-    if (!saved || step !== steps[0]) throw Error('Unavailable step');
-    return {
-      card: step.card,
-      show() {
-        const bar = node('div', '', 'row');
-        bar.append(link('Outline', url(guide)), node('strong', guide.title + ' · Step 1 of ' + steps.length));
-        main.prepend(bar);
-      }
-    };
+    if (!saved || !step || (step !== current && !saved.includes(step.id))) throw Error('Unavailable step');
+    return session(guide, step, saved);
   }
   const list = node('ol', '', 'panel');
-  for (const { card } of steps) {
-    list.append(node('li', `${card.title} · ${formats[card.format]} · ${card.minutes} min`, 'line'));
+  for (const { id, card } of steps) {
+    const mark = saved?.includes(id) ? '✓ ' : '';
+    list.append(node('li', `${mark}${card.title} · ${formats[card.format]} · ${card.minutes} min`, 'line'));
   }
   const progress = node('progress', '');
   progress.max = steps.length;
-  progress.value = 0;
+  progress.value = saved?.length ?? 0;
   progress.setAttribute('aria-label', 'Completed steps');
   main.replaceChildren(node('span', 'Guided plan · ' + guide.summary, 'tag'), heading(guide.title),
-    node('p', guide.objective), node('strong', '0 of ' + steps.length + ' complete'), progress);
+    node('p', guide.objective), count(guide, saved), progress);
   if (!saved) {
     main.append(disclosure(), action('Start · ' + steps[0].card.title, async () => {
-      await guidedPlan(guide, true);
+      await guidedPlan(guide, 'start');
       location.assign(url(guide, steps[0]));
     }));
+  } else if (current) {
+    main.append(link('Continue · ' + current.card.title, url(guide, current), 'primary'));
   } else {
-    main.append(link('Continue · ' + steps[0].card.title, url(guide, steps[0]), 'primary'));
+    main.append(node('strong', 'Plan complete', 'notice'));
   }
   main.append(node('h2', 'Your steps'), list);
 }

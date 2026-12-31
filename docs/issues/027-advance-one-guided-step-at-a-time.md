@@ -42,14 +42,20 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
 - [ ] 3. Magic Patterns design confirmed (UI)
 - [ ] 4. HTML mocks match the design (UI)
 - [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+On `c91c464` the new 390 light cases in `tests/acceptance/follow-a-plan.spec.mjs` failed because the first lesson had no Mark step complete button. Rerun the criterion commands above across both sizes and themes. The candidate advances once after retry and all seven steps of Listen with care pass in order.
+
+Before publication run the guided and disclosure cases, `npm run readiness` and `npm test`. The candidate uses existing Sento components and tokens. Step 5 needs no new primitives. Keep steps 3–4 open for review of the shared first article and actual video lengths against the frames. Repeat with admitted content, signed editorial and rights evidence, assistive technology and real devices before closing. No journey credit yet.
 
 ## Notes
 

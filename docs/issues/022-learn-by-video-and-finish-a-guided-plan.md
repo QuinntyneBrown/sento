@@ -37,7 +37,7 @@ Start G and complete the article. Initially resume opens the wrong step. Interru
 - [ ] [024 — Seek, replay and continue into practice](024-seek-replay-and-continue-into-practice.md) — L2-006.3, L2-005.3 · Candidate handoff verified. Awaiting 023 and 011 approval.
 - [ ] [025 — Offer synchronized captions and independent descriptions](025-offer-synchronized-captions-and-independent-descriptions.md) — L2-007.1, L2-007.2, L2-007.3. Both candidate transcripts lead to practice without playback. Awaiting 023 approval and signed review.
 - [ ] [026 — Preview and start two ordered learning plans](026-preview-and-start-two-ordered-learning-plans.md) — L2-008.1, L2-008.2, L2-008.3 · Both candidate outlines and interrupted starts pass with synthetic data.
-- [ ] [027 — Advance one guided step at a time](027-advance-one-guided-step-at-a-time.md) — L2-008.4
+- [ ] [027 — Advance one guided step at a time](027-advance-one-guided-step-at-a-time.md) — L2-008.4 · The candidate advances once after retry and all seven steps of Listen with care pass in order.
 - [ ] [028 — Resume, review and reopen completed steps](028-resume-review-and-reopen-completed-steps.md) — L2-009.1, L2-009.2, L2-009.3
 - [ ] [029 — Enforce the complete launch curriculum](029-enforce-the-complete-launch-curriculum.md) — L2-004.1
 - [ ] [030 — Choose a starting point or resume from home](030-choose-a-starting-point-or-resume-from-home.md) — L2-001.1, L2-001.2, L2-001.3
