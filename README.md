@@ -45,6 +45,8 @@ Open [Explore](http://127.0.0.1:4322/explore), choose **Name emotions**,
 open a card and use browser Back to return to it. The local candidate has five article and exercise pairs and two [original video lessons](docs/videos/README.md).
 Open [Feelings in focus](http://127.0.0.1:4322/lesson/focus) or
 [A moment to pause](http://127.0.0.1:4322/lesson/pause). Select Play to start or Captions for English text.
+Use the slider or arrow keys to seek. At the end, replay the lesson or open its named exercise.
+Choose Back to explore to leave practice without finishing.
 For the five-topic fixture run `node tests/acceptance/practice-server.mjs`
 and open `/explore` on its printed origin. Only that fixture substitutes test headings for video and plan destinations.
 The server binds to loopback and serves static files directly. There is no build step.

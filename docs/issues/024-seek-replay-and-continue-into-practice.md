@@ -56,7 +56,7 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 - [x] 4. HTML mocks match the design (UI)
 - [x] 5. Design system updated (UI)
 - [x] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
 
 ## Verification
@@ -65,9 +65,22 @@ The Sento canvas confirms Paused at midpoint, Lesson ended, Article and Exercise
 
 **L2-005.3 articles.** On `4d4602e` the command above failed in all four device and theme combinations. The exercise only offered discovery after finishing. All four passed after adding Back to explore. Each covers five named activities, missing actions, retry and return without recording completion.
 
+**Integrated video.** A four-second silent animation made from two solid colors isolated the pending player. It exposed the missing slider and missing exercise at the actual end. After the isolated checks passed, the temporary media and server were retired. Creating-videos guided the source check for the two [original candidate lessons](../videos/README.md) at `d1608c7`. FFprobe confirmed 480 frames of 1080p H.264 and AAC audio over 20 seconds per clip. The English WebVTT tracks remain switchable.
+
+The commands above ran against the real player before implementation and again after it. Parallel runs used `--fully-parallel --workers=4` and separate output directories. Both specs use Playwright on 390 × 844 touch and 1440 × 900 desktop in both themes. No browser exemption applies. The live player also fit the five mock widths at midpoint and end.
+
+| Criterion | Red on d1608c7 | Green on the integrated candidate |
+| --- | --- | --- |
+| [L2-006.3](../../tests/acceptance/watch-a-lesson.spec.mjs) | Eight missing Seek sliders after pausing. | Eight cases check a presented frame, a stable clock across five animation frames, tap or arrow input, a second seek replacing the first, 10 seconds on the clock, normal-speed resume within one second and replay from zero. After the second end, interrupt the exercise request, retry and return to discovery. |
+| [L2-005.3](../../tests/acceptance/practice-a-skill.spec.mjs) | Four missing Try Body scan links and four missing Try Take one breath links. The article matrix remained green. | Twelve cases cover both videos and all five articles. One action opens the named exercise from the same release. Back to explore loads discovery cards without a completion write. |
+
+The tests accelerate only the remaining playback to 4× and wait for the browser's ended event. The app uses normal speed. The reader resolves the exercise before rendering and shares the article link builder.
+
+**Regressions.** The article checkpoint passed all three viewer checks and 364 Playwright cases after integrating 021. The first regression run saw a transient Chromium cache file disappear during the worktree privacy scan. Use `npx playwright test --output=../pw-results` to isolate profiles. Run `npm test` separately.
+
 **Scope.** Implementing-issues and implementing-incrementally guide the browser checks. Engineering-requirements, writing-html-mocks, extracting-design-systems and writing-software-design-documents cover the requirements and handoff design. The static JavaScript reader has no Angular project, build, type check or lint command.
 
-**Prerequisites.** Keep J08 at 0% of four days pending 023 and 011. Issue 011 needs approved content and independent rights evidence through 004. Repeat the commands above on admitted resources.
+**Prerequisites.** Keep J08 at 0% of four days pending 023 and 011. Both have candidate implementations. Admission through 004 still needs approved files, manifest, signed inventory, detached signature, independent reviewer key and rights proofs. Run the [release check](../detailed-designs/publication/release-material/README.md), recheck 011 and 023 and repeat both commands above on admitted resources. Editorial, design and assistive technology sign-off remain separate.
 
 ## Notes
 

@@ -47,14 +47,18 @@ function element(tag, text, className = '') {
   return node;
 }
 
+function practiceLink(activity, release) {
+  const link = element('a', 'Try ' + activity.title, 'primary');
+  link.href = `/exercise/${activity.id}?release=${release}`;
+  return link;
+}
+
 function articleView(body, activity, release) {
   const panel = document.querySelector('#example').content.cloneNode(true);
   panel.querySelector('h2').textContent = body.exampleTitle;
   panel.querySelector('p').textContent = body.example;
-  const link = element('a', 'Try ' + activity.title, 'primary');
-  link.href = `/exercise/${activity.id}?release=${release}`;
   return [element('p', body.objective), panel, element('h2', 'Try this'),
-    element('p', body.practice), link];
+    element('p', body.practice), practiceLink(activity, release)];
 }
 
 async function openLesson(retrying = false) {
@@ -92,7 +96,8 @@ async function openLesson(retrying = false) {
       if (!Number.isSafeInteger(body.seconds) || body.seconds <= 0 ||
           Math.ceil(body.seconds / 60) !== card.minutes) throw new Error('Invalid duration');
       const { player } = await import('./player.js');
-      const panel = player(card.title, body);
+      const activity = await exercise(catalog, body.exerciseId);
+      const panel = player(card.title, body, practiceLink(activity.card, catalog.release));
       const heading = element('h1', card.title);
       heading.tabIndex = -1;
       document.title = card.title + ' · Sento';

@@ -5,6 +5,7 @@ import { PlanEditor, PersonalPlanPage } from './plan-editor.mjs';
 import { readFileSync } from 'node:fs';
 import { expect } from '@playwright/test';
 import { bodyScan, matrix, test } from './practice-fixture.mjs';
+import { PlayerPanel } from './player-panel.mjs';
 import { LessonPage } from './release-pages.mjs';
 import { ExercisePage } from './exercise-page.mjs';
 import { DiscoveryPage } from './discovery-page.mjs';
@@ -263,7 +264,9 @@ async function checkHandoff(lesson, id, name, touch) {
   await expect(activity.finish).toBeVisible();
   await expect(activity.backToExplore).toBeVisible();
   await activity.returnToDiscovery();
-  await expect(new DiscoveryPage(page, origin).title).toHaveText('Find a lesson');
+  const discovery = new DiscoveryPage(page, origin);
+  await expect(discovery.title).toHaveText('Find a lesson');
+  await expect(discovery.titles.first()).toBeVisible();
 }
 
 matrix(() => {
@@ -283,4 +286,20 @@ matrix(() => {
       await expect(new DiscoveryPage(page, origin).title).toHaveText('Find a lesson');
     }
   });
+});
+
+matrix(() => {
+  for (const [id, exerciseId, name] of [
+    ['focus', 'body-scan', 'Body scan'], ['pause', 'take-one-breath', 'Take one breath']
+  ]) {
+    test('L2-005.3 standalone video to practice and discovery ' + id, async ({ page, origin, hasTouch }) => {
+      const lesson = new LessonPage(page, origin, name);
+      const player = new PlayerPanel(lesson);
+      await lesson.open(origin + '/lesson/' + id);
+      await player.activate(player.play);
+      await player.finishPlayback();
+      await expect(player.video).toHaveJSProperty('ended', true);
+      await checkHandoff(lesson, exerciseId, name, hasTouch);
+    });
+  }
 });

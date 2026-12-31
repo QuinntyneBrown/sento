@@ -1,5 +1,5 @@
 // Acceptance Test — PlayerPanel
-// Traces to: L2-006.1, L2-006.2
+// Traces to: L2-006.1, L2-006.2, L2-006.3, L2-005.3
 // Description: Observe actual presented frames and the media clock from user activation.
 export class PlayerPanel {
   constructor(lesson) {
@@ -9,6 +9,8 @@ export class PlayerPanel {
     this.clock = lesson.main.getByRole('timer');
     this.play = lesson.main.getByRole('button', { name: 'Play', exact: true });
     this.pause = lesson.main.getByRole('button', { name: 'Pause', exact: true });
+    this.replay = lesson.main.getByRole('button', { name: 'Replay', exact: true });
+    this.seek = lesson.main.getByRole('slider', { name: 'Seek' });
     this.retry = lesson.main.getByRole('button', { name: 'Retry playback' });
     this.captions = lesson.main.getByRole('button', { name: 'Captions' });
   }
@@ -70,4 +72,48 @@ export class PlayerPanel {
   }
 
   sample() { return this.page.evaluate(() => window.sample); }
+
+  async finishPlayback() {
+    await this.video.evaluate(async video => {
+      // Accelerate only the remaining playback. The browser still delivers the end event.
+      const rate = video.playbackRate;
+      video.playbackRate = 4;
+      if (!video.ended) await new Promise(resolve => video.addEventListener('ended', resolve, { once: true }));
+      video.playbackRate = rate;
+    });
+  }
+
+  time() { return this.video.evaluate(v => v.currentTime); }
+  duration() { return this.video.evaluate(v => v.duration); }
+  nextFrame() {
+    return this.video.evaluate(v => new Promise(resolve => {
+      v.requestVideoFrameCallback((_, frame) => resolve(frame.mediaTime));
+    }));
+  }
+  async moveForward(touch) {
+    if (touch) await this.seek.tap();
+    else await this.seek.press('ArrowRight');
+  }
+  pausedTimes() {
+    return this.video.evaluate(async v => {
+      const before = v.currentTime;
+      for (let frame = 0; frame < 5; frame++) await new Promise(requestAnimationFrame);
+      return [before, v.currentTime];
+    });
+  }
+  interruptSeek() {
+    return this.seek.evaluate(input => {
+      const video = document.querySelector('video');
+      const move = fraction => {
+        input.value = Number(input.max) * fraction;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      };
+      move(0.8);
+      const interrupted = video.seeking;
+      move(0.5);
+      return new Promise(resolve => video.addEventListener('seeked', () => resolve({
+        interrupted, time: video.currentTime, paused: video.paused
+      }), { once: true }));
+    });
+  }
 }
