@@ -214,7 +214,7 @@ export async function openGuide(catalog, id, occurrence) {
   }
   if (!saved) {
     const error = failure();
-    main.append(...introduced ? [] : [disclosure()], error, action('Start · ' + steps[0].card.title, async () => {
+    main.append(...introduced ? [] : [disclosure(false)], error, action('Start · ' + steps[0].card.title, async () => {
       const started = await guidedPlan(guide, 'start');
       location.assign(url(guide, steps.find(step => !started.includes(step.id))));
     }, error, 'primary', 24));

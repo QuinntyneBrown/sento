@@ -59,6 +59,7 @@ matrix(() => {
             else await editor.save();
           }
           await expect(recovery.retry).toBeFocused();
+          expect(await recovery.stacked()).toBe(false);
           const { aborted, committed } = await fault.inspect();
           expect(aborted).toHaveLength(1);
           const key = action === 'create' ? aborted[0].key : p.id;

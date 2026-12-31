@@ -98,3 +98,10 @@ illustrated cards. The outline numbers each step, shows its time and keeps the
 format available to assistive technology. Totals come from the catalogue, so
 they differ from the illustrative 24 and 21 minutes. Listen with care keeps
 its shared first step.
+
+The outline shows Saved in this browser only without the padlock, as its mock
+does. The plan editor keeps the padlock. L2-013.2 needs that notice before the
+first save, and the [Listen with care mock](../mocks/pages/outline/empathy.html)
+omits it. That mock also has six steps. The candidate catalogue and the
+L2-008.1 test have seven, starting with What is this feeling. Both conflicts
+need the owner's decision.

@@ -99,3 +99,10 @@ Regression checks passed with `npm test` (3 viewer tests) and `npx playwright te
 ## Notes
 
 Parent — [012 — Build and protect a personal routine](012-build-and-protect-a-personal-routine.md). J02 in [journeys](../journeys.md) — Create a personal plan. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Save failure on a phone
+
+Below 576 px the form's stacked rows also stacked the save failure, which put
+its icon above the message. The alert now keeps them side by side, as the
+[editor error mock](../mocks/pages/editor/error.html) does. The L2-021.1 and
+L2-021.2 cases check it at each size. The actions still stack for L2-017.2.

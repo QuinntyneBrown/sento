@@ -225,7 +225,7 @@ html {
     padding-inline: min(var(--space-2), 8px);
   }
 
-  .sento form > .row,
+  .sento form > .row:not(.warn, .notice),
   .sento form[role="search"].row {
     display: grid;
     width: 100%;

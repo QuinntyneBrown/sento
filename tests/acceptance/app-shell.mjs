@@ -43,6 +43,13 @@ class RecoveryPanel {
     this.clear = main.getByRole('button', { name: 'Clear all' });
     this.retry = main.getByRole('button', { name: retryLabel });
   }
+  // True when the icon sits above its message instead of beside it. Some alerts have no icon.
+  stacked() {
+    return this.message.evaluate(alert => {
+      const symbol = alert.querySelector(':scope > svg');
+      return !!symbol && symbol.getBoundingClientRect().bottom <= alert.querySelector('strong').getBoundingClientRect().top;
+    });
+  }
   returnToPlans() { return this.returnLink.click(); }
   replace() { return this.replacement.click(); }
   retryTwice() {
