@@ -247,7 +247,8 @@ if (location.pathname === '/plans') {
   });
   document.querySelector('.skip').addEventListener('click', event => {
     event.preventDefault();
-    main.focus();
+    main.focus({ preventScroll: true });
+    main.scrollIntoView();
   });
 }
 openLesson();

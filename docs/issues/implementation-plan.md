@@ -1,6 +1,6 @@
 # Sento implementation plan
 
-Execute the 39 paths below in order. J01 through J27 follow the original [journey ranking](../journeys.md). The [65 developer-days](../estimates/README.md) exclude completed preparation. Estimates include acceptance work. See each issue for test evidence and outstanding reviews.
+Execute the 40 paths below in order. J01 through J27 follow the original [journey ranking](../journeys.md). The [65 developer-days](../estimates/README.md) plus one day for 047 exclude completed preparation. Estimates include acceptance work. See each issue for test evidence and outstanding reviews.
 
 The highest-ranked guided experience needs real articles, exercises, accessible clips and safe progress writes. Deliver one credited pair first. Use it to unlock J02–J06 where possible while the media work for J01 matures. Direct links let learners try features before final home navigation. Access, privacy and failure handling start with each view. Later audits exercise the integrated candidate.
 
@@ -44,9 +44,9 @@ Assign these 20 slices in order. A queue entry does not count as completed work.
 | 19 | `docs/issues/024-seek-replay-and-continue-into-practice.md` | J08 Watch a video lesson | 2 | 023, 011 |
 | 20 | `docs/issues/025-offer-synchronized-captions-and-independent-descriptions.md` | J09 Choose a video alternative | 3 | 023 |
 
-### Batch 2 required · Outstanding paths 21–39
+### Batch 2 required · Outstanding paths 21–40
 
-These 19 slices exceed the first Tutti batch limit. Run another assignment batch after checking the published results of batch 1. Reconcile open slices against the issue files, carry forward unresolved prerequisites and keep the order below. For example, 026 needs verified results from 024, 025, 013 and 020.
+These 20 slices exceed the first Tutti batch limit. Run another assignment batch after checking the published results of batch 1. Reconcile open slices against the issue files, carry forward unresolved prerequisites and keep the order below. For example, 026 needs verified results from 024, 025, 013 and 020.
 
 | Order | Repository path | Journey | Days | Direct prerequisites |
 |---:|---|---|---:|---|
@@ -68,4 +68,5 @@ These 19 slices exceed the first Tutti batch limit. Run another assignment batch
 | 36 | `docs/issues/042-verify-contrast-touch-targets-and-reduced-motion.md` | J17 Use visual and touch controls | 2 | 041 |
 | 37 | `docs/issues/044-complete-guided-learning-across-a-media-outage.md` | J24 Verify both learner journeys | 1 | 042, 029 |
 | 38 | `docs/issues/045-complete-a-personal-plan-through-a-failed-edit.md` | J24 Verify both learner journeys | 2 | 042, 015 |
-| 39 | `docs/issues/046-reject-incomplete-release-evidence.md` | J27 Audit release evidence | 2 | 044, 045, 036, 039 |
+| 39 | `docs/issues/047-keep-the-header-visible.md` | J16 Switch screen sizes | 1 | None |
+| 40 | `docs/issues/046-reject-incomplete-release-evidence.md` | J27 Audit release evidence | 2 | 044, 045, 036, 039, 047 |

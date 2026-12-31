@@ -1,6 +1,7 @@
 // Acceptance Test — Operate each view
-// Traces to: L2-017.1, L2-017.2, L2-017.3, L2-018.1, L2-018.2, L2-018.3, L2-018.4, L2-019.1, L2-019.2, L2-019.3, L2-019.4
+// Traces to: L2-017.1, L2-017.2, L2-017.3, L2-017.4, L2-018.1, L2-018.2, L2-018.3, L2-018.4, L2-019.1, L2-019.2, L2-019.3, L2-019.4
 // Description: Exercise real candidate routes, focus order and live changes with synthetic plans.
+import { AppShell } from './app-shell.mjs';
 import { measure, scan } from './visual-audit.mjs';
 import { views, AccessView } from './access-views.mjs';
 import { expect } from '@playwright/test';
@@ -303,5 +304,22 @@ matrix(() => {
       expect.soft(audit.violations, state).toEqual([]);
     });
     await info.attach('manual-review', { body: JSON.stringify(review), contentType: 'application/json' });
+  });
+});
+
+matrix(() => {
+  test('L2-017.4 keep navigation visible while scrolling and skipping', async ({ page, origin }) => {
+    const shell = new AppShell(page, origin);
+    for (const path of ['/', '/explore', '/plans']) {
+      await shell.open(origin + path);
+      await expect(shell.title).toBeVisible();
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      expect(await page.evaluate(() => window.scrollY), path).toBeGreaterThan(0);
+      expect((await shell.header.boundingBox()).y, path).toBe(0);
+      await shell.skip.focus();
+      await shell.skip.click();
+      await expect(shell.main).toBeFocused();
+      expect((await shell.main.boundingBox()).y).toBeGreaterThanOrEqual((await shell.header.boundingBox()).height);
+    }
   });
 });

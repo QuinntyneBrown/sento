@@ -9,6 +9,7 @@ import { grant, resize } from '../tests/candidate/illustration.mjs';
 
 const assets = new Map([
   ['/', 'app/home.html'],
+  ['/header.js', 'app/header.js'],
   ['/home.js', 'app/home.js'],
   ['/sequences.mjs', 'app/sequences.mjs'],
   ['/plans/chooser.js', 'app/plans/chooser.js'],

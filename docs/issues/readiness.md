@@ -20,7 +20,7 @@ command after integrating changes. Before pushing, also run the affected tests
 and follow the plan's red, green, regression and remote verification rules.
 The viewer alone cannot establish readiness.
 
-Read the 39 rows in order. Each row identifies the issue and lists any criteria
+Read the 40 rows in order. Each row identifies the issue and lists any criteria
 without passing evidence in the spec named by that issue. Browser criteria need
 390 and 1440 in light and dark using the existing matrix names. Non-browser
 scope must be explicit. A skipped, failed, retried or unexpectedly passing
@@ -64,7 +64,7 @@ The live command takes precedence over this snapshot.
 Continue with 026 development on a green
 baseline. For 026 use both original candidate clips, the five pairs and
 synthetic outlines. Check disclosure and aborted starts against real storage.
-Orders 22–39 follow the live graph. Keep the final audit dependent on all
+Orders 22–40 follow the live graph. Keep the final audit dependent on all
 preceding evidence. No approval, deployment or scheduler action follows from
 this report.
 
@@ -94,7 +94,7 @@ those reviews. Keep publication disabled pending the complete audit.
 
 ## Final candidate audit · 046
 
-The 39 paths now have executable candidate checks, including the ten-minute
+The 40 paths now have executable candidate checks, including the ten-minute
 039 local load window and both 044–045 restarts. The earlier reconciliation
 describes a historical baseline. Run from a clean checkout. No approval is
 inferred from the issue checkboxes or the synthetic publisher.

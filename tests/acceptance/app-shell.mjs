@@ -5,6 +5,8 @@ export class AppShell {
   constructor(page, origin, retryLabel = 'Try again') {
     this.page = page;
     this.origin = origin;
+    this.header = page.getByRole('banner');
+    this.skip = page.getByRole('link', { name: 'Skip to content' });
     this.main = page.getByRole('main');
     this.title = this.main.getByRole('heading', { level: 1 });
     this.recovery = new RecoveryPanel(this.main, retryLabel);

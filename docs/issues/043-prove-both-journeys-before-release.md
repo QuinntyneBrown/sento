@@ -8,7 +8,7 @@ Reviewers can reproduce learning and planning outcomes and identify any missing 
 
 ## Dependencies
 
-[015 — Add a lesson exercise to a saved plan](015-add-a-lesson-exercise-to-a-saved-plan.md) · [029 — Enforce the complete launch curriculum](029-enforce-the-complete-launch-curriculum.md) · [036 — Render untrusted text safely and reject unsafe builds](036-render-untrusted-text-safely-and-reject-unsafe-builds.md) · [039 — Sustain concurrent public reads](039-sustain-concurrent-public-reads.md) · [042 — Verify contrast, touch targets and reduced motion](042-verify-contrast-touch-targets-and-reduced-motion.md)
+[015 — Add a lesson exercise to a saved plan](015-add-a-lesson-exercise-to-a-saved-plan.md) · [029 — Enforce the complete launch curriculum](029-enforce-the-complete-launch-curriculum.md) · [036 — Render untrusted text safely and reject unsafe builds](036-render-untrusted-text-safely-and-reject-unsafe-builds.md) · [039 — Sustain concurrent public reads](039-sustain-concurrent-public-reads.md) · [047 — Keep the header visible](047-keep-the-header-visible.md) · [042 — Verify contrast, touch targets and reduced motion](042-verify-contrast-touch-targets-and-reduced-motion.md)
 
 ## Requirements
 

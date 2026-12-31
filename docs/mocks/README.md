@@ -1,5 +1,7 @@
 # Sento HTML mocks
 
+For [047](../issues/047-keep-the-header-visible.md), scroll the [library focus state](pages/library/focus.html?chrome=0) on phone and desktop in both themes. Keep the paper header visible above the results. The focused skip link sits above navigation.
+
 ## Cast and catalog
 
 One anonymous learner practices “Pause before replying” in a shared browser profile. Two synthetic plans share that goal. The five topics pair articles with Body scan, Compare two moments, Switch seats, Take one breath and One small discovery. Two video excerpts and two guides round out the 14 resources. Release 12 uses fixed UTC times on 30 December 2026. All samples are fictional. Never enter private details.

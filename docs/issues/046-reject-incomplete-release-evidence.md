@@ -8,7 +8,7 @@ Match each criterion to passing tests and required reviews before release. Audit
 
 ## Dependencies
 
-[044 — Complete guided learning across a media outage](044-complete-guided-learning-across-a-media-outage.md) · [045 — Complete a personal plan through a failed edit](045-complete-a-personal-plan-through-a-failed-edit.md) · [036 — Render untrusted text safely and reject unsafe builds](036-render-untrusted-text-safely-and-reject-unsafe-builds.md) · [039 — Sustain concurrent public reads](039-sustain-concurrent-public-reads.md)
+[044 — Complete guided learning across a media outage](044-complete-guided-learning-across-a-media-outage.md) · [045 — Complete a personal plan through a failed edit](045-complete-a-personal-plan-through-a-failed-edit.md) · [036 — Render untrusted text safely and reject unsafe builds](036-render-untrusted-text-safely-and-reject-unsafe-builds.md) · [039 — Sustain concurrent public reads](039-sustain-concurrent-public-reads.md) · [047 — Keep the header visible](047-keep-the-header-visible.md)
 
 ## Requirements
 

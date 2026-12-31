@@ -14,6 +14,8 @@ A persistent live region receives one update per committed event. Inline errors 
 
 Semantic theme tokens supply text, border and focus colors. Error text and completion labels accompany color. Controls reserve at least 24 by 24 CSS pixels with tap alternatives for dragging. Reduced motion removes decorative transitions. The release review covers each theme and interaction state against WCAG 2.2 AA.
 
+**Sticky navigation (L2-017.4).** The shared shell keeps its opaque header in document flow and pins it at the top of the root scroll area. A resize observer measures the border box after wrapping or text enlargement and updates root scroll padding. Reserve space for the focus outline too. Keep the skip link above the header and native modal dialogs above both. No scroll handlers or changes to history are needed.
+
 **Acceptance test design.** Each row names a proposed test in `tests/acceptance/operate-each-view.spec.mjs`. The [test strategy](../../README.md) defines shared fixtures, objects and evidence.
 
 | Test | Given, when, then | Setup and verification |
@@ -21,6 +23,7 @@ Semantic theme tokens supply text, border and focus colors. Error text and compl
 | `L2-017.1` | Given widths of 320, 575, 576, 767, 768, 991, 992, 1199, 1200 and 1440 CSS pixels, when each state renders, then no content overlaps, clips or requires page-level horizontal scrolling and every action remains reachable. | Sweep state catalogue at all widths. Compare root bounds, control hit tests and reviewed screenshots including overlays. |
 | `L2-017.2` | Given widths below 576 pixels, when viewing lists and forms, then content stacks in a single column and media fits the available width. | Check 320 and 575 layouts for monotonic row positions and contained player edges. |
 | `L2-017.3` | Given an unfinished draft, when rotating the device or enlarging text to 200 percent, then values, selection and access to submit and cancel remain intact. | Fill draft with long goal and E1. Rotate and zoom text, then exercise submit and cancel in separate runs. |
+| `L2-017.4` | Scroll each learner layout and skip to main content. | Check banner position and destination clearance in both themes on phone and desktop. |
 | `L2-018.1` | Given keyboard-only input, when traversing both journeys including media controls, then focus is visible and unobscured in reading order, every control operates without a pointer and no focus trap prevents exit. | Run both flows by Tab, Shift+Tab, Enter, Space and arrows. Review focus screenshots and exit player controls. |
 | `L2-018.2` | Given a modal, when opened and dismissed with Escape, then focus moves inside, stays inside while open and returns to its trigger on dismissal. | Open deletion modal by keyboard. Cycle both directions, Escape and inspect trigger focus. |
 | `L2-018.3` | Given a screen reader, when navigating each view, then headings and landmarks identify sections, controls expose name, role and state, meaningful images have equivalent text and decorative images are ignored. | Review accessibility tree and screen reader output on each state with meaningful and decorative images. |
