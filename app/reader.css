@@ -88,3 +88,21 @@
   padding: var(--space-2);
   border-radius: 0;
 }
+
+/* Keep a wrapped plan title inside one continuous hit and focus area. */
+.sento #saved h3 a { display: block; }
+
+@media (max-width: 575px) {
+  .sento form > .row,
+  .sento form[role="search"].row {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .sento fieldset label.line {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}

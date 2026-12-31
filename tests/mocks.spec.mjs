@@ -1,3 +1,6 @@
+// Acceptance Test — Mock catalogue
+// Traces to: L2-017.1, L2-018.2, L2-019.2
+// Description: Check manifest states and mock transitions separately from the running app.
 import { test, expect } from '@playwright/test';
 import { readFileSync, existsSync } from 'node:fs';
 import { spawn } from 'node:child_process';
@@ -93,7 +96,8 @@ test('L2-017.1, 018.2, 019.2 all states fit in both themes with usable targets',
   const {screens} = JSON.parse(readFileSync('docs/mocks/manifest.json'));
   for (const {id,kind,states} of screens) for (const state of states) {
     const path = kind + 's/' + id + '/' + state + '.html';
-    for (const [width,height] of [[360,800],[768,1024],[1280,800]]) for (const theme of ['light','dark']) {
+    for (const [width,height] of [[320,568],[360,800],[575,844],[576,844],[767,844],[768,1024],
+      [991,900],[992,900],[1199,900],[1200,900],[1280,800],[1440,900]]) for (const theme of ['light','dark']) {
       const layout = await view.inspect(path,width,height,theme);
       expect(layout, path + ' ' + width).toEqual({theme, fits:true, small:[], focus:kind==='dialog'});
       expect(view.errors,path).toEqual([]);

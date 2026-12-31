@@ -64,9 +64,15 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 - [ ] 4. HTML mocks match the design (UI)
 - [ ] 5. Design system updated (UI)
 - [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
 
 ## Notes
 
 Parent — [034 — Operate and review the release safely](034-operate-and-review-the-release-safely.md). J16 in [journeys](../journeys.md) — Switch screen sizes. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Verification
+
+The original mounted draft survived rotation. At 575px and 200% text its actions still shared a row. Search also failed the stacking check and a wrapped long goal missed the center hit test from 767px. The mapped cases now check these fixes, both save and cancel against IndexedDB, and scrolled hit points across the ten widths on learner, dialog, recovery and operator views. The separate mock test checks all 148 manifest states at the ten widths plus 360 and 1280 in both themes.
+
+Run the mapped cases, `npx playwright test tests/mocks.spec.mjs -g L2-017`, `npm run readiness` and `npm test`. Keep 040 sign-off, independent design and screenshot comparisons, physical rotation, OS text scaling and software keyboard checks pending. Existing mocks and tokens supply the design inputs.

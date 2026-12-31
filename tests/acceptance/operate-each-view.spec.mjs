@@ -1,6 +1,7 @@
 // Acceptance Test — Operate each view
-// Traces to: L2-018.1–4
+// Traces to: L2-018.1–4, L2-017.1–3
 // Description: Exercise real candidate routes, focus order and live changes with synthetic plans.
+import { views } from './access-views.mjs';
 import { expect } from '@playwright/test';
 import { matrix, test } from './practice-fixture.mjs';
 import { PlanEditor, RemovalPage } from './plan-editor.mjs';
@@ -151,5 +152,85 @@ matrix(() => {
     await expect(guide.count).toHaveText('1 of 7 complete');
     expect(await count.evaluate(el => el.isConnected && el.getAttribute('aria-live'))).toBe('polite');
     expect(await page.evaluate(() => window.updates)).toEqual(['1 of 7 complete']);
+  });
+});
+
+function bounds() {
+  const problems = [];
+  if (document.documentElement.scrollWidth > innerWidth) problems.push('page overflow');
+  const scope = document.querySelector('dialog[open]') || document;
+  for (const el of scope.querySelectorAll('button, a[href], summary, input, textarea, video, img')) {
+    if (!el.checkVisibility() || el.matches('.skip') || el.closest('[inert]')) continue;
+    el.scrollIntoView({ block: 'center' });
+    const { x, y, width, height } = el.getBoundingClientRect();
+    if (x < -1 || x + width > innerWidth + 1 ||
+        !el.contains(document.elementFromPoint(x + width / 2, y + height / 2))) {
+      problems.push(el.outerHTML.slice(0, 60));
+    }
+  }
+  return problems;
+}
+
+matrix(() => {
+  test.use({ ignoreHTTPSErrors: true });
+  test('L2-017.1 integrated actions stay reachable across breakpoints', async ({ page, origin }, info) => {
+    test.setTimeout(90000);
+    page.setDefaultTimeout(5000);
+    await views(page, origin, info, async state => {
+      for (const width of [320, 575, 576, 767, 768, 991, 992, 1199, 1200, 1440]) {
+        await page.setViewportSize({ width, height: 640 });
+        expect.soft(await page.evaluate(bounds), state + ' ' + width).toEqual([]);
+      }
+    });
+  });
+
+  test('L2-017.2 single column lists and form actions below 576', async ({ page, origin }) => {
+    const library = new DiscoveryPage(page, origin);
+    const player = new PlayerPanel(library);
+    for (const width of [320, 575]) {
+      await page.setViewportSize({ width, height: 640 });
+      await library.open();
+      await library.links.first().waitFor();
+      for (const items of [library.links, library.main.locator('form > *')]) {
+        const rows = await items.evaluateAll(els => els.map(el => el.getBoundingClientRect()));
+        expect(rows.length).toBeGreaterThan(1);
+        rows.slice(1).forEach((row, i) => expect(row.top).toBeGreaterThanOrEqual(rows[i].bottom));
+      }
+      await page.goto(origin + '/lesson/focus');
+      await player.play.waitFor();
+      expect(await page.evaluate(bounds)).toEqual([]);
+    }
+  });
+
+  test('L2-017.3 rotate a long draft at 200% and cancel or save', async ({ page, origin }) => {
+    const editor = new PlanEditor(page, origin);
+    const goal = 'Pause '.repeat(33).trim();
+    await editor.open();
+    for (const save of [false, true]) {
+      await editor.enter(goal);
+      await editor.select();
+      await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+      await expect(editor.goal).toHaveCSS('font-size', '32px');
+      for (const [width, height] of [[844, 390], [575, 844], [320, 568], [390, 844]]) {
+        await page.setViewportSize({ width, height });
+        await expect(editor.goal).toHaveValue(goal);
+        await expect(editor.exercise).toBeChecked();
+        if (width < 576) {
+          const cancel = editor.form.getByRole('button', { name: 'Cancel' });
+          const submit = await editor.submit.boundingBox();
+          expect((await cancel.boundingBox()).y).toBeGreaterThanOrEqual(submit.y + submit.height);
+        }
+        expect(await page.evaluate(bounds)).toEqual([]);
+      }
+      if (save) {
+        await editor.save();
+        await expect(editor.result).toHaveText('Plan saved.');
+        expect((await editor.plans()).map(row => row.goal)).toEqual([goal]);
+      } else {
+        await editor.cancel();
+        await expect(editor.goal).toHaveValue('');
+        expect(await editor.plans()).toEqual([]);
+      }
+    }
   });
 });

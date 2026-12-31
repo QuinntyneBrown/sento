@@ -1,0 +1,121 @@
+// Acceptance Test — Integrated view inventory
+// Traces to: L2-017, L2-018, L2-019
+// Description: Visit actual learner, recovery, confirmation and isolated operator views.
+import { DiscoveryPage } from './discovery-page.mjs';
+import { PlanEditor, RemovalPage } from './plan-editor.mjs';
+import { ExercisePage } from './exercise-page.mjs';
+import { OutlinePage } from './guides-page.mjs';
+import { PlayerPanel } from './player-panel.mjs';
+import { records, AddDialog } from './lesson-plans.mjs';
+import { rehearsal } from './health-fixture.mjs';
+import { packet } from './curriculum.mjs';
+import { PublisherPage } from './publisher-page.mjs';
+import { preview } from './release-preview.mjs';
+
+export async function views(page, origin, info, inspect) {
+  const guide = new OutlinePage(page, origin);
+  const library = new DiscoveryPage(page, origin);
+  const editor = new PlanEditor(page, origin);
+  const plans = new RemovalPage(page, origin);
+  const exercise = new ExercisePage(page, origin);
+  const player = new PlayerPanel(guide);
+  async function visit(path, ready = guide.title) {
+    await guide.open(origin + path);
+    await ready.waitFor();
+    await inspect(path);
+  }
+  await visit('/');
+  await visit('/plans', plans.empty);
+  await library.interrupt();
+  await visit('/explore', library.recovery.retry);
+  await library.recovery.restore();
+  await library.links.first().waitFor();
+  await inspect('results');
+  await library.search('absent');
+  await library.empty.waitFor();
+  await inspect('empty search');
+  await visit('/guides');
+  await visit('/guides/signals', guide.start);
+  await guide.start.click();
+  await guide.complete.waitFor();
+  await inspect('guided article');
+  await guide.complete.click();
+  await guide.next.waitFor();
+  await inspect('guided progress');
+  await visit('/lesson/missing');
+  await visit('/lesson/focus', player.play);
+  await player.transcript.click();
+  await player.paragraphs.first().waitFor();
+  await inspect('transcript');
+  await player.block('mp4');
+  await player.play.click();
+  await player.retry.waitFor();
+  await inspect('player error');
+  await player.restore('mp4');
+  await player.retry.click();
+  await page.waitForFunction(() => document.querySelector('video').readyState >= 2);
+  await player.pause.click();
+  await player.play.waitFor();
+  await inspect('recovered playback');
+  await visit('/plans', editor.goal);
+  await editor.save();
+  await inspect('invalid');
+  await editor.abortOnce();
+  await editor.enter('Observe'.repeat(28));
+  await editor.select();
+  await editor.save();
+  await editor.recovery.retry.waitFor();
+  await inspect('save failed');
+  await editor.recovery.restore();
+  await plans.openPlan(0);
+  await plans.toggle(0, /Body scan/);
+  await plans.rows.getByText('Complete', { exact: true }).waitFor();
+  await inspect('complete');
+  await plans.request();
+  await inspect('delete');
+  await plans.confirmation.escape();
+  await plans.clear.click();
+  await inspect('clear');
+  await plans.confirmation.escape();
+  await plans.edit(0);
+  await inspect('edit');
+  await editor.cancel();
+  const [record] = await editor.plans();
+  await visit('/plans#plan-' + record.id, plans.rows);
+  await visit('/', page.locator('#resume'));
+  await visit('/exercise/body-scan?release=v1', exercise.finish);
+  await exercise.complete();
+  await inspect('practice complete');
+  await exercise.addToPlan();
+  await new AddDialog(page, origin).destination(/Already added/).waitFor();
+  await inspect('add');
+  await plans.confirmation.escape();
+  await records(page, [{ id: crypto.randomUUID(), items: [null] }]);
+  await plans.visit();
+  await plans.requestDiscard();
+  await inspect('discard');
+  const health = await rehearsal(page);
+  try {
+    await guide.open(health.url);
+    await inspect('health');
+    health.interrupt(true);
+    await page.reload();
+    await inspect('health error');
+  } finally { health.close(); }
+  const job = await packet(info);
+  try {
+    job.prepare();
+    const publisher = new PublisherPage(page);
+    await publisher.authenticate(job.url, job.maintainer);
+    await publisher.open(job.url);
+    await publisher.approve.waitFor();
+    await inspect('publisher');
+  } finally { job.server.close(); }
+  const article = await preview();
+  try {
+    await guide.open(article.origin);
+    await inspect('illustration');
+    await guide.open(article.origin + '/credits');
+    await inspect('credits');
+  } finally { article.server.close(); }
+}
