@@ -58,14 +58,33 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
 - [ ] 3. Magic Patterns design confirmed (UI)
 - [ ] 4. HTML mocks match the design (UI)
 - [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+On ffc4075 the candidate already deferred video. With no budget checks, the
+390 light baseline accepted 2,501 ms LCP and 301 ms interactions. The home
+case now fetches the local clip on purpose and must reject both video bytes
+and the excess transfer before repeating with clean contexts. The initial
+interaction run waited on a collapsed plan. Open plan now precedes timing.
+
+Use the criterion commands above or run all cases with
+`npx playwright test monitor-delivery --fully-parallel --workers=4`.
+The corrected interaction matrix passed with mobile p95 below 49 ms for
+search and 66 ms for progress. The library indexes lowercase fields once.
+Run `npm run readiness` and `npm test` on the integrated revision. See
+measurements.json in each Playwright result for raw values and host details.
+
+Steps 3–5 are N/A for instrumentation and indexing with unchanged views.
+Keep this slice open through 016 and 030. Repeat with approved material and
+the production build after rights, independent reviews and device checks.
 
 ## Notes
 

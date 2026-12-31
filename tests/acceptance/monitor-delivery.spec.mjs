@@ -1,10 +1,16 @@
-// Acceptance Test — private delivery diagnostics
-// Traces to: L2-023.1, L2-023.2, L2-023.3
-// Description: Advance a minute per real loopback probe round, inspect transitions and aggregate sinks.
+// Acceptance Test — private delivery diagnostics and performance budgets
+// Traces to: L2-022.1, L2-022.2, L2-022.4, L2-023.1, L2-023.2, L2-023.3
+// Description: Measure cold entries and painted interactions. Advance a minute per real loopback probe round, inspect transitions and aggregate sinks.
 import { expect } from '@playwright/test';
 import { matrix, test } from './practice-fixture.mjs';
 import { rehearsal } from './health-fixture.mjs';
 import { AppShell } from './app-shell.mjs';
+import { accepts, rank } from '../../tools/performance.mjs';
+import { HomePage } from './home-page.mjs';
+import { GuidesPage } from './guides-page.mjs';
+import { PlanEditor, PersonalPlanPage } from './plan-editor.mjs';
+import { DiscoveryPage } from './discovery-page.mjs';
+import { shaped, evidence, seeded, painted } from './performance-page.mjs';
 
 class HealthPage extends AppShell {
   history = this.main.getByRole('listitem');
@@ -96,5 +102,106 @@ matrix(() => {
       }
       await expect(ui.main).toContainText('4 failures');
     } finally { job.close(); }
+  });
+});
+
+matrix(() => {
+  for (const entry of ['home', 'guided', 'personal']) {
+    const transferCase = entry === 'home' ? ' L2-022.4' : '';
+    test('L2-022.1' + transferCase + ' cold ' + entry, async ({
+      browser, viewport, hasTouch, colorScheme, origin,
+    }, info) => {
+      test.setTimeout(180000);
+      expect(accepts('lcp', Array(30).fill(2501))).toBe(false);
+      expect(accepts('cls', Array(30).fill(.11))).toBe(false);
+      const samples = [];
+      for (let i = entry === 'home' ? -1 : 0; i < 30; i++) {
+        const { page, transfer } = await shaped(browser, { viewport, hasTouch, colorScheme }, origin);
+        try {
+          if (entry === 'home') {
+            if (i < 0) await page.addInitScript(() => {
+              window.addEventListener('load', () => fetch('/content/v1/focus.mp4').then(r => r.arrayBuffer()));
+            });
+            const home = new HomePage(page, origin);
+            await home.visit();
+            await expect(home.main).toHaveAttribute('aria-busy', 'false');
+            await expect(home.title).toHaveText('Make room for what you feel.');
+          } else if (entry === 'guided') {
+            const guides = new GuidesPage(page, origin);
+            await guides.browse();
+            await expect(guides.title).toHaveText('Learn at your pace');
+          } else {
+            const editor = new PlanEditor(page, origin);
+            await editor.open();
+            await expect(editor.goal).toBeVisible();
+          }
+          await page.waitForLoadState('networkidle');
+          await page.waitForFunction(() => window.metrics.lcp > 0, null, { timeout: 5000 });
+          const metrics = await page.evaluate(() => window.metrics);
+          if (i < 0) {
+            expect(accepts('video', [transfer.video])).toBe(false);
+            expect(accepts('bytes', [transfer.bytes])).toBe(false);
+          } else samples.push({ ...metrics, ...transfer });
+        } finally {
+          await page.close();
+        }
+      }
+      const lcp = samples.map(s => s.lcp);
+      const cls = samples.map(s => s.cls);
+      await evidence(info, browser, samples, { lcp75: rank(lcp, .75), cls75: rank(cls, .75),
+        maxBytes: Math.max(...samples.map(s => s.bytes)), video: Math.max(...samples.map(s => s.video)) });
+      expect(accepts('lcp', lcp)).toBe(true);
+      expect(accepts('cls', cls)).toBe(true);
+      if (entry === 'home') for (const { bytes, video } of samples) {
+        expect(bytes).toBeGreaterThan(0);
+        expect(accepts('bytes', [bytes])).toBe(true);
+        expect(accepts('video', [video])).toBe(true);
+      }
+    });
+  }
+
+  test('L2-022.2 search and saved progress', async ({
+    browser, viewport, hasTouch, colorScheme, origin,
+  }, info) => {
+    test.setTimeout(120000);
+    expect(accepts('interaction', Array(100).fill(301))).toBe(false);
+    const { page } = await shaped(browser, { viewport, hasTouch, colorScheme }, origin);
+    page.setDefaultTimeout(5000);
+    try {
+      await page.route(origin + '/catalog.json', route => route.fulfill({ json: seeded }));
+      const library = new DiscoveryPage(page, origin);
+      await library.open();
+      await expect(library.count).toHaveText('1–14 of 1000 results');
+      const search = [], toggle = [];
+      const total = seeded.cards.filter(card => card.id.startsWith('sample42-')).length;
+      for (let i = 0; i < 100; i++) {
+        const expected = i % 2 ? '1 result' : '1–14 of ' + total + ' results';
+        search.push(await painted(library.count, expected, () =>
+          library.search(i % 2 ? 'sample42-' + (900 + i) : 'sample42')));
+        await expect(library.count).toHaveText(expected);
+      }
+      const editor = new PlanEditor(page, origin);
+      await editor.open();
+      await editor.enter('Practice pausing');
+      await editor.select();
+      await editor.add('Take one breath');
+      await editor.save();
+      const plan = new PersonalPlanPage(page, origin).plan('Practice pausing');
+      await plan.open();
+      const box = plan.box('Body scan');
+      for (let i = 0; i < 100; i++) {
+        const expected = i % 2 ? '0 of 2 complete · 0%' : '1 of 2 complete · 50%';
+        toggle.push(await painted(plan.notice.message, expected, () => hasTouch ? box.tap() : box.click()));
+        await expect(plan.progress).toHaveAccessibleName(expected);
+        await expect(box).toBeChecked({ checked: i % 2 === 0 });
+      }
+      await evidence(info, browser, { search, toggle }, {
+        search95: rank(search, .95), toggle95: rank(toggle, .95),
+      });
+      expect(accepts('interaction', search)).toBe(true);
+      expect(accepts('interaction', toggle)).toBe(true);
+    } finally {
+      await page.close();
+    }
   });
 });

@@ -65,6 +65,18 @@ The Sento operator tools accesses aggregate measurements through Restricted metr
 
 ![Monitor delivery quality — Performance and scale](diagrams/sequence-l2-022.png)
 
+The development profile uses the native modules served on loopback. Each entry
+gets 30 new contexts per viewport and theme. CDP applies 4× CPU, 100 ms
+latency and 1,250,000/250,000 bytes per second down/up. Report the last LCP
+and maximum CLS session window through network idle. Count encoded bytes
+including headers even without compression. Inspect video body chunks separately.
+
+The sample42 catalogue extends the candidate to 1,000 cards for interaction
+tests. Alternate broad and single results, then toggle a saved exercise in
+IndexedDB. Time from pointer down or key down through the frame after the
+correct visible label appears. Keep raw measurements in the Playwright output
+directory. No learner data or client instrumentation ships with the benchmark.
+
 ### Service health and diagnosis
 
 `L2-023` — A probe updates one resource class. The evaluator distinguishes an open incident from sustained recovery.

@@ -47,6 +47,11 @@ function showLibrary({ topics, cards, release }, appliedQuery) {
   filters.replaceChildren();
   cards.sort((a, b) => a.title.localeCompare(b.title, 'en') || (a.id < b.id ? -1 : 1));
 
+  const index = cards.map(card => ({
+    id: card.id,
+    fields: [card.title, card.summary, ...card.topics.map(key => topics[key])]
+      .map(field => field.toLowerCase()),
+  }));
   const form = document.querySelector('form');
   const input = form.querySelector('input');
   let searchIds = null;
@@ -113,10 +118,8 @@ function showLibrary({ topics, cards, release }, appliedQuery) {
   }
   // Only public matches go into history. Keep the submitted text in this view.
   function matches(query) {
-    return query ? new Set(cards.filter(card => {
-      const fields = [card.title, card.summary, ...card.topics.map(key => topics[key])];
-      return fields.some(field => field.toLowerCase().includes(query));
-    }).map(card => card.id)) : null;
+    return query ? new Set(index.filter(card =>
+      card.fields.some(field => field.includes(query))).map(card => card.id)) : null;
   }
   form.onsubmit = event => {
     event.preventDefault();
