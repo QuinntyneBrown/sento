@@ -84,6 +84,20 @@
       <div class="stack" id="saved">No plans yet.</div>
     </section>
   </template>
+  <template id="removal">
+    <dialog class="panel" aria-labelledby="question" aria-describedby="selection detail">
+      <div class="stack">
+        <h2 id="question"></h2>
+        <p class="warn" role="alert" hidden></p>
+        <p id="selection"></p>
+        <p id="detail">This permanently removes this plan and its progress. Other plans stay saved.</p>
+        <div class="row">
+          <button class="outline" autofocus>Cancel</button>
+          <button class="danger">Delete plan</button>
+        </div>
+      </div>
+    </dialog>
+  </template>
   <template id="practice">
     <a href="/explore">Back to explore</a>
     <div class="row"><span class="tag" id="skill"></span><span class="tag" id="duration"></span></div>

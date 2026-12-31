@@ -1,12 +1,13 @@
-// Acceptance Test — Private reflection
-// Traces to: L2-013.1, L2-013.2, L2-013.3, L2-013.4
-// Description: Inspect direct, video follow-up and recovered prompts through finish and disclosures, local goals and foreign route recovery.
+// Acceptance Test — Private reflection and control of saved plans
+// Traces to: L2-013.1, L2-013.2, L2-013.3, L2-013.4, L2-014.1, L2-014.2
+// Description: Inspect private prompts, disclosures, local goals, foreign links and deletion among matching goals.
 import { expect } from '@playwright/test';
 import { bodyScan, matrix, test } from './practice-fixture.mjs';
 import { ProfilePlans, monitor } from './profile-audit.mjs';
 import { DiscoveryPage } from './discovery-page.mjs';
 import { ExercisePage } from './exercise-page.mjs';
-import { PlanEditor } from './plan-editor.mjs';
+import { records } from './lesson-plans.mjs';
+import { PlanEditor, RemovalPage } from './plan-editor.mjs';
 
 matrix(() => {
   test('L2-013.1 private thought without answer controls', async ({ page, origin }) => {
@@ -157,5 +158,222 @@ matrix(() => {
     await expect.poll(() => owner.shows(markers[1])).toBe(true);
     expect(await owner.checkState(0, bodyScan.title).isChecked()).toBe(true);
     expect(await audit(edited)).toEqual(clean);
+  });
+});
+
+const p = { id: '00000000-0000-4000-8000-000000000001', goal: 'Notice a pause', items: [{ id: 'body-scan', done: true }] };
+const q = { id: 'Q', goal: p.goal, items: [{ id: 'switch-seats', done: false }] };
+
+async function expectBoth(view) {
+  await expect(view.goals).toHaveText([p.goal, q.goal]);
+  await expect(view.p).toContainText('1 of 1 complete · 100%');
+  await expect(view.q).toContainText('0 of 1 complete · 0%');
+  expect(await records(view.page)).toEqual([p, q]);
+}
+
+async function setup(page, origin) {
+  const view = new RemovalPage(page, origin);
+  await view.visit();
+  await records(page, [{ ...p, items: [{ id: 'body-scan', done: false }] }, q]);
+  await view.reload();
+  await view.openPlan(0);
+  await view.completeP();
+  await expectBoth(view);
+  await view.reload();
+  await expectBoth(view);
+  return view;
+}
+
+matrix(() => {
+  test('L2-014.1 Cancel and Escape preserve both plans', async ({ page, origin }) => {
+    const view = await setup(page, origin);
+    const confirm = view.confirmation;
+    for (const action of ['cancel', 'escape']) {
+      await view.openPlan(0);
+      await expect(view.remove).toBeVisible();
+      await view.request();
+      await expect(confirm.cancelButton).toBeFocused();
+      await confirm[action]();
+      await expect(confirm.dialog).toBeHidden();
+      await expect(view.remove).toBeFocused();
+      await expectBoth(view);
+      await view.reload();
+      await view.openPlan(0);
+      await view.openPlan(1);
+      await expect(view.checkState(0, 'Body scan')).toBeChecked();
+      await expect(view.checkState(1, 'Switch seats')).not.toBeChecked();
+      await expectBoth(view);
+      await view.reload();
+    }
+  });
+});
+
+async function requestDeletion(view) {
+  await view.openPlan(0);
+  await view.request();
+  const confirm = view.confirmation;
+  await expect(confirm.dialog).toHaveAccessibleName('Delete “Notice a pause”?');
+  await expect(confirm.dialog).toContainText('Body scan');
+  await expect(confirm.dialog).toContainText('This permanently removes this plan and its progress. Other plans stay saved.');
+  await expect(confirm.confirmButton).toBeEnabled();
+  await expect(confirm.cancelButton).toBeFocused();
+  expect(await view.fits()).toBe(true);
+  return confirm;
+}
+
+async function expectOnlyQ(view) {
+  await expect(view.rows).toHaveCount(1);
+  await expect(view.p).toHaveCount(0);
+  await expect(view.q).toContainText('0 of 1 complete · 0%');
+  await view.openPlan(0);
+  await expect(view.checkState(0, 'Switch seats')).not.toBeChecked();
+  expect(await records(view.page)).toEqual([q]);
+}
+
+matrix(() => {
+  test('L2-014.2 Delete only P across Back, reload and a stale editor', async ({ page, origin, context }) => {
+    const view = await setup(page, origin);
+    await view.openPlan(0);
+    await view.open(origin + '/plans?from=list');
+    const stale = new RemovalPage(await context.newPage(), origin);
+    const editor = new PlanEditor(stale.page, origin);
+    await stale.visit();
+    await stale.openPlan(0);
+    await stale.edit(0);
+    await expect(editor.goal).toHaveValue(p.goal);
+    const confirm = await requestDeletion(view);
+    await confirm.escape();
+    await expectBoth(view);
+    await view.request();
+    await confirm.confirm();
+    await expect(view.status.message).toHaveText('Plan deleted. Your other work is unchanged.');
+    await expect(view.status.message).toBeFocused();
+    await expectOnlyQ(view);
+    await expect(editor.goal).toHaveValue('');
+    await expectOnlyQ(stale);
+    await stale.reload();
+    await expectOnlyQ(stale);
+    await view.back();
+    await expect(page).toHaveURL(origin + '/plans');
+    await expectOnlyQ(view);
+    await view.reload();
+    await expectOnlyQ(view);
+  });
+
+  test('L2-014.2 Denial and abort preserve both records until retry commits', async ({ page, origin }) => {
+    const view = await setup(page, origin);
+    const confirm = await requestDeletion(view);
+    await new PlanEditor(page, origin).denyTransaction();
+    await confirm.confirm();
+    for (const fault of ['denied', 'aborted']) {
+      await expect(view.recovery.message).toHaveText('Deletion failed. Nothing was removed. Allow browser storage or free up space, then try again.');
+      await expect(view.recovery.retry).toBeFocused();
+      await expect(view.status.message).toBeEmpty();
+      expect(await records(page)).toEqual([p, q]);
+      if (fault === 'denied') await new PlanEditor(page, origin).abortOnce('delete');
+      await view.recovery.restore();
+    }
+    await expect(view.status.message).toHaveText('Plan deleted. Your other work is unchanged.');
+    await expectOnlyQ(view);
+  });
+
+  test('L2-014.2 Escape cancels while the storage connection is pending', async ({ page, origin }) => {
+    const view = await setup(page, origin);
+    const confirm = await requestDeletion(view);
+    await view.holdConnection();
+    await confirm.confirm();
+    await expect(confirm.busy).toBeDisabled();
+    await expect(confirm.busy).toHaveAttribute('aria-busy', 'true');
+    await confirm.escape();
+    await view.releaseConnection();
+    await expect(view.remove).toBeFocused();
+    await expectBoth(view);
+    await expect(view.status.message).toBeEmpty();
+  });
+
+  test('L2-014.2 A changed plan needs a fresh selection', async ({ page, origin }) => {
+    const view = await setup(page, origin);
+    const confirm = await requestDeletion(view);
+    const changed = { ...p, goal: 'Revised pause' };
+    await records(page, [changed]);
+    await confirm.confirm();
+    await expect(view.recovery.message).toContainText('Plan changed');
+    await expect(confirm.confirmButton).toBeHidden();
+    await confirm.cancel();
+    await expect(view.goals).toHaveText([changed.goal, q.goal]);
+    expect(await records(page)).toEqual([changed, q]);
+    await view.openPlan(0);
+    await view.request();
+    await expect(confirm.dialog).toHaveAccessibleName('Delete “Revised pause”?');
+    await confirm.confirm();
+    await expectOnlyQ(view);
+  });
+});
+
+matrix(() => {
+  test('L2-014.2 Removing P keeps a Q draft and deleting the last plan empties the list', async ({ page, origin, context }) => {
+    const view = await setup(page, origin);
+    const peer = new RemovalPage(await context.newPage(), origin);
+    const editor = new PlanEditor(peer.page, origin);
+    await peer.visit();
+    await peer.openPlan(1);
+    await peer.edit(1);
+    await editor.enter('Keep this draft');
+    const confirm = await requestDeletion(view);
+    await confirm.confirm();
+    await expectOnlyQ(view);
+    await expect(editor.goal).toHaveValue('Keep this draft');
+    await editor.saveChanges();
+    await expect(peer.status.message).toHaveText('Changes saved.');
+    expect(await records(page)).toEqual([{ ...q, goal: 'Keep this draft' }]);
+    await view.reload();
+    await view.openPlan(0);
+    await view.requestQ();
+    await expect(confirm.dialog).toHaveAccessibleName('Delete “Keep this draft”?');
+    await confirm.confirm();
+    await expect(view.empty).toBeVisible();
+    await view.reload();
+    await expect(view.empty).toBeVisible();
+    await expect(view.rows).toHaveCount(0);
+    expect(await records(page)).toEqual([]);
+  });
+});
+
+matrix(() => {
+  test('L2-014.2 Dismiss a stale confirmation when another tab removes P', async ({ page, origin, context }) => {
+    const view = await setup(page, origin);
+    const peer = new RemovalPage(await context.newPage(), origin);
+    await peer.visit();
+    const stale = await requestDeletion(peer);
+    const confirm = await requestDeletion(view);
+    await confirm.confirm();
+    await expectOnlyQ(view);
+    await expect(stale.dialog).toBeHidden();
+    await expectOnlyQ(peer);
+  });
+});
+
+matrix(() => {
+  test('L2-014.2 Private links forget a removed plan in another tab and on Back', async ({ page, origin, context }) => {
+    const view = await setup(page, origin);
+    const peer = new ProfilePlans(await context.newPage(), origin);
+    await peer.open(peer.route(p.id));
+    await expect(peer.goals).toHaveText(p.goal);
+    await view.open(peer.route(p.id));
+    await expect(view.goals).toHaveText(p.goal);
+    await view.recovery.returnToPlans();
+    const confirm = await requestDeletion(view);
+    await confirm.confirm();
+    await expectOnlyQ(view);
+    await view.back();
+    await expect(page).toHaveURL(peer.route(p.id));
+    for (const current of [view, peer]) {
+      await expect(current.recovery.message).toHaveText('Plan unavailable in this browser profile.');
+      await expect(current.rows).toHaveCount(0);
+      await current.reload();
+      await expect(current.recovery.message).toBeVisible();
+      await current.recovery.returnToPlans();
+      await expect(current.items).toHaveText(['Switch seats']);
+    }
   });
 });

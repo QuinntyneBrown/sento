@@ -61,7 +61,7 @@ The [implementation plan](implementation-plan.md) lists only work to build. Jour
 - [016 — Count, reverse and finish personal practice](016-count-reverse-and-finish-personal-practice.md) · J04 · 2d · Candidate passes. Blocked through 013 on approved exercises.
 - [017 — Reopen and revise one of two similar plans](017-reopen-and-revise-one-of-two-similar-plans.md) · J06 · 2d · Candidate verified with synthetic progress. Awaiting 016.
 - [018 — Keep goals within the original browser profile](018-keep-goals-within-the-original-browser-profile.md) · J13 · 2d · Candidate privacy checks pass. Awaiting 017 and 010 sign-off.
-- [019 — Cancel or confirm deletion of one plan](019-cancel-or-confirm-deletion-of-one-plan.md) · J18 · 1d
+- [019 — Cancel or confirm deletion of one plan](019-cancel-or-confirm-deletion-of-one-plan.md) · J18 · 1d · Candidate verified. Blocked through 017 on approved content.
 - [020 — Retry aborted plan changes exactly once](020-retry-aborted-plan-changes-exactly-once.md) · J14 · 2d · Candidate verified with isolated deletion. Awaiting 019 and approved exercises.
 - [021 — Quarantine and discard only a damaged record](021-quarantine-and-discard-only-a-damaged-record.md) · J21 · 1d · Candidate discard checks pass. Awaiting 020.
 

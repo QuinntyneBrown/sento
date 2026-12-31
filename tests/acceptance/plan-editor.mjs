@@ -1,3 +1,4 @@
+import { ConfirmDialog } from './deletion-peer.mjs';
 import { AppShell } from './app-shell.mjs';
 
 export class PlanEditor extends AppShell {
@@ -80,8 +81,8 @@ export class PlanEditor extends AppShell {
 }
 
 export class PersonalPlanPage extends AppShell {
-  constructor(page, origin) {
-    super(page, origin);
+  constructor(page, origin, retryLabel) {
+    super(page, origin, retryLabel);
     this.rows = this.main.getByRole('article');
     this.goals = this.rows.getByRole('heading');
     this.items = this.rows.getByRole('listitem');
@@ -135,4 +136,39 @@ export class StatusNotice {
   constructor(container, progress = false) {
     this.message = progress ? container.getByRole('status') : container.locator('#result');
   }
+}
+
+export class RemovalPage extends PlansPage {
+  constructor(page, origin) {
+    super(page, origin, 'Retry deletion');
+    this.confirmation = new ConfirmDialog(page, origin);
+    this.status = new StatusNotice(page);
+    this.p = this.rows.filter({ hasText: 'Body scan' });
+    this.q = this.rows.filter({ hasText: 'Switch seats' });
+    this.remove = this.p.getByRole('button', { name: 'Delete plan' });
+  }
+  visit() { return this.open(this.origin + '/plans'); }
+  completeP() { return this.checkState(0, 'Body scan').check(); }
+  request() { return this.remove.click(); }
+  requestQ() { return this.q.getByRole('button', { name: 'Delete plan' }).click(); }
+  holdConnection() {
+    return this.page.evaluate(() => {
+      const open = IDBFactory.prototype.open;
+      IDBFactory.prototype.open = function (...args) {
+        IDBFactory.prototype.open = open;
+        const request = open.apply(this, args);
+        window.connectionReady = new Promise(resolve => {
+          request.addEventListener('success', event => {
+            event.stopImmediatePropagation();
+            resolve(() => request.onsuccess(event));
+          }, { once: true });
+        });
+        return request;
+      };
+    });
+  }
+  releaseConnection() {
+    return this.page.evaluate(async () => (await window.connectionReady)());
+  }
+  back() { return this.page.goBack(); }
 }

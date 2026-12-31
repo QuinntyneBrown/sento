@@ -95,22 +95,22 @@ function sameSnapshot(a, b, seen = new Map()) {
     keys.every(key => Object.hasOwn(b, key) && sameSnapshot(a[key], b[key], seen));
 }
 
-// Confirmation applies only to the snapshot shown as unreadable.
+// Delete only the confirmed snapshot. Return the remaining list on commit or null on conflict.
 export function discardRecord(record, signal) {
   return transact('readwrite', store => {
     signal.throwIfAborted();
     signal.addEventListener('abort', () => store.transaction.abort(), { once: true });
     const read = store.get(record.id);
-    let removed = false;
+    let remaining;
     read.onsuccess = () => {
       try {
         if (!sameSnapshot(record, read.result)) return;
         store.delete(record.id);
-        removed = true;
+        remaining = store.getAll();
       } catch {
         store.transaction.abort();
       }
     };
-    return () => removed;
+    return () => remaining?.result ?? null;
   });
 }

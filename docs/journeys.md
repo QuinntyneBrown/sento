@@ -17,7 +17,7 @@
 | Navigate with assistive technology | Complete both plans using keyboard controls, screen readers and announced updates. | 0% | 3 |
 | Switch screen sizes | Rotate a device or enlarge text without losing draft selections. | 0% | 2 |
 | Use visual and touch controls | Recognize status without color, tap controls and reduce motion. | 0% | 2 |
-| Remove personal data | Confirm or cancel deleting one plan or clearing all Sento records. | 0% | 2 |
+| Remove personal data | [019](issues/019-cancel-or-confirm-deletion-of-one-plan.md#verification) verifies cancellation and deletion among matching plans on the candidate (1 day). Completion awaits approved content through 017. Clear all separately (031, 1 day). | 0% | 2 |
 | Recover interrupted media | Read the transcript or retry playback, captions or transcript downloads. | 0% | 2 |
 | Recover missing content | Retry a search or return to the plan from a missing lesson. | 0% | 1 |
 | Isolate a damaged plan | [021](issues/021-quarantine-and-discard-only-a-damaged-record.md#verification) verifies confirmed discard and retry without changing other plans. Integration awaits 020. | 0% | 1 |

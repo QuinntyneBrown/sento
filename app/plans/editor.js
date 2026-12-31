@@ -16,10 +16,29 @@ export function showWriteFailure(alert, message, retryAction, label = 'Try again
   retry.focus();
 }
 
+// Fragment navigation replaces the current view without unloading the module.
+let activeView;
 export function showEditor(cards, source) {
+  activeView?.abort();
+  activeView = new AbortController();
+  const { signal } = activeView;
+  const changes = new BroadcastChannel('sento-plan-removal');
+  signal.addEventListener('abort', () => changes.close());
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) recheck();
+  }, { signal });
+  changes.onmessage = () => recheck();
   const main = document.querySelector('main');
   const titles = new Map(cards.map(card => [card.id, card.title]));
-  if (location.hash.startsWith('#plan-')) return showPrivatePlan(main, titles, location.hash);
+  const fragment = location.hash;
+  function recheck() {
+    if (fragment.startsWith('#plan-')) return showPrivatePlan(main, titles, fragment);
+    return refresh();
+  }
+  if (fragment.startsWith('#plan-')) {
+    window.addEventListener('pagehide', () => main.replaceChildren(), { signal });
+    return recheck();
+  }
   main.replaceChildren(document.querySelector('#plans').content.cloneNode(true));
   const form = main.querySelector('form');
   const goal = form.querySelector('#goal');
@@ -105,15 +124,51 @@ export function showEditor(cards, source) {
   let draftId = crypto.randomUUID();
   let pending = false;
 
-  async function refresh(draft) {
+  let removal;
+  window.addEventListener('pagehide', () => {
+    saved.hidden = true;
+    if (editing) form.hidden = true;
+    removal?.cancel();
+  }, { signal });
+
+  function render(records) {
+    if (removal && !records.some(record => record.id === removal.id)) removal.cancel();
+    let number = 0;
+    saved.replaceChildren(...records.map(record => {
+      if (!validPlan(record)) return damagedCard(record, saved, result);
+      return planCard(record, titles, ++number, source ? null : edit, refresh, goal, remove);
+    }));
+    if (!records.length) saved.textContent = 'No plans yet.';
+  }
+
+  function remove(plan) {
     if (pending) return;
+    result.textContent = '';
+    removal = confirmRemoval(plan, titles, records => {
+      removal = undefined;
+      if (records === undefined) return;
+      if (records === null) return refresh();
+      render(records);
+      changes.postMessage('refresh');
+      result.textContent = 'Plan deleted. Your other work is unchanged.';
+      result.focus();
+    });
+  }
+
+  let refreshQueued = false;
+  async function refresh(draft) {
+    if (pending) {
+      refreshQueued = true;
+      return;
+    }
     pending = true;
     submit.textContent = draft ? 'Saving…' : 'Loading…';
     submit.setAttribute('aria-busy', 'true');
     for (const control of form.elements) control.disabled = true;
     result.textContent = '';
     try {
-      const records = await personalPlans(draft, editing);
+      const records = await personalPlans(draft, draft ? editing : undefined);
+      if (!draft && editing && !records.some(record => record.id === editing.id)) form.reset();
       if (records === null) {
         alert.textContent = 'Plan changed in another tab. Reload to review it before editing again.';
         alert.hidden = false;
@@ -127,12 +182,7 @@ export function showEditor(cards, source) {
         source = null;
         history.replaceState(null, '', '/plans');
       }
-      let number = 0;
-      saved.replaceChildren(...records.map(record => {
-        if (!validPlan(record)) return damagedCard(record, saved, result);
-        return planCard(record, titles, ++number, source ? null : edit, refresh, goal);
-      }));
-      if (!records.length) saved.textContent = 'No plans yet.';
+      render(records);
       if (draft) {
         draftId = crypto.randomUUID();
         form.reset();
@@ -144,10 +194,16 @@ export function showEditor(cards, source) {
       const message = draft ? 'Plan not saved. Your draft is still here.' : 'Couldn’t read saved plans.';
       showWriteFailure(alert, message, () => refresh(draft));
     } finally {
+      saved.hidden = false;
+      form.hidden = false;
       pending = false;
       for (const control of form.elements) control.disabled = false;
       submit.removeAttribute('aria-busy');
       submit.textContent = editing ? 'Save changes' : 'Save plan';
+      if (refreshQueued) {
+        refreshQueued = false;
+        refresh();
+      }
     }
   }
 
@@ -252,7 +308,7 @@ async function showPrivatePlan(main, titles, fragment) {
   heading.focus();
 }
 
-function planCard(record, titles, number, edit, refresh, goal) {
+function planCard(record, titles, number, edit, refresh, goal, requestRemoval) {
   const panel = document.createElement('article');
   panel.className = 'panel stack';
   if (!validPlan(record, titles)) {
@@ -292,6 +348,7 @@ function planCard(record, titles, number, edit, refresh, goal) {
     open.setAttribute('aria-expanded', String(!expanded));
     open.textContent = (expanded ? 'Open' : 'Close') + ' plan ' + number;
     revise.hidden = expanded;
+    remove.hidden = expanded;
     actions.hidden = expanded || progress.value !== progress.max;
     for (const box of boxes) {
       box.hidden = expanded;
@@ -335,7 +392,7 @@ function planCard(record, titles, number, edit, refresh, goal) {
   });
 
   function render() {
-    open.disabled = revise.disabled = false;
+    open.disabled = remove.disabled = revise.disabled = false;
     const count = record.items.filter(item => item.done).length;
     const total = record.items.length;
     actions.hidden = count !== total || open.getAttribute('aria-expanded') !== 'true';
@@ -350,7 +407,7 @@ function planCard(record, titles, number, edit, refresh, goal) {
   }
 
   async function change(desired, box) {
-    open.disabled = revise.disabled = true;
+    open.disabled = remove.disabled = revise.disabled = true;
     for (const input of boxes) input.disabled = true;
     try {
       if (!await savePlan(record, desired)) {
@@ -383,9 +440,63 @@ function planCard(record, titles, number, edit, refresh, goal) {
     button.focus();
   }
 
+  const remove = document.createElement('button');
+  remove.hidden = true;
+  remove.textContent = 'Delete plan';
+  remove.onclick = () => requestRemoval(record);
   render();
   panel.append(heading, badge, summary, progress, list);
   if (number) panel.append(open, alert, actions);
-  if (edit) panel.append(revise);
+  if (edit) panel.append(revise, remove);
   return panel;
+}
+
+function confirmRemoval(plan, titles, finish) {
+  const dialog = document.querySelector('#removal').content.firstElementChild.cloneNode(true);
+  dialog.querySelector('#question').textContent = 'Delete “' + plan.goal + '”?';
+  dialog.querySelector('#selection').textContent = plan.items.map(item => titles.get(item.id)).join(', ');
+  const cancel = dialog.querySelector('.outline');
+  const confirm = dialog.querySelector('.danger');
+  const error = dialog.querySelector('[role=alert]');
+  let pending, records;
+  cancel.onclick = () => {
+    pending?.abort();
+    dialog.close();
+  };
+  dialog.oncancel = () => pending?.abort();
+  dialog.onclose = () => {
+    dialog.remove();
+    finish(records);
+  };
+  confirm.onclick = async () => {
+    pending = new AbortController();
+    confirm.disabled = true;
+    confirm.textContent = 'Deleting…';
+    confirm.setAttribute('aria-busy', 'true');
+    cancel.focus();
+    try {
+      records = await discardRecord(plan, pending.signal);
+    } catch {
+      if (!dialog.open) return;
+      error.textContent = 'Deletion failed. Nothing was removed. Allow browser storage or free up space, then try again.';
+      error.hidden = false;
+      confirm.disabled = false;
+      confirm.removeAttribute('aria-busy');
+      confirm.textContent = 'Retry deletion';
+      confirm.focus();
+      return;
+    } finally {
+      pending = null;
+    }
+    if (!records) {
+      error.textContent = 'Plan changed. Cancel and choose again from the latest plans.';
+      error.hidden = false;
+      confirm.hidden = true;
+      return;
+    }
+    dialog.close();
+  };
+  document.querySelector('main').append(dialog);
+  dialog.showModal();
+  return { id: plan.id, cancel: cancel.onclick };
 }

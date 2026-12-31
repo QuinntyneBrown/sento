@@ -3,7 +3,7 @@
 // Description: Preserve a failed intent and verify one durable mutation after two retries. Isolate damaged plans and confirm a single discard.
 import { expect } from '@playwright/test';
 import { matrix, test } from './practice-fixture.mjs';
-import { PlanEditor, PlansPage, StatusNotice } from './plan-editor.mjs';
+import { PlanEditor, PlansPage, RemovalPage, StatusNotice } from './plan-editor.mjs';
 import { AddDialog, records } from './lesson-plans.mjs';
 import { LessonPage } from './release-pages.mjs';
 import { ConfirmDialog } from './deletion-peer.mjs';
@@ -149,16 +149,17 @@ matrix(() => {
     for (const criterion of ['L2-021.1', 'L2-021.2']) {
       test(criterion + ' delete ' + name, async ({ page, origin }) => {
         const editor = new PlanEditor(page, origin);
-        const plans = new PlansPage(page, origin);
-        const confirmation = new ConfirmDialog(page, origin, 'Retry deletion');
-        const { recovery } = confirmation;
+        const plans = new RemovalPage(page, origin);
+        const confirmation = plans.confirmation;
+        const { recovery } = plans;
         const fault = new WriteFault(page);
         const status = new StatusNotice(page);
         await editor.open();
         await records(page, [p, q]);
         await plans.reload();
         await expect(plans.goals).toHaveText([p.goal, q.goal]);
-        await confirmation.openFor(p);
+        await plans.openPlan(0);
+        await plans.request();
         await fault.install(name);
         await confirmation.confirm();
         await expect(recovery.retry).toBeFocused();
@@ -174,7 +175,7 @@ matrix(() => {
         await fault.restore();
         expect(await recovery.retryTwice()).toEqual({ visible: true, disabled: true });
         await expect(confirmation.dialog).toBeHidden();
-        await expect(status.message).toHaveText('Plan deleted.');
+        await expect(status.message).toHaveText('Plan deleted. Your other work is unchanged.');
         await expect(recovery.message).toBeHidden();
         expect((await fault.inspect()).committed).toEqual([{ method: 'delete', key: p.id }]);
         await plans.reload();
