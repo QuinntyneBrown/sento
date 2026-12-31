@@ -1,0 +1,29 @@
+| Name | Description | Completion % | Effort (days) |
+|---|---|---:|---:|
+| Follow a guided plan | Preview the time commitment, then complete lessons and exercises in order. | 0% | 3 |
+| Create a personal plan | Set a goal, choose exercises and correct errors before saving. | 0% | 3 |
+| Practice an emotional skill | Follow an exercise independently, reflect privately or add it to a plan. | 0% | 2 |
+| Track personal progress | Check or uncheck exercises, review progress and start another plan. | 0% | 2 |
+| Resume guided learning | Return to the first unfinished step or review completed lessons. | 0% | 2 |
+| Revise a saved plan | Change goals or exercises while keeping progress on retained activities. | 0% | 2 |
+| Learn from everyday examples | Explore emotions, triggers, empathy, self-regulation and reflection through five practical articles. | 0% | 4 |
+| Watch a video lesson | Play, pause, seek, replay or continue to a related activity. | 0% | 4 |
+| Choose a video alternative | Toggle captions, hear visual descriptions or read the transcript independently. | 0% | 3 |
+| Browse by topic | Compare formats and durations, open a lesson and return to results. | 0% | 2 |
+| Search the catalogue | Filter by topic and keywords, then clear filters when nothing matches. | 0% | 2 |
+| Choose where to start | Explore lessons, start a plan or resume without signing in. | 0% | 1 |
+| Keep personal work private | Understand shared browser storage before saving and reflect without recording answers. | 0% | 2 |
+| Recover an unsaved change | Retry a failed save or deletion without duplicating changes. | 0% | 2 |
+| Navigate with assistive technology | Complete both plans using keyboard controls, screen readers and announced updates. | 0% | 3 |
+| Switch screen sizes | Rotate a device or enlarge text without losing draft selections. | 0% | 2 |
+| Use visual and touch controls | Recognize status without color, tap controls and reduce motion. | 0% | 2 |
+| Remove personal data | Confirm or cancel deleting one plan or clearing all Sento records. | 0% | 2 |
+| Recover interrupted media | Read the transcript or retry playback, captions or transcript downloads. | 0% | 2 |
+| Recover missing content | Retry a search or return to the plan from a missing lesson. | 0% | 1 |
+| Isolate a damaged plan | Keep valid plans usable and confirm before discarding a damaged record. | 0% | 1 |
+| Review access controls | Check secure connections, safe input handling and publishing permissions. | 0% | 3 |
+| Publish approved lessons | Check authorship, permissions and credits, then correct blocked assets before publishing. | 0% | 4 |
+| Verify both learner journeys | Test learning, planning and failure recovery on mobile and desktop. | 0% | 3 |
+| Detect delivery outages | Investigate alerts and confirm recovery without inspecting learner data. | 0% | 3 |
+| Check performance under load | Measure page loads, searches and progress updates under realistic demand. | 0% | 3 |
+| Audit release evidence | Match each criterion to passing tests and required reviews before release. | 0% | 2 |
