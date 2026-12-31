@@ -4,7 +4,11 @@
 import { AppShell } from './app-shell.mjs';
 
 export class GuidesPage extends AppShell {
+  constructor(page, origin, retryLabel = /^(?:Retry|Retry step|Try again)$/) { super(page, origin, retryLabel); }
   cards = this.main.locator('.guide-card');
+  placeholders = this.main.getByRole('status').locator('.skeleton');
+  kicker = this.main.locator('.tag').first();
+  loading = this.main.getByRole('status');
   landscapes = this.cards.locator('svg.art');
   browse() { return this.open(this.origin + '/guides'); }
   choose(title) { return this.main.getByRole('link', { name: title }).click(); }
@@ -49,6 +53,7 @@ export class OutlinePage extends GuidesPage {
   start = this.main.getByRole('button', { name: /^Start/ });
   outline = this.main.getByRole('link', { name: 'Back to outline', exact: true });
   visit(id = 'signals') { return this.open(this.origin + '/guides/' + id); }
+  revisit() { return this.page.reload({ waitUntil: 'commit' }); }
   deny() {
     return this.page.evaluate(() => {
       const transaction = IDBDatabase.prototype.transaction;

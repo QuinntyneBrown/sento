@@ -535,3 +535,77 @@ matrix(() => {
     }
   });
 });
+
+matrix(() => {
+  // Keep one response pending until the view has been checked.
+  async function held(page, pattern) {
+    let release;
+    const gate = new Promise(resolve => { release = resolve; });
+    await page.route(pattern, async route => {
+      await gate;
+      await route.continue();
+    }, { times: 1 });
+    return release;
+  }
+
+  test('L2-020.1 guided pages and lessons reserve their layout while loading', async ({ page, origin }) => {
+    const guide = new OutlinePage(page, origin);
+    const lesson = new LessonPage(page, origin);
+    for (const [id, tag, title, label, shapes, loaded] of [
+      ['', 'Guided learning', 'Learn at your pace', 'Loading guided plans…', 2, 'Learn at your pace'],
+      ['signals', 'Guided plan', 'Guided plan', 'Loading guided outline…', 7, 'Know your signals'],
+    ]) {
+      const release = await held(page, '**/catalog.json');
+      await guide.visit(id);
+      await expect(guide.kicker).toHaveText(tag);
+      await expect(guide.title).toHaveText(title);
+      await expect(guide.loading).toHaveText(label);
+      await expect(guide.placeholders).toHaveCount(shapes);
+      expect(await guide.fits()).toBe(true);
+      release();
+      await expect(guide.placeholders).toHaveCount(0);
+      await expect(guide.title).toHaveText(loaded);
+    }
+    await guide.startPlan();
+    await expect(lesson.title).toHaveText('What is this feeling?');
+    const release = await held(page, '**/body-cues.json');
+    await guide.revisit();
+    await expect(lesson.kicker).toHaveText('Guided learning · Step 1');
+    await expect(lesson.title).toHaveText('Loading lesson…');
+    await expect(lesson.loading).toHaveText('Getting your reading ready…');
+    await expect(lesson.loadingShapes).toHaveCount(3);
+    await expect(lesson.outline).toBeVisible();
+    release();
+    await expect(lesson.title).toHaveText('What is this feeling?');
+  });
+
+  test('L2-020.2 failed guides and lessons follow the approved recovery layout', async ({ page, origin }) => {
+    const guide = new OutlinePage(page, origin);
+    const lesson = new LessonPage(page, origin);
+    for (const [id, pattern, title] of [
+      ['', '**/catalog.json', 'Learn at your pace'], ['signals', '**/guides.js', 'Know your signals'],
+    ]) {
+      await page.route(pattern, route => route.abort(), { times: 1 });
+      await guide.visit(id);
+      await expect(guide.title).toHaveText(title);
+      await expect(guide.recovery.message).toHaveText('The connection was interrupted. Reconnect and try again.');
+      await expect(guide.recovery.retry).toHaveText('Retry');
+      await expect(guide.recovery.retry).toBeFocused();
+      await guide.recovery.restore();
+      await expect(guide.recovery.message).toHaveCount(0);
+      await expect(guide.title).toHaveText(title);
+    }
+    await page.route('**/content/v1/body-scan.json', route => route.abort(), { times: 1 });
+    await lesson.open(origin + '/exercise/body-scan?release=v1');
+    await expect(lesson.kicker).toHaveText('Lesson unavailable');
+    await expect(lesson.title).toHaveText('This lesson has moved.');
+    await expect(lesson.recoveryActions).toHaveText(['Try again', 'Back to outline', 'Explore']);
+    await lesson.recovery.restore();
+    await expect(lesson.title).toHaveText('Body scan');
+    // An unknown lesson can't return, so it offers other routes only.
+    await lesson.openArticle('missing');
+    await expect(lesson.title).toHaveText('This lesson has moved.');
+    await expect(lesson.title).toBeFocused();
+    await expect(lesson.recoveryActions).toHaveText(['Explore']);
+  });
+});

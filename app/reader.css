@@ -138,6 +138,8 @@ html {
 /* Keep the live region present without an empty grid row before the transcript. */
 .sento [data-restored]:empty { position: absolute; }
 
+.sento .loading-art { block-size: var(--measure-180px); }
+
 .sento .player-stage { position: relative; }
 
 /* Paint the preview vector at the stage size until a video frame is ready. */

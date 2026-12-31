@@ -1,5 +1,5 @@
 import { validExercise, showPractice } from './exercise/practice.js';
-import { landscape, link, loading, node, row } from './view.js';
+import { interruption, landscape, link, loading, loadingLesson, node, row } from './view.js';
 
 const main = document.querySelector('main');
 const hasText = value => typeof value === 'string' && value.trim().length > 0;
@@ -103,17 +103,26 @@ async function openLesson(retrying = false) {
         : ['Private to this browser', 'My plans', 'Loading my plans…'];
     main.classList.toggle('narrow', plan || draft);
     main.replaceChildren(node('span', kicker, 'tag'), node('h1', title), loading(label));
+  } else if (route === 'guides' && !occurrence) {
+    main.classList.toggle('narrow', !!id);
+    main.replaceChildren(...id
+      ? [node('span', 'Guided plan', 'tag'), node('h1', 'Guided plan'), loading('Loading guided outline…', 7)]
+      : [node('span', 'Guided learning', 'tag'), node('h1', 'Learn at your pace'),
+        loading('Loading guided plans…', 2, 'split')]);
   } else {
-    const status = node('div', 'Loading lesson…');
-    status.setAttribute('role', 'status');
-    main.replaceChildren(status);
+    main.replaceChildren(node('span', occurrence ? 'Guided learning' : 'Lesson details', 'tag'),
+      node('h1', 'Loading lesson…'), loadingLesson(), occurrence
+        ? link('Back to outline', `/guides/${id}${location.search}`) : link('Back to explore', '/explore'));
   }
   const guided = route === 'guides';
   let guidedLesson = false;
+  let missing = false;
+  let connected = false;
+  let catalog;
   const params = new URLSearchParams(location.search);
   const pinned = params.get('release');
   try {
-    const catalog = await read('/catalog.json');
+    catalog = await read('/catalog.json');
     if (!validId(catalog.release) || (pinned !== null && pinned !== catalog.release)) {
       throw new Error('Release unavailable');
     }
@@ -121,10 +130,15 @@ async function openLesson(retrying = false) {
     let session;
     if (guided) {
       const { openGuide } = await import('./guides.js');
+      connected = true;
       session = await openGuide(catalog, id, occurrence);
       if (session) {
         guidedLesson = true;
-        if (session.missing) throw Error('Unknown lesson');
+        missing = !!session.missing;
+        if (missing) throw Error('Unknown lesson');
+        // The step number is known before its lesson arrives.
+        const step = main.querySelector('.tag');
+        if (step) step.textContent = 'Guided learning · ' + session.position.split(' of ')[0];
         route = session.card.format === 'exercise' ? 'exercise' : 'lesson';
         id = session.card.id;
       } else {
@@ -192,37 +206,47 @@ async function openLesson(retrying = false) {
       main.querySelector('h1')?.focus();
     }
   } catch {
-    document.title = 'Lesson unavailable · Sento';
-    const view = document.querySelector('#unavailable').content.cloneNode(true);
-    if (guided) {
-      document.title = guidedLesson ? 'Lesson unavailable · Sento' : 'Plan unavailable · Sento';
-      view.querySelector('h1').textContent = guidedLesson ? 'We couldn’t open this lesson' : 'Plan unavailable';
-      view.querySelector('[role=alert]').textContent = guidedLesson
-        ? 'Lesson unavailable. Your progress hasn’t changed.'
-        : 'Plan unavailable. Check your connection and browser storage. Your progress hasn’t changed.';
-      if (occurrence) {
-        const outline = node('a', 'Back to outline', 'outline');
-        outline.href = location.pathname.split('/').slice(0, 3).join('/') + location.search;
-        view.append(outline);
-      }
-    } else if (route === 'plans') {
+    const again = node('button', 'Try again', 'outline');
+    again.type = 'button';
+    again.onclick = () => {
+      again.disabled = true;
+      openLesson(true);
+    };
+    if (route === 'plans') {
       document.title = 'My plans · Sento';
-      view.querySelector('h1').textContent = 'My plans';
-      view.querySelector('[role=alert]').textContent = 'Exercises unavailable. Your plans haven’t changed.';
-    } else if (route === 'lesson' || pinned !== null) {
-      view.querySelector('h1').textContent = 'We couldn’t open this lesson';
-      view.querySelector('[role=alert]').textContent =
-        'Lesson unavailable. Try again or go back to the previous page.';
+      again.className = 'primary';
+      main.replaceChildren(node('h1', 'My plans'),
+        interruption('Exercises unavailable. Your plans haven’t changed.'), again);
+    } else if (guided && !guidedLesson) {
+      document.title = 'Plan unavailable · Sento';
+      again.className = 'primary';
+      again.textContent = 'Retry';
+      const title = id ? catalog?.guides?.find?.(guide => guide?.id === id)?.title : 'Learn at your pace';
+      main.replaceChildren(node('h1', hasText(title) ? title : 'Guided plan'), interruption(connected
+        ? 'Plan unavailable. Check your connection and browser storage. Your progress hasn’t changed.'
+        : 'The connection was interrupted. Reconnect and try again.'), again);
+      if (occurrence) main.append(link('Back to outline', `/guides/${id}${location.search}`));
+      if (occurrence) main.append(link('Explore', '/explore'));
+    } else {
+      document.title = 'Lesson unavailable · Sento';
+      // A lesson the release doesn't list can't come back on a retry.
+      const gone = guided ? missing : catalog?.cards?.some?.(card => card?.id === id) === false;
+      const message = node('p');
+      message.setAttribute('role', 'alert');
+      message.append(node('span', 'Lesson unavailable. ', 'visually-hidden'),
+        'Your progress hasn’t changed. Return to your plan or find a different lesson.');
+      const known = catalog?.guides && !guided ? outlineLink(catalog, id) : [];
+      const outline = guided ? [link('Back to outline', `/guides/${location.pathname.split('/')[2]}${location.search}`, 'primary')]
+        : known.map(({ href }) => link('Back to outline', href, 'primary'));
+      main.replaceChildren(node('span', 'Lesson unavailable', 'tag'), node('h1', 'This lesson has moved.'), message,
+        row(...gone ? [] : [again], ...outline, link('Explore', '/explore')));
+      if (gone) {
+        const heading = main.querySelector('h1');
+        heading.tabIndex = -1;
+        heading.focus();
+      }
     }
-    if (guided || route === 'lesson') {
-      const explore = node('a', 'Explore lessons', 'outline');
-      explore.href = '/explore';
-      view.append(explore);
-    }
-    const retry = view.querySelector('button');
-    retry.addEventListener('click', () => openLesson(true));
-    main.replaceChildren(view);
-    retry.focus();
+    again.focus();
   }
 }
 

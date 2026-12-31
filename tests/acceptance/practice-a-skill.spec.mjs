@@ -28,7 +28,7 @@ matrix(() => {
     await expect(exercise.status).toHaveText('Practice finished. Choose what comes next.');
     await exercise.interruptOnce();
     await exercise.open();
-    await expect(exercise.recovery.message).toHaveText('This exercise is unavailable. Your progress hasn’t changed.');
+    await expect(exercise.recovery.message).toHaveText('Lesson unavailable. Your progress hasn’t changed. Return to your plan or find a different lesson.');
     await expect(exercise.recovery.retry).toBeFocused();
     await expect(exercise.finish).toHaveCount(0);
     await exercise.recovery.restore();

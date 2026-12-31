@@ -18,7 +18,7 @@ function heading(title) {
 
 // Keep the failure above its action so the retry explains itself.
 function failure() {
-  const error = node('div', '', 'warn');
+  const error = node('div', '', 'warn row');
   error.setAttribute('role', 'alert');
   error.hidden = true;
   return error;
@@ -32,9 +32,9 @@ function action(label, save, error, style = 'primary', size = 19) {
     try {
       await save();
     } catch {
-      error.textContent = 'Not saved. Allow storage or free up space in this browser, then try again. ' + label;
+      error.textContent = 'Progress wasn’t saved. Allow storage in this browser and retry.';
       error.hidden = false;
-      button.textContent = 'Try again';
+      button.textContent = 'Retry step';
       button.disabled = false;
       button.focus();
     }
@@ -149,6 +149,9 @@ export async function openGuide(catalog, id, occurrence) {
   }
   const guide = guides.find(g => g.id === id);
   if (!guide) throw Error('Unknown guide');
+  // Name the plan's length while this browser's progress loads.
+  const tag = main.querySelector('.tag');
+  if (tag && !occurrence) tag.textContent = 'Guided plan · ' + guide.summary;
   const saved = await guidedPlan(guide);
   const { steps } = guide;
   const current = steps.find(step => !saved?.includes(step.id));

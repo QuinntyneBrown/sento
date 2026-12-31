@@ -80,3 +80,24 @@ The L2-020.1 test holds a real catalogue request and checks the loading state
 on both journey viewports and themes. All four cases initially found zero
 placeholders. All eight L2-020.1 cases then passed, including interruption,
 retry, and restoration of the learner's filtered results.
+
+## Loading and error layout parity
+
+Guided plans, outlines and lessons reserve their approved layout while a
+response is pending. The outline names its step count and time once the
+catalogue arrives. A guided lesson names its step number.
+
+A dropped connection shows Retry as the only action. A lesson that
+can't open shows This lesson has moved with Try again, its outline when one
+teaches it, and Explore. A lesson the release doesn't list offers no retry,
+because another request can't restore it. Screen readers also hear Lesson
+unavailable.
+
+The buffering player keeps its pause, seek and caption controls. The
+[buffering mock](../mocks/pages/video/loading.html?chrome=0) omits them. An
+interrupted guided step stays on its lesson, so the
+[failed outline mock](../mocks/pages/outline/failed.html?chrome=0) has no
+matching view.
+
+The L2-020.1 and L2-020.2 layout regressions hold or abort one response, check
+the copy and actions, then recover.

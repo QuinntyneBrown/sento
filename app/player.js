@@ -1,5 +1,7 @@
 import { icon, landscape, node } from './view.js';
 
+const buffering = 'Buffering… Your place is saved.';
+
 function time(seconds) {
   return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
 }
@@ -71,8 +73,8 @@ export function player(title, { id, release, seconds }, activity, session) {
   // The live status announces every change. Loading also shows over the stage.
   function report(label) {
     state.textContent = label;
-    state.classList.toggle('visually-hidden', label !== 'Loading…');
-    ended.hidden = !video.ended || label === 'Loading…';
+    state.classList.toggle('visually-hidden', label !== buffering);
+    ended.hidden = !video.ended || label === buffering;
   }
 
   function update() {
@@ -117,7 +119,7 @@ export function player(title, { id, release, seconds }, activity, session) {
   function start() {
     if (video.ended) video.currentTime = 0;
     updateActivity();
-    report('Loading…');
+    report(buffering);
     transport('Pause');
     video.play().catch(reason => {
       if (reason.name !== 'AbortError') failed();

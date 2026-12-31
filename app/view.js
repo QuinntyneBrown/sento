@@ -40,6 +40,13 @@ export function banner(style, name, label) {
   return box;
 }
 
+// A plain failure whose heading and retry button carry the emphasis.
+export function interruption(message) {
+  const warning = node('div', message, 'warn row');
+  warning.setAttribute('role', 'alert');
+  return warning;
+}
+
 // A failure with its own retry button, so the action sits below the message.
 export function problem(message, label, action, style = 'primary') {
   const warning = banner('warn', 'alert', message);
@@ -54,13 +61,26 @@ export function problem(message, label, action, style = 'primary') {
   return [warning, retry];
 }
 
-export function loading(label) {
+export function loading(label, count = 3, layout = 'stack') {
   const status = node('div', label, 'stack');
   status.setAttribute('role', 'status');
-  const shapes = node('div', '', 'stack');
+  const shapes = node('div', '', layout);
   shapes.setAttribute('aria-hidden', 'true');
-  shapes.append(node('div', '', 'skeleton'), node('div', '', 'skeleton'), node('div', '', 'skeleton'));
+  shapes.append(...Array.from({ length: count }, () => node('div', '', 'skeleton')));
   status.append(shapes);
+  return status;
+}
+
+// Reserve the shape of one lesson: its illustration and two lines.
+export function loadingLesson() {
+  const status = node('div', '', 'panel stack');
+  status.setAttribute('role', 'status');
+  const lines = ['notice loading-art', 'track', 'track'].map(style => {
+    const shape = node('div', '', style);
+    shape.setAttribute('aria-hidden', 'true');
+    return shape;
+  });
+  status.append(lines[0], 'Getting your reading ready…', lines[1], lines[2]);
   return status;
 }
 

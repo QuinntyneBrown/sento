@@ -5,13 +5,17 @@ import { ExercisePage } from './exercise-page.mjs';
 import { AppShell } from './app-shell.mjs';
 
 export class LessonPage extends AppShell {
+  kicker = this.main.locator('.tag').first();
+  loading = this.main.getByRole('status');
+  loadingShapes = this.loading.locator('[aria-hidden=true]');
+  recoveryActions = this.main.locator('.row').getByText(/./);
   browseTopics() { return this.explore.click(); }
   discoverLessons() { return this.discover.click(); }
   readBodyCues() { return this.bodyCues.click(); }
   beginActivity() { return this.activity.click(); }
   candidateLabel = this.page.getByText('Local example data · Not approved for release', { exact: true });
   bodyCues = this.main.getByRole('link', { name: 'Name a feeling' });
-  discover = this.main.getByRole("link", { name: "Explore lessons" });
+  discover = this.main.getByRole("link", { name: "Explore", exact: true });
   explore = this.page.getByRole('banner').getByRole('link', { name: /explore/i });
   example = this.main.locator('section p');
   reading = this.main.locator('h1, h2, p, a.primary');
