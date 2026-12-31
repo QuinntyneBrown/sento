@@ -72,3 +72,7 @@ The Sento maintainer tools accesses candidate and test evidence through Isolated
 ### Guided restart boundary
 
 Run L2-024.1 and L2-024.3 together in one persistent profile per matrix cell. Block only MP4 requests after checking the article. Keep the transcript open through retry. Announce restored video in the existing polite notice on actual playback. Reload and restart before checking the video so the resume target and prior count are independently observable. Follow the remaining steps through the completed outline.
+
+### Personal restart boundary
+
+Enter through Build a personal plan. Follow the validation link, correct the goal and check one of two exercises. Abort a personal put after request success and compare the pending draft with a separate view of committed progress. Retry the goal change once storage returns. Keep the revised card open so the learner can verify individual checks immediately. Restart through Resume my plans and replace only the unfinished exercise. Complete the new selection, confirm deletion and reload the empty list.

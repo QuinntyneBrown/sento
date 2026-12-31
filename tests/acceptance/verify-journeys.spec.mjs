@@ -1,5 +1,5 @@
 // Acceptance Test — Complete learner journeys
-// Traces to: L2-024.1, L2-024.3
+// Traces to: L2-024.1, L2-024.2, L2-024.3
 // Description: Follow visible links in fresh profiles and reopen the same browser data after recovery.
 import { expect } from '@playwright/test';
 import { matrix, persistent } from './practice-fixture.mjs';
@@ -8,6 +8,8 @@ import { DiscoveryPage } from './discovery-page.mjs';
 import { OutlinePage } from './guides-page.mjs';
 import { PlayerPanel } from './player-panel.mjs';
 import { ExercisePage } from './exercise-page.mjs';
+import { PlanEditor, RemovalPage } from './plan-editor.mjs';
+import { WriteFault } from './write-fault.mjs';
 
 const steps = ['What is this feeling?', 'Feelings in focus', 'Body scan', 'When a pattern repeats',
   'Compare two moments', 'A pause before replying', 'Take one breath'];
@@ -90,5 +92,106 @@ matrix(() => {
     await expect(resumed.main).toContainText('Plan complete');
     await expect(resumed.count).toHaveText('7 of 7 complete');
     await expect(resumed.reviews).toHaveText(steps.map(title => 'Review · ' + title));
+  });
+});
+
+matrix(() => {
+  persistent('L2-024.2 recover a failed edit, restart, revise, finish and delete', async ({ restart, origin }) => {
+    const page = await restart();
+    const home = new HomePage(page, origin);
+    const editor = new PlanEditor(page, origin);
+    const plans = new RemovalPage(page, origin);
+    const fault = new WriteFault(page);
+    const goal = 'Name a feeling';
+    const revision = 'Name a feeling before replying';
+    const partial = '1 of 2 complete · 50%';
+    await home.visit();
+    await home.link('Build a personal plan').click();
+    await editor.enter('   ');
+    await editor.save();
+    await expect(editor.goal).toHaveAccessibleDescription(/Enter a goal/);
+    await expect(editor.goalError).toHaveAttribute('href', '#goal');
+    await editor.goalError.click();
+    await expect(editor.goal).toBeFocused();
+    await expect(plans.empty).toBeVisible();
+    await editor.enter(goal);
+    await editor.select();
+    await editor.add('Compare two moments');
+    await expect(editor.selected).toHaveCount(2);
+    await expect(editor.recovery.message).toBeHidden();
+    await editor.save();
+    await expect(editor.result).toHaveText('Plan saved.');
+    await expect(plans.goals).toHaveText([goal]);
+    await expect(plans.items).toHaveText(['Body scan', 'Compare two moments']);
+    await expect(plans.progress).toHaveAccessibleName('0 of 2 complete · 0%');
+    await plans.openPlan(0);
+    await plans.completeP();
+    await expect(plans.plan(goal).notice.message).toHaveText(partial);
+
+    await plans.edit(0);
+    await editor.enter(revision);
+    await fault.install('QuotaExceededError');
+    await editor.saveChanges();
+    await expect(editor.recovery.message).toContainText('Plan not saved');
+    await expect(editor.recovery.retry).toBeFocused();
+    await expect(editor.goal).toHaveValue(revision);
+    await expect(editor.exercise).toBeChecked();
+    await expect(editor.choice('Compare two moments')).toBeChecked();
+    await expect(editor.result).toBeEmpty();
+    const observer = await plans.otherView();
+    await expect(observer.goals).toHaveText([goal]);
+    await expect(observer.progress).toHaveAccessibleName(partial);
+    const { aborted, committed } = await fault.inspect();
+    expect(aborted).toHaveLength(1);
+    expect(committed).toEqual([]);
+    await fault.restore();
+    await editor.recovery.restore();
+    await expect(editor.result).toHaveText('Changes saved.');
+    await expect(editor.recovery.message).toBeHidden();
+    expect((await fault.inspect()).committed).toEqual([{ method: 'put', key: aborted[0].key }]);
+    await expect(plans.goals).toHaveText([revision]);
+    await expect(plans.checkState(0, 'Body scan')).toBeChecked();
+    await expect(plans.checkState(0, 'Compare two moments')).not.toBeChecked();
+
+    const fresh = await restart();
+    const returning = new HomePage(fresh, origin);
+    const saved = new RemovalPage(fresh, origin);
+    const edit = new PlanEditor(fresh, origin);
+    await returning.visit();
+    await returning.resume.click();
+    await expect(saved.goals).toHaveText([revision]);
+    await expect(saved.progress).toHaveAccessibleName(partial);
+    await saved.openPlan(0);
+    await expect(saved.checkState(0, 'Body scan')).toBeChecked();
+    await saved.edit(0);
+    await edit.remove('Compare two moments');
+    await edit.add('Switch seats');
+    await edit.saveChanges();
+    await expect(edit.result).toHaveText('Changes saved.');
+    await expect(saved.items).toHaveText(['Body scan', 'Switch seats']);
+    await expect(saved.checkState(0, 'Body scan')).toBeChecked();
+    await expect(saved.checkState(0, 'Switch seats')).not.toBeChecked();
+    await expect(saved.progress).toHaveAccessibleName(partial);
+    const plan = saved.plan(revision);
+    const practice = new ExercisePage(fresh, origin);
+    await plan.practice('Switch seats').click();
+    await expect(practice.title).toHaveText('Switch seats');
+    await practice.complete();
+    await practice.myPlans();
+    await plan.open();
+    await expect(plan.notice.message).toHaveText(partial);
+    await expect(plan.box('Switch seats')).not.toBeChecked();
+    await saved.toggle(0, 'Switch seats');
+    await expect(plan.notice.message).toHaveText('2 of 2 complete · 100%');
+    await expect(plan.badge).toHaveText('Complete');
+    await expect(plan.review).toBeVisible();
+    await saved.request();
+    await expect(saved.confirmation.dialog).toHaveAccessibleName('Delete “' + revision + '”?');
+    await saved.confirmation.confirm();
+    await expect(saved.status.message).toContainText('Plan deleted');
+    await expect(saved.empty).toBeVisible();
+    await saved.reload();
+    await expect(saved.empty).toBeVisible();
+    await expect(saved.rows).toHaveCount(0);
   });
 });

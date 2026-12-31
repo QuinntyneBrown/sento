@@ -42,15 +42,21 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
 - [ ] 3. Magic Patterns design confirmed (UI)
 - [ ] 4. HTML mocks match the design (UI)
 - [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
 
 ## Notes
 
 Parent — [043 — Prove both journeys before release](043-prove-both-journeys-before-release.md). J24 in [journeys](../journeys.md) — Verify both learner journeys. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Verification
+
+On b873ead, after correcting the test object's initialization order, the mapped L2-024.2 command failed in all four configurations. The retried put committed once but rebuilding the list hid the retained check. Successful edits now keep the revised card expanded by ID. The saved goal survived browser restart. The case verifies the prior committed plan during the abort, the revised goal after restart, replacement of the unfinished exercise, explicit completion and confirmed deletion through reload.
+
+Run the command above on Chromium at touch-emulated 390 × 844 and desktop 1440 × 900 in both themes, followed by `npm run readiness` and `npm test`. Steps 3–4 await independent review of the existing editor and plan states. Step 5 is N/A because this reuses the expanded card and its controls. Keep 045 open pending 015 exercise approval and 042 review.

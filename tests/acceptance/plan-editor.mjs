@@ -12,6 +12,7 @@ export class PlanEditor extends AppShell {
     this.selected = this.main.locator('form').getByRole('checkbox', { checked: true });
     this.result = this.main.locator('#result');
     this.form = this.main.locator('form');
+    this.goalError = this.form.getByRole('link', { name: 'Enter a goal.' });
   }
   open() { return super.open(this.origin + this.path); }
   enter(value) { return this.goal.fill(value); }

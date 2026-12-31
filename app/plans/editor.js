@@ -146,12 +146,12 @@ export function showEditor(cards, source, catalog) {
   }
 
   let guides = [];
-  function render(records) {
+  function render(records, expandedId) {
     if (removal?.id && !records.some(record => record.id === removal.id)) removal.cancel();
     let number = 0;
     saved.replaceChildren(...guides, ...records.map(record => {
       if (!validPlan(record)) return damagedCard(record, saved, result, notifyRemoval);
-      return planCard(record, titles, ++number, source ? null : edit, refresh, goal, remove);
+      return planCard(record, titles, ++number, source ? null : edit, refresh, goal, remove, record.id === expandedId);
     }));
     if (!saved.childElementCount) showEmpty(saved);
   }
@@ -230,7 +230,7 @@ export function showEditor(cards, source, catalog) {
         source = null;
         history.replaceState(null, '', '/plans');
       }
-      render(records);
+      render(records, draft && editing?.id);
       if (draft) {
         draftId = crypto.randomUUID();
         form.reset();
@@ -365,7 +365,7 @@ async function showPrivatePlan(main, titles, fragment) {
   heading.focus();
 }
 
-function planCard(record, titles, number, edit, refresh, goal, requestRemoval) {
+function planCard(record, titles, number, edit, refresh, goal, requestRemoval, expanded = false) {
   const panel = document.createElement('article');
   panel.className = 'panel stack';
   if (!validPlan(record, titles)) {
@@ -398,20 +398,16 @@ function planCard(record, titles, number, edit, refresh, goal, requestRemoval) {
   const open = document.createElement('button');
   open.type = 'button';
   open.className = 'outline';
-  open.textContent = 'Open plan ' + number;
-  open.setAttribute('aria-expanded', 'false');
-  open.onclick = () => {
-    const expanded = open.getAttribute('aria-expanded') === 'true';
-    open.setAttribute('aria-expanded', String(!expanded));
-    open.textContent = (expanded ? 'Open' : 'Close') + ' plan ' + number;
-    revise.hidden = expanded;
-    remove.hidden = expanded;
-    actions.hidden = expanded || progress.value !== progress.max;
+  function setExpanded(value) {
+    open.setAttribute('aria-expanded', String(value));
+    open.textContent = (value ? 'Close' : 'Open') + ' plan ' + number;
+    revise.hidden = remove.hidden = !value;
+    actions.hidden = !value || progress.value !== progress.max;
     for (const box of boxes) {
-      box.hidden = expanded;
-      box.disabled = expanded;
+      box.hidden = box.disabled = !value;
     }
-  };
+  }
+  open.onclick = () => setExpanded(open.getAttribute('aria-expanded') !== 'true');
   const list = document.createElement('ul');
   const alert = document.createElement('div');
   alert.setAttribute('role', 'alert');
@@ -506,6 +502,7 @@ function planCard(record, titles, number, edit, refresh, goal, requestRemoval) {
   remove.textContent = 'Delete plan';
   remove.onclick = () => requestRemoval(record);
   render();
+  if (number) setExpanded(expanded);
   panel.append(heading, badge, summary, progress);
   if (number) panel.append(open);
   panel.append(list);
