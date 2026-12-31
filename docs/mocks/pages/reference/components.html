@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand and components · components — Sento</title>
+<meta name="mock:kind" content="page">
+<meta name="mock:screen" content="reference">
+<meta name="mock:state" content="components">
+<meta name="mock:requirements" content="L2-016 L2-017 L2-018 L2-019">
+<meta name="description" content="Brand and components · components in the Sento learning experience.">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/mock.css">
+</head>
+<body data-screen="reference" data-state="components">
+
+<div class="sento"><a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Primary">
+<button aria-label="Sento home" data-href="../../pages/home/default.html" title="Sento home" type="button"><svg aria-label="Sento" role="img" viewBox="0 0 190 50" width="152"><path d="M3 24a21 21 0 0 1 42 0H32a8 8 0 0 0-16 0Zm0 3h13a8 8 0 0 0 16 0h13a21 21 0 0 1-42 0Z" fill="currentColor"></path><circle cx="24" cy="25.5" fill="var(--swatch-da532f)" r="5"></circle><g transform="translate(56 0)"><path d="M25 13C21 6 5 7 5 16S26 22 26 32S8 43 4 35M53 35C47 44 33 41 33 30C33 16 53 15 53 29H34M62 20V40M62 29C62 17 79 16 79 28V40M91 12V33Q91 42 100 39M86 21H99M128 30a10.5 10.5 0 1 1-21 0 10.5 10.5 0 1 1 21 0Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.6"></path></g></svg></button>
+<div class="row">
+<button aria-current="page" class="active" data-href="../../pages/home/default.html" type="button">Home</button>
+<button class="" data-href="../../pages/library/default.html" type="button">Explore</button>
+<button class="" data-href="../../pages/guides/default.html" type="button">Guided plans</button>
+<button class="" data-href="../../pages/plans/default.html" type="button">My plans</button></div></nav></header>
+<main class="" id="main" tabindex="-1"><span class="tag">Sento · Components / 03</span>
+<h1>Interaction states</h1>
+<div class="row">
+<button class="primary" data-href="../../pages/editor/default.html" type="button">Default<svg aria-hidden="true" class="lucide lucide-arrow-right" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="19" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+<button data-href="../../pages/editor/default.html" style="background:var(--swatch-285d52);color:var(--swatch-ffffff)" type="button">Hover</button>
+<button class="primary" data-href="../../pages/editor/default.html" style="box-shadow:inset 0 0 0 var(--measure-3px) var(--swatch-dd975d)" type="button">Pressed</button>
+<button class="outline ring" data-href="../../pages/library/focus.html" type="button">Focus</button>
+<button disabled="" type="button">Saving…</button>
+<button class="danger" data-href="../../dialogs/delete/default.html" type="button">Delete</button></div>
+<div class="split">
+<div class="panel stack">
+<label class="full">Search lessons<input placeholder="Try empathy"/></label>
+<label class="row"><input checked="" type="checkbox"/>Selected exercise</label>
+<div class="stack"><strong>1 of 3 complete · 33%</strong>
+<div class="track">
+<div style="width:33.33333333333333%"></div></div></div></div>
+<div class="stack">
+<div aria-live="polite" class="notice row" role="status"><svg aria-hidden="true" class="lucide lucide-check" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg><strong style="flex:1">Changes saved.</strong></div>
+<div class="warn row" role="alert"><svg aria-hidden="true" class="lucide lucide-circle-alert" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg><strong style="flex:1">Couldn’t save. Your draft is still here.</strong></div>
+<button class="outline" data-href="../../notifications/progress/success.html" type="button">Retry</button></div></div>
+<p>Use plain verbs and name what changed. Keep errors visible until resolved. Announce progress once. Show a 3 px focus ring with a 4 px gap. Keep actions at least 44 px tall. Use no automatic motion.</p></main></div>
+
+<nav class="mock-bar" aria-label="Mock navigation">
+<a class="mock-bar__home" href="../../index.html">Gallery</a>
+<span class="mock-bar__screen">Brand and components</span>
+<ul class="mock-bar__states"><li><a href="default.html">default</a></li><li><a href="foundations.html">foundations</a></li><li><a href="components.html" aria-current="page">components</a></li></ul>
+<button type="button" data-theme-toggle>Theme</button>
+</nav>
+<script src="../../assets/mock.js"></script>
+</body>
+</html>

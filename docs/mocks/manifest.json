@@ -1,0 +1,673 @@
+{
+  "project": "Sento",
+  "source": "https://www.magicpatterns.com/os/dC7ErYgr5cuaNXbDczt2vP",
+  "revision": "cc63907d51561315b57c2bda0212219839dae736",
+  "brief": "ruMYU49a9xFU7MF3WwjxuR",
+  "prototype": "kiGFHMSiraNUeVq5CJgDjx",
+  "screens": [
+    {
+      "id": "home",
+      "title": "Welcome",
+      "kind": "page",
+      "requirements": [
+        "L2-001",
+        "L2-017",
+        "L2-018",
+        "L2-019"
+      ],
+      "states": [
+        "default",
+        "returning",
+        "mobile"
+      ],
+      "references": {
+        "default": "w4i7Zkdk5SEKUrj7TunRzr",
+        "returning": "ncxvWTzYhKgvfXa3ujuxYk",
+        "mobile": "fkjm3Ta8RVFMue96atCbPK"
+      },
+      "not_applicable": {
+        "loading": "Bundled entry copy has no request or collection. First visit is default.",
+        "empty": "Bundled entry copy has no request or collection. First visit is default.",
+        "error": "Bundled entry copy has no request or collection. First visit is default."
+      },
+      "route": "/"
+    },
+    {
+      "id": "library",
+      "title": "Learning library",
+      "kind": "page",
+      "requirements": [
+        "L2-001",
+        "L2-002",
+        "L2-003",
+        "L2-004",
+        "L2-017",
+        "L2-018",
+        "L2-019",
+        "L2-020",
+        "L2-022"
+      ],
+      "states": [
+        "default",
+        "topic",
+        "results",
+        "no-results",
+        "loading",
+        "error",
+        "focus",
+        "mobile",
+        "empty",
+        "long"
+      ],
+      "references": {
+        "default": "g2jPmEyc41eLXj3HJZGpzP",
+        "topic": "iCJ9w5N5jgWo7D9fFDjcdN",
+        "results": "fmdyWsRkq7pM2TzQSyPmQr",
+        "no-results": "wGVbvA9RP5RCV1gC2UtrzF",
+        "loading": "b2qsiWzRwZNENNgMnYohdd",
+        "error": "jKbGfcCTr1qy8c5DBDd8u8",
+        "focus": "drMJXfB7hcm9c7niuP2eFF",
+        "mobile": "bZs1QHMc174ToQNgaHxC8E"
+      },
+      "not_applicable": {},
+      "route": "/explore"
+    },
+    {
+      "id": "article",
+      "title": "Article",
+      "kind": "page",
+      "requirements": [
+        "L2-004",
+        "L2-008",
+        "L2-009",
+        "L2-017",
+        "L2-018",
+        "L2-019",
+        "L2-020"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "guided",
+        "review",
+        "mobile",
+        "patterns",
+        "empathy",
+        "pause",
+        "reflection",
+        "signals-step-4",
+        "signals-step-6",
+        "listen-step-1",
+        "listen-step-5"
+      ],
+      "references": {
+        "default": "smFhTJTozQatXLprH7jMXq",
+        "loading": "aSTAV12excd3bcNrGKasGk",
+        "error": "kt9yCtYCqKmUGgFVvtr2yW",
+        "guided": "jibDJMYGacsvNBC7b65JeS",
+        "review": "uvdgzkj2zTHE8gz1uotdrp",
+        "mobile": "hR55v5vnoBRSk7EBtRmHLc"
+      },
+      "not_applicable": {
+        "empty": "This is a single resource. A missing record uses the error view."
+      },
+      "route": "/lesson/:id"
+    },
+    {
+      "id": "exercise",
+      "title": "Practice",
+      "kind": "page",
+      "requirements": [
+        "L2-005",
+        "L2-008",
+        "L2-009",
+        "L2-013",
+        "L2-017",
+        "L2-018",
+        "L2-019",
+        "L2-020"
+      ],
+      "states": [
+        "default",
+        "success",
+        "loading",
+        "error",
+        "patterns",
+        "empathy",
+        "pause",
+        "reflection",
+        "signals-step-3",
+        "signals-step-5",
+        "signals-step-7",
+        "listen-step-2",
+        "listen-step-4",
+        "listen-step-6"
+      ],
+      "references": {
+        "default": "uv8wALmaQNjkHLxzyaDZF4",
+        "success": "iVCogiAMtXEYSR5u3fzerc"
+      },
+      "not_applicable": {
+        "empty": "This is a single resource. A missing record uses the error view."
+      },
+      "route": "/lesson/:id"
+    },
+    {
+      "id": "video",
+      "title": "Video lesson",
+      "kind": "page",
+      "requirements": [
+        "L2-006",
+        "L2-007",
+        "L2-008",
+        "L2-009",
+        "L2-017",
+        "L2-018",
+        "L2-019",
+        "L2-020"
+      ],
+      "states": [
+        "default",
+        "playing",
+        "paused",
+        "transcript",
+        "loading",
+        "error",
+        "ended",
+        "mobile",
+        "captions-error",
+        "transcript-error",
+        "restored",
+        "transcript-loading",
+        "pause",
+        "signals-step-2",
+        "listen-step-3"
+      ],
+      "references": {
+        "default": "bzHpxCdDRPnNvvr9ZhzkCn",
+        "playing": "m8m5tKtZqjvqw7dHfDXQ4X",
+        "paused": "xuTgZgbkwCpkWdz2nXBEFg",
+        "transcript": "dgp9sYTYehqVcntYmWofw3",
+        "loading": "xzimsy76ZiCQkECX8kMyaw",
+        "error": "m5Eqv8d2d8oafVzaiSKpTV",
+        "ended": "gkxWh2B5yBuUHto4kVcEhX",
+        "mobile": "x4TRNkZAvQ8bfYghFmLzD4",
+        "captions-error": "e2bZhDZtQjNHJ6WuNxU2Cj",
+        "transcript-error": "atsvY5QSmuVk1UtsBzXCKx",
+        "restored": "ovsrykw54tKtGMtSW4E4rE",
+        "transcript-loading": "oZiSseswBeRh83Ei6oSCGe"
+      },
+      "not_applicable": {
+        "empty": "This is a single resource. A missing record uses the error view."
+      },
+      "route": "/lesson/:id"
+    },
+    {
+      "id": "guides",
+      "title": "Guided plans",
+      "kind": "page",
+      "requirements": [
+        "L2-008",
+        "L2-017",
+        "L2-018",
+        "L2-019",
+        "L2-020"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "references": {
+        "default": "oxhC8n5vVpcz5qQmsroW18"
+      },
+      "not_applicable": {},
+      "route": "/guides"
+    },
+    {
+      "id": "outline",
+      "title": "Guided outline",
+      "kind": "page",
+      "requirements": [
+        "L2-008",
+        "L2-009",
+        "L2-017",
+        "L2-018",
+        "L2-019",
+        "L2-020",
+        "L2-021"
+      ],
+      "states": [
+        "default",
+        "empathy",
+        "next",
+        "resume",
+        "success",
+        "mobile",
+        "loading",
+        "error",
+        "failed",
+        "signals-finished-2",
+        "signals-finished-3",
+        "signals-finished-4",
+        "signals-finished-5",
+        "signals-finished-6",
+        "listen-finished-1",
+        "listen-finished-2",
+        "listen-finished-3",
+        "listen-finished-4",
+        "listen-finished-5",
+        "listen-finished-6"
+      ],
+      "references": {
+        "default": "fWdEPrMGh4m2q59vDsQnUF",
+        "next": "ayyTwtqTMJXh4QgZK3zrZG",
+        "resume": "dV7nqvparPYrQ21EaFGvHg",
+        "success": "pmXHZVWsGCg621XGoJWokC",
+        "mobile": "b4Mohcr8uNy9LoGCqk41xN"
+      },
+      "not_applicable": {
+        "empty": "This is a single resource. A missing record uses the error view."
+      },
+      "route": "/guides/:id"
+    },
+    {
+      "id": "plans",
+      "title": "My plans",
+      "kind": "page",
+      "requirements": [
+        "L2-001",
+        "L2-009",
+        "L2-012",
+        "L2-013",
+        "L2-014",
+        "L2-017",
+        "L2-018",
+        "L2-019",
+        "L2-021"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "partial",
+        "error",
+        "long",
+        "loading"
+      ],
+      "references": {
+        "default": "x2Er6hbjjTUXPR3sBMMKBb",
+        "empty": "qtGGuEQ1KWrGkNpLRnw1Vh",
+        "partial": "cUDLyXvfRgv7PADbgoBTat",
+        "error": "gZoCzht8qMo8qiaSTRdjwz"
+      },
+      "not_applicable": {},
+      "route": "/plans"
+    },
+    {
+      "id": "editor",
+      "title": "Personal plan editor",
+      "kind": "page",
+      "requirements": [
+        "L2-010",
+        "L2-012",
+        "L2-013",
+        "L2-015",
+        "L2-017",
+        "L2-018",
+        "L2-019",
+        "L2-021"
+      ],
+      "states": [
+        "default",
+        "invalid",
+        "edge",
+        "selected",
+        "submitting",
+        "error",
+        "edit",
+        "mobile",
+        "invalid-edit",
+        "preselected"
+      ],
+      "references": {
+        "default": "kpsBUynsK9D8mTcRpEnJhB",
+        "invalid": "t4Uver2Dr8g43cezw5Mgiw",
+        "edge": "aapevuWZhk6JU12v5dBsCd",
+        "selected": "sxy5mjsNZQgRL7zVpMxWvf",
+        "submitting": "gtrAJ1SULGJP99Ps8QspTj",
+        "error": "fHGDLetEmVESeezsMArYgJ",
+        "edit": "uq6iYgm9y1ME37tFoyQnGV",
+        "mobile": "msP6uGc5ULPJwLDzHavAW2"
+      },
+      "not_applicable": {
+        "loading": "New drafts open immediately with a blank goal and exercise choices. Existing records load through My plans.",
+        "empty": "New drafts open immediately with a blank goal and exercise choices. Existing records load through My plans."
+      },
+      "route": "/plans/new"
+    },
+    {
+      "id": "plan",
+      "title": "Personal progress",
+      "kind": "page",
+      "requirements": [
+        "L2-011",
+        "L2-012",
+        "L2-014",
+        "L2-017",
+        "L2-018",
+        "L2-019",
+        "L2-021"
+      ],
+      "states": [
+        "default",
+        "success",
+        "mobile",
+        "edge",
+        "loading",
+        "error"
+      ],
+      "references": {
+        "default": "emRabikdBkChQNXCjaCXqK",
+        "success": "oPmiqiALJvuLFngtWr2UT4",
+        "mobile": "dT82NNkJeJ5sVdYjMTUpWd"
+      },
+      "not_applicable": {
+        "empty": "This is a single resource. A missing record uses the error view."
+      },
+      "route": "/plans/:id"
+    },
+    {
+      "id": "add",
+      "title": "Add to plan",
+      "kind": "dialog",
+      "requirements": [
+        "L2-005",
+        "L2-010",
+        "L2-017",
+        "L2-018",
+        "L2-019",
+        "L2-021"
+      ],
+      "states": [
+        "default",
+        "duplicate",
+        "busy",
+        "failed"
+      ],
+      "references": {
+        "default": "nEo91meymet7iS7KEeMLDW",
+        "duplicate": "m4zjox4wGs8tLwYSX5nCLZ"
+      },
+      "not_applicable": {
+        "invalid": "Only explicit actions are available. No fields accept input."
+      },
+      "opens_from": "exercise"
+    },
+    {
+      "id": "delete",
+      "title": "Delete plan",
+      "kind": "dialog",
+      "requirements": [
+        "L2-014",
+        "L2-017",
+        "L2-018",
+        "L2-019",
+        "L2-021"
+      ],
+      "states": [
+        "default",
+        "failed",
+        "mobile",
+        "busy"
+      ],
+      "references": {
+        "default": "nopMXktGVeProDxsqsJuLg",
+        "failed": "uGYxbtKPNKhtb1cbYJVqtu",
+        "mobile": "hiaLSUfSBPpyFwAME2mDTa",
+        "busy": "kUkZPzrwcrjHK1LXLwER1T"
+      },
+      "not_applicable": {
+        "invalid": "Only explicit actions are available. No fields accept input."
+      },
+      "opens_from": "plan"
+    },
+    {
+      "id": "clear",
+      "title": "Clear all data",
+      "kind": "dialog",
+      "requirements": [
+        "L2-014",
+        "L2-017",
+        "L2-018",
+        "L2-019",
+        "L2-021"
+      ],
+      "states": [
+        "default",
+        "failed",
+        "busy"
+      ],
+      "references": {
+        "default": "f7XezSQveKKzL2cMzXk25m",
+        "failed": "dkr4emPUSffm66g2BzatGZ"
+      },
+      "not_applicable": {
+        "invalid": "Only explicit actions are available. No fields accept input."
+      },
+      "opens_from": "plans"
+    },
+    {
+      "id": "discard",
+      "title": "Discard damaged record",
+      "kind": "dialog",
+      "requirements": [
+        "L2-017",
+        "L2-018",
+        "L2-019",
+        "L2-021"
+      ],
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "references": {
+        "default": "kgi81ecpJP1hmxw8SKbyQU"
+      },
+      "not_applicable": {
+        "invalid": "Only explicit actions are available. No fields accept input."
+      },
+      "opens_from": "plans"
+    },
+    {
+      "id": "progress",
+      "title": "Plan feedback",
+      "kind": "notification",
+      "requirements": [
+        "L2-010",
+        "L2-011",
+        "L2-012",
+        "L2-017",
+        "L2-018",
+        "L2-019",
+        "L2-021"
+      ],
+      "states": [
+        "info",
+        "success",
+        "added",
+        "danger",
+        "updated",
+        "warning"
+      ],
+      "references": {
+        "info": "fMUdT59y5zTYtiT92TNsg9",
+        "success": "nPyoUFLu9LYGhgYgUR7vLn",
+        "added": "fWCDanBy55emYHkMQJM3r5",
+        "danger": "tCSZihPn6NyoVuDLqU9h6Y",
+        "updated": "k5bzeHKeSES59wqBzsZte3"
+      },
+      "not_applicable": {},
+      "opens_from": "plan"
+    },
+    {
+      "id": "removal",
+      "title": "Removal feedback",
+      "kind": "notification",
+      "requirements": [
+        "L2-014",
+        "L2-017",
+        "L2-018",
+        "L2-019",
+        "L2-021"
+      ],
+      "states": [
+        "success",
+        "cleared",
+        "discarded"
+      ],
+      "references": {
+        "success": "bVne8GxALGHdBKBdNSrAzk",
+        "cleared": "n2ofJoaiAaX97bd1VUMGPR",
+        "discarded": "pSFg2y5GG8MjpRRPdTjTVq"
+      },
+      "not_applicable": {
+        "info": "Only confirmed local removals reach this banner. Warnings and failures stay in the relevant confirmation dialog.",
+        "warning": "Only confirmed local removals reach this banner. Warnings and failures stay in the relevant confirmation dialog.",
+        "danger": "Only confirmed local removals reach this banner. Warnings and failures stay in the relevant confirmation dialog."
+      },
+      "opens_from": "plans"
+    },
+    {
+      "id": "credits",
+      "title": "Media credits",
+      "kind": "page",
+      "requirements": [
+        "L2-007",
+        "L2-016",
+        "L2-017",
+        "L2-018",
+        "L2-019"
+      ],
+      "states": [
+        "default"
+      ],
+      "references": {
+        "default": "k9S1aZFSEG6FAux4JNLaZ1"
+      },
+      "not_applicable": {
+        "loading": "Credits ship as static legal copy with the lesson release.",
+        "empty": "Credits ship as static legal copy with the lesson release.",
+        "error": "Credits ship as static legal copy with the lesson release."
+      },
+      "route": "/credits"
+    },
+    {
+      "id": "publisher",
+      "title": "Publisher review",
+      "kind": "page",
+      "requirements": [
+        "L2-015",
+        "L2-016",
+        "L2-017",
+        "L2-018",
+        "L2-019"
+      ],
+      "states": [
+        "default",
+        "corrected",
+        "success",
+        "forbidden",
+        "loading",
+        "error",
+        "empty"
+      ],
+      "references": {
+        "default": "d4jSa9a2E6LeXEkWnz1rwC"
+      },
+      "not_applicable": {},
+      "route": "/review"
+    },
+    {
+      "id": "health",
+      "title": "Delivery health",
+      "kind": "page",
+      "requirements": [
+        "L2-017",
+        "L2-018",
+        "L2-019",
+        "L2-022",
+        "L2-023"
+      ],
+      "states": [
+        "default",
+        "resolved",
+        "loading",
+        "error",
+        "empty",
+        "forbidden"
+      ],
+      "references": {
+        "default": "r1qWofBnjxxj1AtzsHvxPy"
+      },
+      "not_applicable": {},
+      "route": "/health"
+    },
+    {
+      "id": "service",
+      "title": "Service messages",
+      "kind": "page",
+      "requirements": [
+        "L2-015",
+        "L2-017",
+        "L2-018",
+        "L2-019",
+        "L2-020",
+        "L2-023"
+      ],
+      "states": [
+        "default",
+        "forbidden",
+        "error",
+        "offline",
+        "maintenance",
+        "unsupported"
+      ],
+      "references": {},
+      "not_applicable": {
+        "loading": "Static fallback documents require no data or collection.",
+        "empty": "Static fallback documents require no data or collection."
+      },
+      "route": "/status"
+    },
+    {
+      "id": "reference",
+      "title": "Brand and components",
+      "kind": "page",
+      "requirements": [
+        "L2-016",
+        "L2-017",
+        "L2-018",
+        "L2-019"
+      ],
+      "states": [
+        "default",
+        "foundations",
+        "components"
+      ],
+      "references": {
+        "default": "ogHSPzG89T7tY4eWXAu5xj",
+        "foundations": "gLSSA7H3e11fokX6cDfwWf",
+        "components": "fibpqVusNesJax9QkeqRgo"
+      },
+      "not_applicable": {
+        "loading": "Bundled design samples have no remote data or empty list.",
+        "empty": "Bundled design samples have no remote data or empty list.",
+        "error": "Bundled design samples have no remote data or empty list."
+      },
+      "route": "/reference"
+    }
+  ]
+}
