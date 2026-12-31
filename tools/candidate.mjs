@@ -6,6 +6,7 @@ import { reviewIllustration } from './publication/illustration.mjs';
 import { grant, resize } from '../tests/candidate/illustration.mjs';
 
 const assets = new Map([
+  ['/sequences.mjs', 'app/sequences.mjs'],
   ['/plans/chooser.js', 'app/plans/chooser.js'],
   ['/guides.js', 'app/guides.js'],
   ['/plans', 'app/index.html'],
@@ -24,7 +25,7 @@ const assets = new Map([
   ['/reader.js', 'app/reader.js'],
   ['/catalog.json', 'tests/candidate/catalog.json']
 ]);
-const types = { '.mp4': 'video/mp4', '.vtt': 'text/vtt', '.png': 'image/png',
+const types = { '.mjs': 'text/javascript', '.mp4': 'video/mp4', '.vtt': 'text/vtt', '.png': 'image/png',
   '.json': 'application/json', '.css': 'text/css', '.js': 'text/javascript',
   '.html': 'text/html', '.svg': 'image/svg+xml' };
 

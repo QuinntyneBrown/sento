@@ -1,5 +1,5 @@
 // Acceptance Test — Read five examples and finish private practice
-// Traces to: L2-004.2, L2-004.3, L2-005.1, L2-005.2, L2-005.3
+// Traces to: L2-004.1, L2-004.2, L2-004.3, L2-005.1, L2-005.2, L2-005.3
 // Description: Check reviewed examples and linked actions. Recover from mismatched releases and missing actions. Cancel and retry practice drafts. Return from a standalone exercise without finishing.
 import { PlanEditor, PersonalPlanPage } from './plan-editor.mjs';
 import { readFileSync } from 'node:fs';
@@ -305,4 +305,54 @@ matrix(() => {
       await checkHandoff(lesson, exerciseId, name, hasTouch);
     });
   }
+});
+
+import { packet } from './curriculum.mjs';
+import { PublisherPage } from './publisher-page.mjs';
+import { GuidesPage } from './guides-page.mjs';
+
+matrix(() => {
+  test('L2-004.1 reconcile rendered lessons and guides with signed minimums', async ({ page, origin }, info) => {
+    const { catalog, prepare, server, url } = await packet(info);
+    const review = new PublisherPage(page);
+    try {
+      async function blocked(data, licensed) {
+        prepare(data, licensed);
+        await review.open(url);
+        await expect(review.approve).toBeDisabled();
+        await expect(review.recovery.message).toContainText('curriculum');
+      }
+      for (const guide of catalog.guides) {
+        await blocked({ ...catalog, guides: [guide] });
+      }
+      for (const card of catalog.cards) {
+        await blocked({ ...catalog, cards: catalog.cards.filter(c => c !== card) });
+        await blocked(catalog, card.id);
+      }
+      await blocked({ ...catalog, guides: [catalog.guides[0], catalog.guides[0]] });
+      await blocked({ ...catalog, cards: [...catalog.cards, catalog.cards[0]] });
+      const overlap = structuredClone(catalog);
+      overlap.cards[0].topics.push('patterns');
+      overlap.cards[1].topics.push('patterns');
+      overlap.cards[2].topics = ['reflect'];
+      await blocked(overlap);
+      prepare();
+      await review.recovery.restore();
+      await expect(review.approve).toBeEnabled();
+      await expect(review.status).toContainText('Evidence complete');
+      const library = new DiscoveryPage(page, origin);
+      await library.open();
+      await expect(library.titles).toHaveCount(catalog.cards.length);
+      for (const card of catalog.cards) await expect(library.card(card.title).link).toBeVisible();
+      const guides = new GuidesPage(page, origin);
+      for (const guide of catalog.guides) {
+        await guides.browse();
+        await guides.choose(guide.title);
+        await expect(guides.title).toHaveText(guide.title);
+      }
+    } finally {
+      server.closeAllConnections();
+      await server[Symbol.asyncDispose]();
+    }
+  });
 });

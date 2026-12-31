@@ -77,3 +77,7 @@ The Sento web app accesses lesson bundle through JSON.
 `L2-005` — The exercise ends with a choice of plan or discovery. Skipping reflection leaves both routes available.
 
 ![Practice a skill — Practical exercises](diagrams/sequence-l2-005.png)
+
+### Launch inventory
+
+Review catalog.json from the same signed snapshot as its resources. The original catalogue binds embedded guide definitions. Resolve card ID, kind and canonical path against signed assets. Match topics to distinct linked exercises with backtracking so overlapping tags cannot inflate coverage or make it order dependent. Compare video bytes, validate guide sequences with the reader and deny approval on any mismatch. Standalone rights packets remain separate from launch review.

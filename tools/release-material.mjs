@@ -1,3 +1,4 @@
+import { completeCurriculum } from './publication/curriculum.mjs';
 import { checkRendition } from './publication/illustration.mjs';
 import { createHash, createPublicKey, verify } from 'node:crypto';
 import { lstatSync, readFileSync, readdirSync } from 'node:fs';
@@ -52,7 +53,7 @@ function cleared(record, proof, now) {
 }
 
 export class ReleaseGate {
-  static review(directory, manifest, ledger, signature, key, proof) {
+  static review(directory, manifest, ledger, signature, key, proof, launch = false) {
     const bytes = readFileSync(ledger);
     const trusted = createPublicKey(readFileSync(key));
     if (trusted.asymmetricKeyType !== 'ed25519' || !verify(null, bytes, trusted, readFileSync(signature))) {
@@ -95,6 +96,8 @@ export class ReleaseGate {
       files.delete(asset.path);
       records.delete(id);
     }
+    if ((launch || snapshot.has('catalog.json') || rows.some(row => row.kind === 'catalog')) &&
+        !completeCurriculum(snapshot, build)) blocked.add('Incomplete launch curriculum');
     const failures = [...blocked, ...records.keys(), ...files.keys()];
     const version = digest(digest(manifestBytes) + digest(bytes));
     return { failures, version, manifestBytes, snapshot, records: rows };
@@ -104,10 +107,10 @@ export class ReleaseGate {
 if (import.meta.main) {
   try {
     const args = process.argv.slice(2);
-    if (args.length !== 5 && !(args.length === 7 && args[5] === '--release' && present(args[6]))) {
-      throw new Error('Expected directory manifest ledger signature key [--release proof-directory]');
+    if (args.length !== 5 && !(args.length === 7 && ['--release', '--launch'].includes(args[5]) && present(args[6]))) {
+      throw new Error('Expected directory manifest ledger signature key [--release|--launch proof-directory]');
     }
-    const { failures } = ReleaseGate.review(...args.slice(0, 5), args[6]);
+    const { failures } = ReleaseGate.review(...args.slice(0, 5), args[6], args[5] === '--launch');
     if (failures.length) throw new Error('Blocked assets: ' + failures.join(', '));
   } catch (error) {
     console.error(error.message);

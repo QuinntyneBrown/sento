@@ -44,6 +44,8 @@ proof. Keep the criterion commands, full IDs, device groups and step 7 evidence
 current. A green development run neither closes an issue nor earns journey
 credit. Follow the full checklist and repeat against admitted resources.
 
+For a launch use `--launch` to require an original catalog.json (kind catalog), its embedded guides, indexed resources and video bytes. The narrower `--release` checks individual rights packets. Both commands and publisher review enforce curriculum whenever a catalogue is present.
+
 ## Reconciliation through 0af5ad8
 
 These notes supersede historical fixture descriptions for development only.
@@ -77,7 +79,7 @@ diagnostics use the [release procedure](../detailed-designs/publication/release-
 
 ```sh
 npm run release:check -- "$SENTO_DISTRIBUTION" "$SENTO_MANIFEST" "$SENTO_LEDGER" \
-  "$SENTO_SIGNATURE" "$SENTO_REVIEWER_KEY" --release "$SENTO_PROOFS"
+  "$SENTO_SIGNATURE" "$SENTO_REVIEWER_KEY" --launch "$SENTO_PROOFS"
 ```
 
 Require the exact approved distribution and build manifest, independently

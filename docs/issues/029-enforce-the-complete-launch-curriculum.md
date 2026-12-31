@@ -42,14 +42,20 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
 - [ ] 3. Magic Patterns design confirmed (UI)
 - [ ] 4. HTML mocks match the design (UI)
 - [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+On 52a12b9 the 390 light L2-004.1 case left approval enabled with one guide removed. The criterion command above now passes at both sizes in both themes. Each signed synthetic variation removes a minimum, substitutes licensed material, duplicates IDs or overlaps topics. Recovery compares all twelve visible cards and both outlines with the restored inventory.
+
+Run the practice, guided and release specs, then npm run readiness and npm test. Steps 3–5 need no new UI for the validator. Existing publisher, library and guide views still require independent review. Repeat with signed editorial and rights evidence and admitted media before closure.
 
 ## Notes
 
