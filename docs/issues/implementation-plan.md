@@ -1,6 +1,6 @@
 # Sento implementation plan
 
-Execute the 40 paths below in order. J01 through J27 follow the original [journey ranking](../journeys.md). The [65 developer-days](../estimates/README.md) plus one day for 047 exclude completed preparation. Estimates include acceptance work. See each issue for test evidence and outstanding reviews.
+Execute the 41 paths below in order. J01 through J27 follow the original [journey ranking](../journeys.md). The [65 developer-days](../estimates/README.md) plus one day each for 047 and 048 exclude completed preparation. Estimates include acceptance work. See each issue for test evidence and outstanding reviews.
 
 The highest-ranked guided experience needs real articles, exercises, accessible clips and safe progress writes. Deliver one credited pair first. Use it to unlock J02–J06 where possible while the media work for J01 matures. Direct links let learners try features before final home navigation. Access, privacy and failure handling start with each view. Later audits exercise the integrated candidate.
 
@@ -69,4 +69,5 @@ These 20 slices exceed the first Tutti batch limit. Run another assignment batch
 | 37 | `docs/issues/044-complete-guided-learning-across-a-media-outage.md` | J24 Verify both learner journeys | 1 | 042, 029 |
 | 38 | `docs/issues/045-complete-a-personal-plan-through-a-failed-edit.md` | J24 Verify both learner journeys | 2 | 042, 015 |
 | 39 | `docs/issues/047-keep-the-header-visible.md` | J16 Switch screen sizes | 1 | None |
-| 40 | `docs/issues/046-reject-incomplete-release-evidence.md` | J27 Audit release evidence | 2 | 044, 045, 036, 039, 047 |
+| 40 | `docs/issues/048-narrate-with-heart.md` | J08 Watch a video lesson | 1 | 023 |
+| 41 | `docs/issues/046-reject-incomplete-release-evidence.md` | J27 Audit release evidence | 2 | 044, 045, 036, 039, 047, 048 |

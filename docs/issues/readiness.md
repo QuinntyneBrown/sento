@@ -20,7 +20,7 @@ command after integrating changes. Before pushing, also run the affected tests
 and follow the plan's red, green, regression and remote verification rules.
 The viewer alone cannot establish readiness.
 
-Read the 40 rows in order. Each row identifies the issue and lists any criteria
+Read the 41 rows in order. Each row identifies the issue and lists any criteria
 without passing evidence in the spec named by that issue. Browser criteria need
 390 and 1440 in light and dark using the existing matrix names. Non-browser
 scope must be explicit. A skipped, failed, retried or unexpectedly passing
@@ -59,12 +59,12 @@ The live command takes precedence over this snapshot.
 | 013, 014, 015 | Save, private practice handoff and adding to an existing plan use the candidate editor. Replace the guided disclosure preview with the real start in 026. |
 | 016, 017, 018 | Revision tests now operate real progress checkboxes. Restart and profile checks cover local privacy. Repeat when guided storage lands. |
 | 019, 020, 021 | The deletion peer is now a page object over the real dialog. Retry and damaged-record tests exercise candidate storage. Extend faults to guided writes and clear-all. |
-| 023, 024, 025 | Both candidate clips share playback, seek, replay, practice, captions and transcript tests. Human audio and visual-action review remains open. |
+| 023, 024, 025, 048 | Both candidate clips share playback, seek, replay, practice, captions and transcript tests. Human audio and visual-action review remains open. |
 
 Continue with 026 development on a green
 baseline. For 026 use both original candidate clips, the five pairs and
 synthetic outlines. Check disclosure and aborted starts against real storage.
-Orders 22–40 follow the live graph. Keep the final audit dependent on all
+Orders 22–41 follow the live graph. Keep the final audit dependent on all
 preceding evidence. No approval, deployment or scheduler action follows from
 this report.
 
@@ -94,7 +94,7 @@ those reviews. Keep publication disabled pending the complete audit.
 
 ## Final candidate audit · 046
 
-The 40 paths now have executable candidate checks, including the ten-minute
+The 41 paths now have executable candidate checks, including the ten-minute
 039 local load window and both 044–045 restarts. The earlier reconciliation
 describes a historical baseline. Run from a clean checkout. No approval is
 inferred from the issue checkboxes or the synthetic publisher.

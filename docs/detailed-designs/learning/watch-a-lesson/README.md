@@ -4,6 +4,10 @@
 
 A video lesson combines moving images, speech and described actions. Captions are timed text. A transcript presents the complete lesson independently of the media stream.
 
+## Narration
+
+For [L2-006.4](../../../specs/L2.md#l2-006-real-playback), the build retrieves a pinned Kokoro model and Heart voice through the Hugging Face Hub API. Local inference produces mono 24 kHz samples for both script roles. Guide and Coach label the scenario and instruction. A chime separates them at four seconds. Reject empty or overlong speech before encoding, leaving the remaining time silent. The browser receives the finished AAC track with the existing video. Verify the decoded speech against Heart for every beat and renew the unsigned sound sheet whenever the track changes.
+
 ## Description
 
 **Components and dependencies.** `PlayerPanel` presents the interaction. `PlaybackSession.load` maps `MediaSet` to `PlayerState`. The [shared contracts](../../README.md) connect this feature to L2-004, L2-016, L2-020.

@@ -1,5 +1,5 @@
 // Acceptance Test — Watch a lesson
-// Traces to: L2-006.1, L2-006.2, L2-006.3, L2-007.1, L2-007.2, L2-007.3, L2-025
+// Traces to: L2-006.1, L2-006.2, L2-006.3, L2-006.4, L2-007.1, L2-007.2, L2-007.3, L2-025
 // Description: Verify shaped playback, interrupted seeking, replay and the exercise handoff, captions, independent text and audible actions.
 import { ExercisePage } from './exercise-page.mjs';
 import { DiscoveryPage } from './discovery-page.mjs';
@@ -185,8 +185,8 @@ const sheets = {
       'Coach: Is it worry about losing your place?',
       'Coach: Or excitement about sharing your idea?',
       'Coach: Try both words. Which one fits right now?'],
-    times: [0, 4, 5, 10, 15.054],
-    hash: '613a1d869230a83ff9f2f0e2df99620b97523141b32eedf1758287fcbcb48c41'
+    times: [0.075, 4, 5.047, 10.039, 15.043],
+    hash: '4bf1ba7b00dc0fe608123c9150dc074ffd2df3ac899785d4fe58eaf7d7e9a3f7'
   },
   pause: {
     visuals: ['Plans change', 'One breath', 'Disappointed', 'A new invitation'],
@@ -194,8 +194,8 @@ const sheets = {
       'Coach: Before you send it, take one slow breath.',
       'Coach: Name the feeling. I feel disappointed.',
       'Coach: Try a question. Could we meet tomorrow?'],
-    times: [0, 4, 5.015, 10, 15.054],
-    hash: '9ae3e509b2ed3aa8fc39cb6ceebc6c0eb68f1ebd5dfcbda7938e84956ada0a98'
+    times: [0.021, 4, 5.096, 10.046, 15.043],
+    hash: '8ed6b2d1efb1863d4ae1f8fb11094c14ef79b5d7bac08a60e4c7e6b0701f23ef'
   }
 };
 
@@ -251,7 +251,7 @@ matrix(() => {
       await expect(player.paragraphs).toHaveText(script);
     });
 
-    test('L2-007.3 audio-only actions ' + id, async ({ page, origin }) => {
+    test('L2-007.3 audio-only actions L2-006.4 Heart narration ' + id, async ({ page, origin }) => {
       const lesson = new LessonPage(page, origin);
       const player = new PlayerPanel(lesson);
       await lesson.open(origin + '/lesson/' + id);
