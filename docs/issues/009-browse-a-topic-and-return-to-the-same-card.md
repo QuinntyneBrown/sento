@@ -58,14 +58,20 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
 - [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+Run the commands above against [find-material.spec.mjs](../../tests/acceptance/find-material.spec.mjs). Each runs at 390 × 844 touch and 1440 × 900 desktop in light and dark. The Sento project confirms Topic results, Library and Article. Library long derives from Library. The design uses the shared card, focus ring and topic controls.
+
+- L2-002.1 initially showed “When a pattern repeats” instead of the dual-tag “Know your signals” in Notice patterns on all four mock baselines. All four passed after filtering the published catalogue, including empty topic recovery and rejecting an external path before retry. Repeated on the 005 candidate with its 006 exercise and isolated guide and video entries.
 
 ## Notes
 

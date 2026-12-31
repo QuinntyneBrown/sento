@@ -1,3 +1,4 @@
+import { catalogue } from './catalogue.mjs';
 import { candidate } from '../../tools/candidate.mjs';
 
 export const bodyScan = {
@@ -9,12 +10,12 @@ export const bodyScan = {
   prompt: 'What did you notice?',
 };
 
-export function practiceServer() {
-  return candidate({ videoFixture: true });
+export function practiceServer(discovery = false) {
+  return candidate({ videoFixture: true, discoveryFixture: discovery ? catalogue : undefined });
 }
 
 if (import.meta.main) {
-  const server = practiceServer();
+  const server = practiceServer(true);
   server.listen(0, '127.0.0.1', () => {
     console.log('http://127.0.0.1:' + server.address().port + '/exercise/body-scan/');
   });

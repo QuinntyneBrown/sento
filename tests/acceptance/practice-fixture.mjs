@@ -4,13 +4,15 @@ import { practiceServer } from './practice-server.mjs';
 export { bodyScan } from './practice-server.mjs';
 
 export const test = base.extend({
-  origin: async ({}, use) => {
-    const server = practiceServer();
+  discovery: [false, { option: true }],
+  origin: async ({ discovery }, use) => {
+    const server = practiceServer(discovery);
     server.listen(0, '127.0.0.1');
     await once(server, 'listening');
     try {
       await use('http://127.0.0.1:' + server.address().port);
     } finally {
+      server.closeAllConnections();
       await server[Symbol.asyncDispose]();
     }
   },

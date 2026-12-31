@@ -1,0 +1,17 @@
+import pair from '../candidate/catalog.json' with { type: 'json' };
+
+function card(id, title, format, minutes, ...topicIds) {
+  return { id, title, format, minutes, topics: topicIds, summary: title, path: '/content/v1/' + id + '.json' };
+}
+
+export const catalogue = {
+  ...pair,
+  cards: [
+    ...pair.cards,
+    card('signals', 'Know your signals', 'guide', 24, 'emotions', 'patterns'),
+    card('focus', 'Feelings in focus', 'video', 3, 'emotions'),
+    card('compare', 'Compare two moments', 'guide', 3, 'patterns'),
+    card('pause', 'A moment to pause', 'video', 3, 'regulate'),
+    card('view', 'Another point of view', 'video', 4, 'empathy', 'reflect'),
+  ],
+};

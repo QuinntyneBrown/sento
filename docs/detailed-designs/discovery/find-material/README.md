@@ -12,6 +12,8 @@ At `/`, the page explains both concepts with a short example of noticing and nam
 
 The index builds one card per published ID from `/catalog.json`. Each card carries title, format, topic IDs and minutes. Search trims the input, lowercases English fields and checks each title, summary and expanded topic name separately for a substring. Topic membership gates matches even for empty input. Sorting compares English titles then ordinal IDs. A map removes duplicate matches across fields.
 
+At `/explore`, topic buttons filter the published index. Split sorted results into pages of 14. Announce the range or zero results and keep all five topics available. Keep only public topic, page and card IDs in the current history entry for browsing. On return, clamp the page to the current index and focus the originating link by ID. If loading fails, focus Try again and keep the entry for retry.
+
 The page retains the query, topic, result IDs and trigger in tab memory under an opaque history key. Back restores the list before focusing that card. A missing card sends focus to the results heading. A single status region announces counts. Clear all empties both filters and focuses search. Direct links resolve by format and public ID without query text.
 
 **Acceptance test design.** Each row names a proposed test in `tests/acceptance/find-material.spec.mjs`. The [test strategy](../../README.md) defines shared fixtures, objects and evidence.

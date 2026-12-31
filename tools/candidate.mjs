@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { extname } from 'node:path';
 
 const assets = new Map([
+  ['/explore', 'app/library/index.html'],
+  ['/library/browse.js', 'app/library/browse.js'],
   ['/tokens.css', 'docs/design-system/tokens/tokens.css'],
   ['/lockup.svg', 'docs/assets/sento/lockup.svg'],
   ['/components.css', 'docs/design-system/assets/components.css'],
@@ -14,9 +16,12 @@ const assets = new Map([
 const types = { '.json': 'application/json', '.css': 'text/css', '.js': 'text/javascript',
   '.html': 'text/html', '.svg': 'image/svg+xml' };
 
-export function candidate({ videoFixture = false } = {}) {
+export function candidate({ videoFixture = false, discoveryFixture } = {}) {
   return createServer(async (request, response) => {
     const path = request.url.split('?')[0];
+    if (discoveryFixture && path === '/catalog.json') {
+      return response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(discoveryFixture));
+    }
     if (videoFixture && path === '/video/ended') {
       return response.writeHead(200, { 'Content-Type': 'text/html' }).end(
         '<main><a href="/exercise/body-scan/">Try Body scan</a></main>');

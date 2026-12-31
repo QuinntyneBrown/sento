@@ -1,6 +1,9 @@
 {
   "release": "v1",
-  "topics": { "emotions": "Name emotions" },
+  "topics": {
+    "emotions": "Name emotions", "patterns": "Notice patterns", "empathy": "Practice empathy",
+    "regulate": "Self-regulation", "reflect": "Reflection"
+  },
   "cards": [
     {
       "id": "body-cues", "format": "article", "title": "What is this feeling?",
