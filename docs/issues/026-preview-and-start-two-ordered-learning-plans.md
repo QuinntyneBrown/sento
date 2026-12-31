@@ -1,0 +1,72 @@
+# 026 — Preview and start two ordered learning plans
+
+**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 2 days
+
+## Goal
+
+Preview the time commitment, then complete lessons and exercises in order. Build G and H from published pairs, including a shared lesson.
+
+## Dependencies
+
+[024 — Seek, replay and continue into practice](024-seek-replay-and-continue-into-practice.md) · [025 — Offer synchronized captions and independent descriptions](025-offer-synchronized-captions-and-independent-descriptions.md) · [013 — Save a validated goal with distinct exercises](013-save-a-validated-goal-with-distinct-exercises.md) · [020 — Retry aborted plan changes exactly once](020-retry-aborted-plan-changes-exactly-once.md)
+
+## Requirements
+
+[L2-008 Guided sequences](../specs/L2.md#l2-008-guided-sequences)
+
+## Design
+
+[Follow a plan](../detailed-designs/learning/follow-a-plan/README.md)
+
+- HTML states — [guides / default](../mocks/pages/guides/default.html) · [outline / default](../mocks/pages/outline/default.html) · [outline / empathy](../mocks/pages/outline/empathy.html) · [article / guided](../mocks/pages/article/guided.html)
+- Magic Patterns — [guides / default](https://www.magicpatterns.com/os/dC7ErYgr5cuaNXbDczt2vP?file=oxhC8n5vVpcz5qQmsroW18) · [outline / default](https://www.magicpatterns.com/os/dC7ErYgr5cuaNXbDczt2vP?file=fWdEPrMGh4m2q59vDsQnUF) · [article / guided](https://www.magicpatterns.com/os/dC7ErYgr5cuaNXbDczt2vP?file=jibDJMYGacsvNBC7b65JeS). Check [frame mappings](../mocks/manifest.json) for derived variants.
+- [Semantic tokens](../design-system/tokens/tokens.css) — `--color-focus-ring`, `--text-body`, `--layout-margin`
+- Components — [card](../design-system/components/card.html) · [list](../design-system/components/list.html) · [stepper](../design-system/components/stepper.html) · [progress-bar](../design-system/components/progress-bar.html) · [breadcrumb](../design-system/components/breadcrumb.html) · [link](../design-system/components/link.html)
+- Patterns — [navigation](../design-system/patterns/navigation.html) · [content](../design-system/patterns/content.html)
+
+Use Playwright with the Page Object Model against the running candidate at 390 × 844 touch and 1440 × 900 desktop. Reuse AppShell, RecoveryPanel, GuidesPage, OutlinePage, LessonPage for locators and actions. Keep visible outcome assertions in specs. Run success, error and recovery in both themes.
+
+## Acceptance tests (ATDD)
+
+**Expected initial failure and recovery.** Initially the preview total omits exercise minutes. Reject a missing reference, restore it and start at step one after disclosure. Retry an aborted start.
+
+### L2-008.1
+
+Given a guided plan, when previewed, then it lists its objective, total minutes equal to the step estimates and at least three ordered steps including an article, video and exercise.
+
+OutlinePage for G and H. Sum fixture durations independently and check ordered formats.
+
+`npx playwright test tests/acceptance/follow-a-plan.spec.mjs -g 'L2-008.1'`
+
+### L2-008.2
+
+Given the full set of guided plans, when their steps are compared with the curriculum, then every one of the five skill areas has a lesson and a practical exercise in at least one plan.
+
+Join both outlines to topic pairs. Remove one topic exercise from all guides and expect rejection.
+
+`npx playwright test tests/acceptance/follow-a-plan.spec.mjs -g 'L2-008.2'`
+
+### L2-008.3
+
+Given a new plan, when started, then the first step opens with position, total and a route to the outline.
+
+Start G in empty profile. Check first title and position then return to outline.
+
+`npx playwright test tests/acceptance/follow-a-plan.spec.mjs -g 'L2-008.3'`
+
+Write each named case first. Confirm red on the missing outcome, fix setup errors or investigate unexpected passes before coding, then make the smallest passing change. Rerun, refactor and record green results and regressions under the [execution contract](implementation-plan.md).
+
+## Definition of done
+
+- [ ] 1. L1/L2 requirements added or updated
+- [ ] 2. Journeys updated at start
+- [ ] 3. Magic Patterns design confirmed (UI)
+- [ ] 4. HTML mocks match the design (UI)
+- [ ] 5. Design system updated (UI)
+- [ ] 6. Detailed design written
+- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Notes
+
+Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J01 in [journeys](../journeys.md) — Follow a guided plan. Block completion on missing prerequisite evidence or an unresolved acceptance failure.

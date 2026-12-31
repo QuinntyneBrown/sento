@@ -1,0 +1,72 @@
+# 041 — Retain drafts across rotation and text enlargement
+
+**Status:** Open · **Type:** Slice · **Journey:** J16 · **Effort:** 2 days
+
+## Goal
+
+Rotate a device or enlarge text without losing draft selections. Sweep every manifest state and both themes.
+
+## Dependencies
+
+[040 — Operate every view by keyboard and screen reader](040-operate-every-view-by-keyboard-and-screen-reader.md)
+
+## Requirements
+
+[L2-017 Responsive layouts](../specs/L2.md#l2-017-responsive-layouts)
+
+## Design
+
+[Operate each view](../detailed-designs/access/operate-each-view/README.md)
+
+- HTML states — [editor / mobile](../mocks/pages/editor/mobile.html) · [library / long](../mocks/pages/library/long.html) · [video / mobile](../mocks/pages/video/mobile.html) · [delete / mobile](../mocks/dialogs/delete/mobile.html)
+- Magic Patterns — [editor / mobile](https://www.magicpatterns.com/os/dC7ErYgr5cuaNXbDczt2vP?file=msP6uGc5ULPJwLDzHavAW2) · [library / default](https://www.magicpatterns.com/os/dC7ErYgr5cuaNXbDczt2vP?file=g2jPmEyc41eLXj3HJZGpzP) · [video / mobile](https://www.magicpatterns.com/os/dC7ErYgr5cuaNXbDczt2vP?file=x4TRNkZAvQ8bfYghFmLzD4) · [delete / mobile](https://www.magicpatterns.com/os/dC7ErYgr5cuaNXbDczt2vP?file=hiaLSUfSBPpyFwAME2mDTa). Check [frame mappings](../mocks/manifest.json) for derived variants.
+- [Semantic tokens](../design-system/tokens/tokens.css) — `--color-focus-ring`, `--text-body`, `--layout-margin`, `--color-danger-fg`, `--space-4`
+- Components — [form-field](../design-system/components/form-field.html) · [textarea](../design-system/components/textarea.html) · [checkbox](../design-system/components/checkbox.html) · [card](../design-system/components/card.html) · [chip](../design-system/components/chip.html) · [text-field](../design-system/components/text-field.html) · [player](../design-system/components/player.html) · [slider](../design-system/components/slider.html) · [dialog](../design-system/components/dialog.html) · [button](../design-system/components/button.html)
+- Patterns — [forms](../design-system/patterns/forms.html) · [navigation](../design-system/patterns/navigation.html) · [content](../design-system/patterns/content.html) · [dialogs](../design-system/patterns/dialogs.html)
+
+Use Playwright with the Page Object Model against the running candidate at 390 × 844 touch and 1440 × 900 desktop. Reuse AppShell, RecoveryPanel, PlanEditor, DiscoveryPage, Card, LessonPage, PlayerPanel, ConfirmDialog, HomePage, ExercisePage, OutlinePage, PlansPage, PersonalPlanPage for locators and actions. Keep visible outcome assertions in specs. Run success, error and recovery in both themes.
+
+## Acceptance tests (ATDD)
+
+**Expected initial failure and recovery.** Initially zoom hides Cancel. Rotate back and submit the preserved draft, then repeat with cancellation and confirm no write.
+
+### L2-017.1
+
+Given widths of 320, 575, 576, 767, 768, 991, 992, 1199, 1200 and 1440 CSS pixels, when each state renders, then no content overlaps, clips or requires page-level horizontal scrolling and every action remains reachable.
+
+Sweep state catalogue at all widths. Compare root bounds, control hit tests and reviewed screenshots including overlays.
+
+`npx playwright test tests/acceptance/operate-each-view.spec.mjs -g 'L2-017.1'`
+
+### L2-017.2
+
+Given widths below 576 pixels, when viewing lists and forms, then content stacks in a single column and media fits the available width.
+
+Check 320 and 575 layouts for monotonic row positions and contained player edges.
+
+`npx playwright test tests/acceptance/operate-each-view.spec.mjs -g 'L2-017.2'`
+
+### L2-017.3
+
+Given an unfinished draft, when rotating the device or enlarging text to 200 percent, then values, selection and access to submit and cancel remain intact.
+
+Fill draft with long goal and E1. Rotate and zoom text, then exercise submit and cancel in separate runs.
+
+`npx playwright test tests/acceptance/operate-each-view.spec.mjs -g 'L2-017.3'`
+
+Write each named case first. Confirm red on the missing outcome, fix setup errors or investigate unexpected passes before coding, then make the smallest passing change. Rerun, refactor and record green results and regressions under the [execution contract](implementation-plan.md).
+
+## Definition of done
+
+- [ ] 1. L1/L2 requirements added or updated
+- [ ] 2. Journeys updated at start
+- [ ] 3. Magic Patterns design confirmed (UI)
+- [ ] 4. HTML mocks match the design (UI)
+- [ ] 5. Design system updated (UI)
+- [ ] 6. Detailed design written
+- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Notes
+
+Parent — [034 — Operate and review the release safely](034-operate-and-review-the-release-safely.md). J16 in [journeys](../journeys.md) — Switch screen sizes. Block completion on missing prerequisite evidence or an unresolved acceptance failure.

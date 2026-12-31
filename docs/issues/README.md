@@ -12,8 +12,8 @@ the viewer. The index and template stay out of the list.
 
 ## Add an epic or issue
 
-1. Copy [TEMPLATE.md](TEMPLATE.md) to `NNN-short-slug.md`. Start at `001`,
-   increment without gaps across both types and never reuse a number.
+1. Copy [TEMPLATE.md](TEMPLATE.md) to `NNN-short-slug.md`. Use the next free number,
+   counting both types. Never reuse a number.
 2. Use `# NNN — Title` as the first heading. Keep the metadata on one line
    with the middle dots and bold labels intact. For example
 
@@ -22,7 +22,7 @@ the viewer. The index and template stay out of the list.
 3. Use `Epic` to group work and link its slices in a checklist. Use `Slice`
    for individual issues. Enter a journey code or `n/a` and effort in days.
 4. Link prerequisites under Dependencies using relative Markdown links such
-   as `[Introduction](002-introduction.md)`. Linked Markdown must stay within
+   as `[Design system](002-design-system.md)`. Linked Markdown must stay within
    `docs/`. Use **Back to issue** to return.
 5. Tick items by changing `- [ ]` to `- [x]`. Change `Open` to `Completed`
    when finished. `Done` and `Closed` also count as complete. Slice completion
@@ -34,3 +34,64 @@ the viewer. The index and template stay out of the list.
 With Node.js 22 or newer, run `npm ci`, `npx playwright install chromium`
 and `npm test`. Playwright starts a loopback server per test and removes
 its temporary issues afterwards.
+
+## Ranked delivery
+
+The [implementation plan](implementation-plan.md) lists only work to build. Journey IDs count data rows in [journeys](../journeys.md) from J01. Epic effort rolls up its children. The viewer also counts two completed preparation days outside the 65-day estimate.
+
+- [001 — Review every Sento interface from disk](001-html-mocks.md)
+- [002 — Browse Sento’s design system](002-design-system.md)
+
+### [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md)
+
+- [004 — Record authorship before admitting a lesson](004-record-authorship-before-admitting-a-lesson.md) · J23 · 1d
+- [005 — Read an example and open its exercise](005-read-an-example-and-open-its-exercise.md) · J07 · 2d
+- [006 — Practice privately without writing an answer](006-practice-privately-without-writing-an-answer.md) · J03 · 1d
+- [007 — Show credits where permission requires them](007-show-credits-where-permission-requires-them.md) · J23 · 1d
+- [008 — Block releases with incomplete rights](008-block-releases-with-incomplete-rights.md) · J23 · 2d
+- [009 — Browse a topic and return to the same card](009-browse-a-topic-and-return-to-the-same-card.md) · J10 · 2d
+- [010 — Search within a topic and clear zero results](010-search-within-a-topic-and-clear-zero-results.md) · J11 · 2d
+- [011 — Teach all five skills with worked examples](011-teach-all-five-skills-with-worked-examples.md) · J07 · 1d
+
+### [012 — Build and protect a personal routine](012-build-and-protect-a-personal-routine.md)
+
+- [013 — Save a validated goal with distinct exercises](013-save-a-validated-goal-with-distinct-exercises.md) · J02 · 2d
+- [014 — Skip reflection and carry practice into a draft](014-skip-reflection-and-carry-practice-into-a-draft.md) · J03 · 1d
+- [015 — Add a lesson exercise to a saved plan](015-add-a-lesson-exercise-to-a-saved-plan.md) · J02 · 1d
+- [016 — Count, reverse and finish personal practice](016-count-reverse-and-finish-personal-practice.md) · J04 · 2d
+- [017 — Reopen and revise one of two similar plans](017-reopen-and-revise-one-of-two-similar-plans.md) · J06 · 2d
+- [018 — Keep goals within the original browser profile](018-keep-goals-within-the-original-browser-profile.md) · J13 · 2d
+- [019 — Cancel or confirm deletion of one plan](019-cancel-or-confirm-deletion-of-one-plan.md) · J18 · 1d
+- [020 — Retry aborted plan changes exactly once](020-retry-aborted-plan-changes-exactly-once.md) · J14 · 2d
+- [021 — Quarantine and discard only a damaged record](021-quarantine-and-discard-only-a-damaged-record.md) · J21 · 1d
+
+### [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md)
+
+- [023 — Start real paused video on both devices](023-start-real-paused-video-on-both-devices.md) · J08 · 2d
+- [024 — Seek, replay and continue into practice](024-seek-replay-and-continue-into-practice.md) · J08 · 2d
+- [025 — Offer synchronized captions and independent descriptions](025-offer-synchronized-captions-and-independent-descriptions.md) · J09 · 3d
+- [026 — Preview and start two ordered learning plans](026-preview-and-start-two-ordered-learning-plans.md) · J01 · 2d
+- [027 — Advance one guided step at a time](027-advance-one-guided-step-at-a-time.md) · J01 · 1d
+- [028 — Resume, review and reopen completed steps](028-resume-review-and-reopen-completed-steps.md) · J05 · 2d
+- [029 — Enforce the complete launch curriculum](029-enforce-the-complete-launch-curriculum.md) · J07 · 1d
+- [030 — Choose a starting point or resume from home](030-choose-a-starting-point-or-resume-from-home.md) · J12 · 1d
+- [031 — Clear all Sento work without affecting other data](031-clear-all-sento-work-without-affecting-other-data.md) · J18 · 1d
+- [032 — Restore playback and text tracks independently](032-restore-playback-and-text-tracks-independently.md) · J19 · 2d
+- [033 — Recover search and escape a missing lesson](033-recover-search-and-escape-a-missing-lesson.md) · J20 · 1d
+
+### [034 — Operate and review the release safely](034-operate-and-review-the-release-safely.md)
+
+- [035 — Restrict publication and enforce secure delivery](035-restrict-publication-and-enforce-secure-delivery.md) · J22 · 2d
+- [036 — Render untrusted text safely and reject unsafe builds](036-render-untrusted-text-safely-and-reject-unsafe-builds.md) · J22 · 1d
+- [037 — Alert on sustained outages and record recovery](037-alert-on-sustained-outages-and-record-recovery.md) · J25 · 3d
+- [038 — Meet cold-load and interaction budgets](038-meet-cold-load-and-interaction-budgets.md) · J26 · 2d
+- [039 — Sustain concurrent public reads](039-sustain-concurrent-public-reads.md) · J26 · 1d
+- [040 — Operate every view by keyboard and screen reader](040-operate-every-view-by-keyboard-and-screen-reader.md) · J15 · 3d
+- [041 — Retain drafts across rotation and text enlargement](041-retain-drafts-across-rotation-and-text-enlargement.md) · J16 · 2d
+- [042 — Verify contrast, touch targets and reduced motion](042-verify-contrast-touch-targets-and-reduced-motion.md) · J17 · 2d
+
+### [043 — Prove both journeys before release](043-prove-both-journeys-before-release.md)
+
+- [044 — Complete guided learning across a media outage](044-complete-guided-learning-across-a-media-outage.md) · J24 · 1d
+- [045 — Complete a personal plan through a failed edit](045-complete-a-personal-plan-through-a-failed-edit.md) · J24 · 2d
+- [046 — Reject incomplete release evidence](046-reject-incomplete-release-evidence.md) · J27 · 2d

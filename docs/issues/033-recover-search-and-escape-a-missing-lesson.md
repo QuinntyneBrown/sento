@@ -1,0 +1,64 @@
+# 033 — Recover search and escape a missing lesson
+
+**Status:** Open · **Type:** Slice · **Journey:** J20 · **Effort:** 1 day
+
+## Goal
+
+Retry a search or return to the plan from a missing lesson. Disconnect during a filtered search.
+
+## Dependencies
+
+[028 — Resume, review and reopen completed steps](028-resume-review-and-reopen-completed-steps.md) · [010 — Search within a topic and clear zero results](010-search-within-a-topic-and-clear-zero-results.md)
+
+## Requirements
+
+[L2-020 Missing and unreachable resources](../specs/L2.md#l2-020-missing-and-unreachable-resources)
+
+## Design
+
+[Retry an action](../detailed-designs/recovery/retry-an-action/README.md)
+
+- HTML states — [library / error](../mocks/pages/library/error.html) · [article / error](../mocks/pages/article/error.html) · [service / offline](../mocks/pages/service/offline.html) · [outline / default](../mocks/pages/outline/default.html)
+- Magic Patterns — [library / error](https://www.magicpatterns.com/os/dC7ErYgr5cuaNXbDczt2vP?file=jKbGfcCTr1qy8c5DBDd8u8) · [article / error](https://www.magicpatterns.com/os/dC7ErYgr5cuaNXbDczt2vP?file=kt9yCtYCqKmUGgFVvtr2yW) · [outline / default](https://www.magicpatterns.com/os/dC7ErYgr5cuaNXbDczt2vP?file=fWdEPrMGh4m2q59vDsQnUF). Check [frame mappings](../mocks/manifest.json) for derived variants.
+- [Semantic tokens](../design-system/tokens/tokens.css) — `--color-focus-ring`, `--text-body`, `--layout-margin`
+- Components — [card](../design-system/components/card.html) · [chip](../design-system/components/chip.html) · [text-field](../design-system/components/text-field.html) · [breadcrumb](../design-system/components/breadcrumb.html) · [link](../design-system/components/link.html) · [error-page](../design-system/components/error-page.html) · [stepper](../design-system/components/stepper.html) · [progress-bar](../design-system/components/progress-bar.html)
+- Patterns — [navigation](../design-system/patterns/navigation.html) · [content](../design-system/patterns/content.html) · [empty-error](../design-system/patterns/empty-error.html)
+
+Use Playwright with the Page Object Model against the running candidate at 390 × 844 touch and 1440 × 900 desktop. Reuse AppShell, RecoveryPanel, DiscoveryPage, Card, LessonPage, OutlinePage for locators and actions. Keep visible outcome assertions in specs. Run success, error and recovery in both themes.
+
+## Acceptance tests (ATDD)
+
+**Expected initial failure and recovery.** Initially retry clears the topic. Reconnect and compare titles, then follow a missing guide link and return to its unchanged outline or discovery.
+
+### L2-020.1
+
+Given an interrupted catalogue request, when loading fails, then an accessible error replaces the loading indicator and retry after reconnection restores the same query and topic.
+
+Abort catalogue fetch with active empathy filter and search. Restore route and retry. Compare matching titles.
+
+`npx playwright test tests/acceptance/retry-an-action.spec.mjs -g 'L2-020.1'`
+
+### L2-020.2
+
+Given an unknown lesson link, when opened, then an unavailable message offers discovery and a route back to the originating plan without marking completion.
+
+Use missing step ID in G. Check both escape links and unchanged outline count.
+
+`npx playwright test tests/acceptance/retry-an-action.spec.mjs -g 'L2-020.2'`
+
+Write each named case first. Confirm red on the missing outcome, fix setup errors or investigate unexpected passes before coding, then make the smallest passing change. Rerun, refactor and record green results and regressions under the [execution contract](implementation-plan.md).
+
+## Definition of done
+
+- [ ] 1. L1/L2 requirements added or updated
+- [ ] 2. Journeys updated at start
+- [ ] 3. Magic Patterns design confirmed (UI)
+- [ ] 4. HTML mocks match the design (UI)
+- [ ] 5. Design system updated (UI)
+- [ ] 6. Detailed design written
+- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Notes
+
+Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J20 in [journeys](../journeys.md) — Recover missing content. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
