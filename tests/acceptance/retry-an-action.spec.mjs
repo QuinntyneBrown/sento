@@ -594,6 +594,8 @@ matrix(() => {
       await guide.recovery.restore();
       await expect(guide.recovery.message).toHaveCount(0);
       await expect(guide.title).toHaveText(title);
+      // The title appears early. Wait for the content so the next fault meets its own page.
+      await expect(id ? guide.start : guide.cards.first()).toBeVisible();
     }
     await page.route('**/content/v1/body-scan.json', route => route.abort(), { times: 1 });
     await lesson.open(origin + '/exercise/body-scan?release=v1');
