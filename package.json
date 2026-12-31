@@ -1,0 +1,9 @@
+{
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  },
+  "scripts": {
+    "test": "playwright test tests/issues.spec.mjs",
+    "issues": "node tools/issues-viewer/server.mjs"
+  }
+}
