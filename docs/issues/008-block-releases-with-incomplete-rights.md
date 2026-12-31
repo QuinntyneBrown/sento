@@ -68,3 +68,10 @@ The work followed implementing-issues, implementing-incrementally, engineering-r
 ## Notes
 
 Parent — [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md). J23 in [journeys](../journeys.md) — Publish approved lessons. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Local integration after 6f21adf
+
+The packet test initially lacked a generator. The strict command rejects an empty signature and identifies all three incomplete assets even with a temporary test signature. Repeat with independently verified evidence.
+
+See [review instructions](../../README.md#prepare-the-first-pair-for-review).
+Run `npx playwright test tests/acceptance/release-material.spec.mjs tests/acceptance/practice-a-skill.spec.mjs`, then `npm run readiness` and `npm test`. This entry supersedes earlier integration notes for development only.

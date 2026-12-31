@@ -56,3 +56,10 @@ Regression checks passed with `npm test` (3 viewer tests) and `npx playwright te
 ## Notes
 
 Parent — [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md). J23 in [journeys](../journeys.md) — Publish approved lessons. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Local integration after 6f21adf
+
+The draft inventory maps the existing original pair and example art to exact bytes. Independent authorship verification and a signed inventory remain required.
+
+See [review instructions](../../README.md#prepare-the-first-pair-for-review).
+Run `npx playwright test tests/acceptance/release-material.spec.mjs tests/acceptance/practice-a-skill.spec.mjs`, then `npm run readiness` and `npm test`. This entry supersedes earlier integration notes for development only.

@@ -69,3 +69,12 @@ The Sento publisher tools accesses candidate and rights ledger through Restricte
 `L2-016` — The gate checks the candidate against permission evidence. It reports asset IDs for correction.
 
 ![Release approved material — Rights and provenance](diagrams/sequence-l2-016.png)
+
+### Local first-lesson review
+
+The loopback candidate redirects / to /lesson/body-cues. Reuse the article
+figure and media credits patterns. Only the local server supplies a template
+with the digest-checked example rendition. The reader attaches it after
+validating the article and exercise. Credits return to the same lesson.
+Show local example status outside the replaceable main region throughout.
+Keep the unsigned inventory separate from the publisher and its proof store.

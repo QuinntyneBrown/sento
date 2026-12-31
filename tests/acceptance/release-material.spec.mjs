@@ -292,3 +292,76 @@ test('L2-016.3 — a review cannot waive or relocate the approved image credit',
     expect(fixture.check().status).toBe(0);
   }
 });
+
+for (const [width, height] of [[390, 844], [1440, 900]]) {
+  for (const colorScheme of ['light', 'dark']) {
+    test.describe(`${width} × ${height} ${colorScheme}`, () => {
+      test.use({ viewport: { width, height }, hasTouch: width === 390, colorScheme });
+      test('L2-016.2 — follow local credits back to private practice', async ({ page }) => {
+        const { candidate } = await import('../../tools/candidate.mjs');
+        const { once } = await import('node:events');
+        const server = candidate().listen(0, '127.0.0.1');
+        await once(server, 'listening');
+        const origin = 'http://127.0.0.1:' + server.address().port;
+        const lesson = new LessonPage(page, origin);
+        const credits = new CreditsPage(page, origin);
+        const label = page.getByText('Local example data · Not approved for release', { exact: true });
+        try {
+          expect((await lesson.open(origin)).status()).toBe(200);
+          await expect(page).toHaveURL(origin + '/lesson/body-cues');
+          await expect(lesson.title).toHaveText('What is this feeling?');
+          await expect(label).toBeVisible();
+          await expect(lesson.caption).toContainText(grant.credit);
+          await expect(lesson.caption).toBeVisible();
+          await expect(lesson.image).toHaveJSProperty('naturalWidth', 220);
+          expect(await lesson.fits()).toBe(true);
+          await lesson.readCredits();
+          await expect(credits.title).toHaveText('Media credits');
+          await expect(credits.notice).toContainText(grant.notice);
+          await expect(label).toBeVisible();
+          expect(await credits.fits()).toBe(true);
+          await credits.returnToLesson();
+          await expect(lesson.caption).toBeVisible();
+          const exercise = await lesson.follow(width === 390);
+          await expect(exercise.title).toHaveText('Body scan');
+          await expect(label).toBeVisible();
+          await expect(exercise.controls).toHaveCount(0);
+          await exercise.complete();
+          await expect(exercise.status).toHaveText('Practice finished.');
+          await expect(exercise.status).toBeFocused();
+        } finally {
+          server.close();
+        }
+      });
+    });
+  }
+}
+
+test('L2-016.3 — deny the first lesson review packet without approval', ({}, info) => {
+  const root = info.outputPath('review');
+  const packet = spawnSync('node', ['tools/lesson-review.mjs', root], { encoding: 'utf8' });
+  expect(packet.status, packet.stderr).toBe(0);
+  const inventory = root + '/unsigned.json';
+  const rows = JSON.parse(readFileSync(inventory));
+  expect(rows.map(row => row.id)).toEqual(['body-cues', 'body-scan', 'LAND-01']);
+  for (const row of rows) {
+    const bytes = readFileSync(root + '/assets/' + row.path);
+    expect(createHash('sha256').update(bytes).digest('hex')).toBe(row.sha256);
+    expect(bytes).toEqual(row.kind === 'image' ? Buffer.from(resize) : readFileSync(row.source));
+  }
+  const { privateKey, publicKey } = generateKeyPairSync('ed25519');
+  const key = info.outputPath('key');
+  const signature = info.outputPath('signature');
+  writeFileSync(key, publicKey.export({ type: 'spki', format: 'pem' }));
+  writeFileSync(signature, '');
+  const check = () => spawnSync('npm', ['run', '--silent', 'release:check', '--',
+    root + '/assets', root + '/manifest.json', inventory, signature, key,
+    '--release', info.outputPath('proof')], { encoding: 'utf8' });
+  const unsigned = check();
+  expect(unsigned.status).toBe(1);
+  expect(unsigned.stderr).toContain('Invalid inventory signature');
+  writeFileSync(signature, sign(null, readFileSync(inventory), privateKey));
+  const incomplete = check();
+  expect(incomplete.status).toBe(1);
+  expect(incomplete.stderr).toContain('Blocked assets: body-cues, body-scan, LAND-01');
+});

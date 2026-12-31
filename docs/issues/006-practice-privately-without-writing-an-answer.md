@@ -75,3 +75,10 @@ Both Playwright specs ran at 390 × 844 touch and 1440 × 900 desktop in light a
 ## Notes
 
 Parent — [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md). J03 in [journeys](../journeys.md) — Practice an emotional skill. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Local integration after 6f21adf
+
+The 005 shell now opens Body scan after credit review. Private completion passes on candidate data. Approval remains pending.
+
+See [review instructions](../../README.md#prepare-the-first-pair-for-review).
+Run `npx playwright test tests/acceptance/release-material.spec.mjs tests/acceptance/practice-a-skill.spec.mjs`, then `npm run readiness` and `npm test`. This entry supersedes earlier integration notes for development only.

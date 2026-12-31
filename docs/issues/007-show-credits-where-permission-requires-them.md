@@ -48,7 +48,7 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 - [x] 4. HTML mocks match the design (UI)
 - [x] 5. Design system updated (UI)
 - [x] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
 
 ## Notes
@@ -66,3 +66,10 @@ The command above ran [the browser spec](../../tests/acceptance/release-material
 After integrating 004 at `847ed88`, the same command exposed a signed but unauthorized crop accepted with exit 0. The corrected gate returned 1 with LAND-01 for the crop, falsely labeled resize, wrong channel and wrong credit. It admitted the approved replacement. All five cases passed. This fifth test calls the release command directly because a browser cannot inspect restricted signature validation. The temporary signing key provides no editorial approval.
 
 **Integration pending.** Obtain the approved inventory and trusted reviewer key described in 004. Use the reviewed rendition, 005 lesson route and shared page objects in place of the isolated host. Repeat the criterion, `npm test` and `npx playwright test` on that revision. Attach signed attribution and accessibility review before release. Leave the epic item open until integrated.
+
+## Local integration after 6f21adf
+
+The loopback root initially returned 404. The linked L2-016.2 cases now pass at 390 and 1440 in both themes, including return to the article and private completion. The isolated host remains for rendition faults. Actual permission and signed review remain outstanding.
+
+See [review instructions](../../README.md#prepare-the-first-pair-for-review).
+Run `npx playwright test tests/acceptance/release-material.spec.mjs tests/acceptance/practice-a-skill.spec.mjs`, then `npm run readiness` and `npm test`. This entry supersedes earlier integration notes for development only.

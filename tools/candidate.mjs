@@ -2,6 +2,9 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname } from 'node:path';
 
+import { reviewIllustration } from './publication/illustration.mjs';
+import { grant, resize } from '../tests/candidate/illustration.mjs';
+
 const assets = new Map([
   ['/plans/chooser.js', 'app/plans/chooser.js'],
   ['/plans', 'app/index.html'],
@@ -44,9 +47,24 @@ function sendClip(request, response, bytes) {
   response.end(bytes);
 }
 
-export function candidate({ videoFixture = false, discoveryFixture } = {}) {
+export function candidate({ preview = true, videoFixture = false, discoveryFixture } = {}) {
+  const art = preview && reviewIllustration(grant, {
+    id: 'LAND-01', channel: 'web', edit: 'resize', svg: resize
+  });
+  if (preview && !art.approved) throw new Error(art.id + ': ' + art.reason);
+  const label = '<p class="notice">Local example data · Not approved for release</p>';
   return createServer(async (request, response) => {
     const path = request.url.split('?')[0];
+    if (preview && path === '/') {
+      return response.writeHead(302, { Location: '/lesson/body-cues' }).end();
+    }
+    if (preview && path === '/credits') {
+      return response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' })
+        .end(`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width">
+          <title>Media credits · Sento</title><link rel="stylesheet" href="/tokens.css">
+          <link rel="stylesheet" href="/components.css"><link rel="stylesheet" href="/reader.css">
+          <body class="sento">${label}<main class="narrow">${art.credits}</main></body></html>`);
+    }
     if (discoveryFixture && path === '/catalog.json') {
       return response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(discoveryFixture.catalogue));
     }
@@ -70,6 +88,11 @@ export function candidate({ videoFixture = false, discoveryFixture } = {}) {
         response.setHeader('Content-Type', types[extname(file)]);
         response.setHeader('Cache-Control', 'no-store');
         if (extname(file) === '.mp4') return sendClip(request, response, body);
+        if (preview && extname(file) === '.html') {
+          const figure = /^\/lesson\/body-cues\/?$/.test(path)
+            ? `<template id="local-art">${art.figure}</template>` : '';
+          return response.end(body.toString().replace('<main ', () => label + figure + '<main '));
+        }
         return response.end(body);
       }
     } catch (error) {
@@ -80,5 +103,5 @@ export function candidate({ videoFixture = false, discoveryFixture } = {}) {
 }
 
 if (import.meta.main) {
-  candidate().listen(4322, '127.0.0.1', () => console.log('http://127.0.0.1:4322/lesson/body-cues'));
+  candidate().listen(4322, '127.0.0.1', () => console.log('http://127.0.0.1:4322/'));
 }

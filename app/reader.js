@@ -57,6 +57,8 @@ function articleView(body, activity, release) {
   const panel = document.querySelector('#example').content.cloneNode(true);
   panel.querySelector('h2').textContent = body.exampleTitle;
   panel.querySelector('p').textContent = body.example;
+  const art = document.querySelector('#local-art');
+  if (art) panel.append(art.content.cloneNode(true));
   return [element('p', body.objective), panel, element('h2', 'Try this'),
     element('p', body.practice), practiceLink(activity, release)];
 }

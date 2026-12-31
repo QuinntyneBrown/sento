@@ -52,14 +52,14 @@ The live command takes precedence over this snapshot.
 | Issues in plan order | Candidate evidence and remaining integration |
 |---|---|
 | 004, 005, 006 | The inventory gate checks signed synthetic records. The reader links the body-cue article to private practice. Repeat on admitted files. |
-| 007, 008 | The isolated illustration preview and strict publisher tests exercise credit and denial. Integrate the synthetic rendition with the 005 reader and repeat with the actual approved illustration when available. Keep 007 open. |
+| 007, 008 | The isolated illustration preview and strict publisher tests exercise credit and denial. The 005 reader now displays the synthetic rendition. Repeat with the actual approved illustration when available. Keep 007 open. |
 | 009, 010, 011 | Browse, Back and search share discovery. Five topic pairs exist. Some destination tests use substitutes. Repeat with real guide destinations and the launch catalogue. |
 | 013, 014, 015 | Save, private practice handoff and adding to an existing plan use the candidate editor. Replace the guided disclosure preview with the real start in 026. |
 | 016, 017, 018 | Revision tests now operate real progress checkboxes. Restart and profile checks cover local privacy. Repeat when guided storage lands. |
 | 019, 020, 021 | The deletion peer is now a page object over the real dialog. Retry and damaged-record tests exercise candidate storage. Extend faults to guided writes and clear-all. |
 | 023, 024, 025 | Both candidate clips share playback, seek, replay, practice, captions and transcript tests. Human audio and visual-action review remains open. |
 
-Start with 007 integration and 026 development independently on a green
+Continue with 026 development on a green
 baseline. For 026 use both original candidate clips, the five pairs and
 synthetic outlines. Check disclosure and aborted starts against real storage.
 Orders 22–39 follow the live graph. Keep the final audit dependent on all

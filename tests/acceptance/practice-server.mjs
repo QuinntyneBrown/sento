@@ -11,7 +11,7 @@ export const bodyScan = {
 };
 
 export function practiceServer(discovery = false) {
-  return candidate({ videoFixture: true, discoveryFixture: discovery ? { catalogue, destinations } : undefined });
+  return candidate({ preview: false, videoFixture: true, discoveryFixture: discovery ? { catalogue, destinations } : undefined });
 }
 
 if (import.meta.main) {

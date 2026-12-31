@@ -68,3 +68,10 @@ The implementation used implementing-issues, implementing-incrementally, enginee
 ## Notes
 
 Parent — [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md). J07 in [journeys](../journeys.md) — Learn from everyday examples. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Local integration after 6f21adf
+
+The local reader now includes the example caption and a return path from Media credits. Repeat with admitted content.
+
+See [review instructions](../../README.md#prepare-the-first-pair-for-review).
+Run `npx playwright test tests/acceptance/release-material.spec.mjs tests/acceptance/practice-a-skill.spec.mjs`, then `npm run readiness` and `npm test`. This entry supersedes earlier integration notes for development only.

@@ -39,7 +39,9 @@ commands from its root.
 
 ## Local development
 
-Run `node tools/candidate.mjs` and open [the first example](http://127.0.0.1:4322/lesson/body-cues).
+Run `npm run preview` and open [the local example](http://127.0.0.1:4322/).
+Read **What is this feeling?**, open **Media credits** under the illustration
+and choose **Back to article**. The preview uses local example data and cannot publish.
 Follow **Try Body scan** to open its exercise. Stop the server with Ctrl+C.
 Open [Explore](http://127.0.0.1:4322/explore), choose **Name emotions**,
 open a card and use browser Back to return to it. The local candidate has five article and exercise pairs and two [original video lessons](docs/videos/README.md).
@@ -53,6 +55,18 @@ The server binds to loopback and serves static files directly. There is no build
 The isolated [candidate](tests/candidate/) uses the original
 [article](docs/mocks/pages/article/default.html) and [exercise](docs/mocks/pages/exercise/default.html)
 mock text. It carries no release approval.
+
+### Prepare the first pair for review
+
+Run `npm run review:lesson -- ../lesson-review` with a fresh directory outside
+Git. Compare the three files in `assets` with `manifest.json` and the preview.
+The draft `unsigned.json` leaves unverified authorship and rights fields empty.
+The illustration credit demonstrates placement under synthetic terms.
+Confirm authorship, source, actual permissions, credit and editorial suitability
+with independent reviewers. Keep the completed ledger, proofs, signatures and
+trust material outside Git and the served directory. Follow the
+[release checks](docs/issues/readiness.md#restricted-release-evidence)
+on the complete distribution before release.
 
 ## Testing
 
