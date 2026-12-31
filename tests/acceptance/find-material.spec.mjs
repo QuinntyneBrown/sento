@@ -134,7 +134,7 @@ matrix(() => {
     const exercise = await lesson.follow(page.viewportSize().width === 390);
     await expect(exercise.title).toHaveText('Body scan');
     await exercise.complete();
-    await expect(exercise.status).toHaveText('Practice finished.');
+    await expect(exercise.status).toHaveText('Practice finished. Choose what comes next.');
     await library.back();
     await expect(lesson.title).toHaveText('What is this feeling?');
     await library.replaceOnce(data => { data.cards.push(data.cards[0]); });

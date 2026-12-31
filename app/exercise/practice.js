@@ -24,17 +24,14 @@ export function showPractice(item, planButton) {
   view.querySelector('strong').textContent = item.finish;
   view.querySelector('#prompt').textContent = item.prompt;
   const finish = view.querySelector('button');
-  if (planButton) finish.after(planButton);
+  const draft = view.querySelector('[data-draft]');
+  if (planButton) draft.replaceWith(planButton);
+  else draft.href = '/plans?' + new URLSearchParams({ release: item.release, exercise: item.id });
   finish.addEventListener('click', () => {
     const finished = document.querySelector('#finished').content.cloneNode(true);
     const status = finished.querySelector('[role=status]');
-    const draft = finished.querySelector('[data-draft]');
-    if (planButton) {
-      main.querySelector('#plan-result')?.remove();
-      draft.replaceWith(planButton);
-    } else {
-      draft.href = '/plans?' + new URLSearchParams({ release: item.release, exercise: item.id });
-    }
+    main.querySelector('#plan-result')?.remove();
+    draft.hidden = false;
     finish.replaceWith(finished);
     status.focus();
   });

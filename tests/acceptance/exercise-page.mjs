@@ -8,6 +8,8 @@ export class ExercisePage extends AppShell {
       .or(this.main.getByRole('button', { name: 'Add to plan', exact: true }));
     this.explore = this.main.getByRole('link', { name: 'Explore more' });
     this.backToExplore = this.main.getByRole('link', { name: 'Back to explore' });
+    this.skill = this.main.locator('#skill');
+    this.icons = this.main.locator('button svg');
     this.steps = this.main.locator('ol > li');
     this.finish = this.main.getByRole('button', { name: 'Finish without writing' });
     this.status = this.main.getByRole('status');

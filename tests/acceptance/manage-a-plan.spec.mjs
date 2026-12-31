@@ -203,7 +203,7 @@ matrix(() => {
     await expect(exercise.status).toHaveText('Added to plan.');
     await page.reload();
     await exercise.complete();
-    await expect(exercise.status).toHaveText('Practice finished.');
+    await expect(exercise.status).toHaveText('Practice finished. Choose what comes next.');
     await exercise.addToPlan();
     await expect(chooser.destination(p.goal + ' · Already added')).toBeDisabled();
     await expect(chooser.destination(q.goal)).toBeEnabled();

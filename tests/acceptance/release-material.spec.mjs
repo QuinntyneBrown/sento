@@ -413,7 +413,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           await expect(label).toHaveCount(0);
           await expect(exercise.controls).toHaveCount(0);
           await exercise.complete();
-          await expect(exercise.status).toHaveText('Practice finished.');
+          await expect(exercise.status).toHaveText('Practice finished. Choose what comes next.');
           await expect(exercise.status).toBeFocused();
         } finally {
           server.close();

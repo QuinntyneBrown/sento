@@ -82,3 +82,15 @@ The 005 shell now opens Body scan after credit review. Private completion passes
 
 See [review instructions](../../README.md#prepare-the-first-pair-for-review).
 Run `npx playwright test tests/acceptance/release-material.spec.mjs tests/acceptance/practice-a-skill.spec.mjs`, then `npm run readiness` and `npm test`. This entry supersedes earlier integration notes for development only.
+
+## Practice layout parity
+
+The practice page follows its [HTML mock](../mocks/pages/exercise/default.html).
+The skill shares a row with the back link, the finish action carries its arrow,
+and Explore more stays beside Add to plan before and after finishing. The
+finished status names the next choice. Headings and results that receive focus
+for context no longer draw an operable focus ring. Controls keep theirs.
+
+At 390, 768 and 1440 px in both themes, native full-page comparisons for the
+five practice pages went from about 193,000 differing pixels at 1440 px to
+zero. The L2-005.1 layout regression covers the row, icon, actions and focus.

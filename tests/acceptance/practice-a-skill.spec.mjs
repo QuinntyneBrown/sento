@@ -25,7 +25,7 @@ matrix(() => {
       await expect(step).toHaveCSS('list-style-type', 'decimal');
     }
     await exercise.complete();
-    await expect(exercise.status).toHaveText('Practice finished.');
+    await expect(exercise.status).toHaveText('Practice finished. Choose what comes next.');
     await exercise.interruptOnce();
     await exercise.open();
     await expect(exercise.recovery.message).toHaveText('This exercise is unavailable. Your progress hasn’t changed.');
@@ -37,7 +37,28 @@ matrix(() => {
     await expect(exercise.text(bodyScan.finish)).toBeVisible();
     await exercise.complete();
     await expect(exercise.status).toBeVisible();
-    await expect(exercise.status).toHaveText('Practice finished.');
+    await expect(exercise.status).toHaveText('Practice finished. Choose what comes next.');
+  });
+
+  test('L2-005.1 align the skill row and keep onward actions beside practice', async ({ page, origin }) => {
+    const exercise = new ExercisePage(page, origin);
+    await exercise.open();
+    await expect(exercise.title).toBeFocused();
+    await expect(exercise.title).toHaveCSS('outline-style', 'none');
+    const back = await exercise.backToExplore.boundingBox();
+    const skill = await exercise.skill.boundingBox();
+    const main = await exercise.main.boundingBox();
+    expect(Math.abs(back.y + back.height / 2 - skill.y - skill.height / 2)).toBeLessThan(1);
+    expect(Math.abs(skill.x + skill.width - main.x - main.width)).toBeLessThan(1);
+    await expect(exercise.icons).toHaveCount(1);
+    await expect(exercise.explore).toBeVisible();
+    await expect(exercise.explore).toHaveCSS('text-decoration-line', 'none');
+    await expect(exercise.add).toHaveCount(0);
+    await exercise.complete();
+    await expect(exercise.status).toBeFocused();
+    await expect(exercise.finish).toHaveCount(0);
+    await expect(exercise.add).toBeVisible();
+    await expect(exercise.explore).toHaveCount(1);
   });
 
   test('L2-004.3 reads the direct article in order and opens the named exercise', async ({ page, origin, hasTouch }) => {
@@ -150,7 +171,7 @@ matrix(() => {
       await expect(exercise.title).toHaveText(name);
       await expect(exercise.steps).toHaveText(activity.actions);
       await exercise.complete();
-      await expect(exercise.status).toHaveText('Practice finished.');
+      await expect(exercise.status).toHaveText('Practice finished. Choose what comes next.');
 
       const library = new DiscoveryPage(page, origin);
       await library.open();
@@ -184,7 +205,7 @@ matrix(() => {
       await expect(exercise.capture).toHaveCount(0);
       expect(await exercise.fits()).toBe(true);
       await exercise.complete();
-      await expect(exercise.status).toHaveText('Practice finished.');
+      await expect(exercise.status).toHaveText('Practice finished. Choose what comes next.');
       await exercise.returnToDiscovery();
       await expect(library.title).toHaveText(topic);
       await expect(library.card(title).link).toBeFocused();
@@ -202,7 +223,7 @@ matrix(() => {
       await expect(exercise.title).toHaveText(name);
       await expect(exercise.controls).toHaveCount(0);
       await exercise.complete();
-      await expect(exercise.status).toHaveText('Practice finished.');
+      await expect(exercise.status).toHaveText('Practice finished. Choose what comes next.');
       await expect(exercise.add).toBeVisible();
       await expect(exercise.explore).toHaveAttribute('href', '/explore');
       await expect(exercise.controls).toHaveCount(0);

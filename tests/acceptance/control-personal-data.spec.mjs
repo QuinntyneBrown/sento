@@ -32,7 +32,7 @@ matrix(() => {
       await expect(exercise.buttons).toHaveCount(1);
       await exercise.complete();
       await expect(exercise.buttons).toHaveCount(0);
-      await expect(exercise.status).toHaveText('Practice finished.');
+      await expect(exercise.status).toHaveText('Practice finished. Choose what comes next.');
       await expect(exercise.controls).toHaveCount(0);
       await expect(exercise.capture).toHaveCount(0);
     }
