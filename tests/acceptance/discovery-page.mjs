@@ -5,6 +5,13 @@ export class DiscoveryPage extends AppShell {
   nextPage() { return this.next.click(); }
   previousPage() { return this.previous.click(); }
   retrySearch() { return this.main.getByRole('button', { name: 'Retry search' }).click(); }
+  // The control stays out of the approved layout until it is reached.
+  refreshOpacity() { return this.refresh.evaluate(button => getComputedStyle(button).opacity); }
+  async tabToRefresh() {
+    await this.main.getByRole('button', { name: 'Reflection', exact: true }).focus();
+    await this.page.keyboard.press('Tab');
+  }
+  pressRefresh() { return this.refresh.press('Enter'); }
   refreshResults() { return this.refresh.click(); }
   formItems = this.main.locator('form > *');
   constructor(page, origin) {

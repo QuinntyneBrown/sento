@@ -94,10 +94,13 @@ because another request can't restore it. Screen readers also hear Lesson
 unavailable.
 
 The buffering player keeps its pause, seek and caption controls. The
-[buffering mock](../mocks/pages/video/loading.html?chrome=0) omits them. An
-interrupted guided step stays on its lesson, so the
-[failed outline mock](../mocks/pages/outline/failed.html?chrome=0) has no
-matching view.
+[buffering mock](../mocks/pages/video/loading.html?chrome=0) omits them.
+
+An interrupted guided step stays on its lesson with Retry step. Back to outline
+carries the unsaved step, and the outline shows the
+[failed outline mock](../mocks/pages/outline/failed.html?chrome=0) with the same
+retry. The address holds only the step ID. The retry runs once, and only while
+that step is still next.
 
 The L2-020.1 and L2-020.2 layout regressions hold or abort one response, check
 the copy and actions, then recover.

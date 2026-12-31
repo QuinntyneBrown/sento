@@ -1,7 +1,7 @@
 import { banner, icon, landscape, link, node, progressBar, row } from './view.js';
 import { formats, sequences } from './sequences.mjs';
 import { disclosure } from './plans/disclosure.js';
-import { guidedPlan } from './plans/storage.js';
+import { guidedPlan, hasSavedWork } from './plans/storage.js';
 
 const main = document.querySelector('main');
 
@@ -16,6 +16,8 @@ function heading(title) {
   return h;
 }
 
+const unsaved = 'Progress wasn’t saved. Allow storage in this browser and retry.';
+
 // Keep the failure above its action so the retry explains itself.
 function failure() {
   const error = node('div', '', 'warn row');
@@ -24,7 +26,7 @@ function failure() {
   return error;
 }
 
-function action(label, save, error, style = 'primary', size = 19) {
+function action(label, save, error, style = 'primary', size = 19, failed = () => {}) {
   const button = node('button', label, style);
   if (style === 'primary') button.append(icon('arrow', size));
   button.onclick = async () => {
@@ -32,8 +34,9 @@ function action(label, save, error, style = 'primary', size = 19) {
     try {
       await save();
     } catch {
-      error.textContent = 'Progress wasn’t saved. Allow storage in this browser and retry.';
+      error.textContent = unsaved;
       error.hidden = false;
+      failed();
       button.textContent = 'Retry step';
       button.disabled = false;
       button.focus();
@@ -101,7 +104,10 @@ function session(guide, step, saved) {
           const updated = await guidedPlan(guide, { step: step.id, done: !done });
           render(updated, true);
           actions.querySelector('a, button').focus();
-        }, error, items.length ? 'outline' : 'primary'));
+        }, error, items.length ? 'outline' : 'primary', 19, () => {
+          // Carry the unsaved step back to the outline, where it can be retried.
+          if (!done) back.href = url(guide) + '&unsaved=' + step.id;
+        }));
         actions.replaceChildren(...items, ...extra);
       }
       render(saved);
@@ -180,10 +186,25 @@ export async function openGuide(catalog, id, occurrence) {
   }
   const outline = node('section', '', 'panel stack');
   outline.append(node('h2', current ? 'Your steps' : 'Review steps'), list);
-  main.replaceChildren(node('span', 'Guided plan · ' + guide.summary, 'tag'), heading(guide.title),
-    node('p', guide.objective), guideProgress(guide, saved));
-  // Acknowledge a step once, on the way back from it.
   const params = new URLSearchParams(location.search);
+  // Explain browser storage before the first save in this profile.
+  const introduced = !!saved || await hasSavedWork().catch(() => false);
+  main.replaceChildren(node('span', 'Guided plan · ' + guide.summary, 'tag'), heading(guide.title));
+  // A step that failed to save can be retried here while it is still the next one.
+  const retrying = !!saved && !!current && params.get('unsaved') === current.id;
+  if (retrying) {
+    const error = failure();
+    error.textContent = unsaved;
+    error.hidden = false;
+    const retry = action('Retry step', async () => {
+      await guidedPlan(guide, { step: current.id, done: true });
+      location.replace(url(guide) + '&saved=step');
+    }, error);
+    retry.replaceChildren('Retry step');
+    main.append(error, retry);
+  }
+  main.append(node('p', guide.objective), guideProgress(guide, saved));
+  // Acknowledge a step once, on the way back from it.
   const justSaved = params.get('saved') === 'step';
   if (justSaved) history.replaceState(history.state, '', url(guide));
   function acknowledge(label) {
@@ -193,13 +214,14 @@ export async function openGuide(catalog, id, occurrence) {
   }
   if (!saved) {
     const error = failure();
-    main.append(disclosure(), error, action('Start · ' + steps[0].card.title, async () => {
+    main.append(...introduced ? [] : [disclosure()], error, action('Start · ' + steps[0].card.title, async () => {
       const started = await guidedPlan(guide, 'start');
       location.assign(url(guide, steps.find(step => !started.includes(step.id))));
     }, error, 'primary', 24));
   } else if (current) {
     if (justSaved) acknowledge('Step complete. Your place is saved.');
-    main.append(link((justSaved ? 'Next · ' : 'Resume · ') + current.card.title, url(guide, current), 'primary', 24));
+    main.append(link((justSaved ? 'Next · ' : 'Resume · ') + current.card.title, url(guide, current),
+      retrying ? 'outline' : 'primary', 24));
   } else {
     acknowledge('Plan complete. Revisit any step or build your own practice.');
     main.append(link('Start a personal plan', '/plans#goal', 'primary'));

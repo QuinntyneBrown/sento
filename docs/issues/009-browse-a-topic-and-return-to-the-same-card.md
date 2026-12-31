@@ -108,6 +108,14 @@ The integrated cases now pass on 390 touch and 1440 desktop in both themes. Expl
 
 Cards show their leading topic, format and time with the approved arrow. Plans
 are filed under the topic most of their steps teach, and every topic remains
-in the card's accessible text. Refresh results is an icon beside Clear all. An
-edition without lessons shows its own message and Refresh. The search
-placeholder keeps the design system's higher contrast.
+in the card's accessible text. Large counts use a thousands separator, and Next
+names how many lessons follow.
+
+The mocks show no refresh control. Refresh results stays beside Clear all and
+appears when a pointer enters the row or the keyboard reaches it. Searching
+again for the same words also requests the latest catalogue, which covers touch.
+An edition without lessons shows its own message and Refresh.
+
+The light search field uses the browser's placeholder color, as the mock does.
+In dark mode that color measures 2.87:1, so the design system's muted color
+stays.

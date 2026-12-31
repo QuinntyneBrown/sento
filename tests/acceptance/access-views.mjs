@@ -159,6 +159,22 @@ export class AccessView {
     this.controls = page.locator('dialog[open] button:enabled, body:not(:has(dialog[open])) :is(button:enabled,a[href],textarea,input:enabled,summary):not(.skip)');
     this.video = page.locator('video');
   }
+  // Read the painted edge of a native box against the surface beside it.
+  async edgeContrast(target) {
+    const { x, y, width, height } = await target.boundingBox();
+    const shot = await this.page.screenshot({ clip: { x: x - 4, y: y + height / 2, width: width / 2, height: 1 } });
+    return this.page.evaluate(async bytes => {
+      const picture = await createImageBitmap(new Blob([Uint8Array.fromBase64(bytes)], { type: 'image/png' }));
+      const context = new OffscreenCanvas(picture.width, 1).getContext('2d');
+      context.drawImage(picture, 0, 0);
+      const { data } = context.getImageData(0, 0, picture.width, 1);
+      const levels = Array.from({ length: picture.width }, (_, i) => [0.2126, 0.7152, 0.0722].reduce((sum, weight, c) => {
+        const s = data[i * 4 + c] / 255;
+        return sum + weight * (s <= .04045 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4);
+      }, .05));
+      return Math.max(...levels.map(level => Math.max(level / levels[0], levels[0] / level)));
+    }, shot.toString('base64'));
+  }
   focusControl(target) { return target.focus(); }
   hoverControl(target) { return target.hover(); }
   async activate(target, action, touch) {

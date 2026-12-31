@@ -638,3 +638,58 @@ matrix(() => {
     await expect(p.box('Take one breath')).not.toBeChecked();
   });
 });
+
+matrix(() => {
+  const plan = number => ({
+    id: '00000000-0000-4000-8000-' + String(number).padStart(12, '0'),
+    goal: 'Plan goal ' + number, items: [{ id: 'body-scan', done: false }],
+  });
+
+  test('L2-012.1 page through a long list and return to the same page', async ({ page, origin }) => {
+    const plans = new PlansPage(page, origin);
+    await plans.reloadPlans();
+    await expect(plans.empty).toBeVisible();
+    await records(page, Array.from({ length: 12 }, (_, i) => plan(i + 1)));
+    await plans.reload();
+    await expect(plans.rows).toHaveCount(12);
+    await expect(plans.title).toHaveText('My plans');
+    await expect(plans.nextPlans).toHaveCount(0);
+    await records(page, [plan(13)]);
+    await plans.reload();
+    await expect(plans.title).toHaveText('My plans · 1–2 of 13');
+    await expect(plans.goals).toHaveText(['Plan goal 1', 'Plan goal 2']);
+    await expect(plans.previousPlans).toHaveCount(0);
+    await plans.turnNext();
+    await expect(plans.title).toHaveText('My plans · 3–4 of 13');
+    await expect(plans.title).toBeFocused();
+    await expect(plans.goals).toHaveText(['Plan goal 3', 'Plan goal 4']);
+    await plans.openNumbered(4);
+    await expect(plans.title).toHaveText('Plan goal 4');
+    await plans.goBack();
+    await expect(plans.title).toHaveText('My plans · 3–4 of 13');
+    await plans.turnPrevious();
+    await expect(plans.title).toHaveText('My plans · 1–2 of 13');
+    for (let i = 0; i < 6; i++) await plans.turnNext();
+    await expect(plans.title).toHaveText('My plans · 13–13 of 13');
+    await expect(plans.goals).toHaveText(['Plan goal 13']);
+    await expect(plans.nextPlans).toHaveCount(0);
+    expect(await plans.fits()).toBe(true);
+  });
+
+  test('L2-012.1 a plan opened from its address explains the shared profile', async ({ page, origin }) => {
+    const plans = new PlansPage(page, origin);
+    await plans.reloadPlans();
+    await expect(plans.empty).toBeVisible();
+    await records(page, [plan(1)]);
+    await plans.reload();
+    await plans.openPlan(0);
+    await expect(plans.title).toHaveText('Plan goal 1');
+    await expect(plans.sharing).toHaveCount(0);
+    await plans.reload();
+    await expect(plans.sharing).toHaveText(
+      'Shared profile · Anyone using this browser can see your plans. Avoid sensitive details.');
+    await plans.toggle(0, 'Body scan');
+    await expect(plans.completed).toBeVisible();
+    await expect(plans.sharing).toHaveCount(0);
+  });
+});

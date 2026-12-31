@@ -175,7 +175,7 @@ matrix(() => {
       await page.route(origin + '/catalog.json', route => route.fulfill({ json: seeded }));
       const library = new DiscoveryPage(page, origin);
       await library.open();
-      await expect(library.count).toHaveText('1–14 of 1000 results');
+      await expect(library.count).toHaveText('1–14 of 1,000 results');
       const search = [], toggle = [];
       const total = seeded.cards.filter(card => card.id.startsWith('sample42-')).length;
       for (let i = 0; i < 100; i++) {

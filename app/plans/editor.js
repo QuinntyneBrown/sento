@@ -1,9 +1,13 @@
 import { savedGuides } from '../guides.js';
-import { banner, icon, landscape, link, loading, node, problem, progressBar, row } from '../view.js';
+import { banner, icon, landscape, link, loading, node, problem, progressBar, row, setProgress } from '../view.js';
 import { personalPlans, savePlan, discardRecord, clearWork } from './storage.js';
 import { disclosure } from './disclosure.js';
 
 const planKey = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
+
+// A short list shows every plan. A longer one opens two at a time.
+const listLimit = 12;
+const pageSize = 2;
 
 // Only opaque keys may appear in an address.
 export function address(id, query = '') {
@@ -74,6 +78,9 @@ export function showEditor(cards, source, catalog) {
   let draftId = crypto.randomUUID();
   let pending = false;
   let refreshQueued = false;
+  // Opened from an address, a plan skips the list that explains who can see it.
+  let shared = linked !== null;
+  let page = Number.isSafeInteger(history.state?.page) ? history.state.page : 0;
   let view = linked !== null ? { name: 'plan', id: linked }
     : { name: source || location.hash === '#goal' ? 'editor' : 'list' };
 
@@ -81,7 +88,12 @@ export function showEditor(cards, source, catalog) {
   function announce(message) {
     result.className = message ? 'notice row' : '';
     result.replaceChildren(...message ? [icon('check'), node('strong', message)] : []);
-    saved.querySelector('[data-state]')?.parentElement.classList.toggle('visually-hidden', !!message);
+    quietState(!!message);
+  }
+
+  // One message at a time. The plan's state stays available to assistive technology.
+  function quietState(quiet) {
+    saved.querySelector('[data-state]')?.parentElement.classList.toggle('visually-hidden', quiet);
   }
 
   function show(next) {
@@ -105,6 +117,7 @@ export function showEditor(cards, source, catalog) {
   }
 
   function openPlan(id) {
+    shared = false;
     announce('');
     if (planKey.test(id)) history.pushState(null, '', address(id));
     show({ name: 'plan', id });
@@ -245,11 +258,17 @@ export function showEditor(cards, source, catalog) {
     const parts = [];
     let number = 0;
     const plans = [];
+    const total = records.filter(record => validPlan(record)).length;
+    const size = total > listLimit ? pageSize : listLimit;
+    page = Math.max(0, Math.min(page, Math.ceil(total / size) - 1));
+    const start = page * size;
     for (const record of records) {
-      if (!validPlan(record)) parts.push(damagedCard(record));
-      else plans.push(planCard(record, ++number));
+      if (!validPlan(record)) {
+        if (!page) parts.push(damagedCard(record));
+      } else if (++number > start && number <= start + size) plans.push(planCard(record, number));
     }
-    if (guides.length) parts.push(node('h2', 'Guided learning'), ...guides);
+    title.textContent = 'My plans' + (total > size ? ` · ${start + 1}–${start + plans.length} of ${total}` : '');
+    if (guides.length && !page) parts.push(node('h2', 'Guided learning'), ...guides);
     if (plans.length) {
       const split = node('div', '', 'split');
       split.append(...plans);
@@ -269,24 +288,49 @@ export function showEditor(cards, source, catalog) {
       clear.onclick = () => remove(null);
       actions.append(clear);
     }
-    saved.replaceChildren(...parts, actions);
+    const turns = [];
+    if (page) turns.push(turnPage('Previous plans', page - 1));
+    if (start + size < total) turns.push(turnPage('Next plans', page + 1));
+    saved.replaceChildren(...parts, actions, ...turns.length > 1 ? [row(...turns)] : turns);
+  }
+
+  function turnPage(label, target) {
+    const button = node('button', label, 'outline');
+    button.type = 'button';
+    button.onclick = () => {
+      page = target;
+      // Back from a plan returns to this page.
+      history.replaceState({ page }, '');
+      announce('');
+      render();
+      title.focus();
+    };
+    return button;
   }
 
   function renderPlan() {
     const plans = records.filter(record => validPlan(record));
     const index = plans.findIndex(record => record.id === view.id);
     if (!validPlan(plans[index], titles)) return view.id === linked ? unavailable() : showList();
-    const page = planPage(plans[index], index + 1);
-    saved.replaceChildren(page);
-    page.querySelector('h1').after(result);
+    const open = planPage(plans[index], index + 1);
+    saved.replaceChildren(open);
+    open.querySelector('h1').after(result);
     announce(result.textContent);
+    if (shared && !result.textContent) {
+      result.className = 'notice';
+      result.textContent = 'Shared profile · Anyone using this browser can see your plans. Avoid sensitive details.';
+      quietState(true);
+    }
+    shared = false;
   }
 
   function remove(plan) {
     if (pending) return;
     announce('');
+    quietState(true);
     removal = confirmRemoval(plan, titles, remaining => {
       removal = undefined;
+      quietState(false);
       if (remaining === undefined) return;
       if (remaining === null) return refresh();
       records = remaining;
@@ -499,6 +543,7 @@ export function showEditor(cards, source, catalog) {
       recovery.replaceChildren(...problem(message, action, retry));
       recovery.hidden = false;
       recovery.querySelector('button').focus();
+      quietState(true);
     }
 
     async function change(desired, box) {
@@ -570,8 +615,7 @@ function progressOf(record) {
   function update({ items }) {
     const done = items.filter(item => item.done).length;
     label.textContent = done + ' of ' + items.length + ' complete · ' + Math.round(100 * done / items.length) + '%';
-    bar.value = done;
-    bar.setAttribute('aria-label', label.textContent);
+    setProgress(bar, done, label.textContent);
   }
   update(record);
   box.append(label, bar);

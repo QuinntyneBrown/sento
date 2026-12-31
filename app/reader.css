@@ -84,19 +84,6 @@ html {
   white-space: nowrap;
 }
 
-.sento progress {
-  appearance: none;
-  block-size: var(--measure-10px);
-  overflow: hidden;
-  border: 0;
-  border-radius: var(--radius-full);
-  background: var(--track);
-}
-.sento progress::-webkit-progress-inner-element { block-size: 100%; }
-.sento progress::-webkit-progress-bar { background: var(--track); }
-.sento progress::-webkit-progress-value { background: var(--ink); }
-.sento progress::-moz-progress-bar { background: var(--ink); }
-
 /* Plan steps carry their number inside the step name. */
 .sento .steps {
   margin: 0;
@@ -199,6 +186,7 @@ html {
 .sento #saved .plan,
 .sento .plan [role="list"] { display: contents; }
 .sento :is(main, .plan) [hidden] { display: none; }
+.sento #result { max-width: none; }
 .sento #result:empty { position: absolute; }
 
 @media (max-width: 575px) {
@@ -221,9 +209,12 @@ html {
   }
 }
 
-.sento :is(input, textarea)::placeholder {
-  color: var(--color-fg-muted);
-  opacity: 1;
+/* The browser's placeholder reads clearly on the light field only. */
+@media (prefers-color-scheme: dark) {
+  .sento :is(input, textarea)::placeholder {
+    color: var(--color-fg-muted);
+    opacity: 1;
+  }
 }
 
 .sento .player .warn :focus-visible { outline-color: var(--focus); }
@@ -238,10 +229,6 @@ html {
   margin-block: calc(var(--measure-2px) - (var(--target-comfortable) - var(--measure-24px)) / 2);
 }
 
-.sento input[type=checkbox] {
-  outline: var(--measure-1px) solid var(--ink);
-  outline-offset: 0;
-}
 .sento input[type=checkbox]:focus-visible {
   outline: var(--focus-ring-width) solid var(--focus);
   outline-offset: var(--measure-4px);

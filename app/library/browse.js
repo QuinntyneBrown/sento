@@ -106,7 +106,7 @@ function showLibrary(catalog, appliedQuery) {
     const start = page * pageSize;
     const visible = matches.slice(start, start + pageSize);
     count.textContent = lastPage
-      ? `${start + 1}–${start + visible.length} of ${matches.length} results`
+      ? `${start + 1}–${start + visible.length} of ${matches.length.toLocaleString('en')} results`
       : matches.length + (matches.length === 1 ? ' result' : ' results');
 
     history.replaceState({ topic, page, searchIds, trigger }, '');
@@ -127,7 +127,9 @@ function showLibrary(catalog, appliedQuery) {
 
     pages.replaceChildren();
     if (page > 0) pageButton('Previous lessons', topic, page - 1);
-    if (page < lastPage) pageButton('Next lessons', topic, page + 1);
+    if (page < lastPage) {
+      pageButton(`Next ${Math.min(pageSize, matches.length - start - pageSize)} lessons`, topic, page + 1);
+    }
     if (trigger) target.focus();
   }
 
@@ -145,7 +147,10 @@ function showLibrary(catalog, appliedQuery) {
   }
   form.onsubmit = event => {
     event.preventDefault();
-    appliedQuery = input.value.trim().toLowerCase();
+    const query = input.value.trim().toLowerCase();
+    // Repeating a search asks for the latest catalogue. Offline it keeps the loaded one.
+    if (query === appliedQuery && navigator.onLine) return load(query);
+    appliedQuery = query;
     searchIds = matches(appliedQuery);
     select(selected);
   };

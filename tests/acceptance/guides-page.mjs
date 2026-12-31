@@ -32,6 +32,8 @@ export class OutlinePage extends GuidesPage {
   undoStep() { return this.uncheck.click(); }
   completedLink = this.main.getByText('View completed plan');
   completedTitle = this.main.getByRole('status').getByText('Plan complete. Revisit any step or build your own practice.', { exact: true });
+  retryStep() { return this.recovery.retry.click(); }
+  explanation = this.main.getByText('Saved in this browser only');
   rows = this.main.getByRole('listitem');
   uncheck = this.main.getByRole('button', { name: 'Uncheck this step' });
   reviews = this.main.getByRole('link', { name: /^Review ·/ });

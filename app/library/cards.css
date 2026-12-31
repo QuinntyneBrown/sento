@@ -49,6 +49,18 @@
 
 .sento main:has(#failure:not([hidden])) > .between { position: absolute; }
 
+/* Refresh waits beside Clear all until a pointer or the keyboard reaches it. */
+.sento .results { position: relative; }
+.sento #refresh {
+  position: absolute;
+  inset-inline-end: calc(100% + var(--space-2));
+  inset-block-start: 0;
+  opacity: 0;
+}
+.sento .results > .row { position: relative; }
+.sento .results:hover #refresh:enabled,
+.sento #refresh:focus-visible { opacity: 1; }
+
 @media (max-width: 575px) {
   .sento form[role="search"].row { gap: var(--space-2); }
   .sento form[role="search"] button { justify-self: start; }

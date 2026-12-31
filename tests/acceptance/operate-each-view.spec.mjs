@@ -334,3 +334,13 @@ matrix(() => {
     }
   });
 });
+
+matrix(() => {
+  test('L2-019.1 an unchecked box keeps a visible boundary', async ({ page, origin }) => {
+    const access = new AccessView(page);
+    const editor = new PlanEditor(page, origin);
+    await editor.open();
+    await expect(editor.exercise).not.toBeChecked();
+    expect(await access.edgeContrast(editor.exercise)).toBeGreaterThanOrEqual(3);
+  });
+});

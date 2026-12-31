@@ -161,6 +161,15 @@ export class PersonalPlanPage extends AppShell {
 }
 
 export class PlansPage extends PersonalPlanPage {
+  nextPlans = this.main.getByRole('button', { name: 'Next plans' });
+  previousPlans = this.main.getByRole('button', { name: 'Previous plans' });
+  sharing = this.main.getByRole('status').filter({ hasText: 'Shared profile' });
+  openNumbered(number) {
+    return this.main.getByRole('button', { name: 'Open plan ' + number, exact: true }).press('Enter');
+  }
+  turnNext() { return this.nextPlans.click(); }
+  turnPrevious() { return this.previousPlans.click(); }
+  goBack() { return this.page.goBack(); }
   warning = this.main.getByRole('heading', { name: 'One plan couldn’t be read' });
   discard = this.main.getByRole('button', { name: 'Discard unreadable plan' });
   requestDiscard(index = 0) { return this.discard.nth(index).click(); }

@@ -95,10 +95,20 @@ export function landscape(topic) {
   return art;
 }
 
+// Draw the shared track. A native progress element rounds its fill differently.
 export function progressBar(done, total, label) {
-  const bar = node('progress');
-  bar.max = total;
-  bar.value = done;
-  bar.setAttribute('aria-label', label);
+  const bar = node('div', '', 'track');
+  const fill = node('div');
+  bar.setAttribute('role', 'progressbar');
+  bar.setAttribute('aria-valuemin', '0');
+  bar.setAttribute('aria-valuemax', String(total));
+  bar.append(fill);
+  setProgress(bar, done, label);
   return bar;
+}
+
+export function setProgress(bar, done, label) {
+  bar.setAttribute('aria-valuenow', String(done));
+  bar.setAttribute('aria-label', label);
+  bar.firstElementChild.style.width = 100 * done / bar.getAttribute('aria-valuemax') + '%';
 }

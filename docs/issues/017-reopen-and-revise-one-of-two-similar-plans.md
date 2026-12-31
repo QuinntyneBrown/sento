@@ -100,3 +100,25 @@ Personal data stays out of the address. Only a UUID key may appear, and an
 unknown key still shows the same unavailable message. The editor keeps its
 single-column actions below 576 px for L2-017.2, where the mock keeps Save and
 Cancel side by side. Checkboxes keep the stronger outline from 042.
+
+## Long lists and shared profiles
+
+Up to 12 plans show together. A longer list follows the
+[long list mock](../mocks/pages/plans/long.html?chrome=0) and opens two at a
+time, with the range in the heading. Back from a plan returns to the same page.
+Unreadable records and guided plans stay on the first page. Two per page comes
+from the mock's sample. Confirm it with the owner, because 120 plans need 60
+pages.
+
+A plan opened from its own address skips the list that explains who can see it,
+so it shows the [shared profile notice](../mocks/notifications/progress/warning.html?chrome=0)
+until the next change. The In progress label yields to any message on the page
+and stays in the accessible text.
+
+Guided outlines explain browser storage before the first save in a profile, as
+L2-013.2 asks. Later outlines omit the notice, as in the
+[second outline mock](../mocks/pages/outline/empathy.html?chrome=0). The plan
+editor always shows it.
+
+Progress bars use the design system's track, and checkboxes use the browser's
+border. The L2-019.1 check reads that border from the painted pixels.

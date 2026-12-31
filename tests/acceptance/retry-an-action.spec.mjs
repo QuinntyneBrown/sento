@@ -625,3 +625,55 @@ matrix(() => {
     expect([missing.status(), await missing.text()]).toEqual([404, '']);
   });
 });
+
+matrix(() => {
+  test('L2-020.1 refresh by repeating a search or from the keyboard', async ({ page, origin }) => {
+    const library = new DiscoveryPage(page, origin);
+    await library.open();
+    await library.search('point');
+    await expect(library.titles).toHaveText(['Another point of view']);
+    await library.replaceOnce(data => {
+      data.cards.find(card => card.id === 'empathy').title = 'A fresh point of view';
+    });
+    await library.search('point');
+    await expect(library.titles).toHaveText(['A fresh point of view']);
+    await expect(library.input).toHaveValue('point');
+    expect(await library.refreshOpacity()).toBe('0');
+    await library.tabToRefresh();
+    await expect(library.refresh).toBeFocused();
+    expect(await library.refreshOpacity()).toBe('1');
+    await library.pressRefresh();
+    await expect(library.titles).toHaveText(['Another point of view']);
+    expect(await library.fits()).toBe(true);
+  });
+
+  test('L2-021.1 L2-021.2 carry an unsaved step to the outline and retry it once', async ({ page, origin }) => {
+    const guide = new OutlinePage(page, origin);
+    await guide.visit();
+    await expect(guide.explanation).toBeVisible();
+    await guide.startPlan();
+    await guide.markComplete();
+    await guide.advance();
+    await expect(guide.complete).toBeVisible();
+    await guide.deny();
+    await guide.markComplete();
+    await expect(guide.recovery.message).toHaveText('Progress wasn’t saved. Allow storage in this browser and retry.');
+    await guide.showOutline();
+    await expect(guide.recovery.message).toHaveText('Progress wasn’t saved. Allow storage in this browser and retry.');
+    await expect(guide.count).toHaveText('1 of 7 complete');
+    await expect(guide.resume).toBeVisible();
+    await guide.deny();
+    await guide.retryStep();
+    await expect(guide.recovery.retry).toBeFocused();
+    await expect(guide.count).toHaveText('1 of 7 complete');
+    await guide.retryStep();
+    await expect(guide.count).toHaveText('2 of 7 complete');
+    await expect(guide.recovery.message).toHaveCount(0);
+    await page.reload();
+    await expect(guide.count).toHaveText('2 of 7 complete');
+    expect(await guide.fits()).toBe(true);
+    await guide.visit('empathy');
+    await expect(guide.start).toBeVisible();
+    await expect(guide.explanation).toHaveCount(0);
+  });
+});
