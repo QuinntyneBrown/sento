@@ -57,8 +57,10 @@ export function showEditor(cards, source) {
     validate(!alert.hidden);
   };
   form.onreset = () => {
-    if (source) location.replace(`/exercise/${source.id}?release=${source.release}`);
-    else queueMicrotask(() => validate(false));
+    if (!source) return queueMicrotask(() => validate(false));
+    const params = new URLSearchParams({ release: source.release });
+    if (new URLSearchParams(location.search).get('from') !== 'lesson') params.set('from', 'practice');
+    location.replace('/exercise/' + source.id + '?' + params);
   };
   const titles = new Map(cards.map(card => [card.id, card.title]));
   let draftId = crypto.randomUUID();
@@ -120,13 +122,18 @@ export function showEditor(cards, source) {
   refresh();
 }
 
+export function validPlan(record, titles) {
+  return typeof record?.id === 'string' && record.id.length > 0 &&
+    typeof record.goal === 'string' && record.goal.trim().length > 0 && [...record.goal].length <= 200 &&
+    Array.isArray(record.items) && record.items.length > 0 &&
+    record.items.every(item => titles.has(item?.id) && typeof item.done === 'boolean') &&
+    new Set(record.items.map(item => item.id)).size === record.items.length;
+}
+
 function planCard(record, titles) {
   const panel = document.createElement('article');
   panel.className = 'panel stack';
-  if (!record || typeof record.id !== 'string' || typeof record.goal !== 'string' ||
-      !record.goal.trim() || [...record.goal].length > 200 || !Array.isArray(record.items) ||
-      !record.items.length || !record.items.every(item => titles.has(item?.id) && typeof item.done === 'boolean') ||
-      new Set(record.items.map(item => item.id)).size !== record.items.length) {
+  if (!validPlan(record, titles)) {
     panel.textContent = 'This plan is unavailable.';
     return panel;
   }

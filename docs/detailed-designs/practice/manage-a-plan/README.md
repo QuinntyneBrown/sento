@@ -12,6 +12,10 @@ The editor creates one random plan ID per new draft. Add from a lesson passes an
 
 The candidate at `/plans` loads the active catalogue and validates each exercise with the reader. The editor keeps a draft in memory. The `personal` store keys each record by draft UUID. An insert uses `add` to protect existing keys. A denial leaves the draft available for retry. The list reads committed records on reload.
 
+The lesson chooser receives the validated exercise from the reader. It lists valid personal records by ID and labels duplicate choices “Already added”. Create new plan starts a separate draft with that exercise checked once. Closing the chooser restores focus to Add to plan. Cancelling a draft preserves the release and the entry path so direct practice keeps its one-step draft link.
+
+On selection, read the same key again inside one write transaction. Append one unfinished item only if the snapshot still matches. A concurrent identical addition needs no write. A changed or deleted plan requires a fresh choice. On denial or abort keep the destination and focus Try again. Announce success only after commit.
+
 The service coalesces concurrent submits by draft ID. A transaction inserts once or replaces the expected record. Edits intersect completed IDs with retained choices and initialize additions as unfinished. Cancel drops the draft. The list uses separate links and visible ordinals for equal goals. A restart reads each plan independently.
 
 Each explicit check sets a Boolean by exercise ID. The summary displays done count, total and `round(100 × done / total)`. Equality of counts alone enables Review and Create another. Removing a check clears completion after commit. Failed edits retain the draft for retry.

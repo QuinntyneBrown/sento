@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { extname } from 'node:path';
 
 const assets = new Map([
+  ['/plans/chooser.js', 'app/plans/chooser.js'],
   ['/plans', 'app/index.html'],
   ['/plans/storage.js', 'app/plans/storage.js'],
   ['/plans/editor.js', 'app/plans/editor.js'],

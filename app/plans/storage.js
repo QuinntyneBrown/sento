@@ -1,5 +1,36 @@
 // Read the list in the same transaction as an insert. Never expose a pending write.
 export function personalPlans(draft) {
+  return transact(draft ? 'readwrite' : 'readonly', store => {
+    if (draft) store.add(draft);
+    const records = store.getAll();
+    return () => records.result;
+  });
+}
+
+export function appendExercise(plan, id, signal) {
+  return transact('readwrite', store => {
+    signal.throwIfAborted();
+    signal.addEventListener('abort', () => store.transaction.abort(), { once: true });
+    const read = store.get(plan.id);
+    let result = 'conflict';
+    read.onsuccess = () => {
+      const current = read.result;
+      const desired = { ...plan, items: [...plan.items, { id, done: false }] };
+      if (JSON.stringify(current) === JSON.stringify(plan)) {
+        try {
+          store.put(desired);
+        } catch {
+          store.transaction.abort();
+          return;
+        }
+      } else if (JSON.stringify(current) !== JSON.stringify(desired)) return;
+      result = 'added';
+    };
+    return () => result;
+  });
+}
+
+function transact(mode, run) {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open('sento', 1);
     request.onupgradeneeded = () => {
@@ -11,12 +42,10 @@ export function personalPlans(draft) {
       const db = request.result;
       let transaction;
       try {
-        transaction = db.transaction('personal', draft ? 'readwrite' : 'readonly');
+        transaction = db.transaction('personal', mode);
         transaction.onabort = () => reject(transaction.error);
-        const store = transaction.objectStore('personal');
-        if (draft) store.add(draft);
-        const records = store.getAll();
-        transaction.oncomplete = () => resolve(records.result);
+        const result = run(transaction.objectStore('personal'));
+        transaction.oncomplete = () => resolve(result());
       } catch (error) {
         transaction?.abort();
         reject(error);

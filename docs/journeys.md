@@ -1,7 +1,7 @@
 | Name | Description | Completion % | Effort (days) |
 |---|---|---:|---:|
 | Follow a guided plan | Preview the time commitment, then complete lessons and exercises in order. | 0% | 3 |
-| Create a personal plan | [013](issues/013-save-a-validated-goal-with-distinct-exercises.md#verification) verifies goal validation, exercise selection and local saving on candidate data (2 days). Completion awaits approved exercises through 006. Lesson additions follow in 015 (1 day). | 0% | 3 |
+| Create a personal plan | [013](issues/013-save-a-validated-goal-with-distinct-exercises.md#verification) verifies goal validation, exercise selection and local saving on candidate data (2 days). Completion awaits approved exercises through 006. [015](issues/015-add-a-lesson-exercise-to-a-saved-plan.md#verification) verifies lesson additions on the candidate (1 day). | 0% | 3 |
 | Practice an emotional skill | Open [Body scan](issues/006-practice-privately-without-writing-an-answer.md#verification) directly, finish without writing, reflect privately or add it to a plan. [Draft handoff](issues/014-skip-reflection-and-carry-practice-into-a-draft.md#verification) verified on five candidate exercises. Both days await prerequisite sign-off. | 0% | 2 |
 | Track personal progress | Check or uncheck exercises, review progress and start another plan. | 0% | 2 |
 | Resume guided learning | Return to the first unfinished step or review completed lessons. | 0% | 2 |

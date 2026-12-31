@@ -1,6 +1,6 @@
 # 015 — Add a lesson exercise to a saved plan
 
-**Status:** Open · **Type:** Slice · **Journey:** J02 · **Effort:** 1 day
+**Status:** Blocked · **Type:** Slice · **Journey:** J02 · **Effort:** 1 day
 
 ## Goal
 
@@ -42,14 +42,27 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+Run the L2-010.4 command above against the [plan spec](../../tests/acceptance/manage-a-plan.spec.mjs). Playwright starts the candidate. For manual review start `node tools/candidate.mjs`, save a synthetic plan at [/plans](http://127.0.0.1:4322/plans) with Body scan, then follow Try Compare two moments from [When a pattern repeats](http://127.0.0.1:4322/lesson/patterns).
+
+- **Red.** At `53b0e95` all 20 cases reached E2 without an Add to plan control. With the 013 editor at `7c64015` and a temporary draft-only 014 chooser, all 20 failed on the missing saved destination. Removed the fixture before implementation.
+- **Green.** All 20 passed on the running reader and real IndexedDB. A second attempt exposed stale success in four more cases. Clearing it on reopen brought the total to 24 passing cases. Integrating 014 at `300a467` exposed two Add controls after Finish in four cases. Reusing one button before and after Finish restored 24 passes.
+- **Coverage.** At 390 × 844 touch and 1440 × 900 desktop in light and dark, the saved draft and P each contain one E2. Reload disables duplicate addition. Another draft starts with E2 checked once. Denial and transaction abort keep P and Q intact and focus Try again. Retry preserves earlier progress. A concurrent identical write succeeds once and a changed goal requires a fresh choice. Escape restores focus. Direct practice retains the 014 path.
+- **Design.** Confirmed Add to plan, Already added and New plan in Sento. Checked default, busy, duplicate, failed and preselected mocks in both sizes and themes. The failure mock and dialog pattern now specify retry. The shared tokens and controls suffice. The detailed design covers the transaction and conflict handling.
+- **Regression.** The first integrated acceptance run exposed a direct practice regression. Cancel returned to a pinned exercise and opened the lesson chooser on the next attempt. Preserving the entry path restored all 20 cases in `npx playwright test tests/acceptance/practice-a-skill.spec.mjs -g 'L2-005.2'`. The lesson test now also cancels a draft and reopens the chooser. Mock coverage (148), design-system coverage (63) and contrast (192) passed. Run `npm test` and `npx playwright test` for viewer and full regression coverage.
+- **Skills.** Used implementing-issues, implementing-incrementally, engineering-requirements, writing-html-mocks, extracting-design-systems and writing-software-design-documents. The candidate serves native JavaScript directly. No Angular, build, type-check or lint script applies. No browser exemptions.
+
+**Blocked through 014.** J02 remains at 0% of three days until prerequisite sign-off. The candidate includes 013 and 014, but 004 lacks approved content, a manifest, signed rights inventory, detached signature and independently trusted reviewer key. Run the [release checks](../detailed-designs/publication/release-material/README.md) with approved inputs, verify 005, 006, 013 and 014, then repeat L2-010.4 on the admitted exercises before closing. Editorial and assistive technology review remain separate. No deployment.
 
 ## Notes
 

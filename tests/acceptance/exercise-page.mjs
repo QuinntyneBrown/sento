@@ -3,7 +3,8 @@ import { AppShell } from './app-shell.mjs';
 export class ExercisePage extends AppShell {
   constructor(page, origin) {
     super(page, origin);
-    this.add = this.main.getByRole('link', { name: 'Add to plan' });
+    this.add = this.main.getByRole('link', { name: 'Add to plan' })
+      .or(this.main.getByRole('button', { name: 'Add to plan', exact: true }));
     this.explore = this.main.getByRole('link', { name: 'Explore more' });
     this.steps = this.main.locator('ol > li');
     this.finish = this.main.getByRole('button', { name: 'Finish without writing' });

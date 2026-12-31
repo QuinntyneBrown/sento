@@ -85,7 +85,8 @@ async function openLesson(retrying = false) {
     } else if (route === 'exercise') {
       const activity = await exercise(catalog, id);
       document.title = activity.card.title + ' · Sento';
-      showPractice(activity.body);
+      const chooser = pinned && params.get('from') !== 'practice' ? await import('./plans/chooser.js') : null;
+      showPractice(activity.body, chooser?.planButton(activity.card, catalog));
     } else {
       const { card, body } = await resource(catalog, id, 'article');
       if (![body.objective, body.exampleTitle, body.example, body.practice].every(hasText)) {

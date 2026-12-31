@@ -8,7 +8,7 @@ export function validExercise(item) {
     Array.isArray(item.actions) && item.actions.length > 0 && item.actions.every(text);
 }
 
-export function showPractice(item) {
+export function showPractice(item, planButton) {
   const view = document.querySelector('#practice').content.cloneNode(true);
   view.querySelector('h1').textContent = item.title;
   view.querySelector('#skill').textContent = item.skill;
@@ -24,11 +24,17 @@ export function showPractice(item) {
   view.querySelector('strong').textContent = item.finish;
   view.querySelector('#prompt').textContent = item.prompt;
   const finish = view.querySelector('button');
+  if (planButton) finish.after(planButton);
   finish.addEventListener('click', () => {
     const finished = document.querySelector('#finished').content.cloneNode(true);
     const status = finished.querySelector('[role=status]');
-    const params = new URLSearchParams({ release: item.release, exercise: item.id });
-    finished.querySelector('[data-draft]').href = '/plans?' + params;
+    const draft = finished.querySelector('[data-draft]');
+    if (planButton) {
+      main.querySelector('#plan-result')?.remove();
+      draft.replaceWith(planButton);
+    } else {
+      draft.href = '/plans?' + new URLSearchParams({ release: item.release, exercise: item.id });
+    }
     finish.replaceWith(finished);
     status.focus();
   });
