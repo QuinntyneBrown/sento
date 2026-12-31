@@ -3,7 +3,8 @@ html {
 }
 
 .sento header nav a,
-.sento .lesson-meta a {
+.sento .lesson-meta a,
+.sento .lesson-credits {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -27,7 +28,7 @@ html {
   padding: min(var(--space-2), 8px) min(var(--space-3), 12px);
 }
 
-.sento :is(header nav a, .lesson-meta a):is(:hover, [aria-current]) {
+.sento :is(header nav a, .lesson-meta a, .lesson-credits):is(:hover, [aria-current]) {
   background: var(--active);
 }
 

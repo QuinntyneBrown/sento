@@ -140,6 +140,9 @@ async function openLesson(retrying = false) {
       const { player } = await import('./player.js');
       const activity = await exercise(catalog, body.exerciseId);
       const panel = player(card.title, body, practiceLink(activity.card, catalog.release, session));
+      if (!guided && id === 'pause' && panel.querySelector('video').dataset.pauseCover) {
+        panel.querySelector('details').after(document.querySelector('#pause-credits').content.cloneNode(true));
+      }
       const heading = element('h1', card.title);
       heading.tabIndex = -1;
       document.title = card.title + ' · Sento';

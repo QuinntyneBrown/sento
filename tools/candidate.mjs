@@ -9,6 +9,13 @@ import { grant, resize } from '../tests/candidate/illustration.mjs';
 
 const previewPauseCover = '/assets/pause-cover.svg';
 const previewIllustration = '/preview/landscape.svg';
+const pauseCredits = `<h1>Media credits</h1>
+  <article class="panel stack">
+    <h2>A moment to pause</h2>
+    <p>Original Sento candidate video, preview illustration, captions, and transcript.</p>
+    <p class="notice">Local example data · Not approved for release</p>
+  </article>
+  <a href="/lesson/pause?release=v1">Back to lesson</a>`;
 
 const assets = new Map([
   ['/', 'app/home.html'],
@@ -76,11 +83,13 @@ export function candidate({ secure = false, preview = true, videoFixture = false
       return response.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'no-store' }).end(resize);
     }
     if (preview && path === '/credits') {
+      const lesson = new URLSearchParams(request.url.split('?')[1]).get('lesson');
+      const credits = lesson === 'pause' ? pauseCredits : art.credits;
       return response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' })
         .end(`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width">
           <title>Media credits · Sento</title><link rel="stylesheet" href="/tokens.css">
           <link rel="stylesheet" href="/components.css"><link rel="stylesheet" href="/reader.css">
-          <body class="sento"><main class="narrow">${art.credits}</main></body></html>`);
+          <body class="sento"><main class="narrow">${credits}</main></body></html>`);
     }
     if (discoveryFixture && path === '/catalog.json') {
       return response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(discoveryFixture.catalogue));

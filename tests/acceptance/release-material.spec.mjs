@@ -119,6 +119,18 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           expect(await player.cover()).toEqual({ url: origin + coverPath, width: 440, height: 330 });
           expect((await page.request.get(closedOrigin + coverPath)).status()).toBe(404);
           await expect(player.video).toHaveJSProperty('src', origin + '/content/v1/pause.mp4');
+          await expect(lesson.videoCredits).toBeVisible();
+          expect(await lesson.videoCreditsGap()).toBe(width === 390 ? 16 : 24);
+          await lesson.readVideoCredits();
+          const credits = new CreditsPage(page);
+          await expect(credits.title).toHaveText('Media credits');
+          await expect(credits.videoDisclosure).toBeVisible();
+          await credits.returnToVideo();
+          await expect(page).toHaveURL(origin + '/lesson/pause?release=v1');
+          await lesson.open(closedOrigin + '/lesson/pause?release=v1');
+          await expect(lesson.title).toHaveText('A moment to pause');
+          await expect(lesson.videoCredits).toHaveCount(0);
+          expect((await page.request.get(closedOrigin + '/credits?lesson=pause')).status()).toBe(404);
         } finally {
           await context.close();
           await server[Symbol.asyncDispose]();

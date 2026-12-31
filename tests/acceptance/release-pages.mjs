@@ -33,6 +33,15 @@ export class LessonPage extends AppShell {
   caption = this.page.locator('figure:has(img[alt="Landscape"]) > figcaption');
   credits = this.caption.getByRole('link', { name: 'Media credits' });
   readCredits() { return this.credits.click(); }
+  videoCredits = this.main.getByRole('link', { name: 'Media credits', exact: true });
+  readVideoCredits() { return this.videoCredits.press('Enter'); }
+
+  async videoCreditsGap() {
+    const [transcript, credits] = await Promise.all([
+      this.main.locator('details').boundingBox(), this.videoCredits.boundingBox(),
+    ]);
+    return credits.y - transcript.y - transcript.height;
+  }
   tabFromEntry() { return this.page.keyboard.press('Tab'); }
 
   async previewVideoInset() {
@@ -53,5 +62,7 @@ export class LessonPage extends AppShell {
 export class CreditsPage extends AppShell {
   details = this.page.getByRole('definition');
   notice = this.page.getByRole('article');
+  videoDisclosure = this.main.getByText('Local example data · Not approved for release', { exact: true });
   returnToLesson() { return this.page.getByRole('link', { name: 'Back to article' }).click(); }
+  returnToVideo() { return this.main.getByRole('link', { name: 'Back to lesson', exact: true }).click(); }
 }

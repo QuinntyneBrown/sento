@@ -144,3 +144,14 @@ improved from 110,276 to 3,358, 62,305 to 3,625, and 26,367 to 2,291 differing
 pixels respectively. The runtime badge, playback clock and cover rasterization
 still differ, and the full page still needs an approved layout for the
 disclosure and runtime lesson actions.
+
+## Pause media credits
+
+The standalone local pause lesson places Media credits after its transcript,
+as shown in the ready reference. The credits page identifies the candidate
+media and discloses its release status. The return link keeps the learner on
+release v1. Issue 050 governs the lesson body.
+
+The secure preview acceptance check follows the link by keyboard, checks the
+release disclosure and return destination, and verifies that the closed
+candidate exposes neither the link nor the credits page.
