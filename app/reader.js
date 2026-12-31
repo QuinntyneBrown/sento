@@ -120,4 +120,13 @@ async function openLesson(retrying = false) {
   }
 }
 
+if (location.pathname === '/plans') {
+  window.addEventListener('hashchange', event => {
+    if ([event.oldURL, event.newURL].some(url => new URL(url).hash.startsWith('#plan-'))) openLesson();
+  });
+  document.querySelector('.skip').addEventListener('click', event => {
+    event.preventDefault();
+    main.focus();
+  });
+}
 openLesson();

@@ -13,10 +13,12 @@ export class AppShell {
 class RecoveryPanel {
   constructor(main, retryLabel) {
     this.message = main.getByRole('alert');
+    this.returnLink = main.getByRole('link', { name: 'Return to my plans' });
     this.replacement = main.getByRole('link', { name: 'Use approved resize' });
     this.clear = main.getByRole('button', { name: 'Clear all' });
     this.retry = main.getByRole('button', { name: retryLabel });
   }
+  returnToPlans() { return this.returnLink.click(); }
   replace() { return this.replacement.click(); }
   restore() { return this.retry.click(); }
 }

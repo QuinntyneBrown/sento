@@ -21,6 +21,13 @@ export function personalPlans(draft, original) {
   });
 }
 
+export function personalPlan(id) {
+  return transact('readonly', store => {
+    const read = store.get(id);
+    return () => read.result;
+  });
+}
+
 export async function appendExercise(plan, id, signal) {
   const desired = { ...plan, items: [...plan.items, { id, done: false }] };
   return await savePlan(plan, desired, signal) ? 'added' : 'conflict';

@@ -1,6 +1,6 @@
 # 018 — Keep goals within the original browser profile
 
-**Status:** Open · **Type:** Slice · **Journey:** J13 · **Effort:** 2 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J13 · **Effort:** 2 days
 
 ## Goal
 
@@ -50,14 +50,26 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+Run the two commands above against [control-personal-data.spec.mjs](../../tests/acceptance/control-personal-data.spec.mjs). Each runs at 390 × 844 touch and 1440 × 900 desktop in light and dark. Both use the candidate server, real IndexedDB and disposable Chromium contexts.
+
+- **L2-013.3** — Four failures on the missing private link. Four passes after linking saved goals by opaque fragment. Denied creation and edit show a retry. The old record survives denial. The revised goal survives reload, opening the link, searching for Body scan and going Back. Boolean checks cover both in-memory markers, IndexedDB keys and exact record shape, web storage, cookies, requests, WebSocket sends, URLs, history, console, errors, beacons, analytics and worktree files outside Git internals and dependencies.
+- **L2-013.4** — Four failures on the missing return link. Four passes after adding the generic alert and link. A fresh profile opens the owner’s route without the goal, key or exercise in the rendered document. Return opens its empty list. The owner can reopen the edited record.
+- **Integration** — Initial runs isolated the missing edit action with a store fixture. After 015 and 017 landed, removed the fixture and repeated red on `318cca6` with the real editor and 010 search. Repeated all eight failures on `958a276` with 016 progress controls. The owner’s completed exercise stays checked across the denied edit, retry and return. Playwright failure snapshots initially included a synthetic heading. Cleared those local reports and verified the repeated failures used Boolean checks without marker text.
+- **Design** — Confirmed Empty plans, Progress, Edit plan and Library on the Sento canvas. The error view derives from Progress. Reviewed the four linked mocks in both themes at 360, 390, 768, 1280 and 1440 pixels and followed the return link by keyboard. Mock coverage (148), design-system coverage (63 pages) and contrast (192 pairs) passed.
+- **Workflow** — Used implementing-issues, implementing-incrementally, engineering-requirements, writing-html-mocks, extracting-design-systems and writing-software-design-documents. The native JavaScript candidate has no Angular, build, type-check or lint step. No browser exemptions. `npm test` passed 3 viewer cases. `npx playwright test` passed 236 cases after integrating 017. The 016 integration adds 24 progress checks.
+
+**Pending evidence.** J13 remains at 0% of two days. Both dependencies have candidate evidence. 017 and 010 still await prerequisite sign-off through 013 and 009 respectively. Follow [004](004-record-authorship-before-admitting-a-lesson.md) for approved material and reviewer evidence. Repeat the commands on admitted exercises after those checks. Editorial and assistive technology reviews remain separate.
 
 ## Notes
 

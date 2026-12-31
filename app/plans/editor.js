@@ -1,8 +1,10 @@
-import { personalPlans, savePlan } from './storage.js';
+import { personalPlan, personalPlans, savePlan } from './storage.js';
 import { disclosure } from './disclosure.js';
 
 export function showEditor(cards, source) {
   const main = document.querySelector('main');
+  const titles = new Map(cards.map(card => [card.id, card.title]));
+  if (location.hash.startsWith('#plan-')) return showPrivatePlan(main, titles, location.hash);
   main.replaceChildren(document.querySelector('#plans').content.cloneNode(true));
   const form = main.querySelector('form');
   const goal = form.querySelector('#goal');
@@ -85,7 +87,6 @@ export function showEditor(cards, source) {
     if (new URLSearchParams(location.search).get('from') !== 'lesson') params.set('from', 'practice');
     location.replace('/exercise/' + source.id + '?' + params);
   };
-  const titles = new Map(cards.map(card => [card.id, card.title]));
   let draftId = crypto.randomUUID();
   let pending = false;
 
@@ -162,6 +163,33 @@ export function validPlan(record, titles) {
     new Set(record.items.map(item => item.id)).size === record.items.length;
 }
 
+const planKey = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
+
+async function showPrivatePlan(main, titles, fragment) {
+  const id = fragment.slice('#plan-'.length);
+  const heading = document.createElement('h1');
+  heading.tabIndex = -1;
+  heading.textContent = 'My plans';
+  const back = document.createElement('a');
+  back.href = '/plans';
+  back.className = 'primary';
+  back.textContent = 'Return to my plans';
+  const message = document.createElement('p');
+  message.className = 'warn';
+  message.setAttribute('role', 'alert');
+  message.textContent = 'Plan unavailable in this browser profile.';
+  main.replaceChildren(heading);
+  let plan;
+  try {
+    if (planKey.test(id)) plan = await personalPlan(id);
+  } catch {
+    // A denied read must not reveal whether the key exists.
+  }
+  if (location.hash !== fragment || !heading.isConnected) return;
+  main.append(validPlan(plan, titles) ? planCard(plan, titles) : message, back);
+  heading.focus();
+}
+
 function planCard(record, titles, number, edit, refresh, goal) {
   const panel = document.createElement('article');
   panel.className = 'panel stack';
@@ -169,10 +197,17 @@ function planCard(record, titles, number, edit, refresh, goal) {
     panel.textContent = 'This plan is unavailable.';
     return panel;
   }
-  const heading = document.createElement('h3');
+  const heading = document.createElement(number ? 'h3' : 'h2');
   heading.id = 'plan-' + record.id;
   heading.tabIndex = -1;
-  heading.textContent = record.goal;
+  if (number && planKey.test(record.id)) {
+    const link = document.createElement('a');
+    link.href = '/plans#plan-' + record.id;
+    link.textContent = record.goal;
+    heading.append(link);
+  } else {
+    heading.textContent = record.goal;
+  }
   const badge = document.createElement('span');
   badge.className = 'tag';
   const summary = document.createElement('strong');
@@ -226,7 +261,7 @@ function planCard(record, titles, number, edit, refresh, goal) {
     label.className = 'row line';
     const box = document.createElement('input');
     box.type = 'checkbox';
-    box.hidden = true;
+    box.hidden = !!number;
     box.onchange = () => {
       const items = record.items.map(entry => entry.id === item.id ? { ...entry, done: box.checked } : entry);
       change({ ...record, items }, box);
@@ -248,7 +283,7 @@ function planCard(record, titles, number, edit, refresh, goal) {
     progress.setAttribute('aria-label', summary.textContent);
     boxes.forEach((box, index) => {
       box.checked = record.items[index].done;
-      box.disabled = box.hidden;
+      box.disabled = !number || box.hidden;
     });
   }
 
@@ -285,7 +320,8 @@ function planCard(record, titles, number, edit, refresh, goal) {
   }
 
   render();
-  panel.append(heading, badge, summary, progress, list, open, alert, actions);
+  panel.append(heading, badge, summary, progress, list);
+  if (number) panel.append(open, alert, actions);
   if (edit) panel.append(revise);
   return panel;
 }

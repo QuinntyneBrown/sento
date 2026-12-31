@@ -38,7 +38,7 @@ Start with a blank goal. Initially correction yields no saved plan. Retry a fail
 - [ ] [015 — Add a lesson exercise to a saved plan](015-add-a-lesson-exercise-to-a-saved-plan.md) — L2-010.4. [Candidate verified](015-add-a-lesson-exercise-to-a-saved-plan.md#verification), pending approved exercises through 014.
 - [ ] [016 — Count, reverse and finish personal practice](016-count-reverse-and-finish-personal-practice.md) — L2-011.1, L2-011.2, L2-011.3. [Candidate verified](016-count-reverse-and-finish-personal-practice.md#verification), pending 013 admission.
 - [ ] [017 — Reopen and revise one of two similar plans](017-reopen-and-revise-one-of-two-similar-plans.md) — L2-012.1, L2-012.2, L2-012.3 · Candidate verified with synthetic progress. Awaiting 016.
-- [ ] [018 — Keep goals within the original browser profile](018-keep-goals-within-the-original-browser-profile.md) — L2-013.3, L2-013.4
+- [ ] [018 — Keep goals within the original browser profile](018-keep-goals-within-the-original-browser-profile.md) — L2-013.3, L2-013.4. [Candidate verified](018-keep-goals-within-the-original-browser-profile.md#verification), pending 017 and 010.
 - [ ] [019 — Cancel or confirm deletion of one plan](019-cancel-or-confirm-deletion-of-one-plan.md) — L2-014.1, L2-014.2
 - [ ] [020 — Retry aborted plan changes exactly once](020-retry-aborted-plan-changes-exactly-once.md) — L2-021.1, L2-021.2
 - [ ] [021 — Quarantine and discard only a damaged record](021-quarantine-and-discard-only-a-damaged-record.md) — L2-021.3
