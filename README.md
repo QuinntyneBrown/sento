@@ -40,6 +40,8 @@ commands from its root.
 ## Local development
 
 Run `npm run preview` and open [the local example](http://127.0.0.1:4322/).
+The local rehearsal uses OpenSSL 3 to generate a temporary self-signed certificate. HTTP redirects to HTTPS on port 4323. Browser storage is separate from older HTTP previews.
+
 Choose **Browse guided plans** to preview either outline or **Build a personal plan** to choose a goal and exercises. After saving, select the Sento logo and **Resume my plans**. Home checks only whether this browser has saved work.
 
 From home, open **What is this feeling?**, open **Media credits** under the illustration

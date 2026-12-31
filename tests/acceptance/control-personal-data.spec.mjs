@@ -1,5 +1,5 @@
 // Acceptance Test — Private reflection and control of saved plans
-// Traces to: L2-013.1, L2-013.2, L2-013.3, L2-013.4, L2-014.1, L2-014.2, L2-014.3
+// Traces to: L2-013.1, L2-013.2, L2-013.3, L2-013.4, L2-014.1, L2-014.2, L2-014.3, L2-015.1, L2-015.2, L2-015.4
 // Description: Inspect private prompts, disclosures, local goals, foreign links and deletion among matching goals.
 import { expect } from '@playwright/test';
 import { bodyScan, matrix, test } from './practice-fixture.mjs';
@@ -452,5 +452,77 @@ matrix(() => {
     await guide.browse();
     await expect(guide.count).toHaveCount(0);
     expect(await page.evaluate(() => localStorage.getItem('unrelated'))).toBe('keep');
+  });
+});
+
+import { candidate } from '../../tools/candidate.mjs';
+import { redirectTo } from '../../tools/loopback.mjs';
+import { packet } from './curriculum.mjs';
+import { PublisherPage } from './publisher-page.mjs';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+
+matrix(() => {
+  test.use({ ignoreHTTPSErrors: true, origin: async ({}, use) => {
+    const server = candidate({ secure: true });
+    try { await use(await redirectTo(server)); } finally { server.close(); }
+  } });
+  test('L2-015.1 reject anonymous and reader writes without changing live version', async ({ page }, info) => {
+    const job = await packet(info);
+    try {
+      job.prepare();
+      const live = job.store + '/live';
+      writeFileSync(live, 'previous');
+      const ui = new PublisherPage(page);
+      const origin = new URL(job.url).origin;
+      for (const [authorization, status] of [['', 401], [job.reader, 403]]) {
+        const headers = { origin, authorization };
+        const preview = await page.request.get(job.url, { headers: { authorization: job.maintainer ?? '' } });
+        const action = (await preview.text()).match(/action="([^"]+\?approve=[a-f0-9]+)"/)[1];
+        expect((await page.request.post(origin + action, { headers })).status()).toBe(status);
+        expect(readFileSync(live, 'utf8')).toBe('previous');
+      }
+      await ui.authenticate(job.url, job.reader);
+      expect((await ui.open(job.url)).status()).toBe(403);
+      await expect(ui.recovery.message).toContainText('Maintainer access required');
+      await expect(ui.approve).toHaveCount(0);
+    } finally { job.server.close(); }
+  });
+
+  test('L2-015.2 only the maintainer promotes a reviewed snapshot over TLS', async ({ page }, info) => {
+    const job = await packet(info);
+    try {
+      job.prepare();
+      for (const root of ['app', info.outputPath('public')]) {
+        for (const entry of readdirSync(root, { recursive: true, withFileTypes: true })) {
+          if (!entry.isFile()) continue;
+          const bytes = readFileSync(entry.parentPath + '/' + entry.name, 'utf8');
+          expect(bytes.includes(job.maintainer) || /BEGIN .*PRIVATE KEY|Bearer [\w.-]{20,}|gh[pousr]_[\w]{30,}/i.test(bytes)).toBe(false);
+        }
+      }
+      expect(job.url).toMatch(/^https:/);
+      const ui = new PublisherPage(page);
+      await ui.authenticate(job.url, job.maintainer);
+      await ui.open(job.url);
+      expect((await page.content()).includes(job.maintainer)).toBe(false);
+      await ui.publish();
+      await expect(ui.status).toContainText('Release approved');
+      expect(readFileSync(job.store + '/live', 'utf8')).toMatch(/^[a-f0-9]{64}$/);
+    } finally { job.server.close(); }
+  });
+
+  test('L2-015.4 upgrade before input and block foreign scripts', async ({ page, origin }) => {
+    const library = new DiscoveryPage(page, origin);
+    const response = await library.open();
+    expect(response.url()).toMatch(/^https:/);
+    expect((await response.request().redirectedFrom().response()).status()).toBe(308);
+    expect(response.headers()['strict-transport-security']).toContain('max-age=');
+    await expect(library.titles.first()).toBeVisible();
+    const violation = await page.evaluate(() => new Promise(resolve => {
+      document.addEventListener('securitypolicyviolation', e => resolve(e.blockedURI), { once: true });
+      const script = document.createElement('script');
+      script.src = 'https://127.0.0.1:1/foreign.js';
+      document.head.append(script);
+    }));
+    expect(violation).toContain('https://127.0.0.1:1');
   });
 });

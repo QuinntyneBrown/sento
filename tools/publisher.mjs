@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
-import { once } from 'node:events';
+import { localTLS, listen } from './loopback.mjs';
 import { mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { createServer } from 'node:http';
+import { createServer } from 'node:https';
 import { dirname, join } from 'node:path';
 import { ReleaseGate } from './release-material.mjs';
 
@@ -54,11 +54,26 @@ export async function startPublisher({ inputs, proof, store }) {
   if (inputs.length !== 5 || !proof || !store) throw new Error('Missing release inputs');
   const path = '/' + randomUUID();
   let preview;
-  const server = createServer((req, res) => {
+  const reader = 'Bearer ' + randomUUID();
+  const maintainer = 'Bearer ' + randomUUID();
+  const expires = Date.now() + 15 * 60_000;
+  const server = createServer(localTLS(), (req, res) => {
     const host = '127.0.0.1:' + server.address().port;
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000');
+    const token = req.headers.authorization;
+    if (token !== maintainer || Date.now() >= expires) {
+      const denied = token === reader && Date.now() < expires;
+      if (!denied) res.setHeader('WWW-Authenticate', 'Bearer');
+      return res.writeHead(denied ? 403 : 401, { 'Content-Type': 'text/html; charset=utf-8' })
+        .end(`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width">
+          <title>Access denied · Sento</title><style>${styles}</style><body class="sento">
+          <main class="narrow"><h1>Publication restricted</h1><p role="alert" class="warn">
+          Maintainer access required. Ask the job owner for a new review session.</p></main></body></html>`);
+    }
     const approve = req.method === 'POST';
     if (req.headers.host !== host || (approve
-      ? !preview || req.headers.origin !== 'http://' + host || req.url !== path + '?approve=' + preview
+      ? !preview || req.headers.origin !== 'https://' + host || req.url !== path + '?approve=' + preview
       : req.method !== 'GET' || ![path, path + '?'].includes(req.url))) {
       return res.writeHead(403).end();
     }
@@ -80,7 +95,5 @@ export async function startPublisher({ inputs, proof, store }) {
       res.writeHead(500).end(render(path, { failures: ['Review unavailable'], records: [] }, false));
     }
   });
-  server.listen(0, '127.0.0.1');
-  await once(server, 'listening');
-  return { server, url: 'http://127.0.0.1:' + server.address().port + path };
+  return { server, reader, maintainer, url: 'https://' + await listen(server) + path };
 }

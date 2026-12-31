@@ -10,5 +10,10 @@ export class PublisherPage extends AppShell {
     this.status = this.main.getByRole('status');
     this.approve = this.main.getByRole('button', { name: 'Approve release' });
   }
+  authenticate(url, authorization) {
+    return this.page.route(url + '**', route => route.continue({
+      headers: { ...route.request().headers(), authorization }
+    }));
+  }
   publish() { return this.approve.click(); }
 }

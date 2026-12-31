@@ -33,7 +33,7 @@ Deny promotion by a reader. Initially the denied action changes the release. Ver
 
 ## Slices
 
-- [ ] [035 — Restrict publication and enforce secure delivery](035-restrict-publication-and-enforce-secure-delivery.md) — L2-015.1, L2-015.2, L2-015.4
+- [ ] [035 — Restrict publication and enforce secure delivery](035-restrict-publication-and-enforce-secure-delivery.md) — L2-015.1, L2-015.2, L2-015.4 · Candidate checks only, release pending.
 - [ ] [036 — Render untrusted text safely and reject unsafe builds](036-render-untrusted-text-safely-and-reject-unsafe-builds.md) — L2-015.3, L2-015.5
 - [ ] [037 — Alert on sustained outages and record recovery](037-alert-on-sustained-outages-and-record-recovery.md) — L2-023.1, L2-023.2, L2-023.3
 - [ ] [038 — Meet cold-load and interaction budgets](038-meet-cold-load-and-interaction-budgets.md) — L2-022.1, L2-022.2, L2-022.4

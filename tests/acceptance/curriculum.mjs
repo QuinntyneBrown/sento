@@ -39,5 +39,5 @@ export async function packet(info) {
     writeFileSync(signature, sign(null, bytes, privateKey));
   }
   const publisher = await startPublisher({ inputs: [root, manifest, ledger, signature, key], proof, store });
-  return { ...publisher, catalog, prepare };
+  return { ...publisher, store, catalog, prepare };
 }

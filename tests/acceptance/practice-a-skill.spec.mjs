@@ -312,10 +312,12 @@ import { PublisherPage } from './publisher-page.mjs';
 import { GuidesPage } from './guides-page.mjs';
 
 matrix(() => {
+  test.use({ ignoreHTTPSErrors: true });
   test('L2-004.1 reconcile rendered lessons and guides with signed minimums', async ({ page, origin }, info) => {
-    const { catalog, prepare, server, url } = await packet(info);
+    const { catalog, prepare, server, url, maintainer } = await packet(info);
     const review = new PublisherPage(page);
     try {
+      await review.authenticate(url, maintainer);
       async function blocked(data, licensed) {
         prepare(data, licensed);
         await review.open(url);

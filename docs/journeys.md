@@ -21,7 +21,7 @@
 | Recover interrupted media | 032 tests independent recovery after saved steps. [032](issues/032-restore-playback-and-text-tracks-independently.md#verification) verified on the candidate. | 0% | 2 |
 | Recover missing content | 033 tests a filtered catalogue retry and both missing-lesson exits. [033](issues/033-recover-search-and-escape-a-missing-lesson.md#verification) verified on the candidate. | 0% | 1 |
 | Isolate a damaged plan | [021](issues/021-quarantine-and-discard-only-a-damaged-record.md#verification) verifies confirmed discard and retry without changing other plans. Discard also clears stale drafts and private views. Approval pending. | 0% | 1 |
-| Review access controls | Check secure connections, safe input handling and publishing permissions. | 0% | 3 |
+| Review access controls | Verify publisher roles and secure transport locally before production review. | 0% | 3 |
 | Publish approved lessons | Reconcile authorship against the [signed inventory](issues/004-record-authorship-before-admitting-a-lesson.md), inspect [local example credits beside adapted artwork](issues/007-show-credits-where-permission-requires-them.md) and check distribution rights, then correct blocked assets before publishing. The [release gate](issues/008-block-releases-with-incomplete-rights.md) preserves the live digest on denial in isolation. The two gate days await signed editorial and credit review before counting toward completion. | 0% | 4 |
 | Verify both learner journeys | Test learning, planning and failure recovery on mobile and desktop. | 0% | 3 |
 | Detect delivery outages | Investigate alerts and confirm recovery without inspecting learner data. | 0% | 3 |

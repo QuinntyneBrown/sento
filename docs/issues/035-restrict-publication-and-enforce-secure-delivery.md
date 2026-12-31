@@ -64,9 +64,15 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 - [ ] 4. HTML mocks match the design (UI)
 - [ ] 5. Design system updated (UI)
 - [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
 
 ## Notes
 
 Parent — [034 — Operate and review the release safely](034-operate-and-review-the-release-safely.md). J22 in [journeys](../journeys.md) — Review access controls. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Verification
+
+An anonymous POST returned 200 and both origins used HTTP at baseline. The loopback rehearsal now checks 401/403 against an unchanged live pointer, temporary maintainer access, asset patterns, HTTPS upgrade, HSTS and foreign script rejection. Confirm production transport read-only and review role provisioning after 008 and 030 approval.
+
+Run the mapped Playwright cases above across both sizes and themes, then run `npm run readiness` and `npm test` on the same revision. The local cases pass. Keep release and independent design and device review open.

@@ -218,6 +218,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
   for (const colorScheme of ['light', 'dark']) {
     test.describe(width + ' ' + colorScheme, () => {
       test.use({ viewport: { width, height }, hasTouch: width === 390, colorScheme });
+      test.use({ ignoreHTTPSErrors: true });
       for (const fault of ['expired', 'missing', 'hidden']) {
         test('L2-016.3 — ' + fault + ' blocks approval until corrected', async ({ page }, info) => {
           const fixture = candidate(info);
@@ -225,12 +226,13 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           const decision = fixture.check();
           expect(decision.status, fault + ' must block C1').toBe(1);
           expect(decision.stderr).toContain('Blocked assets: C1');
-          const { server, url } = await startPublisher(fixture);
+          const { server, url, maintainer } = await startPublisher(fixture);
           try {
             const ui = new PublisherPage(page);
             await ui.open(pathToFileURL(fixture.inputs[0] + '/C1.html').href);
             await expect(ui.credit).toHaveText('Example Studio');
             await expect(ui.credit).toBeVisible({ visible: fault !== 'hidden' });
+            await ui.authenticate(url, maintainer);
             await ui.open(url);
             await expect(ui.recovery.message).toContainText('C1');
             await expect(ui.approve).toBeDisabled();

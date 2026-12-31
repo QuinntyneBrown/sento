@@ -1,3 +1,5 @@
+import { createServer as secureServer } from 'node:https';
+import { localTLS, redirectTo } from './loopback.mjs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname } from 'node:path';
@@ -51,13 +53,20 @@ function sendClip(request, response, bytes) {
   response.end(bytes);
 }
 
-export function candidate({ preview = true, videoFixture = false, discoveryFixture } = {}) {
+export function candidate({ secure = false, preview = true, videoFixture = false, discoveryFixture } = {}) {
   const art = preview && reviewIllustration(grant, {
     id: 'LAND-01', channel: 'web', edit: 'resize', svg: resize
   });
   if (preview && !art.approved) throw new Error(art.id + ': ' + art.reason);
   const label = '<p class="notice">Local example data · Not approved for release</p>';
-  return createServer(async (request, response) => {
+  const serve = secure ? handler => secureServer(localTLS(), handler) : createServer;
+  return serve(async (request, response) => {
+    if (secure) {
+      response.setHeader('Strict-Transport-Security', 'max-age=31536000');
+      response.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+      response.setHeader('X-Content-Type-Options', 'nosniff');
+    }
+    if (!['GET', 'HEAD'].includes(request.method)) return response.writeHead(401).end();
     const path = request.url.split('?')[0];
     if (preview && path === '/credits') {
       return response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' })
@@ -104,5 +113,5 @@ export function candidate({ preview = true, videoFixture = false, discoveryFixtu
 }
 
 if (import.meta.main) {
-  candidate().listen(4322, '127.0.0.1', () => console.log('http://127.0.0.1:4322/'));
+  console.log(await redirectTo(candidate({ secure: true }), 4322, 4323));
 }
