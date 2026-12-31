@@ -15,6 +15,10 @@ The highest-ranked guided experience needs real articles, exercises, accessible 
 
 ## Ordered implementation paths
 
+### Batch 1 · Orders 1–20
+
+Assign these 20 slices in order. A queue entry does not count as completed work. Verify each prerequisite on `main` before starting dependent work.
+
 | Order | Repository path | Journey | Days | Direct prerequisites |
 |---:|---|---|---:|---|
 | 1 | `docs/issues/004-record-authorship-before-admitting-a-lesson.md` | J23 Publish approved lessons | 1 | None |
@@ -37,6 +41,13 @@ The highest-ranked guided experience needs real articles, exercises, accessible 
 | 18 | `docs/issues/023-start-real-paused-video-on-both-devices.md` | J08 Watch a video lesson | 2 | 009, 007 |
 | 19 | `docs/issues/024-seek-replay-and-continue-into-practice.md` | J08 Watch a video lesson | 2 | 023, 011 |
 | 20 | `docs/issues/025-offer-synchronized-captions-and-independent-descriptions.md` | J09 Choose a video alternative | 3 | 023 |
+
+### Batch 2 required · Outstanding paths 21–39
+
+These 19 slices exceed the first Tutti batch limit. Run another assignment batch after checking the published results of batch 1. Reconcile open slices against the issue files, carry forward unresolved prerequisites and keep the order below. For example, 026 needs verified results from 024, 025, 013 and 020.
+
+| Order | Repository path | Journey | Days | Direct prerequisites |
+|---:|---|---|---:|---|
 | 21 | `docs/issues/026-preview-and-start-two-ordered-learning-plans.md` | J01 Follow a guided plan | 2 | 024, 025, 013, 020 |
 | 22 | `docs/issues/027-advance-one-guided-step-at-a-time.md` | J01 Follow a guided plan | 1 | 026 |
 | 23 | `docs/issues/028-resume-review-and-reopen-completed-steps.md` | J05 Resume guided learning | 2 | 027 |
