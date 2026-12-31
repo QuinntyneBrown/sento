@@ -1,0 +1,42 @@
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname } from 'node:path';
+
+const assets = new Map([
+  ['/tokens.css', 'docs/design-system/tokens/tokens.css'],
+  ['/lockup.svg', 'docs/assets/sento/lockup.svg'],
+  ['/components.css', 'docs/design-system/assets/components.css'],
+  ['/reader.css', 'app/reader.css'],
+  ['/exercise/practice.js', 'app/exercise/practice.js'],
+  ['/reader.js', 'app/reader.js'],
+  ['/catalog.json', 'tests/candidate/catalog.json']
+]);
+const types = { '.json': 'application/json', '.css': 'text/css', '.js': 'text/javascript',
+  '.html': 'text/html', '.svg': 'image/svg+xml' };
+
+export function candidate({ videoFixture = false } = {}) {
+  return createServer(async (request, response) => {
+    const path = request.url.split('?')[0];
+    if (videoFixture && path === '/video/ended') {
+      return response.writeHead(200, { 'Content-Type': 'text/html' }).end(
+        '<main><a href="/exercise/body-scan/">Try Body scan</a></main>');
+    }
+    let file = assets.get(path);
+    if (!file && /^\/(lesson|exercise)\/[^/]+\/?$/.test(path)) file = 'app/index.html';
+    if (!file && /^\/content\/[a-z0-9-]+\/[a-z0-9-]+\.json$/.test(path)) file = 'tests/candidate' + path;
+    try {
+      if (file) {
+        const body = await readFile(new URL('../' + file, import.meta.url));
+        response.writeHead(200, { 'Content-Type': types[extname(file)], 'Cache-Control': 'no-store' });
+        return response.end(body);
+      }
+    } catch (error) {
+      if (error.code !== 'ENOENT') return response.writeHead(500).end();
+    }
+    response.writeHead(404).end();
+  });
+}
+
+if (import.meta.main) {
+  candidate().listen(4322, '127.0.0.1', () => console.log('http://127.0.0.1:4322/lesson/body-cues'));
+}

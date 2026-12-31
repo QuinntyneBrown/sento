@@ -14,6 +14,10 @@ The release check assigns a distinct original article and exercise to each area.
 
 Direct practice opens `/exercise/body-scan/` without a guide. Check the resource tag, stable ID, positive whole minutes, text and nonempty action list before rendering. On failure focus Try again. Retry reads the same resource and moves focus to the title. Finish replaces the button with a local status, leaving plan progress untouched.
 
+**First shell (005).** Native HTML, CSS and JavaScript serve the static reader without a bundler. A Node loopback host maps direct lesson and exercise routes to the shell. A static HTTPS host needs the same two rewrites and same-origin JSON. No deployment runs here. The candidate uses the body cue text from the article and exercise mocks until 004 supplies an admitted pair.
+
+LessonReader checks the catalogue, article and exercise together before rendering the article. The exercise link carries the release ID. A change of release during navigation or an invalid resource replaces the content with a retry action. Retry reads a fresh snapshot. The reader does not write progress.
+
 **Acceptance test design.** Each row names a proposed test in `tests/acceptance/practice-a-skill.spec.mjs`. The [test strategy](../../README.md) defines shared fixtures, objects and evidence.
 
 | Test | Given, when, then | Setup and verification |

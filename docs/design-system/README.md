@@ -19,6 +19,10 @@ Open [the field guide](index.html) locally. Extracted on 30 December 2026 from [
 | [Accessibility](foundations/accessibility.html) | WCAG 2.2 AA is the release target. Test the whole task with a keyboard and assistive technology. |
 | [Content](foundations/content.html) | Invite a small, practical step without diagnosing how a learner feels. |
 
+## Reading and recovery
+
+Use a single reading column. Put the example in a rounded surface after the objective. Keep the primary action in flow after the instructions. Use a named link for the exercise and a button to retry an interrupted read. On failure, replace the loading status with one alert and focus the retry button. Use the existing focus ring in both themes.
+
 ## Components
 
 Context links indicate core extensions rather than an existing product control. Additional variants are examples.

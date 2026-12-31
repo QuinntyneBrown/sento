@@ -6,7 +6,7 @@
 | Track personal progress | Check or uncheck exercises, review progress and start another plan. | 0% | 2 |
 | Resume guided learning | Return to the first unfinished step or review completed lessons. | 0% | 2 |
 | Revise a saved plan | Change goals or exercises while keeping progress on retained activities. | 0% | 2 |
-| Learn from everyday examples | Explore emotions, triggers, empathy, self-regulation and reflection through five practical articles. | 0% | 4 |
+| Learn from everyday examples | Explore emotions, triggers, empathy, self-regulation and reflection through five practical articles. [005](issues/005-read-an-example-and-open-its-exercise.md) covers 2 of 4 days. The body cue pair passes on fixtures. Completion awaits admission under 004. | 0% | 4 |
 | Watch a video lesson | Play, pause, seek, replay or continue to a related activity. | 0% | 4 |
 | Choose a video alternative | Toggle captions, hear visual descriptions or read the transcript independently. | 0% | 3 |
 | Browse by topic | Compare formats and durations, open a lesson and return to results. | 0% | 2 |

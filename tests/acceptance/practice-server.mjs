@@ -1,5 +1,4 @@
-import { createServer } from 'node:http';
-import { readFileSync } from 'node:fs';
+import { candidate } from '../../tools/candidate.mjs';
 
 export const bodyScan = {
   id: 'body-scan', format: 'exercise', title: 'Body scan', skill: 'Name emotions',
@@ -10,26 +9,8 @@ export const bodyScan = {
   prompt: 'What did you notice?',
 };
 
-const files = new Map([
-  ['/exercise/body-scan/', ['app/exercise/index.html', 'text/html']],
-  ['/exercise/practice.js', ['app/exercise/practice.js', 'text/javascript']],
-  ['/tokens.css', ['docs/design-system/tokens/tokens.css', 'text/css']],
-  ['/components.css', ['docs/design-system/assets/components.css', 'text/css']],
-]);
-
 export function practiceServer() {
-  return createServer(({ url }, res) => {
-    if (url === '/content/v1/body-scan.json') {
-      return res.writeHead(200, {'Content-Type': 'application/json'}).end(JSON.stringify(bodyScan));
-    }
-    if (url === '/video/ended') {
-      return res.writeHead(200, {'Content-Type': 'text/html'}).end(
-        '<main><a href="/exercise/body-scan/">Try Body scan</a></main>');
-    }
-    if (!files.has(url)) return res.writeHead(404).end();
-    const [path, type] = files.get(url);
-    res.writeHead(200, {'Content-Type': type + '; charset=utf-8'}).end(readFileSync(path));
-  });
+  return candidate({ videoFixture: true });
 }
 
 if (import.meta.main) {

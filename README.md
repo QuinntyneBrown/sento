@@ -6,7 +6,7 @@ triggered it and choose a response they can practice.
 
 **Current status** — The repository contains the [project brief](docs/project-brief.md)
 and contributor tools from [Bozza](https://github.com/QuinntyneBrown/bozza).
-There is no application to run yet.
+The first static reader runs locally with isolated candidate content. Release admission depends on issue 004.
 
 ## Planned learning experience
 
@@ -22,7 +22,7 @@ their next conversation.
 ## Quick start
 
 **Prerequisites** — Install Git and use a terminal with a POSIX shell and a text
-editor. The current checkout needs no dependency installation or configuration.
+editor. Use Node.js 22 or newer to run the reader and Playwright.
 
 From a directory where you can create a new `sento` folder, run
 
@@ -39,9 +39,12 @@ commands from its root.
 
 ## Local development
 
-Start with the brief. Edit the relevant Markdown file and preview it in your
-editor. Check that headings are easy to scan and links open the intended files.
-There is no build step or development server.
+Run `node tools/candidate.mjs` and open [the first example](http://127.0.0.1:4322/lesson/body-cues).
+Follow **Try Body scan** to open its exercise. Stop the server with Ctrl+C.
+The server binds to loopback and serves static files directly. There is no build step.
+The isolated [candidate](tests/candidate/) uses the original
+[article](docs/mocks/pages/article/default.html) and [exercise](docs/mocks/pages/exercise/default.html)
+mock text. It carries no release approval.
 
 ## Testing
 
@@ -57,10 +60,10 @@ The first command reports whitespace errors and is silent on success. The second
 shows staged and unstaged edits to tracked files. Check the status output for
 new files and stage any intended additions before repeating the diff checks.
 
-There is no automated application test suite yet. When the app exists, test
-both learning and personal planning on mobile and desktop. Include keyboard
-navigation, video playback with captions, transcript access and returning to a
-saved plan to review progress.
+Install dependencies and Chromium with `npm ci` and `npx playwright install chromium`.
+Run `npm test` for the viewer and `npx playwright test` for the full suite,
+including the reader on touch mobile and desktop in both themes.
+The tests start their own servers.
 
 ## Documentation
 

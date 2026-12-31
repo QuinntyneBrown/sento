@@ -1,0 +1,24 @@
+.sento header {
+  padding: var(--space-4) var(--layout-margin);
+  background: var(--swatch-faf8f1);
+}
+
+.sento header img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.sento main {
+  font: var(--text-body);
+}
+
+.sento a.primary {
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.sento :focus-visible {
+  outline-color: var(--color-focus-ring);
+}

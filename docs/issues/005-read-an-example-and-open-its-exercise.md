@@ -1,6 +1,6 @@
 # 005 — Read an example and open its exercise
 
-**Status:** Open · **Type:** Slice · **Journey:** J07 · **Effort:** 2 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J07 · **Effort:** 2 days
 
 ## Goal
 
@@ -42,14 +42,28 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+The L2-004.3 command above ran against a loopback candidate. The baseline served the existing article mock at `/lesson/body-cues`. The title matched, but Playwright found no **Try Body scan** link or recovery alert. The reader now passes all 16 cases across 390 × 844 touch and 1440 × 900 desktop in light and dark. The tests check visible reading order, the named exercise and its steps, mismatched IDs, mismatched releases and a release switch between pages. Retry restores real responses. No browser exemption applies.
+
+Confirmed the linked Article and Exercise frames and Mobile article in the Sento project. The mock and design-system checkers found no errors or warnings. All 192 contrast pairs passed. The candidate article, exercise and unavailable view fit without horizontal scrolling at the ten L2-017 widths plus 390 in both themes. Manual assistive technology and editorial review remain separate.
+
+After integrating 004 at `847ed88`, `npm test` passed 3 viewer tests and `npx playwright test` passed 46 tests. Static files run directly without a build. The [candidate](../../tests/candidate/) contains the mock pair only. Running `npm run release:check` on its content with a temporary signed test ledger rejected a missing author for body-cues and passed after restoration. This test confers no publishing rights.
+
+The 006 integration at `9c93025` first failed on the missing **Finish without writing** button after following the link. Both routes now share the exercise template, renderer and recovery controls. After incorporating 007 at `80cb740`, `npx playwright test tests/acceptance` passed all 30 cases with the shared AppShell, RecoveryPanel, LessonPage and ExercisePage. The licensed illustration remains in the separate 007 preview.
+
+The implementation used implementing-issues, implementing-incrementally, engineering-requirements, writing-html-mocks, extracting-design-systems and writing-software-design-documents. Angular skills do not apply to this native browser shell.
+
+**Blocked on 004.** Obtain the approved body cue pair, manifest, reviewer-signed ledger, detached signature and trusted public key. Run the [inventory check](../detailed-designs/publication/release-material/README.md) on those files, then repeat the browser suite with the admitted pair before closing 005. Issue 011 adds the other four articles.
 
 ## Notes
 

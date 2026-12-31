@@ -1,0 +1,105 @@
+import { validExercise, showPractice } from './exercise/practice.js';
+
+const main = document.querySelector('main');
+const hasText = value => typeof value === 'string' && value.trim().length > 0;
+const validId = value => typeof value === 'string' && /^[a-z0-9-]+$/.test(value);
+
+async function read(path) {
+  const response = await fetch(path, {
+    mode: 'same-origin', redirect: 'error', signal: AbortSignal.timeout(10000)
+  });
+  if (!response.ok) throw new Error('Resource unavailable');
+  return response.json();
+}
+
+async function resource(catalog, id, format) {
+  const matches = catalog.cards.filter(card => card.id === id);
+  const [card] = matches;
+  if (!validId(id)) throw new Error('Invalid ID');
+  const path = `/content/${catalog.release}/${id}.json`;
+  if (matches.length !== 1 || card.format !== format ||
+      card.path !== path || !hasText(card.title) || !hasText(card.summary) ||
+      !Number.isInteger(card.minutes) || card.minutes < 1 ||
+      !Array.isArray(card.topics) || !card.topics.length ||
+      !card.topics.every(key => hasText(catalog.topics[key]))) {
+    throw new Error('Invalid catalogue entry');
+  }
+  const body = await read(path);
+  if (body.id !== id || body.format !== format || body.release !== catalog.release) {
+    throw new Error('Resource mismatch');
+  }
+  return { card, body };
+}
+
+async function exercise(catalog, id) {
+  const result = await resource(catalog, id, 'exercise');
+  const { card, body } = result;
+  if (!validExercise(body) || body.title !== card.title || body.minutes !== card.minutes) {
+    throw new Error('Incomplete exercise');
+  }
+  return result;
+}
+
+function element(tag, text, className = '') {
+  const node = document.createElement(tag);
+  node.className = className;
+  node.textContent = text;
+  return node;
+}
+
+function articleView(body, activity, release) {
+  const panel = document.querySelector('#example').content.cloneNode(true);
+  panel.querySelector('h2').textContent = body.exampleTitle;
+  panel.querySelector('p').textContent = body.example;
+  const link = element('a', 'Try ' + activity.title, 'primary');
+  link.href = `/exercise/${activity.id}?release=${release}`;
+  return [element('p', body.objective), panel, element('h2', 'Try this'),
+    element('p', body.practice), link];
+}
+
+async function openLesson(retrying = false) {
+  const status = element('div', 'Loading lesson…');
+  status.setAttribute('role', 'status');
+  main.replaceChildren(status);
+  const [, route, id] = location.pathname.split('/');
+  const pinned = new URLSearchParams(location.search).get('release');
+  try {
+    const catalog = await read('/catalog.json');
+    if (!validId(catalog.release) || (pinned !== null && pinned !== catalog.release)) {
+      throw new Error('Release unavailable');
+    }
+
+    if (route === 'exercise') {
+      const activity = await exercise(catalog, id);
+      document.title = activity.card.title + ' · Sento';
+      showPractice(activity.body);
+    } else {
+      const { card, body } = await resource(catalog, id, 'article');
+      if (![body.objective, body.exampleTitle, body.example, body.practice].every(hasText)) {
+        throw new Error('Incomplete article');
+      }
+      const activity = await exercise(catalog, body.exerciseId);
+      const label = `${catalog.topics[card.topics[0]]} · Article · ${card.minutes} min`;
+      document.title = card.title + ' · Sento';
+      const heading = element('h1', card.title);
+      heading.tabIndex = -1;
+      main.replaceChildren(element('span', label, 'tag'), heading,
+        ...articleView(body, activity.card, catalog.release));
+    }
+    if (retrying) main.querySelector('h1').focus();
+  } catch {
+    document.title = 'Lesson unavailable · Sento';
+    const view = document.querySelector('#unavailable').content.cloneNode(true);
+    if (route === 'lesson' || pinned !== null) {
+      view.querySelector('h1').textContent = 'We couldn’t open this lesson';
+      view.querySelector('[role=alert]').textContent =
+        'Lesson unavailable. Try again or go back to the previous page.';
+    }
+    const retry = view.querySelector('button');
+    retry.addEventListener('click', () => openLesson(true));
+    main.replaceChildren(view);
+    retry.focus();
+  }
+}
+
+openLesson();
