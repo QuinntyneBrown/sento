@@ -2,7 +2,8 @@ export const formats = { article: 'Article', video: 'Video', exercise: 'Exercise
 const text = value => typeof value === 'string' && value.trim();
 const valid = id => text(id) && /^[a-z0-9-]+$/.test(id);
 
-export function sequences({ guides, cards, release, topics }) {
+export function sequences({ guides, cards, release, topics }, { allowEmpty = false } = {}) {
+  if (allowEmpty && Array.isArray(guides) && guides.length === 0) return [];
   if (guides.length < 2 || new Set(guides.map(g => g.id)).size !== guides.length)
     throw Error('Missing or duplicate guide');
   const coverage = new Set();

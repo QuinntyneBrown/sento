@@ -7,6 +7,7 @@ import { PlansPage } from './plan-editor.mjs';
 import { matrix, persistent, test } from './practice-fixture.mjs';
 import { OutlinePage } from './guides-page.mjs';
 import { LessonPage } from './release-pages.mjs';
+import { DiscoveryPage } from './discovery-page.mjs';
 
 const first = 'What is this feeling?';
 const signals = [first, 'Feelings in focus', 'Body scan', 'When a pattern repeats',
@@ -34,6 +35,18 @@ matrix(() => {
         name + ' · ' + labels[formats[i]] + ' · ' + minutes[formats[i]] + ' min'));
       expect(await guide.fits()).toBe(true);
     }
+  });
+
+  test('L2-008.1 an empty guide index links to available lessons', async ({ page, origin }) => {
+    const guide = new OutlinePage(page, origin);
+    const library = new DiscoveryPage(page, origin);
+    await guide.emptyGuideIndex();
+    await guide.browse();
+    await expect(guide.title).toHaveText('Learn at your pace', { timeout: 2000 });
+    await expect(guide.main).toContainText('No guided plans are published yet. Start with a single lesson.');
+    await guide.browseLessons();
+    await expect(library.count).toHaveText(/[1-9][0-9]* results/);
+    await expect(library.titles.first()).toBeVisible();
   });
 
   test('L2-008.2 five pairs required and missing references rejected', async ({ page, origin }) => {

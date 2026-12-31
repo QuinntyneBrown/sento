@@ -52,7 +52,7 @@ function keyOf(card) {
 
 function showLibrary(catalog, appliedQuery) {
   const { topics, release } = catalog;
-  const plans = catalog.guides === undefined ? [] : sequences(catalog);
+  const plans = catalog.guides === undefined ? [] : sequences(catalog, { allowEmpty: true });
   const cards = catalog.cards.concat(plans.map(({ id, title, objective, steps, minutes }) => ({
     id, title, format: 'guide', summary: objective, minutes,
     topics: [...new Set(steps.flatMap(step => step.card.topics))],

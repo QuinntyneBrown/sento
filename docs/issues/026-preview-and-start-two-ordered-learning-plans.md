@@ -76,3 +76,17 @@ Before publication run the guided and disclosure cases, `npm run readiness` and 
 ## Notes
 
 Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J01 in [journeys](../journeys.md) — Follow a guided plan. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Empty guided catalogue
+
+The [empty Guides mock](../mocks/pages/guides/empty.html?chrome=0) defines
+the view for an explicitly empty guide index. The candidate shows the
+explanation and an Explore lessons action. Explore continues to show lessons
+from the same catalogue. A requested guide still uses the unavailable
+view when its outline is missing. Publication continues to require the
+complete catalogue and curriculum coverage.
+
+The L2-008.1 empty-index regression replaced only the guides array in the
+candidate response. It failed in both themes on phone and desktop at the
+Plan unavailable heading. The corrected case checks the empty copy and
+follows the action to a populated Explore result list.

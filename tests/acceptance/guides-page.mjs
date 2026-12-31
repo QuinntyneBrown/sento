@@ -6,6 +6,15 @@ import { AppShell } from './app-shell.mjs';
 export class GuidesPage extends AppShell {
   browse() { return this.open(this.origin + '/guides'); }
   choose(title) { return this.main.getByRole('link', { name: title }).click(); }
+  browseLessons() { return this.choose('Explore lessons'); }
+  emptyGuideIndex() {
+    return this.page.route('**/catalog.json', async route => {
+      const response = await route.fetch();
+      const json = await response.json();
+      json.guides = [];
+      await route.fulfill({ response, json });
+    });
+  }
 }
 
 export class OutlinePage extends GuidesPage {

@@ -105,9 +105,16 @@ function session(guide, step, saved) {
 }
 
 export async function openGuide(catalog, id, occurrence) {
-  const guides = sequences(catalog);
+  const guides = sequences(catalog, { allowEmpty: !id });
   if (!id) {
-    main.replaceChildren(node('span', 'Guided learning', 'tag'), heading('Learn at your pace'));
+    const title = heading('Learn at your pace');
+    if (guides.length === 0) {
+      main.replaceChildren(title,
+        node('p', 'No guided plans are published yet. Start with a single lesson.'),
+        link('Explore lessons', '/explore', 'primary'));
+      return;
+    }
+    main.replaceChildren(node('span', 'Guided learning', 'tag'), title);
     for (const guide of guides) {
       const card = node('section', '', 'panel stack');
       card.append(node('span', guide.summary, 'tag'), node('h2', guide.title),
@@ -168,7 +175,7 @@ export async function openGuide(catalog, id, occurrence) {
 // Show only guides started in this profile, including an unfinished first step.
 export async function savedGuides(catalog) {
   const links = [];
-  for (const guide of sequences(catalog)) {
+  for (const guide of sequences(catalog, { allowEmpty: true })) {
     const saved = await guidedPlan(guide);
     if (!saved) continue;
     const next = guide.steps.find(step => !saved.includes(step.id));
