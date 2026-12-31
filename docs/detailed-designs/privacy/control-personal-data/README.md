@@ -14,6 +14,8 @@ A confirmation dialog names the plan and explains permanent loss. Cancel closes 
 
 The public origin serves reads over HTTPS. Transport redirects precede form rendering. HSTS and a response policy restricting scripts, connections and media to self block unapproved origins. Object embedding and base overrides are disabled. Text nodes display search and local strings. Schema checks reject unexpected fields and unsafe resource paths. Publication uses a separate authenticated maintainer role and short-lived build credentials outside client assets. Any write gateway checks identity before role and rejects anonymous or unauthorized requests with 401 or 403 respectively.
 
+The personal editor and guided start share a disclosure directly before the primary action. Both show it on every visit so the browser needs no acknowledgement record. The guided fixture exposes the start control until issue 026 supplies the real flow.
+
 The video follow-up links to the same exercise as direct practice. Render its optional question as text with a private thought invitation. Finishing needs no form, permission, network request or storage operation.
 
 **Acceptance test design.** Each row names a proposed test in `tests/acceptance/control-personal-data.spec.mjs`. The [test strategy](../../README.md) defines shared fixtures, objects and evidence.

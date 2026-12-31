@@ -69,7 +69,14 @@ async function openLesson(retrying = false) {
       throw new Error('Release unavailable');
     }
 
-    if (route === 'exercise') {
+    if (route === 'plans') {
+      const { showEditor } = await import('./plans/editor.js');
+      const cards = catalog.cards.filter(card => card.format === 'exercise');
+      if (!cards.length) throw new Error('No exercises');
+      const activities = await Promise.all(cards.map(card => exercise(catalog, card.id)));
+      document.title = 'My plans · Sento';
+      showEditor(activities.map(activity => activity.card));
+    } else if (route === 'exercise') {
       const activity = await exercise(catalog, id);
       document.title = activity.card.title + ' · Sento';
       showPractice(activity.body);
@@ -90,7 +97,11 @@ async function openLesson(retrying = false) {
   } catch {
     document.title = 'Lesson unavailable · Sento';
     const view = document.querySelector('#unavailable').content.cloneNode(true);
-    if (route === 'lesson' || pinned !== null) {
+    if (route === 'plans') {
+      document.title = 'My plans · Sento';
+      view.querySelector('h1').textContent = 'My plans';
+      view.querySelector('[role=alert]').textContent = 'Exercises unavailable. Your plans haven’t changed.';
+    } else if (route === 'lesson' || pinned !== null) {
       view.querySelector('h1').textContent = 'We couldn’t open this lesson';
       view.querySelector('[role=alert]').textContent =
         'Lesson unavailable. Try again or go back to the previous page.';

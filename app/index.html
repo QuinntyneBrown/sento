@@ -42,6 +42,30 @@
       </svg>
     </section>
   </template>
+  <template id="plans">
+    <span class="tag">Personal practice</span>
+    <h1 tabindex="-1">Build your plan</h1>
+    <form class="stack" autocomplete="off">
+      <div class="warn stack" role="alert" hidden></div>
+      <label for="goal"><strong>Your goal (required)</strong></label>
+      <textarea id="goal" aria-describedby="help" aria-required="true" rows="3"
+        placeholder="What would you like to practice?"></textarea>
+      <span id="help" role="status">0 / 200</span>
+      <fieldset class="panel">
+        <legend>Choose at least one exercise</legend>
+      </fieldset>
+      <span id="choices" class="error" hidden>Choose at least one exercise.</span>
+      <div class="row">
+        <button class="primary" type="submit">Save plan</button>
+        <button class="outline" type="reset">Cancel</button>
+      </div>
+    </form>
+    <p role="status" id="result"></p>
+    <section class="stack" aria-label="My plans">
+      <h2>My plans</h2>
+      <div class="stack" id="saved">No plans yet.</div>
+    </section>
+  </template>
   <template id="practice">
     <div class="row"><span class="tag" id="skill"></span><span class="tag" id="duration"></span></div>
     <h1 tabindex="-1"></h1>

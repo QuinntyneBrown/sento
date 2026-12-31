@@ -55,7 +55,7 @@ The [implementation plan](implementation-plan.md) lists only work to build. Jour
 
 ### [012 — Build and protect a personal routine](012-build-and-protect-a-personal-routine.md)
 
-- [013 — Save a validated goal with distinct exercises](013-save-a-validated-goal-with-distinct-exercises.md) · J02 · 2d
+- [013 — Save a validated goal with distinct exercises](013-save-a-validated-goal-with-distinct-exercises.md) · J02 · 2d · Candidate passes. Blocked through 006 on approved exercises.
 - [014 — Skip reflection and carry practice into a draft](014-skip-reflection-and-carry-practice-into-a-draft.md) · J03 · 1d
 - [015 — Add a lesson exercise to a saved plan](015-add-a-lesson-exercise-to-a-saved-plan.md) · J02 · 1d
 - [016 — Count, reverse and finish personal practice](016-count-reverse-and-finish-personal-practice.md) · J04 · 2d

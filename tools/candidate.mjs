@@ -3,6 +3,10 @@ import { readFile } from 'node:fs/promises';
 import { extname } from 'node:path';
 
 const assets = new Map([
+  ['/plans', 'app/index.html'],
+  ['/plans/storage.js', 'app/plans/storage.js'],
+  ['/plans/editor.js', 'app/plans/editor.js'],
+  ['/plans/disclosure.js', 'app/plans/disclosure.js'],
   ['/explore', 'app/library/index.html'],
   ['/library/browse.js', 'app/library/browse.js'],
   ['/library/cards.css', 'app/library/cards.css'],
@@ -34,6 +38,7 @@ export function candidate({ videoFixture = false, discoveryFixture } = {}) {
         '<main><a href="/exercise/body-scan/">Try Body scan</a></main>');
     }
     let file = assets.get(path);
+    if (videoFixture && path === '/guided-preview') file = 'tests/candidate/guided-preview.html';
     if (!file && /^\/(lesson|exercise)\/[^/]+\/?$/.test(path)) file = 'app/index.html';
     if (!file && /^\/content\/[a-z0-9-]+\/[a-z0-9-]+\.json$/.test(path)) file = 'tests/candidate' + path;
     try {

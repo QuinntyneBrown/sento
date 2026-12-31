@@ -1,6 +1,6 @@
 # 013 — Save a validated goal with distinct exercises
 
-**Status:** Open · **Type:** Slice · **Journey:** J02 · **Effort:** 2 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J02 · **Effort:** 2 days
 
 ## Goal
 
@@ -66,14 +66,33 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+Run `node tools/candidate.mjs` and open [My plans](http://127.0.0.1:4322/plans). The static reader uses the active candidate catalogue and verifies each exercise against its versioned body. The form shows the warning before Save plan. The guided preview uses the same notice before Start in a separate profile.
+
+The commands above target [manage-a-plan.spec.mjs](../../tests/acceptance/manage-a-plan.spec.mjs) and [control-personal-data.spec.mjs](../../tests/acceptance/control-personal-data.spec.mjs). At `dfd5735` there was no editor route. A temporary test server exposed the mock controls and an inert submit action. After correcting its HTML response type, all four commands reached the intended missing outcomes. The temporary form was removed before implementation. Final runs exercised the real editor with the five exercise pairs from 011.
+
+| Criterion | Before | Passing rerun at 390 × 844 touch and 1440 × 900 desktop, both themes |
+| --- | --- | --- |
+| L2-010.1 | 12 failures. No plan appeared after a valid submit. | 12 passed for trimmed bounds and retry after an abort. Eight additional integration cases passed for two distinct exercises and denial before a write transaction. Both faults preserve the earlier plan and draft. Retry and reload show exactly two plans. |
+| L2-010.2 | Four failures. Focus stayed off the blank goal. An additional check caught a hidden error still describing a valid box in all four cases. | Four passed after linking only current errors. Combined and individual errors preserve input, focus the first invalid control and leave storage empty after reload. |
+| L2-010.3 | Eight failures. No plan appeared after correcting and submitting twice. | Eight passed. Reselecting Body scan and submitting twice in one turn produces one item in one plan after reload for both blank and overlong drafts. |
+| L2-013.2 | Eight failures. Both actions lacked the browser warning. | Eight passed. Each clean profile showed all four points before the action. Repeat at the first real guided write in 026. |
+
+The implementing-issues and implementing-incrementally skills guided one save flow. Engineering-requirements traced L1-005 and L1-006 to the four criteria. Writing-html-mocks and extracting-design-systems covered the six linked Sento frames, the error state and the guided outline. The updated outline and forms pattern use existing components. Mock and design-system checks passed for 148 states and 63 pages. All 192 contrast pairs passed. Eight affected mocks fit at 360, 390, 768, 1280 and 1440 pixels in both themes. Writing-software-design-documents covered both linked designs. This native browser app has no Angular, build, lint or type-check script. All four criteria use browser tests.
+
+Regression checks passed with `npm test` (3 viewer tests) and `npx playwright test` (168 tests including 139 acceptance cases).
+
+**Blocked through 006.** The reader and practice flow work together on candidate data. The approved content, manifest, signed inventory, detached signature, independent reviewer key and rights evidence required by 004 remain unavailable. Run the [release checks](../detailed-designs/publication/release-material/README.md) on approved inputs, repeat 005 and 006 and rerun the four commands against admitted exercises before closing 013. Human design, editorial and assistive technology sign-off remain separate. No deployment.
 
 ## Notes
 
