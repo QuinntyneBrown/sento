@@ -1,0 +1,14 @@
+// Acceptance Test — publisher controls
+// Traces to: L2-016.3
+// Description: Preview corrections and approve the reviewed candidate.
+import { AppShell } from './app-shell.mjs';
+
+export class PublisherPage extends AppShell {
+  constructor(page) {
+    super(page, undefined, 'Preview corrected record');
+    this.credit = page.locator('footer');
+    this.status = this.main.getByRole('status');
+    this.approve = this.main.getByRole('button', { name: 'Approve release' });
+  }
+  publish() { return this.approve.click(); }
+}

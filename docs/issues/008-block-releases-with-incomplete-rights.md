@@ -1,6 +1,6 @@
 # 008 — Block releases with incomplete rights
 
-**Status:** Open · **Type:** Slice · **Journey:** J23 · **Effort:** 2 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J23 · **Effort:** 2 days
 
 ## Goal
 
@@ -42,14 +42,28 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+The L2-016.3 command above ran [the release spec](../../tests/acceptance/release-material.spec.mjs). Baseline `847ed88` admitted C1 with missing proof, expired permission or a hidden footer. All 12 cases expected exit 1 and received 0. The same failures reproduced after integrating 006. The first browser rerun exposed rejection of the preview form's empty query and a missing same-origin header on approval. Both forms now work with origin checks intact.
+
+After integrating 007 at `80cb740`, the gate also admitted signed attempts to waive or move LAND-01's required credit. Both now fail with its ID. The test checks the corrected grant after each denial. This restricted CLI check reads signed records unavailable to the browser.
+
+All 13 cases passed with the 005 mock pair from `5594b8f` and the 007 resize. The 12 browser cases use AppShell, RecoveryPanel and PublisherPage on loopback at 390 × 844 touch and 1440 × 900 in both themes. They inspect the footer, verify the blocked ID, correct and preview, reintroduce the fault at approval and verify the old pointer survives. A second correction promotes all files and the manifest together. The promoted image and caption render in the lesson. Temporary test signatures and synthetic authorship establish no publication rights.
+
+Regression checks passed with `npm test` (3 viewer tests) and `npx playwright test` (72 tests). Mock coverage passed for 148 states, design coverage for 63 pages and contrast for 192 pairs. The Sento canvas lists Publisher review, Media credits and Brand assets. The corrected and success states derive from the publisher frame. The console uses the shared tokens and components. No Angular project or build script exists.
+
+The work followed implementing-issues, implementing-incrementally, engineering-requirements, writing-html-mocks, extracting-design-systems and writing-software-design-documents. The implementation plan and issue checklist supply the completion rules.
+
+**Remaining evidence.** Issue 007 still needs the approved 005 lesson with its actual attribution. Obtain the approved files, manifest, signed rights ledger, detached signature, independent reviewer key and restricted proof directory described in the [release design](../detailed-designs/publication/release-material/README.md). Verify authorship and the rendered credit with the reviewer, run the strict gate on that isolated candidate and repeat the browser and regression checks. Attach editorial and accessibility review before closing the epic item. No deployment took place.
 
 ## Notes
 

@@ -20,6 +20,10 @@ The gate compares the actual distribution and edits with the recorded grant at r
 
 A trusted record pairs each approved rendition digest with its edit and distribution channel. The review reads the candidate bytes before rendering. A channel mismatch, unlisted edit or unknown digest blocks that rendition. The reviewer can substitute the permitted resize and repeat the check. The article places the credit in the figure caption and links to the full notice. The public view receives only approved artwork and public attribution. An isolated preview uses the article example until the signed lesson is available.
 
+For L2-016.3 the maintainer appends `--release <proof-directory>` to the inventory command for a publication decision. The restricted directory holds nonempty evidence files named by their signed `proofSha256`. A reviewer checks each referenced document and records `creditRequired` and, when required, `creditPlacement` and `creditVisible` after inspecting the rendered candidate. The signature binds this review to all asset hashes. A licensed record requires `distributionAllowed` and UTC `validFrom` and `expiresAt` timestamps in JavaScript ISO format. The interval includes the start and excludes the end.
+
+The local release job calls `startPublisher` with fixed inventory paths, a trusted key, proof directory and isolated store. Only the holder of its temporary loopback URL can request approval. The console reloads corrected inputs for preview. Approval repeats the gate and compares the reviewed digest. The job stages verified bytes and the public manifest together in a new version directory and atomically replaces the local `live` pointer. Previous versions remain available. No public deployment occurs.
+
 **Acceptance test design.** Each row names a proposed test in `tests/acceptance/release-material.spec.mjs`. The [test strategy](../../README.md) defines shared fixtures, objects and evidence.
 
 | Test | Given, when, then | Setup and verification |

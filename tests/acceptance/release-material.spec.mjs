@@ -1,12 +1,15 @@
 // Acceptance Test — reconcile a signed release inventory
-// Traces to: L2-016.1, L2-016.2 (L1-007)
-// Description: Check build files before any browser view exists, then correct rejected assets. Inspect visible attribution in the lesson.
+// Traces to: L2-016.1, L2-016.2 and L2-016.3 (L1-007)
+// Description: Check build files before any browser view exists, then correct rejected assets. Inspect visible attribution and revalidate before atomic approval.
 import { test, expect } from '@playwright/test';
 import { createHash, generateKeyPairSync, sign } from 'node:crypto';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
+import { startPublisher } from '../../tools/publisher.mjs';
 import { preview, grant, resize, crop } from './release-preview.mjs';
+import { PublisherPage } from './publisher-page.mjs';
 import { LessonPage, CreditsPage } from './release-pages.mjs';
 
 test('L2-016.1 — require complete, matching authorship and rights records', ({}, info) => {
@@ -147,4 +150,145 @@ test('L2-016.2 — reconcile signed illustration permission against the actual b
     expect(rejected.stderr).toContain(grant.id);
   }
   expect(review(resize, 'web', 'resize').status).toBe(0);
+});
+
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+function candidate(info) {
+  const { privateKey, publicKey } = generateKeyPairSync('ed25519');
+  const [directory, manifest, ledger, signature, key, proof, store] =
+    ['public', 'build', 'records', 'sig', 'public.pem', 'proof', 'store'].map(name => info.outputPath(name));
+  for (const path of [directory, proof, store]) mkdirSync(path, { recursive: true });
+  writeFileSync(key, publicKey.export({ type: 'spki', format: 'pem' }));
+  const live = store + '/live';
+  writeFileSync(live, 'previous');
+  const source = `<main><article>Notice your breath.</article>
+    <figure><img alt="Landscape" src="landscape.svg"><figcaption>${grant.credit}</figcaption></figure></main>`;
+  const credit = '<footer>Example Studio</footer>';
+  const pair = ['body-cues', 'body-scan'].map(id => {
+    const path = 'content/v1/' + id + '.json';
+    const bytes = readFileSync('tests/candidate/' + path);
+    return [id, bytes, path, JSON.parse(bytes).format];
+  });
+  mkdirSync(directory + '/content/v1', { recursive: true });
+  function prepare(fault) {
+    const assets = [];
+    const records = [];
+    const caption = fault === 'hidden' ? credit.replace('<footer>', '<footer hidden>') : credit;
+    for (const [id, bytes, path, kind] of [
+      ['A1', source, 'A1.html', 'article'], ['C1', caption, 'C1.html', 'caption'], ...pair
+    ]) {
+      const licensed = id === 'C1';
+      const asset = { id, path, sha256: hash(bytes), kind,
+        origin: licensed ? 'licensed' : 'original' };
+      writeFileSync(directory + '/' + asset.path, bytes);
+      assets.push(asset);
+      const document = 'Synthetic evidence for ' + id;
+      const proofSha256 = hash(document);
+      writeFileSync(proof + '/' + proofSha256, document);
+      if (licensed && fault === 'missing') unlinkSync(proof + '/' + proofSha256);
+      records.push({ ...asset, creator: 'Example Studio', source: 'fixture/' + id, proofSha256,
+        evidenceRef: 'review/' + id, creditRequired: licensed, credit: licensed ? 'Example Studio' : 'None required',
+        ...(licensed ? { rightsBasis: 'fixture grant', distributionAllowed: true,
+          validFrom: '2020-01-01T00:00:00.000Z',
+          expiresAt: fault === 'expired' ? '2021-01-01T00:00:00.000Z' : '2100-01-01T00:00:00.000Z',
+          creditPlacement: 'footer', creditVisible: fault !== 'hidden' }
+          : { rightsBasis: 'original', author: 'Example Writer' }) });
+    }
+    const art = { id: grant.id, path: 'landscape.svg', kind: 'image', origin: 'licensed',
+      sha256: hash(resize), channel: 'web', edit: 'resize' };
+    assets.push(art);
+    writeFileSync(directory + '/' + art.path, resize);
+    const proofSha256 = hash(grant.notice);
+    writeFileSync(proof + '/' + proofSha256, grant.notice);
+    records.push({ ...art, ...grant, proofSha256, evidenceRef: 'fixture/landscape',
+      rightsBasis: grant.license, creditRequired: fault !== 'waived', creditVisible: fault !== 'waived',
+      creditPlacement: fault === 'misplaced' ? 'footer' : grant.placement, distributionAllowed: true,
+      validFrom: '2020-01-01T00:00:00.000Z', expiresAt: '2100-01-01T00:00:00.000Z' });
+    writeFileSync(manifest, JSON.stringify(assets));
+    writeFileSync(ledger, JSON.stringify(records));
+    writeFileSync(signature, sign(null, Buffer.from(JSON.stringify(records)), privateKey));
+  }
+  const inputs = [directory, manifest, ledger, signature, key];
+  return { inputs, proof, store, live, prepare, source, credit,
+    check: () => spawnSync(process.execPath, ['tools/release-material.mjs', ...inputs, '--release', proof],
+      { encoding: 'utf8' }) };
+}
+
+for (const [width, height] of [[390, 844], [1440, 900]]) {
+  for (const colorScheme of ['light', 'dark']) {
+    test.describe(width + ' ' + colorScheme, () => {
+      test.use({ viewport: { width, height }, hasTouch: width === 390, colorScheme });
+      for (const fault of ['expired', 'missing', 'hidden']) {
+        test('L2-016.3 — ' + fault + ' blocks approval until corrected', async ({ page }, info) => {
+          const fixture = candidate(info);
+          fixture.prepare(fault);
+          const decision = fixture.check();
+          expect(decision.status, fault + ' must block C1').toBe(1);
+          expect(decision.stderr).toContain('Blocked assets: C1');
+          const { server, url } = await startPublisher(fixture);
+          try {
+            const ui = new PublisherPage(page);
+            await ui.open(pathToFileURL(fixture.inputs[0] + '/C1.html').href);
+            await expect(ui.credit).toHaveText('Example Studio');
+            await expect(ui.credit).toBeVisible({ visible: fault !== 'hidden' });
+            await ui.open(url);
+            await expect(ui.recovery.message).toContainText('C1');
+            await expect(ui.approve).toBeDisabled();
+            expect(await ui.fits()).toBe(true);
+            expect(readFileSync(fixture.live, 'utf8')).toBe('previous');
+            fixture.prepare();
+            expect(fixture.check().status).toBe(0);
+            await ui.recovery.restore();
+            await expect(ui.status).toContainText('Evidence complete');
+            await expect(ui.approve).toBeEnabled();
+            fixture.prepare(fault);
+            await ui.publish();
+            await expect(ui.recovery.message).toContainText('C1');
+            expect(readFileSync(fixture.live, 'utf8')).toBe('previous');
+            fixture.prepare();
+            await ui.recovery.restore();
+            await ui.publish();
+            await expect(ui.status).toContainText('Release approved');
+            await expect(ui.approve).toBeDisabled();
+            const version = readFileSync(fixture.live, 'utf8');
+            expect(version).toMatch(/^[a-f0-9]{64}$/);
+            expect(await ui.fits()).toBe(true);
+            const root = fixture.store + '/' + version;
+            expect(readFileSync(root + '/manifest.json')).toEqual(readFileSync(fixture.inputs[1]));
+            expect(readFileSync(root + '/public/A1.html', 'utf8')).toBe(fixture.source);
+            expect(readFileSync(root + '/public/C1.html', 'utf8')).toBe(fixture.credit);
+            expect(readFileSync(root + '/public/landscape.svg', 'utf8')).toBe(resize);
+            for (const id of ['body-cues', 'body-scan']) {
+              const path = 'content/v1/' + id + '.json';
+              expect(readFileSync(root + '/public/' + path)).toEqual(readFileSync('tests/candidate/' + path));
+            }
+            await ui.open(pathToFileURL(root + '/public/C1.html').href);
+            await expect(ui.credit).toBeVisible();
+            await expect(ui.credit).toHaveText('Example Studio');
+            const lesson = new LessonPage(page);
+            await lesson.open(pathToFileURL(root + '/public/A1.html').href);
+            await expect(lesson.image).toHaveJSProperty('naturalWidth', 220);
+            await expect(lesson.caption).toBeVisible();
+            await expect(lesson.caption).toHaveText(grant.credit);
+          } finally {
+            await page.close();
+            await server[Symbol.asyncDispose]();
+          }
+        });
+      }
+    });
+  }
+}
+
+// Only the restricted job can verify consistency between signed review fields and the grant.
+test('L2-016.3 — a review cannot waive or relocate the approved image credit', ({}, info) => {
+  const fixture = candidate(info);
+  for (const fault of ['misplaced', 'waived']) {
+    fixture.prepare(fault);
+    const decision = fixture.check();
+    expect(decision.status, fault).toBe(1);
+    expect(decision.stderr).toContain(grant.id);
+    fixture.prepare();
+    expect(fixture.check().status).toBe(0);
+  }
 });

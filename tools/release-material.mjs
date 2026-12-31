@@ -1,6 +1,6 @@
 import { checkRendition } from './publication/illustration.mjs';
 import { createHash, createPublicKey, verify } from 'node:crypto';
-import { readFileSync, readdirSync } from 'node:fs';
+import { lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const supportingMedia = new Set(['caption', 'transcript', 'image', 'audio']);
@@ -26,8 +26,33 @@ function index(rows, blocked) {
   return byId;
 }
 
-class ReleaseGate {
-  static review(directory, manifest, ledger, signature, key) {
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+
+function timestamp(value) {
+  const time = Date.parse(value);
+  return Number.isFinite(time) && new Date(time).toISOString() === value ? time : NaN;
+}
+
+function cleared(record, proof, now) {
+  if (!/^[a-f0-9]{64}$/.test(record.proofSha256) ||
+      typeof record.creditRequired !== 'boolean') return false;
+  if (record.creditRequired && (!present(record.creditPlacement) || record.creditVisible !== true)) return false;
+  if (record.origin === 'licensed' && record.kind === 'image' &&
+      (!record.creditRequired || record.creditPlacement !== record.placement)) return false;
+  if (record.origin === 'licensed' && !(record.distributionAllowed === true &&
+      timestamp(record.validFrom) <= now && now < timestamp(record.expiresAt))) return false;
+  try {
+    const path = join(proof, record.proofSha256);
+    if (!lstatSync(path).isFile()) return false;
+    const evidence = readFileSync(path);
+    return evidence.length > 0 && digest(evidence) === record.proofSha256;
+  } catch {
+    return false;
+  }
+}
+
+export class ReleaseGate {
+  static review(directory, manifest, ledger, signature, key, proof) {
     const bytes = readFileSync(ledger);
     const trusted = createPublicKey(readFileSync(key));
     if (trusted.asymmetricKeyType !== 'ed25519' || !verify(null, bytes, trusted, readFileSync(signature))) {
@@ -35,8 +60,10 @@ class ReleaseGate {
     }
 
     const blocked = new Set();
-    const build = index(JSON.parse(readFileSync(manifest)), blocked);
-    const records = index(JSON.parse(bytes), blocked);
+    const manifestBytes = readFileSync(manifest);
+    const build = index(JSON.parse(manifestBytes), blocked);
+    const rows = JSON.parse(bytes);
+    const records = index(rows, blocked);
     if (!build.size) blocked.add('empty candidate');
 
     // Enumerate the distribution independently. Never open paths supplied by the ledger.
@@ -45,13 +72,17 @@ class ReleaseGate {
       if (entry.isDirectory()) continue;
       const file = join(entry.parentPath, entry.name);
       const path = relative(directory, file);
-      files.set(path, entry.isFile() ? createHash('sha256').update(readFileSync(file)).digest('hex') : null);
+      files.set(path, entry.isFile() ? readFileSync(file) : null);
     }
 
+    const snapshot = new Map();
+    const now = Date.now();
     for (const [id, asset] of build) {
       const record = records.get(id);
+      const content = files.get(asset.path);
       if (!record || identity.some(field => asset[field] !== record[field]) ||
-          !present(asset.sha256) || files.get(asset.path) !== asset.sha256 ||
+          !present(asset.sha256) || !content || digest(content) !== asset.sha256 ||
+          (proof !== undefined && !cleared(record, proof, now)) ||
           !rights.every(field => present(record[field])) ||
           (asset.origin === 'original' && !supportingMedia.has(asset.kind) && !present(record.author))) {
         blocked.add(id);
@@ -60,17 +91,26 @@ class ReleaseGate {
           (!checkRendition(record, asset).approved || record.rightsBasis !== record.license)) {
         blocked.add(id);
       }
+      snapshot.set(asset.path, content);
       files.delete(asset.path);
       records.delete(id);
     }
-    return [...blocked, ...records.keys(), ...files.keys()];
+    const failures = [...blocked, ...records.keys(), ...files.keys()];
+    const version = digest(digest(manifestBytes) + digest(bytes));
+    return { failures, version, manifestBytes, snapshot, records: rows };
   }
 }
 
-try {
-  const failures = ReleaseGate.review(...process.argv.slice(2));
-  if (failures.length) throw new Error('Blocked assets: ' + failures.join(', '));
-} catch (error) {
-  console.error(error.message);
-  process.exitCode = 1;
+if (import.meta.main) {
+  try {
+    const args = process.argv.slice(2);
+    if (args.length !== 5 && !(args.length === 7 && args[5] === '--release' && present(args[6]))) {
+      throw new Error('Expected directory manifest ledger signature key [--release proof-directory]');
+    }
+    const { failures } = ReleaseGate.review(...args.slice(0, 5), args[6]);
+    if (failures.length) throw new Error('Blocked assets: ' + failures.join(', '));
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
 }
