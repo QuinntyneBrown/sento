@@ -15,7 +15,7 @@ npm ci
 npm test
 npx playwright test tests/mocks.spec.mjs
 python3 .agents/skills/writing-html-mocks/scripts/check_mocks.py docs/mocks --write
-python3 .agents/skills/extracting-design-systems/scripts/check_contrast.py docs/mocks/assets/sento.tokens.css
+python3 .agents/skills/extracting-design-systems/scripts/check_contrast.py docs/design-system/tokens/tokens.css
 python3 .agents/skills/writing-html-mocks/scripts/screenshot_mocks.py docs/mocks
 ```
 

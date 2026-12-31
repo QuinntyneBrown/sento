@@ -17,7 +17,7 @@ The 75 [Magic Patterns](https://www.magicpatterns.com/os/dC7ErYgr5cuaNXbDczt2vP)
 - The gallery models frozen examples. Use sibling states for failures, long-list pagination samples, loading and completion. A save opens a synthetic success example. Arbitrary edits, progress, release approvals and player controls do not operate a backend or real media. Reflection is a thought prompt with no input field.
 - [Review results and commands](review.md) cover this mock set. [Lucide license](assets/Lucide-LICENSE.txt) covers the inline icons. The landscape and wordmark come from the Sento frames.
 
-Next, use `extracting-design-systems` to reconcile the shared components and semantic colors with the starter design system.
+The mocks import [shared tokens](../design-system/tokens/tokens.css) and [components](../design-system/assets/components.css).
 
 ## Coverage
 
