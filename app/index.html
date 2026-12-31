@@ -29,7 +29,10 @@
         <button class="transport" type="button">Play</button>
         <span role="timer"></span>
         <span role="status">Paused</span>
-        <button type="button" aria-label="Captions" aria-pressed="false">Captions off</button>
+        <span class="caption-control">
+          <button type="button" aria-label="Captions" aria-pressed="false">Captions</button>
+          <span data-caption-state aria-hidden="true">Off</span>
+        </span>
       </div>
       <div class="warn row" role="alert" hidden>
         Video unavailable. Read the transcript or try again.

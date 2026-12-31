@@ -44,7 +44,13 @@ export async function views(page, origin, info, inspect) {
   await inspect('guided progress');
   await visit('/lesson/missing');
   await visit('/lesson/focus', player.play);
+  await player.block('transcript.json');
   await player.transcript.click();
+  const retryText = guide.main.getByRole('button', { name: 'Retry transcript' });
+  await retryText.waitFor();
+  await inspect('transcript error');
+  await player.restore('transcript.json');
+  await retryText.click();
   await player.paragraphs.first().waitFor();
   await inspect('transcript');
   await player.block('mp4');
@@ -57,6 +63,16 @@ export async function views(page, origin, info, inspect) {
   await player.pause.click();
   await player.play.waitFor();
   await inspect('recovered playback');
+  await player.block('vtt');
+  await guide.open(origin + '/lesson/pause');
+  await player.captions.click();
+  const retryCaptions = guide.main.getByRole('button', { name: 'Retry captions' });
+  await retryCaptions.waitFor();
+  await inspect('caption error');
+  await player.restore('vtt');
+  await retryCaptions.click();
+  await player.restored.waitFor();
+  await inspect('restored captions');
   await visit('/plans', editor.goal);
   await editor.save();
   await inspect('invalid');
@@ -98,6 +114,13 @@ export async function views(page, origin, info, inspect) {
   try {
     await guide.open(health.url);
     await inspect('health');
+    for (let i = 0; i < 3; i++) await health.minute(['/catalog.json']);
+    await page.reload();
+    await inspect('incident');
+    await health.minute();
+    await health.minute();
+    await page.reload();
+    await inspect('resolved');
     health.interrupt(true);
     await page.reload();
     await inspect('health error');
@@ -106,6 +129,9 @@ export async function views(page, origin, info, inspect) {
   try {
     job.prepare();
     const publisher = new PublisherPage(page);
+    await publisher.authenticate(job.url, job.reader);
+    await publisher.open(job.url);
+    await inspect('restricted');
     await publisher.authenticate(job.url, job.maintainer);
     await publisher.open(job.url);
     await publisher.approve.waitFor();

@@ -106,3 +106,45 @@
     grid-template-columns: auto minmax(0, 1fr);
   }
 }
+
+.sento .hero ~ .grid .card { position: relative; }
+.sento .hero ~ .grid .card a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+}
+
+.sento :is(input, textarea)::placeholder {
+  color: var(--color-fg-muted);
+  opacity: 1;
+}
+
+/* The light masthead and dark player keep their surfaces in either theme. */
+.sento header :focus-visible {
+  outline-color: var(--swatch-3045ba);
+  box-shadow: none;
+}
+.sento .player .warn :focus-visible { outline-color: var(--focus); }
+.sento .player .warn button:hover {
+  background: var(--hover);
+  color: var(--on-action);
+}
+
+.sento .player input[type=range] { min-height: var(--target-comfortable); }
+.sento .caption-control { display: inline-flex; align-items: center; }
+.sento .player [data-caption-state] { font-weight: 600; }
+.sento .hero ~ .grid .card a {
+  display: block;
+  min-height: var(--target-min);
+}
+
+.sento header nav.row { gap: var(--space-4); }
+.sento input[type=checkbox] {
+  outline: var(--measure-1px) solid var(--ink);
+  outline-offset: 0;
+}
+.sento input[type=checkbox]:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus);
+  outline-offset: var(--measure-4px);
+}

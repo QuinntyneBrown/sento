@@ -1,6 +1,7 @@
 // Acceptance Test — Operate each view
-// Traces to: L2-018.1–4, L2-017.1–3
+// Traces to: L2-018.1–4, L2-017.1–3, L2-019.1–4
 // Description: Exercise real candidate routes, focus order and live changes with synthetic plans.
+import { measure, scan } from './visual-audit.mjs';
 import { views } from './access-views.mjs';
 import { expect } from '@playwright/test';
 import { matrix, test } from './practice-fixture.mjs';
@@ -232,5 +233,69 @@ matrix(() => {
         expect(await editor.plans()).toEqual([]);
       }
     }
+  });
+});
+
+matrix(() => {
+  test.use({ ignoreHTTPSErrors: true });
+  test('L2-019.1 L2-019.2 contrast, focus, status text and touch sizes', async ({ page, origin }, info) => {
+    test.setTimeout(90000);
+    await views(page, origin, info, async state => {
+      expect.soft(await page.evaluate(measure), state).toEqual({ small: [], contrast: [] });
+      if (state === 'invalid') await expect(page.getByRole('alert')).toContainText('Enter a goal');
+      if (state === 'complete') await expect(page.locator('article .tag')).toHaveText('Complete');
+      const controls = page.locator('dialog[open] button:enabled, body:not(:has(dialog[open])) :is(button:enabled,a[href],textarea,input:enabled,summary):not(.skip)');
+      const seen = new Set();
+      for (const control of await controls.all()) {
+        const kind = await control.evaluate(el => el.checkVisibility() && !el.closest('[inert]') &&
+          el.parentElement.className + el.localName + el.className + el.type);
+        if (!kind || seen.has(kind)) continue;
+        seen.add(kind);
+        await page.keyboard.press('Tab');
+        await control.focus();
+        await control.hover();
+        expect.soft((await page.evaluate(measure)).contrast, state + ' ' + kind).toEqual([]);
+      }
+    });
+  });
+
+  test('L2-019.2 finish both plans and seek by tap or click', async ({ page, origin, hasTouch }) => {
+    await journeys(page, origin, async (target, action) => {
+      if (hasTouch) await target.tap();
+      else await target.click();
+      if (action === 'type') await target.fill('Observe a pause');
+      if (action === 'seek') {
+        await expect.poll(() => target.evaluate(el => el.valueAsNumber)).toBeGreaterThan(8);
+        await expect(page.locator('video')).toHaveJSProperty('paused', true);
+      }
+    });
+  });
+
+  test('L2-019.3 reduced motion before entry, explicit playback only', async ({ page, origin }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const guide = new OutlinePage(page, origin);
+    for (const path of ['/', '/explore', '/plans', '/guides/signals', '/lesson/focus', '/lesson/pause']) {
+      await page.goto(origin + path);
+      await guide.title.waitFor();
+      expect(await page.evaluate(() => document.getAnimations().map(a => a.playState))).toEqual([]);
+      expect(await page.evaluate(() => getComputedStyle(document.body).getPropertyValue('--duration-slow').trim())).toBe('0ms');
+      if (path.startsWith('/lesson/')) {
+        const player = new PlayerPanel(guide);
+        await expect(player.video).toHaveJSProperty('paused', true);
+        await expect(player.video).toHaveJSProperty('autoplay', false);
+        await expect(player.video).toHaveJSProperty('currentTime', 0);
+      }
+    }
+  });
+
+  test('L2-019.4 automated A and AA checks with separate review findings', async ({ page, origin }, info) => {
+    test.setTimeout(90000);
+    const review = {};
+    await views(page, origin, info, async state => {
+      const audit = await scan(page);
+      review[state] = audit.review;
+      expect.soft(audit.violations, state).toEqual([]);
+    });
+    await info.attach('manual-review', { body: JSON.stringify(review), contentType: 'application/json' });
   });
 });

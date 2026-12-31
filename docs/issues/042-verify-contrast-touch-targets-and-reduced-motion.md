@@ -72,9 +72,28 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 - [ ] 4. HTML mocks match the design (UI)
 - [ ] 5. Design system updated (UI)
 - [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
 
 ## Notes
 
 Parent — [034 — Operate and review the release safely](034-operate-and-review-the-release-safely.md). J17 in [journeys](../journeys.md) — Use visual and touch controls. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Verification
+
+Run the mapped tests after `npm ci`, followed by `npm run readiness` and `npm test`. The baseline exposed dark placeholders at 2.87 to 1, masthead and recovery focus outlines below 3 to 1, and visible labels missing from accessible names on home cards and captions. A first correction left 22px link boxes inside the enlarged card targets. The links now reserve the full minimum height. The original motion tokens, explicit playback, textual completion and tap seeking already worked. The player now provides a taller seek area.
+
+The candidate suite exercises both plans, measures rendered target boxes and contrast, samples hover and focus, and uses axe-core A and AA rules on the states in `tests/acceptance/access-views.mjs`. Each scan attaches unresolved automated checks as `manual-review`. Browser coverage uses synthetic content in Chromium at 390 × 844 with touch emulation and 1440 × 900, both light and dark. The manifest sweep covers mock layout separately.
+
+## Independent review still required
+
+Record the exact revision, device, OS, browser, assistive technology and version, theme, state, criterion, result and reviewer for each row. Include evidence for any not-applicable decisions and rerun affected states after fixes. Keep release held through 040 and 041, content approval, device checks and the complete WCAG 2.2 A and AA review.
+
+| Criteria | Required evidence | Disposition |
+|---|---|---|
+| 1.1, 1.2 and 1.3 | Verify alternatives, caption timing, descriptions, landmarks and reading order with approved media and a screen reader. | Pending |
+| 1.4 | Compare designs and screenshots, inspect color-independent status, contrast, text spacing, reflow and zoom with real display settings. | Pending |
+| 2.1 through 2.4 | Walk both plans, every dialog and retry by keyboard. Check timing, motion, focus visibility and exit order. | Pending |
+| 2.5 | Operate the player, forms and plans on physical touch screens and with voice input. | Pending |
+| 3.1 through 3.3 and 4.1 | Check language, predictability, validation, accessible state and single spoken updates for saves, counts and progress. | Pending |
+| All applicable A and AA criteria | Reconcile the scan attachments, manual findings and any other applicable criteria against the approved build. | Pending |

@@ -40,7 +40,7 @@ Deny promotion by a reader. Initially the denied action changes the release. Ver
 - [ ] [039 — Sustain concurrent public reads](039-sustain-concurrent-public-reads.md) — L2-022.3
 - [ ] [040 — Operate every view by keyboard and screen reader](040-operate-every-view-by-keyboard-and-screen-reader.md) — L2-018.1, L2-018.2, L2-018.3, L2-018.4 Candidate evidence in 040. Review pending.
 - [ ] [041 — Retain drafts across rotation and text enlargement](041-retain-drafts-across-rotation-and-text-enlargement.md) — L2-017.1, L2-017.2, L2-017.3 Candidate evidence in 041. Review pending.
-- [ ] [042 — Verify contrast, touch targets and reduced motion](042-verify-contrast-touch-targets-and-reduced-motion.md) — L2-019.1, L2-019.2, L2-019.3, L2-019.4
+- [ ] [042 — Verify contrast, touch targets and reduced motion](042-verify-contrast-touch-targets-and-reduced-motion.md) — L2-019.1, L2-019.2, L2-019.3, L2-019.4 Candidate evidence in 042. Review pending.
 
 ## Notes
 

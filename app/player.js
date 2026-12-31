@@ -86,6 +86,7 @@ export function player(title, { id, release, seconds }, activity) {
 
 function captions(panel, video, source, restored) {
   const toggle = panel.querySelector('[aria-label="Captions"]');
+  const indicator = panel.querySelector('[data-caption-state]');
   const error = panel.querySelector('[data-caption-error]');
   const retry = error.querySelector('button');
   let track = video.querySelector('track');
@@ -93,7 +94,7 @@ function captions(panel, video, source, restored) {
   function reflect() {
     const on = track.track.mode === 'showing';
     toggle.setAttribute('aria-pressed', String(on));
-    toggle.textContent = on ? 'Captions on' : 'Captions off';
+    indicator.textContent = on ? 'On' : 'Off';
   }
 
   function failed() {
