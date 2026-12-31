@@ -99,6 +99,7 @@ export class PersonalPlanPage extends AppShell {
       badge: row.locator('.tag'),
       refresh: row.getByRole('button', { name: 'Refresh' }),
       another: row.getByRole('button', { name: 'Create another plan' }),
+      practice: name => row.getByRole('link', { name: 'Practice ' + name, exact: true }),
       review: row.getByRole('link', { name: 'Review Body scan' }),
       box: name => row.getByRole('checkbox', { name }),
       progress: row.getByRole('progressbar'),

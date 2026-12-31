@@ -376,17 +376,21 @@ function planCard(record, titles, number, edit, refresh, goal, requestRemoval) {
 
   const boxes = record.items.map(item => {
     const row = document.createElement('li');
-    const label = document.createElement('label');
-    label.className = 'row line';
+    row.className = 'row line';
+    const title = titles.get(item.id);
     const box = document.createElement('input');
     box.type = 'checkbox';
+    box.setAttribute('aria-label', 'Mark ' + title + ' complete');
     box.hidden = !!number;
     box.onchange = () => {
       const items = record.items.map(entry => entry.id === item.id ? { ...entry, done: box.checked } : entry);
       change({ ...record, items }, box);
     };
-    label.append(box, titles.get(item.id));
-    row.append(label);
+    const practice = document.createElement('a');
+    practice.textContent = title;
+    practice.setAttribute('aria-label', 'Practice ' + title);
+    practice.href = '/exercise/' + item.id;
+    row.append(box, practice);
     list.append(row);
     return box;
   });

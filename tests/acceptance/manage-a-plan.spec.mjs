@@ -8,6 +8,53 @@ import { LessonPage } from './release-pages.mjs';
 import { AddDialog, records, failWrite } from './lesson-plans.mjs';
 
 matrix(() => {
+  test('L2-011.2 practice from a saved plan and reverse progress across reloads', async ({ page, origin, hasTouch }) => {
+    const lesson = new LessonPage(page, origin);
+    const editor = new PlanEditor(page, origin);
+    const plans = new PersonalPlanPage(page, origin);
+    const dialog = new AddDialog(page, origin);
+    const goal = 'Pause before a meeting';
+    const plan = plans.plan(goal);
+    await lesson.openArticle('body-cues');
+    const exercise = await lesson.follow(hasTouch);
+    await exercise.complete();
+    await exercise.addToPlan();
+    await dialog.draft();
+    await expect(editor.exercise).toBeChecked();
+    await editor.enter(goal);
+    await editor.add('Take one breath');
+    await editor.save();
+    await expect(plan.progress).toHaveAccessibleName('0 of 2 complete · 0%');
+    await plans.reload();
+    await plan.open();
+    await plan.box('Body scan').check();
+    await expect(plan.progress).toHaveAccessibleName('1 of 2 complete · 50%');
+    const link = plan.practice('Take one breath');
+    await expect(link).toHaveAttribute('href', '/exercise/take-one-breath');
+    await link.click();
+    await plans.reload();
+    await expect(exercise.title).toHaveText('Take one breath');
+    await exercise.complete();
+    await exercise.myPlans();
+    await plan.open();
+    await expect(plan.box('Body scan')).toBeChecked();
+    await expect(plan.box('Take one breath')).not.toBeChecked();
+    await plan.box('Take one breath').check();
+    await expect(plan.badge).toHaveText('Complete');
+    await lesson.openArticle('body-cues');
+    await lesson.myPlans();
+    await plan.open();
+    await expect(plan.progress).toHaveAccessibleName('2 of 2 complete · 100%');
+    await plan.box('Body scan').uncheck();
+    await expect(plan.badge).toHaveText('In progress');
+    await plans.reload();
+    await plan.open();
+    await expect(plan.box('Body scan')).not.toBeChecked();
+    await expect(plan.box('Take one breath')).toBeChecked();
+    await expect(plan.progress).toHaveAccessibleName('1 of 2 complete · 50%');
+    expect(await plans.fits()).toBe(true);
+  });
+
   for (const length of [1, 200]) {
     test('L2-010.1 saves ' + length + ' code points', async ({ page, origin }) => {
       const editor = new PlanEditor(page, origin);

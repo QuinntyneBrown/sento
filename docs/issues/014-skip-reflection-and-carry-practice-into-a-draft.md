@@ -53,6 +53,8 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Verification
 
+The [integrated practice check](016-count-reverse-and-finish-personal-practice.md#verification) returns from a saved exercise through My plans after Finish without writing. Only an explicit checkbox change records progress.
+
 L1-002 → L2-005.2. Run the command above against the loopback candidate. The [spec](../../tests/acceptance/practice-a-skill.spec.mjs) uses ExercisePage and PlanEditor with the shared AppShell and RecoveryPanel. No browser exemptions apply.
 
 - Red at `30f2e22` — all 20 cases finished privately but found no Add to plan link. After integrating `53b0e95`, correcting a missing release query on the template link opened a blank editor. With only the release supplied, the same command with `--max-failures=1` reported Body scan unchecked.

@@ -69,6 +69,8 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Verification
 
+Run `npx playwright test tests/acceptance/manage-a-plan.spec.mjs -g 'practice from a saved'`. All four L2-011.2 variants failed before integration because the unfinished plan had no practice link. All four passed with linked exercise titles and My plans in the reader header. The test creates a two-exercise plan from the lesson chooser, reloads, checks one exercise, opens the other and reloads practice. Finish without writing leaves the second exercise unchecked. Explicit completion survives a trip through the reader, and undo survives another reload. The practice URL contains only the public exercise path.
+
 Run the three commands above. The [browser spec](../../tests/acceptance/manage-a-plan.spec.mjs) creates synthetic P and Q through the 013 editor on `/plans`. Both select Body scan, Compare two moments and Take one breath. The [page objects](../../tests/acceptance/plan-editor.mjs) extend AppShell and reuse its RecoveryPanel. PersonalPlanPage scopes each StatusNotice to one saved card. All cases run at 390 × 844 touch and 1440 × 900 desktop in light and dark. No browser exemptions apply.
 
 | Criterion | Observed red | Green |

@@ -1,6 +1,16 @@
 .sento header {
   padding: var(--space-4) var(--layout-margin);
   background: var(--swatch-faf8f1);
+  color: var(--swatch-163f36);
+  justify-content: space-between;
+}
+
+.sento header a,
+.sento article li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-comfortable);
+  text-underline-offset: 0.2em;
 }
 
 .sento header img {

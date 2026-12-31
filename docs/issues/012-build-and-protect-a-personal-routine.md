@@ -45,4 +45,6 @@ Start with a blank goal. Initially correction yields no saved plan. Retry a fail
 
 ## Notes
 
+The [integrated practice check](016-count-reverse-and-finish-personal-practice.md#verification) connects 013–016 on synthetic content. Keep the child release checks open through admission and independent review.
+
 Effort is the sum of the children. Use their criterion tests and [execution contract](implementation-plan.md) for acceptance. Start with the missing outcome in 013. Require green success, failure and recovery cases across all children before closing. External prerequisites apply to the children that link them.

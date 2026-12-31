@@ -139,6 +139,9 @@ async function openLesson(retrying = false) {
 }
 
 if (location.pathname === '/plans') {
+  const link = document.querySelector('header a');
+  link.href = '/explore';
+  link.textContent = 'Explore';
   window.addEventListener('hashchange', event => {
     if ([event.oldURL, event.newURL].some(url => new URL(url).hash.startsWith('#plan-'))) openLesson();
   });

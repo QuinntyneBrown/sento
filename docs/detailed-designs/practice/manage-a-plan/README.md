@@ -20,6 +20,8 @@ The service coalesces concurrent submits by draft ID. A transaction inserts once
 
 The saved card on `/plans` compares the goal and ordered ID/flag pairs inside a personal store transaction. An identical result needs no write. On conflict the card offers Refresh, preserving the editor draft. On denial or abort Try again repeats the same desired state. Review links open the corresponding exercise. Create another plan focuses the goal field without erasing pending input.
 
+From a lesson or exercise, My plans opens the local editor and saved list. Each open plan links exercise titles to practice independently of the completion checkboxes. Only the public exercise ID travels in the link. Returning through My plans reads committed flags again. Finishing practice alone never changes them.
+
 Each explicit check sets a Boolean by exercise ID. The summary displays done count, total and `round(100 × done / total)`. Equality of counts alone enables Review and Create another. Removing a check clears completion after commit. Failed edits retain the draft for retry.
 
 **Acceptance test design.** Each row names a proposed test in `tests/acceptance/manage-a-plan.spec.mjs`. The [test strategy](../../README.md) defines shared fixtures, objects and evidence.

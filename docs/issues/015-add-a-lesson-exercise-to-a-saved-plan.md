@@ -53,6 +53,8 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Verification
 
+The [integrated practice check](016-count-reverse-and-finish-personal-practice.md#verification) follows the actual article into practice, finishes, then chooses Create new plan. Existing destination, duplicate and retry cases remain in L2-010.4.
+
 Run the L2-010.4 command above against the [plan spec](../../tests/acceptance/manage-a-plan.spec.mjs). Playwright starts the candidate. For manual review start `node tools/candidate.mjs`, save a synthetic plan at [/plans](http://127.0.0.1:4322/plans) with Body scan, then follow Try Compare two moments from [When a pattern repeats](http://127.0.0.1:4322/lesson/patterns).
 
 - **Red.** At `53b0e95` all 20 cases reached E2 without an Add to plan control. With the 013 editor at `7c64015` and a temporary draft-only 014 chooser, all 20 failed on the missing saved destination. Removed the fixture before implementation.

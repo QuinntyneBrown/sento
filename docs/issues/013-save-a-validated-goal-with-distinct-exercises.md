@@ -77,6 +77,8 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Verification
 
+The reader now opens My plans directly. The [integrated practice check](016-count-reverse-and-finish-personal-practice.md#verification) saves a preselected exercise with a second choice and checks both after reload.
+
 Run `node tools/candidate.mjs` and open [My plans](http://127.0.0.1:4322/plans). The static reader uses the active candidate catalogue and verifies each exercise against its versioned body. The form shows the warning before Save plan. The guided preview uses the same notice before Start in a separate profile.
 
 The commands above target [manage-a-plan.spec.mjs](../../tests/acceptance/manage-a-plan.spec.mjs) and [control-personal-data.spec.mjs](../../tests/acceptance/control-personal-data.spec.mjs). At `dfd5735` there was no editor route. A temporary test server exposed the mock controls and an inert submit action. After correcting its HTML response type, all four commands reached the intended missing outcomes. The temporary form was removed before implementation. Final runs exercised the real editor with the five exercise pairs from 011.
