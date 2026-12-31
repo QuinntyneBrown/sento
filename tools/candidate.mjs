@@ -22,6 +22,7 @@ const assets = new Map([
   ['/library/browse.js', 'app/library/browse.js'],
   ['/library/cards.css', 'app/library/cards.css'],
   ['/tokens.css', 'docs/design-system/tokens/tokens.css'],
+  ['/app-brand.svg', 'app/brand.svg'],
   ['/lockup.svg', 'docs/assets/sento/lockup.svg'],
   ['/components.css', 'docs/design-system/assets/components.css'],
   ['/reader.css', 'app/reader.css'],

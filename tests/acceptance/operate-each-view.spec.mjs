@@ -310,9 +310,20 @@ matrix(() => {
 matrix(() => {
   test('L2-017.4 keep navigation visible while scrolling and skipping', async ({ page, origin }) => {
     const shell = new AppShell(page, origin);
-    for (const path of ['/', '/explore', '/plans']) {
+    for (const [path, section] of [
+      ['/', 'Home'], ['/explore', 'Explore'], ['/lesson/pause', 'Explore'],
+      ['/guides/signals', 'Guided plans'], ['/plans', 'My plans'],
+    ]) {
       await shell.open(origin + path);
       await expect(shell.title).toBeVisible();
+      await expect(shell.navLinks).toHaveText(['', 'Home', 'Explore', 'Guided plans', 'My plans']);
+      await expect(shell.currentSection).toHaveText(section);
+      const bounds = await shell.nav.boundingBox();
+      expect(bounds.width).toBeLessThanOrEqual(1140);
+      expect(Math.abs(bounds.x - (page.viewportSize().width - bounds.width) / 2)).toBeLessThan(1);
+      const colors = await shell.headerColors();
+      expect(colors.header).toBe(colors.page);
+      if (path === '/lesson/pause') continue;
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
       expect(await page.evaluate(() => window.scrollY), path).toBeGreaterThan(0);
       expect((await shell.header.boundingBox()).y, path).toBe(0);

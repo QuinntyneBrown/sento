@@ -62,6 +62,14 @@ function element(tag, text, className = '') {
   return node;
 }
 
+function lessonMeta(label) {
+  const row = element('div', '', 'row between lesson-meta');
+  const explore = element('a', 'Back to explore');
+  explore.href = '/explore';
+  row.append(element('span', label, 'tag'), explore);
+  return row;
+}
+
 function practiceLink(activity, release, session) {
   const link = element('a', 'Try ' + activity.title, 'primary');
   link.href = `/exercise/${activity.id}?release=${release}`;
@@ -135,7 +143,7 @@ async function openLesson(retrying = false) {
       const heading = element('h1', card.title);
       heading.tabIndex = -1;
       document.title = card.title + ' · Sento';
-      main.replaceChildren(element('span', catalog.topics[card.topics[0]] + ' · Video · ' + card.minutes + ' min', 'tag'),
+      main.replaceChildren(lessonMeta(catalog.topics[card.topics[0]] + ' · Video · ' + card.minutes + ' min'),
         heading, panel);
     } else {
       const { card, body } = await resource(catalog, id, 'article');
@@ -209,14 +217,6 @@ function libraryEntry() {
       entry.getState()?.destination === destination) return entry;
 }
 
-if (location.pathname.startsWith('/lesson/')) {
-  const header = document.querySelector('header nav');
-  header.classList.add('row', 'between');
-  const link = element('a', libraryEntry() ? 'Back to explore' : 'Explore lessons');
-  link.href = '/explore';
-  header.append(link);
-}
-
 document.addEventListener('click', event => {
   if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
       !event.target.closest('a[href="/explore"]')) return;
@@ -239,9 +239,6 @@ if (location.pathname.startsWith('/guides')) {
 }
 
 if (location.pathname === '/plans') {
-  const link = document.querySelector('header a[href="/plans"]');
-  link.href = '/explore';
-  link.textContent = 'Explore';
   window.addEventListener('hashchange', event => {
     if ([event.oldURL, event.newURL].some(url => new URL(url).hash.startsWith('#plan-'))) openLesson();
   });

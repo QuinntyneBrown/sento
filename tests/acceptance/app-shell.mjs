@@ -6,12 +6,21 @@ export class AppShell {
     this.page = page;
     this.origin = origin;
     this.header = page.getByRole('banner');
+    this.nav = this.header.getByRole('navigation', { name: 'Primary' });
+    this.navLinks = this.nav.getByRole('link');
+    this.currentSection = this.nav.locator('[aria-current]');
     this.skip = page.getByRole('link', { name: 'Skip to content' });
     this.main = page.getByRole('main');
     this.title = this.main.getByRole('heading', { level: 1 });
     this.recovery = new RecoveryPanel(this.main, retryLabel);
   }
   open(url) { return this.page.goto(url); }
+  headerColors() {
+    return this.header.evaluate(header => ({
+      header: getComputedStyle(header).backgroundColor,
+      page: getComputedStyle(document.body).backgroundColor,
+    }));
+  }
   async skipToContent() {
     await this.skip.focus();
     await this.skip.click();

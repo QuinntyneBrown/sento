@@ -2,25 +2,49 @@ html {
   scroll-padding-top: calc(var(--header-height, var(--layout-topbar-height)) + var(--space-2));
 }
 
-.sento header {
-  padding: var(--space-4) var(--layout-margin);
-  background: var(--swatch-faf8f1);
-  color: var(--swatch-163f36);
-  justify-content: space-between;
+.sento header nav a,
+.sento .lesson-meta a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target-comfortable);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-full);
+  color: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
 }
 
-.sento header a,
+/* Let text enlarge without making the sticky chrome fill a short viewport. */
+.sento header nav {
+  min-height: min(var(--layout-topbar-height), 88px);
+  padding-block: min(var(--space-2), 8px);
+}
+
+.sento header nav a {
+  min-height: min(var(--target-comfortable), 44px);
+  padding: min(var(--space-2), 8px) min(var(--space-3), 12px);
+}
+
+.sento :is(header nav a, .lesson-meta a):is(:hover, [aria-current]) {
+  background: var(--active);
+}
+
+.sento header nav a:active {
+  box-shadow: inset 0 0 0 var(--focus-ring-width) var(--swatch-dd975d);
+}
+
+.sento header svg {
+  display: block;
+  max-width: 100%;
+}
+
 .sento article li a {
   display: inline-flex;
   align-items: center;
   min-height: var(--target-comfortable);
   text-underline-offset: 0.2em;
-}
-
-.sento header img {
-  display: block;
-  max-width: 100%;
-  height: auto;
 }
 
 .sento main {
@@ -56,14 +80,6 @@ html {
   color: var(--white);
 }
 
-.sento header a {
-  color: var(--swatch-163f36);
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--target-comfortable);
-  text-underline-offset: 0.2em;
-}
-
 .sento ol.panel {
   padding-inline-start: var(--space-8);
 }
@@ -76,12 +92,6 @@ html {
 .sento .hero ~ .grid .card:nth-child(2) { background: var(--swatch-ffbe75); }
 .sento .hero ~ .grid .card:nth-child(3) { background: var(--swatch-fff4d8); }
 
-.sento header nav .row {
-  gap: var(--space-4);
-  justify-content: center;
-}
-
-.sento header:has(nav) { padding: 0; }
 .sento header:has(nav) + .notice {
   max-width: none;
   text-align: center;
@@ -93,6 +103,11 @@ html {
 .sento #saved h3 a { display: block; }
 
 @media (max-width: 575px) {
+  .sento header nav a {
+    font-size: var(--measure-p9rem);
+    padding-inline: min(var(--space-2), 8px);
+  }
+
   .sento .player-controls [role=status] {
     order: 1;
     flex-basis: 100%;
@@ -129,11 +144,6 @@ html {
   opacity: 1;
 }
 
-/* The light masthead and dark player keep their surfaces in either theme. */
-.sento header :focus-visible {
-  outline-color: var(--swatch-3045ba);
-  box-shadow: none;
-}
 .sento .player .warn :focus-visible { outline-color: var(--focus); }
 .sento .player .warn button:hover {
   background: var(--hover);
@@ -147,7 +157,6 @@ html {
   min-height: var(--target-min);
 }
 
-.sento header nav.row { gap: var(--space-4); }
 .sento input[type=checkbox] {
   outline: var(--measure-1px) solid var(--ink);
   outline-offset: 0;

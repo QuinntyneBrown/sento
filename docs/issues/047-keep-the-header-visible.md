@@ -44,3 +44,12 @@ The first run scrolled Home’s header 578 px above the phone viewport and 94 px
 ## Notes
 
 Only the primary header sticks. The local example notice scrolls with the page.
+
+
+## Navigation appearance
+
+The [pause video mock](../mocks/pages/video/pause.html?chrome=0) uses the same constrained navigation, link order, current-section treatment and theme colors as the rest of the gallery. The candidate now shares that arrangement across entry, discovery, lesson, practice, guided and personal-plan views. The video lesson return action sits next to the lesson metadata and retains discovery-history restoration.
+
+The L2-017.4 regression checks the ordered links, current section, containment and themed surface alongside the existing scroll and skip-navigation assertions.
+
+Navigation text still enlarges at 200%. The header keeps its compact padding so wrapped navigation leaves the draft controls reachable on short landscape and phone screens.
