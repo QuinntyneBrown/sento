@@ -6,6 +6,8 @@ The highest-ranked guided experience needs real articles, exercises, accessible 
 
 ## Execution contract
 
+Run the [development readiness check](readiness.md) to reconcile candidate evidence and separate pending release reviews.
+
 - Use implementing-issues and implementing-incrementally, plus applicable stack skills including angular-developer for Angular. Follow the [issue checklist](TEMPLATE.md) and [shared contracts](../detailed-designs/README.md). The checkout has no separate definition-of-done file. Resolve the framework and hosting choices at the first shell. Keep releases isolated until authorized.
 - Treat [L1 assumptions](../specs/L1.md) as provisional. Obtain editorial and rights evidence for original content and playable media. Confirm supported devices, service targets and maintainer roles before sign-off. Use the [Sento canvas](../designs.md) and [design system](../design-system/README.md). Verify dark styling and the 73 derived states with design reviewers. The 75 pinned frames anchor the visual review.
 - Apply [data safeguards](../specs/L2.md#l2-013-private-reflection-and-storage), L2-014–015 and L2-017–021 whenever applicable. Use synthetic data only. Validate same-origin responses and stable IDs. Preserve old IndexedDB records on conflicts or aborts. Test denial and retry on each new write. No stored reflections, goal telemetry or automatic completion.

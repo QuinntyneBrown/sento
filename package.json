@@ -5,6 +5,7 @@
   "scripts": {
     "test": "playwright test tests/issues.spec.mjs",
     "issues": "node tools/issues-viewer/server.mjs",
-    "release:check": "node tools/release-material.mjs"
+    "release:check": "node tools/release-material.mjs",
+    "readiness": "playwright test --fully-parallel --workers=4 --output=node_modules/.cache/sento-readiness --reporter=list,./tools/readiness.mjs"
   }
 }
