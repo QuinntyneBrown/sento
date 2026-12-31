@@ -520,6 +520,56 @@
       "fg": "--rust",
       "bg": "--surface",
       "min": 4.5
+    },
+    {
+      "fg": "--line",
+      "bg": "--color-bg-surface-raised",
+      "min": 3
+    },
+    {
+      "fg": "--focus",
+      "bg": "--color-bg-surface-raised",
+      "min": 3
+    },
+    {
+      "fg": "--focus",
+      "bg": "--active",
+      "min": 3
+    },
+    {
+      "fg": "--warning",
+      "bg": "--color-bg-surface-raised",
+      "min": 4.5
+    },
+    {
+      "fg": "--ink",
+      "bg": "--color-bg-surface-raised",
+      "min": 4.5
+    },
+    {
+      "fg": "--ink",
+      "bg": "--color-bg-surface-sunken",
+      "min": 4.5
+    },
+    {
+      "fg": "--hover",
+      "bg": "--paper",
+      "min": 4.5
+    },
+    {
+      "fg": "--hover",
+      "bg": "--surface",
+      "min": 4.5
+    },
+    {
+      "fg": "--hover",
+      "bg": "--color-bg-surface-raised",
+      "min": 4.5
+    },
+    {
+      "fg": "--paper",
+      "bg": "--ink",
+      "min": 4.5
     }
   ]
 }

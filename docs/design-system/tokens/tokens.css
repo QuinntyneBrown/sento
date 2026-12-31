@@ -16,8 +16,8 @@
    page has not forced [data-theme="light"]. High-contrast tweaks apply
    under prefers-contrast: more and forced-colors.
 
-   Values below are the starter palette. Replace them with the values
-   harvested from docs/mocks, then re-run scripts/check_contrast.py.
+   Sento roles come from the mock kit. The supporting ramps supply status
+   colors. Regenerate tokens.json and check contrast after changes.
    ========================================================================== */
 
 :root, [data-theme="light"] {
@@ -578,18 +578,18 @@
 }
 
 @media (prefers-contrast: more) {
-  :root {
-    --color-border-default: var(--border);
+  :root, [data-theme] {
+    --color-border-default: var(--color-border-strong);
     --color-fg-muted: var(--color-fg-default);
-    --color-fg-subtle: var(--color-fg-muted);
+    --color-fg-subtle: var(--color-fg-default);
   }
 }
 
-/* Windows High Contrast / forced colours: hand control to system colours. */
 @media (forced-colors: active) {
-  :root {
-    --color-focus-ring: var(--focus);
-    --color-border-default: var(--border);
-    --color-border-strong: var(--line);
+  :root, [data-theme] {
+    --focus: Highlight;
+    --color-focus-ring: Highlight;
+    --color-border-default: CanvasText;
+    --color-border-strong: CanvasText;
   }
 }
