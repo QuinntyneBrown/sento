@@ -1,11 +1,16 @@
-// Acceptance Test — Isolated confirmation while 019 is pending
-// Traces to: L2-021.1, L2-021.2
+// Acceptance Test — Confirmation controls and isolated deletion while 019 is pending
+// Traces to: L2-021.1, L2-021.2, L2-021.3
 // Description: Supply the confirmed target and a real IndexedDB deletion to the candidate recovery control.
 import { AppShell } from './app-shell.mjs';
 
 export class ConfirmDialog extends AppShell {
   dialog = this.main.getByRole('dialog');
   confirm() { return this.dialog.getByRole('button', { name: 'Delete plan' }).click(); }
+
+  cancelButton = this.dialog.getByRole('button', { name: 'Cancel' });
+  cancel() { return this.cancelButton.click(); }
+  discard() { return this.dialog.getByRole('button', { name: 'Discard', exact: true }).click(); }
+  escape() { return this.page.keyboard.press('Escape'); }
 
   openFor(plan) {
     return this.page.evaluate(async target => {

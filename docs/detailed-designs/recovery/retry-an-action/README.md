@@ -14,6 +14,8 @@ Storage exceptions and transaction aborts keep the previous durable state and th
 
 The decoder checks key types, allowed fields, limits, unique IDs and Boolean states per record. It separates invalid rows without echoing their contents. A missing catalogue item alone does not imply corruption. Valid plans remain selectable. Discard requires a confirmation bound to the affected key and a fresh read before deletion.
 
+On the personal plans page, each warning retains its own snapshot in memory. Cancel and Escape return focus to its opener. Discard compares the saved row with the snapshot under the write lock. A replacement requires a fresh review. Denial or abort leaves the dialog open for another confirmation. Only a committed discard removes the warning and focuses the status message.
+
 **Acceptance test design.** Each row names a proposed test in `tests/acceptance/retry-an-action.spec.mjs`. The [test strategy](../../README.md) defines shared fixtures, objects and evidence.
 
 | Test | Given, when, then | Setup and verification |

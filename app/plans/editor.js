@@ -1,4 +1,4 @@
-import { personalPlan, personalPlans, savePlan } from './storage.js';
+import { personalPlan, personalPlans, savePlan, discardRecord } from './storage.js';
 import { disclosure } from './disclosure.js';
 
 export function showWriteFailure(alert, message, retryAction, label = 'Try again') {
@@ -127,7 +127,11 @@ export function showEditor(cards, source) {
         source = null;
         history.replaceState(null, '', '/plans');
       }
-      saved.replaceChildren(...records.map((record, index) => planCard(record, titles, index + 1, source ? null : edit, refresh, goal)));
+      let number = 0;
+      saved.replaceChildren(...records.map(record => {
+        if (!validPlan(record)) return damagedCard(record, saved, result);
+        return planCard(record, titles, ++number, source ? null : edit, refresh, goal);
+      }));
       if (!records.length) saved.textContent = 'No plans yet.';
       if (draft) {
         draftId = crypto.randomUUID();
@@ -162,10 +166,63 @@ export function showEditor(cards, source) {
 
 export function validPlan(record, titles) {
   return typeof record?.id === 'string' && record.id.length > 0 &&
+    Object.keys(record).length === 3 &&
     typeof record.goal === 'string' && record.goal.trim().length > 0 && [...record.goal].length <= 200 &&
     Array.isArray(record.items) && record.items.length > 0 &&
-    record.items.every(item => titles.has(item?.id) && typeof item.done === 'boolean') &&
+    Object.keys(record.items).length === record.items.length &&
+    record.items.every(item => typeof item?.id === 'string' && item.id.length > 0 &&
+      Object.keys(item).length === 2 && typeof item.done === 'boolean' && (!titles || titles.has(item.id))) &&
     new Set(record.items.map(item => item.id)).size === record.items.length;
+}
+
+function damagedCard(record, saved, result) {
+  const card = document.querySelector('#damaged').content.firstElementChild.cloneNode(true);
+  const dialog = card.querySelector('dialog');
+  dialog.setAttribute('aria-description', dialog.querySelector('p').textContent);
+  const [open, cancel, confirm] = card.querySelectorAll('button');
+  const error = dialog.querySelector('[role=alert]');
+  let pending;
+  open.onclick = () => {
+    result.textContent = '';
+    error.hidden = true;
+    dialog.showModal();
+  };
+  cancel.onclick = () => {
+    pending?.abort();
+    dialog.close();
+  };
+  dialog.oncancel = () => pending?.abort();
+  confirm.onclick = async () => {
+    if (pending) return;
+    pending = new AbortController();
+    confirm.setAttribute('aria-busy', 'true');
+    confirm.disabled = true;
+    confirm.textContent = 'Discarding…';
+    try {
+      if (!await discardRecord(record, pending.signal)) {
+        error.textContent = 'Plan changed. Cancel and reload to review your plans.';
+        error.hidden = false;
+        return;
+      }
+      dialog.close();
+      card.remove();
+      if (!saved.childElementCount) saved.textContent = 'No plans yet.';
+      result.textContent = 'Unreadable record discarded. Your other plans are unchanged.';
+      result.focus();
+    } catch {
+      if (!pending.signal.aborted) {
+        error.textContent = 'Storage is unavailable. Nothing changed. Allow storage and try again.';
+        error.hidden = false;
+      }
+    } finally {
+      pending = null;
+      confirm.disabled = false;
+      confirm.removeAttribute('aria-busy');
+      confirm.textContent = 'Discard';
+      if (dialog.open && !error.hidden) confirm.focus();
+    }
+  };
+  return card;
 }
 
 const planKey = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;

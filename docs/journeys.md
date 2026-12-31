@@ -20,7 +20,7 @@
 | Remove personal data | Confirm or cancel deleting one plan or clearing all Sento records. | 0% | 2 |
 | Recover interrupted media | Read the transcript or retry playback, captions or transcript downloads. | 0% | 2 |
 | Recover missing content | Retry a search or return to the plan from a missing lesson. | 0% | 1 |
-| Isolate a damaged plan | Keep valid plans usable and confirm before discarding a damaged record. | 0% | 1 |
+| Isolate a damaged plan | [021](issues/021-quarantine-and-discard-only-a-damaged-record.md#verification) verifies confirmed discard and retry without changing other plans. Integration awaits 020. | 0% | 1 |
 | Review access controls | Check secure connections, safe input handling and publishing permissions. | 0% | 3 |
 | Publish approved lessons | Reconcile authorship against the [signed inventory](issues/004-record-authorship-before-admitting-a-lesson.md), inspect [credits beside adapted artwork](issues/007-show-credits-where-permission-requires-them.md) and check distribution rights, then correct blocked assets before publishing. The [release gate](issues/008-block-releases-with-incomplete-rights.md) preserves the live digest on denial in isolation. The two gate days await signed editorial and credit review before counting toward completion. | 0% | 4 |
 | Verify both learner journeys | Test learning, planning and failure recovery on mobile and desktop. | 0% | 3 |

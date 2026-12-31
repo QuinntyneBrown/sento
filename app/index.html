@@ -42,6 +42,24 @@
       </svg>
     </section>
   </template>
+  <template id="damaged">
+    <div class="warn stack">
+      <h3>One plan couldn’t be read</h3>
+      <p>Your other plans are available.</p>
+      <button class="outline" type="button">Discard unreadable plan</button>
+      <dialog class="panel" aria-label="Discard unreadable plan?">
+        <div class="stack">
+          <h2>Discard unreadable plan?</h2>
+          <p>This permanently removes this plan and its progress. Other plans stay saved.</p>
+          <div class="warn" role="alert" hidden></div>
+          <div class="row">
+            <button autofocus class="outline" type="button">Cancel</button>
+            <button class="danger" type="button">Discard</button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+  </template>
   <template id="plans">
     <span class="tag">Personal practice</span>
     <h1 tabindex="-1">Build your plan</h1>
@@ -60,7 +78,7 @@
         <button class="outline" type="reset">Cancel</button>
       </div>
     </form>
-    <p role="status" id="result"></p>
+    <p role="status" id="result" tabindex="-1"></p>
     <section class="stack" aria-label="My plans">
       <h2>My plans</h2>
       <div class="stack" id="saved">No plans yet.</div>

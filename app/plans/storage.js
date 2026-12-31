@@ -78,3 +78,39 @@ function transact(mode, run) {
     };
   });
 }
+
+// IndexedDB retains undefined fields, sparse arrays and cycles that JSON loses.
+// Refuse unfamiliar object types rather than treating them as empty records.
+function sameSnapshot(a, b, seen = new Map()) {
+  if (Object.is(a, b)) return true;
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false;
+  if (seen.has(a)) return seen.get(a) === b;
+  if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) return false;
+  if (Array.isArray(a)) {
+    if (a.length !== b.length) return false;
+  } else if (Object.getPrototypeOf(a) !== Object.prototype) return false;
+  seen.set(a, b);
+  const keys = Object.keys(a);
+  return keys.length === Object.keys(b).length &&
+    keys.every(key => Object.hasOwn(b, key) && sameSnapshot(a[key], b[key], seen));
+}
+
+// Confirmation applies only to the snapshot shown as unreadable.
+export function discardRecord(record, signal) {
+  return transact('readwrite', store => {
+    signal.throwIfAborted();
+    signal.addEventListener('abort', () => store.transaction.abort(), { once: true });
+    const read = store.get(record.id);
+    let removed = false;
+    read.onsuccess = () => {
+      try {
+        if (!sameSnapshot(record, read.result)) return;
+        store.delete(record.id);
+        removed = true;
+      } catch {
+        store.transaction.abort();
+      }
+    };
+    return () => removed;
+  });
+}

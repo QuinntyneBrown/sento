@@ -1,6 +1,6 @@
 // Acceptance Test — Recover an unsaved plan change
-// Traces to: L2-021.1, L2-021.2
-// Description: Preserve a failed intent and verify one durable mutation after two retries.
+// Traces to: L2-021.1, L2-021.2, L2-021.3
+// Description: Preserve a failed intent and verify one durable mutation after two retries. Isolate damaged plans and confirm a single discard.
 import { expect } from '@playwright/test';
 import { matrix, test } from './practice-fixture.mjs';
 import { PlanEditor, PlansPage, StatusNotice } from './plan-editor.mjs';
@@ -183,4 +183,96 @@ matrix(() => {
       });
     }
   }
+});
+
+const intact = { id: 'Q', goal: 'Name a feeling', items: [{ id: 'body-scan', done: true }] };
+const broken = { id: 'private-key', goal: 'private-goal', items: [{ id: 'body-scan', done: 'private-flag' }] };
+
+matrix(() => {
+  test('L2-021.3 keeps Q usable through cancellation, denied writes and aborted discard', async ({ page, origin }) => {
+    const plans = new PlansPage(page, origin);
+    const dialog = new ConfirmDialog(page, origin, /^Discard$/);
+    const faults = new PlanEditor(page, origin);
+    const notice = new StatusNotice(plans.main);
+    await plans.reloadPlans();
+    const before = await records(page, [intact, broken]);
+    await plans.reload();
+    await plans.plan(intact.goal).open();
+    await expect(plans.plan(intact.goal).box('Body scan')).toBeChecked();
+    await expect(plans.warning).toBeVisible();
+    await expect(plans.main).not.toContainText('private-');
+    await plans.requestDiscard();
+    await expect(dialog.dialog).toHaveAccessibleName('Discard unreadable plan?');
+    await expect(dialog.dialog).toHaveAccessibleDescription(/permanently removes this plan/);
+    await expect(dialog.cancelButton).toBeFocused();
+    await expect(dialog.dialog).not.toContainText('private-');
+    await dialog.cancel();
+    await expect(plans.discard).toBeFocused();
+    expect(await records(page)).toEqual(before);
+    await plans.requestDiscard();
+    const writes = new WriteFault(page);
+    for (const fault of ['deny', 'abort']) {
+      if (fault === 'deny') await faults.denyTransaction();
+      else await writes.install('QuotaExceededError');
+      await dialog.discard();
+      await expect(dialog.recovery.message).toHaveText('Storage is unavailable. Nothing changed. Allow storage and try again.');
+      await expect(dialog.dialog).toBeVisible();
+      await expect(dialog.recovery.retry).toBeEnabled();
+      await expect(notice.message).toBeEmpty();
+      expect(await records(page)).toEqual(before);
+      expect(await plans.fits()).toBe(true);
+    }
+    expect((await writes.inspect()).aborted).toEqual([{ name: 'QuotaExceededError', key: broken.id }]);
+    await writes.restore();
+    expect(await dialog.recovery.retryTwice()).toEqual({ visible: true, disabled: true });
+    await expect(notice.message).toHaveText('Unreadable record discarded. Your other plans are unchanged.');
+    await expect(notice.message).toBeFocused();
+    expect((await writes.inspect()).committed).toEqual([{ method: 'delete', key: broken.id }]);
+    await expect(dialog.dialog).toBeHidden();
+    await expect(plans.warning).toHaveCount(0);
+    await plans.reload();
+    await plans.plan(intact.goal).open();
+    await expect(plans.plan(intact.goal).box('Body scan')).toBeChecked();
+    expect(await records(page)).toEqual([intact]);
+  });
+
+  test('L2-021.3 preserves a repaired row when an unexpected field was undefined', async ({ page, origin }) => {
+    const plans = new PlansPage(page, origin);
+    const dialog = new ConfirmDialog(page, origin);
+    await plans.reloadPlans();
+    await records(page, [{ ...intact, unexpected: undefined }]);
+    await plans.reload();
+    await expect(plans.warning).toBeVisible();
+    await plans.requestDiscard();
+    await records(page, [intact]);
+    await dialog.discard();
+    await expect(dialog.recovery.message).toContainText('Plan changed');
+    expect(await records(page)).toEqual([intact]);
+  });
+
+  test('L2-021.3 targets only the selected row and refuses stale confirmation', async ({ page, origin }) => {
+    const plans = new PlansPage(page, origin);
+    const dialog = new ConfirmDialog(page, origin);
+    const other = { ...broken, id: 'A', items: [null] };
+    const missing = { ...intact, id: 'B', goal: 'Older plan', items: [{ id: 'retired', done: false }] };
+    await plans.reloadPlans();
+    await records(page, [intact, other, broken, missing]);
+    await plans.reload();
+    await expect(plans.warning).toHaveCount(2);
+    await plans.requestDiscard(1);
+    await dialog.escape();
+    await expect(plans.discard.nth(1)).toBeFocused();
+    await plans.requestDiscard(1);
+    const repaired = await records(page, [{ ...intact, id: broken.id }]);
+    await dialog.discard();
+    await expect(dialog.recovery.message).toContainText('Plan changed');
+    expect(await records(page)).toEqual(repaired);
+    await dialog.cancel();
+    await plans.reload();
+    await expect(plans.warning).toHaveCount(1);
+    await plans.requestDiscard();
+    await dialog.discard();
+    await expect(plans.warning).toHaveCount(0);
+    expect(await records(page)).toEqual(repaired.filter(row => row.id !== other.id));
+  });
 });

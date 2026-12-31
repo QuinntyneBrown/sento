@@ -1,6 +1,6 @@
 # 021 — Quarantine and discard only a damaged record
 
-**Status:** Open · **Type:** Slice · **Journey:** J21 · **Effort:** 1 day
+**Status:** Blocked · **Type:** Slice · **Journey:** J21 · **Effort:** 1 day
 
 ## Goal
 
@@ -42,14 +42,28 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+**L2-021.3** — Run the command above against [retry-an-action.spec.mjs](../../tests/acceptance/retry-an-action.spec.mjs). Each case runs on the candidate at 390 × 844 touch and 1440 × 900 desktop in both themes with synthetic IndexedDB records.
+
+- On `958a276` Q already opened. Eight tests failed because the generic unavailable card lacked the warning and discard action. All eight passed after integrating 018 and implementing the dialog. Cancel and Escape restore focus. Denial and an abort after the delete request leave both records intact. Reconfirming removes only the selected key. Q reopens checked after reload.
+- A second damaged row, a missing exercise and a repair before confirmation verify the scope of removal. A further four tests failed when JSON comparison lost an unexpected undefined field and accepted a stale confirmation. Comparing the stored fields under the write lock brought all 12 cases to green. Unrecognized object types fail closed.
+- After integrating 020, its double activation probe found four failures because the alert disappeared during retry. The dialog now retains the alert and disables Discard until completion. The fault adapter checks a quota abort and exactly one committed deletion.
+- Checked Damaged record, Discard record and Record discarded on the Sento canvas. Existing mocks cover the derived busy and failed states. The five states passed 20 layout checks across the same devices and themes. The structure and contrast scripts passed for 148 mocks, 63 design pages and 192 contrast pairs.
+- Used implementing-issues, implementing-incrementally, engineering-requirements, writing-html-mocks, extracting-design-systems and writing-software-design-documents. The native JavaScript candidate has no Angular, build, type-check or lint step. No browser exemption. `npm test` passed three viewer cases.
+
+**Regression command.** Run `npx playwright test --output=../sento-021-results` from the workspace checkout. The default output location exposed a race when the privacy audit scanned a disappearing Chromium cache entry during L2-013.3. Keeping transient browser profiles outside the checkout preserves all worktree assertions.
+
+**Pending integration.** The 020 candidate supplies the confirmation object and write fault adapter. Its deletion cases still use a fixture pending 019. Repeat the recovery suite after 019 integrates and the approved exercises clear 004 and 006. J21 remains at 0% of one day until prerequisite sign-off. Human design and assistive technology reviews remain separate.
 
 ## Notes
 

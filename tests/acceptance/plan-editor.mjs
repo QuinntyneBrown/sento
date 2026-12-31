@@ -113,6 +113,9 @@ export class PersonalPlanPage extends AppShell {
 }
 
 export class PlansPage extends PersonalPlanPage {
+  warning = this.main.getByRole('heading', { name: 'One plan couldn’t be read' });
+  discard = this.main.getByRole('button', { name: 'Discard unreadable plan' });
+  requestDiscard(index = 0) { return this.discard.nth(index).click(); }
   opener(index) { return this.rows.nth(index).getByRole('button', { name: 'Open plan ' + (index + 1), exact: true }); }
   editButton(index) { return this.rows.nth(index).getByRole('button', { name: 'Edit plan' }); }
   openPlan(index) {

@@ -63,7 +63,7 @@ The [implementation plan](implementation-plan.md) lists only work to build. Jour
 - [018 — Keep goals within the original browser profile](018-keep-goals-within-the-original-browser-profile.md) · J13 · 2d · Candidate privacy checks pass. Awaiting 017 and 010 sign-off.
 - [019 — Cancel or confirm deletion of one plan](019-cancel-or-confirm-deletion-of-one-plan.md) · J18 · 1d
 - [020 — Retry aborted plan changes exactly once](020-retry-aborted-plan-changes-exactly-once.md) · J14 · 2d · Candidate verified with isolated deletion. Awaiting 019 and approved exercises.
-- [021 — Quarantine and discard only a damaged record](021-quarantine-and-discard-only-a-damaged-record.md) · J21 · 1d
+- [021 — Quarantine and discard only a damaged record](021-quarantine-and-discard-only-a-damaged-record.md) · J21 · 1d · Candidate discard checks pass. Awaiting 020.
 
 ### [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md)
 
