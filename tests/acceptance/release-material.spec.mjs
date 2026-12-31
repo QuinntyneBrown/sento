@@ -119,6 +119,10 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           expect(await player.cover()).toEqual({ url: origin + coverPath, width: 440, height: 330 });
           expect((await page.request.get(closedOrigin + coverPath)).status()).toBe(404);
           await expect(player.video).toHaveJSProperty('src', origin + '/content/v1/pause.mp4');
+          await expect(player.previewCover).toBeVisible();
+          await player.activate(player.play);
+          await player.nextFrame();
+          await expect(player.previewCover).toHaveCount(0);
           await expect(lesson.videoCredits).toBeVisible();
           expect(await lesson.videoCreditsGap()).toBe(width === 390 ? 16 : 24);
           await lesson.readVideoCredits();
@@ -130,6 +134,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           await lesson.open(closedOrigin + '/lesson/pause?release=v1');
           await expect(lesson.title).toHaveText('A moment to pause');
           await expect(lesson.videoCredits).toHaveCount(0);
+          await expect(player.previewCover).toHaveCount(0);
           expect((await page.request.get(closedOrigin + '/credits?lesson=pause')).status()).toBe(404);
         } finally {
           await context.close();

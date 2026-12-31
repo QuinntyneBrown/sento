@@ -6,6 +6,7 @@ export class PlayerPanel {
   constructor(lesson) {
     this.page = lesson.page;
     this.video = lesson.main.locator('video');
+    this.previewCover = lesson.main.locator('.pause-preview-cover');
     this.state = lesson.main.getByRole('status');
     this.transcriptPanel = lesson.main.locator('details');
     this.transcript = this.transcriptPanel.locator('summary');

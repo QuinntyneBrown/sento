@@ -117,7 +117,12 @@ export function candidate({ secure = false, preview = true, videoFixture = false
         if (preview && extname(file) === '.html') {
           const figure = /^\/lesson\/body-cues\/?$/.test(path)
             ? `<template id="local-art">${art.figure}</template>` : '';
-          const html = body.toString().replace('<video class=', '<video data-pause-cover="' + previewPauseCover + '" class=');
+          let html = body.toString().replace('<video class=', '<video data-pause-cover="' + previewPauseCover + '" class=');
+          if (/^\/lesson\/pause\/?$/.test(path)) {
+            const cover = await readFile(new URL('../app/pause-cover.svg', import.meta.url), 'utf8');
+            html = html.replace('</video>', () => '</video>' +
+              cover.replace('<svg ', '<svg class="art pause-preview-cover" aria-hidden="true" '));
+          }
           return response.end(html.replace('<main ', () => figure + '<main '));
         }
         return response.end(body);

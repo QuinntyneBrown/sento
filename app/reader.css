@@ -68,6 +68,14 @@ html {
 
 .sento .player-stage { position: relative; }
 
+/* Paint the preview vector at the stage size until a video frame is ready. */
+.sento .player-stage .pause-preview-cover {
+  position: absolute;
+  inset: 0;
+  background: var(--media-bg);
+  pointer-events: none;
+}
+
 .sento .player-stage video {
   object-fit: contain;
 }

@@ -155,3 +155,12 @@ release v1. Issue 050 governs the lesson body.
 The secure preview acceptance check follows the link by keyboard, checks the
 release disclosure and return destination, and verifies that the closed
 candidate exposes neither the link nor the credits page.
+
+## Pause preview vector rendering
+
+The local pause preview draws the existing landscape as an inline vector at
+the stage size. The illustration leaves the stage when the first video frame
+is available, including when the learner seeks before playing. The native
+poster, actual timing, and live playback status remain available. The
+L2-024.5 secure-preview regression exercises the transition on both
+journey viewports and themes.
