@@ -11,6 +11,7 @@
     "release:check": "node tools/release-material.mjs",
     "readiness": "playwright test --fully-parallel --workers=4 --output=node_modules/.cache/sento-readiness --reporter=list,./tools/readiness.mjs",
     "preview": "node tools/candidate.mjs",
+    "deploy:local": "node tools/candidate.mjs",
     "review:lesson": "node tools/lesson-review.mjs"
   }
 }

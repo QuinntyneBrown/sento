@@ -1,0 +1,17 @@
+@startuml
+title Local deployment (L2-024.4)
+actor Maintainer
+participant "candidate.mjs" as app
+participant "loopback.mjs" as net
+database Checkout
+Maintainer -> app : npm run deploy:local
+app -> net : redirectTo(secure server, 4322, 4323)
+net --> app : HTTP address
+app --> Maintainer : Print address
+Maintainer -> net : GET /
+net --> Maintainer : 308 to HTTPS
+Maintainer -> app : GET /home.js over HTTPS
+app -> Checkout : Read app/home.js
+Checkout --> app : Current bytes
+app --> Maintainer : 200, no-store
+@enduml

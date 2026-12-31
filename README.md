@@ -39,7 +39,9 @@ commands from its root.
 
 ## Local development
 
-Run `npm run preview` and open [the local example](http://127.0.0.1:4322/).
+Run `npm run deploy:local` from the repository root and open [the local example](http://127.0.0.1:4322/).
+This serves the current checkout, including saved edits. Refresh to see static file changes.
+Stop with Ctrl+C before restarting or using `npm run preview`, which starts the same server.
 The local rehearsal uses OpenSSL 3 to generate a temporary self-signed certificate. HTTP redirects to HTTPS on port 4323. Browser storage is separate from older HTTP previews.
 
 Choose **Browse guided plans** to preview either outline or **Build a personal plan** to choose a goal and exercises. After saving, select the Sento logo and **Resume my plans**. Home checks only whether this browser has saved work.

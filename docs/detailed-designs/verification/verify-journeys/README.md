@@ -12,13 +12,27 @@ The report joins the specification inventory to test titles and file headers. Ea
 
 The gate checks both device projects and linked editorial, security and accessibility reviews. It rejects missing IDs, skips, stale revisions, weakened assertions and absent non-browser rationale. Reviewers inspect object boundaries and compare the red and green assertions. The report lists unresolved IDs for rerun. Only synthetic fixtures enter isolated profiles. Sanitized evidence excludes private strings, storage dumps and raw traces.
 
-**Acceptance test design.** Each row names a proposed test in `tests/acceptance/verify-journeys.spec.mjs`. The [test strategy](../../README.md) defines shared fixtures, objects and evidence.
+### Local deployment
+
+`npm run deploy:local` starts the same foreground process as `npm run preview`.
+The entry point in `tools/candidate.mjs` prints the address returned by `redirectTo`
+once both loopback ports are listening. HTTP on 4322 redirects to HTTPS on 4323.
+The candidate reads mapped files on each request and disables caching. Saved static
+edits appear on refresh. Restart for server changes. Ctrl+C stops both listeners.
+Local example data stays outside the release process.
+
+![Local deployment sequence](diagrams/local.png)
+
+### Acceptance test design
+
+Tests run in `tests/acceptance/verify-journeys.spec.mjs` unless otherwise indicated. The [test strategy](../../README.md) defines shared fixtures, objects and evidence.
 
 | Test | Given, when, then | Setup and verification |
 | --- | --- | --- |
 | `L2-024.1` | Given a fresh profile on touch mobile at 390 by 844 and desktop at 1440 by 900, when each runs the learning journey, then the spec verifies topic browsing, empty search and recovery, article reading, real playback, captions, transcript, guided step completion, reload, resume and final completion. | Learning journey on G. Check every transition including zero count, Clear, actual frame, cue, paragraph, resume title and full outline. |
 | `L2-024.2` | Given the same device matrix, when each runs the personal journey, then the spec verifies invalid input, correction, exercise selection, creation, partial progress, failed save, retry, restart, revision, completion and confirmed deletion. | Personal journey on P. Assert linked error, corrected goal, partial count, failed edit, retry, restart, replacement, full count and absence after delete. |
 | `L2-024.3` | Given an interrupted video request on each device, when the learning spec opens the transcript and retries after restoration, then it verifies visible transcript text, resumed playback and preserved step count. | Interrupt G video after first check. Check transcript before restoring response, moving time after retry and one completed step. |
+| `L2-024.4` | Run the local deployment command after editing an asset. | `deploy-locally.spec.mjs` checks the printed origin, redirect, home and edited bytes. |
 | `L2-025.1` | Given a planned implementation slice, when tests are reviewed before production edits, then every included criterion maps to an executable test by L2 ID and criterion number and each test file header contains Acceptance Test, Traces to with L2 IDs and Description. | Parse fixture suite with missing mapping then missing header. Verify both block and corrected suite enumerates all tests. |
 | `L2-025.2` | Given new behavior, when tests run before and after implementation, then evidence records path, command, expected failure on missing behavior, passing rerun and passing regressions on the final revision. | Submit setup failure then assertion failure and passing reruns. Check report rejects setup and binds final regression SHA. |
 | `L2-025.3` | Given browser tests, when reviewed, then page and component objects own locators and actions, specs assert visible outcomes and no fixed sleeps, skipped cases or weakened assertions exist. | Review sample with locator in spec, assertion in object, sleep, skip and removed expectation. Reject each then verify corrected suite. |
