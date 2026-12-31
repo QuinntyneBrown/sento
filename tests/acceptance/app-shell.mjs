@@ -1,3 +1,6 @@
+// Acceptance Test — Shared page and recovery controls
+// Traces to: L2-021.1, L2-021.2
+// Description: Activate a retry twice in the same turn and inspect the pending state.
 export class AppShell {
   constructor(page, origin, retryLabel = 'Try again') {
     this.page = page;
@@ -20,5 +23,13 @@ class RecoveryPanel {
   }
   returnToPlans() { return this.returnLink.click(); }
   replace() { return this.replacement.click(); }
+  retryTwice() {
+    return this.retry.evaluate(button => {
+      const alert = document.querySelector('main [role=alert]:not([hidden])');
+      button.click();
+      button.click();
+      return { visible: alert.checkVisibility(), disabled: button.disabled };
+    });
+  }
   restore() { return this.retry.click(); }
 }

@@ -1,6 +1,6 @@
 # 020 — Retry aborted plan changes exactly once
 
-**Status:** Open · **Type:** Slice · **Journey:** J14 · **Effort:** 2 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J14 · **Effort:** 2 days
 
 ## Goal
 
@@ -50,14 +50,31 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+Run the two commands above against [retry-an-action.spec.mjs](../../tests/acceptance/retry-an-action.spec.mjs). Playwright starts the native JavaScript candidate at 390 × 844 with touch and 1440 × 900 with a mouse, in light and dark themes. Synthetic P and Q share the same IndexedDB store. The [fault adapter](../../tests/acceptance/write-fault.mjs) aborts a real transaction after the mutation request succeeds but before commit. It supplies SecurityError and QuotaExceededError separately on the abort event. This simulates the two failure reasons without changing browser permissions or filling a disk.
+
+| Criterion | Initial failure | Passing rerun |
+| --- | --- | --- |
+| L2-021.1 | On 318cca6 the editor already retained drafts. All 24 create, edit and lesson-add cases lacked recovery guidance for full storage. The eight progress cases exposed the same gap after integrating 958a276. | 40 passed. The original records and progress survive. No success appears. The current view retains the proposed change and focuses retry. |
+| L2-021.2 | All 24 original cases hid the alert before commit, as did eight progress cases. Eight additional cases showed an error or conflict when another tab had already saved the exact draft. | 48 passed. Two synchronous activations leave retry disabled and the error visible during the write. Exactly one mutation commits on the original key. Reload confirms both the intended change and the untouched sibling. An identical peer save requires zero additional mutations. |
+
+**Deletion.** The isolated confirmation fixture supplied the missing 019 dialog and delete request. All 16 cases passed using the candidate recovery control. Repeat with the real confirmation dialog after 019 integrates.
+
+**Preparation.** Implementing-issues and implementing-incrementally guided the checklist and acceptance tests. Engineering-requirements linked L1-009 to L2-021. Writing-html-mocks and extracting-design-systems covered Save failed, Add to plan, Update failed and Delete failed on the Sento canvas. The failed chooser derives from Add to plan. The four linked alerts fit both themes at 360, 390, 768, 1280 and 1440 pixels. Checks passed for 148 mocks, 63 design pages and 192 contrast pairs. Writing-software-design-documents clarified when to disable retry and clear the error. The candidate has no Angular, build, type-check or lint step. Both criteria run in the browser.
+
+**Regression.** A simultaneous Playwright invocation removed a temporary restart profile. Running the suites sequentially restored all four L2-012.1 cases. Before integration with 018, `npm test` passed all 3 viewer cases and `npx playwright test` passed all 340 tests.
+
+**Prerequisites.** J14 remains at 0% of two days until its prerequisites clear. Issues 015 and 017 still depend on approved exercises through 004 and 006. Verify the approved files, manifest, signed inventory, detached signature and independent reviewer key under 004. Repeat the prerequisite checks and both commands above on admitted content. Extend the fault matrix when guided writes and clear-all arrive. Human design and accessibility review remain separate. No deployment.
 
 ## Notes
 

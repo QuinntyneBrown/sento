@@ -1,23 +1,14 @@
 // Read the list in the same transaction as a write. Never expose a pending write.
 export function personalPlans(draft, original) {
   return transact(draft ? 'readwrite' : 'readonly', store => {
-    if (original) {
-      const read = store.get(original.id);
-      let records;
-      read.onsuccess = () => {
-        if (JSON.stringify(read.result) !== JSON.stringify(original)) return;
-        try {
-          store.put({ ...read.result, ...draft, id: original.id });
-          records = store.getAll();
-        } catch {
-          store.transaction.abort();
-        }
-      };
-      return () => records?.result ?? null;
+    if (!draft) {
+      const records = store.getAll();
+      return () => records.result;
     }
-    if (draft) store.add(draft);
-    const records = store.getAll();
-    return () => records.result;
+    const desired = original ? { ...original, ...draft, id: original.id } : draft;
+    let records;
+    applyPlan(store, original, desired, () => { records = store.getAll(); });
+    return () => records?.result ?? null;
   });
 }
 
@@ -38,22 +29,28 @@ export function savePlan(plan, desired, signal) {
   return transact('readwrite', store => {
     signal?.throwIfAborted();
     signal?.addEventListener('abort', () => store.transaction.abort(), { once: true });
-    const read = store.get(plan.id);
     let result = false;
-    read.onsuccess = () => {
-      const current = read.result;
-      if (JSON.stringify(current) === JSON.stringify(plan)) {
-        try {
-          store.put(desired);
-        } catch {
-          store.transaction.abort();
-          return;
-        }
-      } else if (JSON.stringify(current) !== JSON.stringify(desired)) return;
-      result = true;
-    };
+    applyPlan(store, plan, desired, () => { result = true; });
     return () => result;
   });
+}
+
+function applyPlan(store, original, desired, ready) {
+  const read = store.get(desired.id);
+  read.onsuccess = () => {
+    try {
+      const current = JSON.stringify(read.result);
+      // A peer may have applied the identical intent since the abort.
+      if (current !== JSON.stringify(desired)) {
+        if (current !== JSON.stringify(original)) return;
+        if (original) store.put(desired);
+        else store.add(desired);
+      }
+      ready();
+    } catch {
+      store.transaction.abort();
+    }
+  };
 }
 
 function transact(mode, run) {

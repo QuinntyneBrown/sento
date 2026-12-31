@@ -118,6 +118,7 @@ export class PlansPage extends PersonalPlanPage {
   openPlan(index) {
     return this.opener(index).click();
   }
+  toggle(index, name) { return this.checkState(index, name).click(); }
   checkState(index, name) {
     return this.rows.nth(index).getByRole('checkbox', { name });
   }

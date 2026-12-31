@@ -13,7 +13,7 @@
 | Search the catalogue | Filter by topic and keywords, then clear filters and return to search. [010](issues/010-search-within-a-topic-and-clear-zero-results.md) passes on the candidate and awaits 009. | 0% | 2 |
 | Choose where to start | Explore lessons, start a plan or resume without signing in. | 0% | 1 |
 | Keep personal work private | Understand shared browser storage before saving and reflect without recording answers. [018](issues/018-keep-goals-within-the-original-browser-profile.md#verification) verifies local goals and recovery in a second profile on the candidate. Both days await prerequisite sign-off. | 0% | 2 |
-| Recover an unsaved change | Retry a failed save or deletion without duplicating changes. | 0% | 2 |
+| Recover an unsaved change | [Retry an aborted save, check or deletion once](issues/020-retry-aborted-plan-changes-exactly-once.md#verification) without duplicating changes. Candidate verified with isolated deletion. Awaiting prerequisites. | 0% | 2 |
 | Navigate with assistive technology | Complete both plans using keyboard controls, screen readers and announced updates. | 0% | 3 |
 | Switch screen sizes | Rotate a device or enlarge text without losing draft selections. | 0% | 2 |
 | Use visual and touch controls | Recognize status without color, tap controls and reduce motion. | 0% | 2 |

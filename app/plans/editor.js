@@ -1,6 +1,21 @@
 import { personalPlan, personalPlans, savePlan } from './storage.js';
 import { disclosure } from './disclosure.js';
 
+export function showWriteFailure(alert, message, retryAction, label = 'Try again') {
+  alert.textContent = message + ' Allow browser storage or free up space, then try again.';
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.className = 'outline';
+  retry.textContent = label;
+  retry.onclick = () => {
+    retry.disabled = true;
+    retryAction();
+  };
+  alert.append(retry);
+  alert.hidden = false;
+  retry.focus();
+}
+
 export function showEditor(cards, source) {
   const main = document.querySelector('main');
   const titles = new Map(cards.map(card => [card.id, card.title]));
@@ -105,6 +120,8 @@ export function showEditor(cards, source) {
         queueMicrotask(() => goal.focus());
         return;
       }
+      alert.replaceChildren();
+      alert.hidden = true;
       const updated = !!editing;
       if (draft && source) {
         source = null;
@@ -120,20 +137,8 @@ export function showEditor(cards, source) {
       }
     } catch {
       if (!draft) saved.textContent = 'Couldn’t load plans.';
-      alert.textContent = draft ? 'Plan not saved. Your draft is still here.' : 'Couldn’t read saved plans.';
-      const retry = document.createElement('button');
-      retry.type = 'button';
-      retry.className = 'outline';
-      retry.textContent = 'Try again';
-      retry.onclick = () => {
-        alert.hidden = true;
-        retry.remove();
-        if (draft) form.requestSubmit();
-        else refresh();
-      };
-      alert.append(retry);
-      alert.hidden = false;
-      retry.focus();
+      const message = draft ? 'Plan not saved. Your draft is still here.' : 'Couldn’t read saved plans.';
+      showWriteFailure(alert, message, () => refresh(draft));
     } finally {
       pending = false;
       for (const control of form.elements) control.disabled = false;
@@ -288,7 +293,6 @@ function planCard(record, titles, number, edit, refresh, goal) {
   }
 
   async function change(desired, box) {
-    alert.hidden = true;
     open.disabled = revise.disabled = true;
     for (const input of boxes) input.disabled = true;
     try {
@@ -300,11 +304,14 @@ function planCard(record, titles, number, edit, refresh, goal) {
           current?.focus();
         });
       }
+      alert.hidden = true;
+      alert.replaceChildren();
       record = desired;
       render();
       box.focus();
     } catch {
-      recover('Progress not saved.', 'Try again', () => change(desired, box));
+      render();
+      showWriteFailure(alert, 'Progress not saved. Saved progress is unchanged.', () => change(desired, box));
     }
   }
 

@@ -10,7 +10,7 @@ A pending action is a read or change whose outcome remains unresolved. Retry rep
 
 The controller distinguishes loading, ready, unavailable and retryable failure. A request generation number suppresses late responses after navigation. A catalogue failure removes the spinner and keeps filters. A missing lesson offers discovery and the originating outline. Video failure exposes transcript and retry. Caption and transcript errors name the affected track and retry only that request.
 
-Storage exceptions and transaction aborts keep the previous durable state and the proposed change in memory. Retry reuses the same target ID and desired state, checks the current record and accepts an already applied result once. A conflicting edit offers reload before reapplication. The view clears errors only on successful completion.
+Storage exceptions and transaction aborts keep the previous durable state and the proposed change in memory. Retry reuses the same target ID and desired state, checks the current record and accepts an already applied result once. A conflicting edit offers reload before reapplication. The view keeps the alert visible and disables retry while the write runs. It clears the error on transaction completion. A second activation cannot start another write. On abort, focus returns to retry. Explain how to allow storage or free up space. A check sets the intended Boolean value and a confirmed deletion targets the original plan key.
 
 The decoder checks key types, allowed fields, limits, unique IDs and Boolean states per record. It separates invalid rows without echoing their contents. A missing catalogue item alone does not imply corruption. Valid plans remain selectable. Discard requires a confirmation bound to the affected key and a fresh read before deletion.
 
@@ -31,7 +31,7 @@ The decoder checks key types, allowed fields, limits, unique IDs and Boolean sta
 | L2 ID | Refines (L1) | Requirement |
 | --- | --- | --- |
 | `L2-020` | `L1-009` | Preserve context during catalogue, lesson and playback failures. |
-| `L2-021` | `L1-009` | Distinguish temporary edits from durable changes. |
+| `L2-021` | `L1-009` | Keep the target and intended change in the current view until the transaction completes or the learner cancels. Explain how to restore storage. Repeated retry activations must commit at most one mutation and preserve unrelated records. |
 
 ## Diagrams
 

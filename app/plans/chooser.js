@@ -1,5 +1,5 @@
 import { personalPlans, appendExercise } from './storage.js';
-import { validPlan } from './editor.js';
+import { validPlan, showWriteFailure } from './editor.js';
 
 function button(label, action) {
   const control = document.createElement('button');
@@ -76,7 +76,7 @@ export function planButton(activity, catalog) {
 
     async function add(plan) {
       pending = new AbortController();
-      destinations.textContent = 'Adding…';
+      if (!destinations.querySelector('[role=alert]')) destinations.textContent = 'Adding…';
       create.disabled = true;
       cancel.focus();
       try {
@@ -93,7 +93,12 @@ export function planButton(activity, catalog) {
         status.textContent = 'Added to plan.';
         opener.after(status);
       } catch {
-        failure('Storage is unavailable. Nothing changed. Allow storage and try again.', () => add(plan));
+        if (!dialog.open) return;
+        const alert = document.createElement('div');
+        alert.role = 'alert';
+        alert.className = 'warn stack';
+        destinations.replaceChildren(alert);
+        showWriteFailure(alert, 'Storage is unavailable. Nothing changed.', () => add(plan));
       } finally {
         pending = null;
         create.disabled = false;
