@@ -54,6 +54,7 @@ html {
 
 /* Links that act as buttons share the button anatomy. */
 .sento a:is(.primary, .outline) {
+  text-align: center;
   display: inline-flex;
   align-items: center;
   justify-content: center;

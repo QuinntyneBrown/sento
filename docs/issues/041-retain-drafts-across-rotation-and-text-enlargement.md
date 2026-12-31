@@ -76,3 +76,11 @@ Parent — [034 — Operate and review the release safely](034-operate-and-revie
 The original mounted draft survived rotation. At 575px and 200% text its actions still shared a row. Search also failed the stacking check and a wrapped long goal missed the center hit test from 767px. The mapped cases now check these fixes, both save and cancel against IndexedDB, and scrolled hit points across the ten widths on learner, dialog, recovery and operator views. The separate mock test checks all 148 manifest states at the ten widths plus 360 and 1280 in both themes.
 
 Run the mapped cases, `npx playwright test tests/mocks.spec.mjs -g L2-017`, `npm run readiness` and `npm test`. Keep 040 sign-off, independent design and screenshot comparisons, physical rotation, OS text scaling and software keyboard checks pending. Existing mocks and tokens supply the design inputs.
+
+## Wrapped actions
+
+At 200% text a long action link wraps on a phone. Its lines now stay centred, as
+they do on the buttons in the mocks. An L2-017.3 case measures each wrapped line
+at 320 px. The sticky header stays compact at that size and the mock header
+grows, so enlarged pages still start at different heights. That needs the
+owner's decision.

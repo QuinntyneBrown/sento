@@ -210,6 +210,25 @@ matrix(() => {
     }
   });
 
+  test('L2-017.3 wrapped actions stay centred at 200%', async ({ page, origin }) => {
+    const access = new AccessView(page);
+    await page.setViewportSize({ width: 320, height: 640 });
+    await access.visit(origin + '/plans');
+    await expect(access.wideActions.first()).toBeVisible();
+    await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+    // Compare the spare space on each side of every wrapped line.
+    const offsets = await access.wideActions.evaluateAll(links => links.flatMap(link => {
+      const text = document.createRange();
+      text.selectNodeContents(link.firstChild);
+      const lines = [...text.getClientRects()];
+      const middles = lines.map(line => line.x + line.width / 2);
+      return lines.length > 1 ? [Math.max(...middles) - Math.min(...middles)] : [];
+    }));
+    expect(offsets.length).toBeGreaterThan(0);
+    for (const offset of offsets) expect(offset).toBeLessThan(1);
+    expect(await page.evaluate(bounds)).toEqual([]);
+  });
+
   test('L2-017.3 rotate a long draft at 200% and cancel or save', async ({ page, origin }) => {
     const editor = new PlanEditor(page, origin);
     const goal = 'Pause '.repeat(33).trim();

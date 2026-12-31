@@ -153,6 +153,7 @@ export class AccessView {
     this.navigation = page.getByRole('navigation', { name: 'Primary' });
     this.missingAlternatives = page.locator('img:not([alt]), svg:not([aria-hidden=true]):not([aria-label])');
     this.namedControls = page.locator('a[href]:visible, button:visible, textarea:visible, input:visible, progress:visible');
+    this.wideActions = page.getByRole('main').locator('a.primary:visible, a.outline:visible');
     this.refresh = page.locator('meta[http-equiv=refresh]');
     this.alert = page.getByRole('alert');
     this.badge = page.locator('[data-state]');
