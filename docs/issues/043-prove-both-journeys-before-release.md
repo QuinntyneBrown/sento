@@ -1,6 +1,6 @@
 # 043 — Prove both journeys before release
 
-**Status:** Open · **Type:** Epic · **Journey:** n/a · **Effort:** 5 days
+**Status:** Open · **Type:** Epic · **Journey:** n/a · **Effort:** 7 days
 
 ## Goal
 
@@ -36,6 +36,8 @@ Run both journeys on fresh profiles. Initially the report accepts a missing devi
 - [ ] [044 — Complete guided learning across a media outage](044-complete-guided-learning-across-a-media-outage.md) — L2-024.1, L2-024.3 verified on candidate, awaiting 029 and 042 reviews
 - [ ] [045 — Complete a personal plan through a failed edit](045-complete-a-personal-plan-through-a-failed-edit.md) — L2-024.2 verified on candidate, awaiting 015 and 042 reviews
 - [ ] [046 — Reject incomplete release evidence](046-reject-incomplete-release-evidence.md) — L2-025.1, L2-025.2, L2-025.3, L2-025.4 — candidate audit implemented, signed evidence pending
+- [x] [049 — Deploy the latest build locally](049-deploy-locally.md) — L2-024.4
+- [x] [050 — Remove the local preview notice](050-remove-preview-notice.md) — L2-024.5
 
 ## Notes
 

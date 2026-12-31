@@ -121,5 +121,6 @@ export function candidate({ secure = false, preview = true, videoFixture = false
 }
 
 if (import.meta.main) {
-  console.log(await redirectTo(candidate({ secure: true }), 4322, 4323));
+  const ephemeral = process.argv.includes('--ephemeral');
+  console.log(await redirectTo(candidate({ secure: true }), ephemeral ? 0 : 4322, ephemeral ? 0 : 4323));
 }

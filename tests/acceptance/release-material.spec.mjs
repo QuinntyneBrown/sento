@@ -283,6 +283,13 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
             await ui.open(url);
             await expect(ui.recovery.message).toContainText('C1');
             await expect(ui.approve).toBeDisabled();
+            if (fault === 'missing') {
+              await ui.holdFormNavigation();
+              await ui.recovery.restore();
+              await expect(ui.loading).toBeVisible();
+              await expect(ui.approve).not.toBeVisible();
+              await ui.open(url);
+            }
             expect(await ui.fits()).toBe(true);
             expect(readFileSync(fixture.live, 'utf8')).toBe('previous');
             fixture.prepare();

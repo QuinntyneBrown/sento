@@ -6,6 +6,7 @@ import { mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync
 import { createServer } from 'node:https';
 import { dirname, join } from 'node:path';
 import { ReleaseGate } from './release-material.mjs';
+import { operatorLoading, operatorLoadingPolicy } from './operator-loading.mjs';
 
 const styles = ['tokens/tokens.css', 'assets/components.css'].map(path =>
   readFileSync(new URL('../docs/design-system/' + path, import.meta.url), 'utf8')).join('\n');
@@ -41,14 +42,14 @@ function render(path, { failures, records, version }, approved) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Publisher review · Sento</title><style>${styles}</style>
     <body class="sento"><main><span class="tag">Publisher · Release review</span>
-    <h1>Review lesson rights</h1><div class="split">${cards}</div>
+    <h1>Review lesson rights</h1><div class="stack" data-operator-content><div class="split">${cards}</div>
     ${blocked ? `<div class="warn" role="alert">Release blocked. ${escape(failures.join(', '))}.
       Check proof, permission dates and visible credit.</div>`
       : `<div class="notice" role="status">${approved ? 'Release approved' : 'Evidence complete for inventory and security'} · ${version}</div>`}
-    <form action="${path}"><button class="outline">${blocked ? 'Preview corrected record' : 'Review again'}</button></form>
+    <form action="${path}" data-operator-refresh><button class="outline">${blocked ? 'Preview corrected record' : 'Review again'}</button></form>
     <form method="post" action="${path}?approve=${version}">
       <button class="primary" ${blocked || approved ? 'disabled' : ''}>Approve release</button>
-    </form></main></body></html>`;
+    </form></div>${operatorLoading('Loading publisher review…', 'split', 2)}</main></body></html>`;
 }
 
 // The trusted job supplies all paths. The browser can only preview or approve this candidate.
@@ -81,7 +82,7 @@ export async function startPublisher({ inputs, proof, store, security, acceptanc
     }
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('Referrer-Policy', 'same-origin');
-    res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'");
+    res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; " + operatorLoadingPolicy);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     try {
       const review = ReleaseGate.review(...inputs, proof);

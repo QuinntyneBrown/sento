@@ -20,7 +20,7 @@ command after integrating changes. Before pushing, also run the affected tests
 and follow the plan's red, green, regression and remote verification rules.
 The viewer alone cannot establish readiness.
 
-Read the 41 rows in order. Each row identifies the issue and lists any criteria
+Read the 43 rows in order. Each row identifies the issue and lists any criteria
 without passing evidence in the spec named by that issue. Browser criteria need
 390 and 1440 in light and dark using the existing matrix names. Non-browser
 scope must be explicit. A skipped, failed, retried or unexpectedly passing

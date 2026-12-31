@@ -76,3 +76,14 @@ Parent — [034 — Operate and review the release safely](034-operate-and-revie
 The health view initially returned 404 in all three cases. The isolated operator console now covers failed and malformed reads, third-failure alerts, retry delivery, uninterrupted two-success recovery, refresh retry and private-marker exclusion with histogram checks. Confirm 035 and 023 release prerequisites and independent scheduling, persistent history and notification routing before sign-off.
 
 Run the mapped Playwright cases above across both sizes and themes, then run `npm run readiness` and `npm test` on the same revision. The local cases pass. Keep release and independent design and device review open.
+
+## Access and refresh states
+
+The isolated Health view renders the reference access heading and contact
+instructions for an unauthenticated request. It retains the 401 Basic
+challenge, no-store response and independent operator origin. The response
+contains no delivery metrics or incident data.
+
+Authenticated Refresh and Try again show the delivery loading status and
+skeletons during the form navigation. The focused tests hold form submission
+after activation to verify the pending view, then repeat the normal recovery.

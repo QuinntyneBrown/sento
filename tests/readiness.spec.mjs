@@ -11,10 +11,10 @@ const path = (id, deps = []) => ({
 const pass = { title: 'L2-001.1 example', file: 'a.spec.mjs', passed: true };
 const plan = [path('001'), path('002', ['001']), path('003', ['001']), path('004', ['002', '003'])];
 
-test('L2-025.1 maps all 41 paths to their own commands in order', () => {
+test('L2-025.1 maps all 43 paths to their own commands in order', () => {
   const rows = readPlan();
-  expect(rows).toHaveLength(41);
-  expect(new Set(rows.flatMap(row => row.criteria.map(c => c.code))).size).toBe(87);
+  expect(rows).toHaveLength(43);
+  expect(new Set(rows.flatMap(row => row.criteria.map(c => c.code))).size).toBe(89);
   expect(rows[20].deps).toEqual(['024', '025', '013', '020']);
   expect(rows.at(-1).id).toBe('046');
 });

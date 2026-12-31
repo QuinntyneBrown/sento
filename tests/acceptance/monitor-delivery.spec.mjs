@@ -21,7 +21,12 @@ matrix(() => {
     const job = await rehearsal(page);
     const ui = new HealthPage(page);
     try {
-      expect((await page.request.get(job.url)).status()).toBe(401);
+      const denied = await page.request.get(job.url);
+      expect(denied.status()).toBe(401);
+      expect(denied.headers()['www-authenticate']).toContain('Basic');
+      const denial = await denied.text();
+      expect(denial).toContain('Maintainer access required');
+      expect(denial).not.toContain('Incident history');
       for (const faults of [paths, paths, [], paths, paths]) {
         await job.minute(faults);
         expect(job.snapshot().history).toHaveLength(0);
@@ -59,6 +64,11 @@ matrix(() => {
       await expect(ui.alerts).toHaveCount(1);
       await expect(ui.history).toContainText('Open');
       await job.minute();
+      await ui.holdFormNavigation();
+      await ui.refresh();
+      await expect(ui.loading).toBeVisible();
+      await expect(ui.history).toHaveCount(0);
+      await ui.open(job.url);
       job.interrupt(true);
       await ui.refresh();
       await expect(ui.recovery.message).toContainText('Health unavailable');

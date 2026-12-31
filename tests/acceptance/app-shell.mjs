@@ -15,6 +15,11 @@ export class AppShell {
     this.recovery = new RecoveryPanel(this.main, retryLabel);
   }
   open(url) { return this.page.goto(url); }
+  holdFormNavigation() {
+    return this.page.evaluate(() => {
+      document.addEventListener('submit', event => event.preventDefault(), { once: true });
+    });
+  }
   headerColors() {
     return this.header.evaluate(header => ({
       header: getComputedStyle(header).backgroundColor,

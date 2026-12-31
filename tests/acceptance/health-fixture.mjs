@@ -48,6 +48,7 @@ export async function rehearsal(page) {
 
 export class HealthPage extends AppShell {
   history = this.main.getByRole('listitem');
+  loading = this.main.getByRole('status').filter({ hasText: 'Loading delivery health' });
   alerts = this.main.getByRole('alert');
   refresh() { return this.main.getByRole('button', { name: 'Refresh' }).click(); }
 }

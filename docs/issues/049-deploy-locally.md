@@ -42,3 +42,11 @@ Non-browser scope — Check the npm process, HTTP redirect and served bytes dire
 The command above first failed with npm’s missing script error. After registration,
 the same test passed with an edited copy of `app/home.js`. Both ports must be free.
 `npm test` passed.
+
+## Isolated readiness rehearsal
+
+With `TUTTI_NO_DEPLOY=1`, the startup acceptance test runs the copied checkout
+on ephemeral loopback ports. It still verifies the HTTP redirect, HTTPS
+response and current checkout bytes. The standard local startup uses ports
+4322 and 4323. Pass `--ephemeral` after `npm run deploy:local --` to allocate
+separate ports for a local rehearsal.

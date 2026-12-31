@@ -8,6 +8,8 @@ export class PublisherPage extends AppShell {
     super(page, undefined, 'Preview corrected record');
     this.credit = page.locator('footer');
     this.status = this.main.getByRole('status');
+    this.loading = this.status.filter({ hasText: 'Loading publisher review' });
+    this.reviewAgain = this.main.getByRole('button', { name: 'Review again' });
     this.approve = this.main.getByRole('button', { name: 'Approve release' });
   }
   authenticate(url, authorization) {

@@ -46,3 +46,12 @@ Deny promotion by a reader. Initially the denied action changes the release. Ver
 ## Notes
 
 Effort is the sum of the children. Use their criterion tests and [execution contract](implementation-plan.md) for acceptance. Start with the missing outcome in 035. Require green success, failure and recovery cases across all children before closing. External prerequisites apply to the children that link them.
+
+## Review refresh status
+
+The isolated review view shows the publisher loading status while an operator
+refreshes the inventory or previews a correction. The form still performs the
+original GET and the approval form still performs the authenticated POST. The
+authenticated documents allow the static enhancement through its hash in
+Content Security Policy. The missing-proof regression verifies the loading
+status and hidden approval action while the corrected preview is pending.

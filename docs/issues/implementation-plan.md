@@ -70,4 +70,6 @@ These 20 slices exceed the first Tutti batch limit. Run another assignment batch
 | 38 | `docs/issues/045-complete-a-personal-plan-through-a-failed-edit.md` | J24 Verify both learner journeys | 2 | 042, 015 |
 | 39 | `docs/issues/047-keep-the-header-visible.md` | J16 Switch screen sizes | 1 | None |
 | 40 | `docs/issues/048-narrate-with-heart.md` | J08 Watch a video lesson | 1 | 023 |
-| 41 | `docs/issues/046-reject-incomplete-release-evidence.md` | J27 Audit release evidence | 2 | 044, 045, 036, 039, 047, 048 |
+| 41 | `docs/issues/049-deploy-locally.md` | J28 Deploy locally | 1 | None |
+| 42 | `docs/issues/050-remove-preview-notice.md` | J28 Deploy locally | 1 | 049 |
+| 43 | `docs/issues/046-reject-incomplete-release-evidence.md` | J27 Audit release evidence | 2 | 044, 045, 036, 039, 047, 048 |

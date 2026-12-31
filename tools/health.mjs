@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { listen, localTLS } from './loopback.mjs';
 import { candidate } from './candidate.mjs';
+import { operatorLoading, operatorLoadingPolicy } from './operator-loading.mjs';
 
 const resources = {
   Catalogue: '/catalog.json',
@@ -109,11 +110,17 @@ export async function startHealth(edge, {
   const authorization = 'Basic ' + Buffer.from('operator:' + password).toString('base64');
   const server = createServer(localTLS(), (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
-    res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'");
+    const policy = "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'";
+    res.setHeader('Content-Security-Policy', policy);
+    const isHealth = req.method === 'GET' && req.url.split('?')[0] === '/health';
     if (req.headers.authorization !== authorization) {
-      return res.writeHead(401, { 'WWW-Authenticate': 'Basic realm="Sento operations"' }).end();
+      res.writeHead(401, { 'WWW-Authenticate': 'Basic realm="Sento operations"',
+        'Content-Type': 'text/html; charset=utf-8' });
+      return res.end(isHealth ? healthPage('Maintainer access required', `
+        <main><h1>Maintainer access required</h1><p>Contact the release owner to request access.</p></main>`) : '');
     }
-    if (req.method !== 'GET' || req.url.split('?')[0] !== '/health') return res.writeHead(404).end();
+    if (!isHealth) return res.writeHead(404).end();
+    res.setHeader('Content-Security-Policy', policy + '; ' + operatorLoadingPolicy);
     const ready = available();
     res.writeHead(ready ? 200 : 503, { 'Content-Type': 'text/html; charset=utf-8' })
       .end(render(ready, states, metrics, history));
@@ -137,15 +144,19 @@ function render(ready, states, metrics, history) {
   const entries = history.map(row => `<li><strong>${row.resource} · ${row.resolved ? 'Resolved' : 'Open'}</strong>
     <p>First failure ${row.first}<br>Opened ${row.opened}<br>
     ${row.resolved ? 'Resolved ' + row.resolved : 'Check the delivery origin.'}</p></li>`).join('');
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-    <title>Delivery health · Sento</title><style>${styles}</style><body class="sento">
-    <main class="stack"><span class="tag">Operations · Release ${release}</span><h1>Delivery health</h1>
+  return healthPage('Delivery health', `<main><span class="tag">Operations · Release ${release}</span>
+    <h1>Delivery health</h1><div class="stack" data-operator-content>
     ${ready ? `<p>One probe per minute. Times in UTC. Only aggregate traffic is shown.</p>
       <div class="grid">${cards}</div><section class="panel stack"><h2>Incident history</h2>
       ${entries ? '<ol>' + entries + '</ol>' : '<p>No incidents this session.</p>'}</section>`
       : '<p role="alert" class="warn">Health unavailable. Try refreshing this view.</p>'}
-    <form action="/health"><button class="primary">${ready ? 'Refresh' : 'Try again'}</button></form>
-    </main></body></html>`;
+    <form action="/health" data-operator-refresh><button class="primary">${ready ? 'Refresh' : 'Try again'}</button></form>
+    </div>${operatorLoading('Loading delivery health…', 'grid', 3)}</main>`);
+}
+
+function healthPage(title, main) {
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+    <title>${title} · Sento</title><style>${styles}</style><body class="sento">${main}</body></html>`;
 }
 
 if (import.meta.main) {

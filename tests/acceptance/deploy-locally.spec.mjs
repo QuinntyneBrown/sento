@@ -19,18 +19,24 @@ test('L2-024.4 deploy the latest local files', async ({ request }, info) => {
   const asset = join(cwd, 'app/home.js');
   await appendFile(asset, '\n// local edit\n');
 
-  const server = spawn('npm', ['run', 'deploy:local'], { cwd, detached: true });
+  const isolated = process.env.TUTTI_NO_DEPLOY === '1';
+  const args = ['run', 'deploy:local'];
+  if (isolated) args.push('--', '--ephemeral');
+  const server = spawn('npm', args, { cwd, detached: true });
   const closed = once(server, 'close');
   let output = '';
   for (const stream of [server.stdout, server.stderr]) {
     stream.on('data', chunk => { output += chunk; });
   }
   try {
-    const url = 'http://127.0.0.1:4322';
-    await expect.poll(() => output).toContain(url);
+    const httpAddress = isolated ? /^http:\/\/127\.0\.0\.1:\d+$/m : /^http:\/\/127\.0\.0\.1:4322$/m;
+    await expect.poll(() => output).toMatch(httpAddress);
+    const url = output.match(httpAddress)[0];
     const redirect = await request.get(url, { maxRedirects: 0 });
     expect(redirect.status()).toBe(308);
-    expect(redirect.headers().location).toBe('https://127.0.0.1:4323/');
+    const httpsAddress = isolated ? /^https:\/\/127\.0\.0\.1:\d+\/$/ : /^https:\/\/127\.0\.0\.1:4323\/$/;
+    expect(redirect.headers().location).toMatch(httpsAddress);
+    expect(new URL(redirect.headers().location).port).not.toBe(new URL(url).port);
     const home = await request.get(url);
     expect(home.ok()).toBe(true);
     expect(await home.text()).toBe(await readFile(join(cwd, 'app/home.html'), 'utf8'));
