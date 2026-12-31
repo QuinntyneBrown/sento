@@ -25,3 +25,13 @@ export const destinations = new Map([
   ['/lesson/pause', 'A moment to pause'],
   ['/lesson/view', 'Another point of view'],
 ]);
+
+// Reverse the equal titles in the source so sorting must break the tie by ID.
+export const searchCards = [
+  { ...card('b', 'Pause together', 'video', 3, 'empathy'), summary: 'A shared pause' },
+  { ...card('outside', 'Pause alone', 'guide', 3, 'reflect'), summary: 'Practice empathy' },
+  { ...card('listen', 'Listen first', 'exercise', 3, 'empathy'), summary: 'Take a pause before answering' },
+  { ...card('a', 'Pause together', 'article', 3, 'empathy'), summary: 'Listen closely' },
+  card('ask', 'Ask a question', 'guide', 3, 'reflect', 'empathy'),
+  card('other', 'Write a note', 'article', 3, 'reflect'),
+];

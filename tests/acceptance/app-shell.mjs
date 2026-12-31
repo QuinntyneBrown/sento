@@ -14,6 +14,7 @@ class RecoveryPanel {
   constructor(main, retryLabel) {
     this.message = main.getByRole('alert');
     this.replacement = main.getByRole('link', { name: 'Use approved resize' });
+    this.clear = main.getByRole('button', { name: 'Clear all' });
     this.retry = main.getByRole('button', { name: retryLabel });
   }
   replace() { return this.replacement.click(); }

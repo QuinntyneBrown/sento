@@ -23,6 +23,10 @@ Open [the field guide](index.html) locally. Extracted on 30 December 2026 from [
 
 Use a single reading column. Put the example in a rounded surface after the objective. Keep the primary action in flow after the instructions. Use a named link for the exercise and a button to retry an interrupted read. On failure, replace the loading status with one alert and focus the retry button. Use the existing focus ring in both themes.
 
+## Library search
+
+Keep the labelled [search field](components/text-field.html) and [topic chips](components/chip.html) in place when replacing [cards](components/card.html). Use one polite count beside **Clear all**. On [no matches](../mocks/pages/library/no-results.html), offer a shorter phrase. Clearing selects **All topics** and returns [visible focus](../mocks/pages/library/focus.html) to the empty field. Reserve alerts for loading failures.
+
 ## Components
 
 Context links indicate core extensions rather than an existing product control. Additional variants are examples.

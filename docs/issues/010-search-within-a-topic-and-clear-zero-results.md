@@ -58,14 +58,34 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+Use `node tools/candidate.mjs` and open [Explore](http://127.0.0.1:4322/explore). The three commands above run [find-material.spec.mjs](../../tests/acceptance/find-material.spec.mjs) at 390 × 844 touch and 1440 × 900 desktop in light and dark. DiscoveryPage uses the shared AppShell, Card and RecoveryPanel. Touch submits with the button and desktop uses Enter.
+
+| Criterion | Observed before implementation | Passing rerun |
+| --- | --- | --- |
+| L2-003.1 | The isolated browse fixture returned six cards for padded mixed-case pause. On the shared topic page, Ask a question survived. | 4/4. The three release-pinned targets include a summary match and tied titles in ID order. The dual-tag guide also matches part of its second topic name. |
+| L2-003.2 | Blank submission in the isolated fixture reset empathy and showed two unrelated cards. | 4/4. After a narrower search, empty and three-space submissions restore all four empathy or all six catalogue links. |
+| L2-003.3 | The miss initially returned six results. The integrated page retained four, then reported zero without the recovery hint. | 4/4. One status mutation reports zero. Clear all restores six targets, count, All topics and focus on the empty field. |
+
+The first runs used a temporary topic-only host while 009 was absent. Repeated on the shared candidate after the topic controls and release-pinned cards landed. A separate check against the ten-item 011 candidate matched an empathy summary, restored both topic items on whitespace and recovered all ten after a miss. Results, miss and cleared states fit at eleven widths from 320 to 1440 in both themes.
+
+Magic Patterns confirmed Search matches, No matches and Focus on search in the Sento learner experience. Reviewed the three existing mocks on both devices and themes. Mock and design-system checks returned no errors or warnings. All 192 contrast checks passed. The status check observes browser updates. Screen reader speech and editorial approval remain separate reviews.
+
+Used implementing-issues, implementing-incrementally, engineering-requirements, writing-html-mocks, extracting-design-systems and writing-software-design-documents. The native browser app runs directly without Angular or a build step. No browser exemptions apply.
+
+After integrating 011 at `30f2e22`, `npm test` passed 3 viewer checks, `npx playwright test tests/acceptance` passed 83 cases and `npx playwright test` passed all 112.
+
+**Pending 009.** Repeat the browser suite with the completed browse and return journey before closing this slice.
 
 ## Notes
 

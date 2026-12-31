@@ -5,11 +5,35 @@ export class DiscoveryPage extends AppShell {
   constructor(page, origin) {
     super(page, origin);
     this.titles = this.main.getByRole('heading', { level: 3 });
+    this.input = this.main.getByRole('searchbox', { name: 'Search by title or topic' });
+    this.empty = this.main.getByRole('heading', { name: 'No lessons found' });
+    this.links = this.main.getByRole('link').filter({ visible: true });
     this.count = this.main.getByRole('status');
   }
   card(title) { return new Card(this, title); }
   open() { return this.page.goto(this.origin + '/explore'); }
-  select(name) { return this.main.getByRole('button', { name, exact: true }).click(); }
+  select(name) { return this.topic(name).click(); }
+  targets() {
+    return this.links.evaluateAll(links => links.map(link => link.getAttribute('href')));
+  }
+  topic(name) { return this.main.getByRole('button', { name, exact: true }); }
+  async search(query) {
+    await this.input.fill(query);
+    if (this.page.viewportSize().width === 390) {
+      await this.main.getByRole('button', { name: 'Search', exact: true }).tap();
+    } else {
+      await this.input.press('Enter');
+    }
+  }
+  observeCounts() {
+    return this.count.evaluate(node => {
+      window.counts = [];
+      new MutationObserver(records => {
+        for (const record of records) window.counts.push(record.target.textContent);
+      }).observe(node, { childList: true, characterData: true, subtree: true });
+    });
+  }
+  counts() { return this.page.evaluate(() => window.counts); }
   replaceOnce(change) {
     return this.page.route('**/catalog.json', async route => {
       const response = await route.fetch();

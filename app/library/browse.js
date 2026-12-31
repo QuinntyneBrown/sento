@@ -44,17 +44,28 @@ function resourceLink(card, topics, release) {
 function showLibrary({ topics, cards, release }) {
   cards.sort((a, b) => a.title.localeCompare(b.title, 'en') || (a.id < b.id ? -1 : 1));
 
+  const form = document.querySelector('form');
+  const input = form.querySelector('input');
+  let query = '';
+  let selected = '';
+
   function select(topic) {
+    selected = topic;
     heading.textContent = topics[topic] || 'Find a lesson';
     for (const button of filters.children) {
       const active = button.value === topic;
       button.setAttribute('aria-pressed', String(active));
       button.className = active ? 'active' : 'outline';
     }
-    const matches = cards.filter(card => !topic || card.topics.includes(topic));
+    const matches = cards.filter(card => {
+      if (topic && !card.topics.includes(topic)) return false;
+      const fields = [card.title, card.summary, ...card.topics.map(key => topics[key])];
+      return fields.some(field => field.toLowerCase().includes(query));
+    });
     count.textContent = matches.length + (matches.length === 1 ? ' result' : ' results');
     grid.replaceChildren();
-    if (!matches.length) grid.textContent = 'No lessons here yet. Choose another topic.';
+    document.querySelector('#empty').hidden = matches.length > 0 || !query;
+    if (!matches.length && !query) grid.textContent = 'No lessons here yet. Choose another topic.';
     for (const card of matches) {
       grid.append(resourceLink(card, topics, release));
     }
@@ -67,6 +78,20 @@ function showLibrary({ topics, cards, release }) {
     button.onclick = () => select(key);
     filters.append(button);
   }
+  form.querySelector('button').disabled = false;
+  form.onsubmit = event => {
+    event.preventDefault();
+    query = input.value.trim().toLowerCase();
+    select(selected);
+  };
+  const clear = document.querySelector('#clear');
+  clear.disabled = false;
+  clear.onclick = () => {
+    input.value = '';
+    query = '';
+    select('');
+    input.focus();
+  };
   select('');
 }
 

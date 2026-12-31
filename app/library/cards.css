@@ -17,3 +17,14 @@
 .sento .card small {
   font: var(--text-body);
 }
+
+.sento form[role="search"] {
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.sento form[role="search"] label {
+  display: grid;
+  flex: 1 1 var(--measure-215px);
+  gap: var(--space-2);
+}

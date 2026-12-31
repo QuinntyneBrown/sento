@@ -16,8 +16,23 @@
   <main id="main" tabindex="-1">
     <span class="tag">Explore · Learning library</span>
     <h1 tabindex="-1">Find a lesson</h1>
+    <form class="row full" role="search">
+      <label>Search by title or topic
+        <input type="search" placeholder="Try “feeling”" autocomplete="off">
+      </label>
+      <button class="primary" disabled>Search</button>
+    </form>
     <div class="row" role="group" aria-label="Topics"></div>
-    <h2 role="status" tabindex="-1">Loading lessons…</h2>
+    <div class="row between">
+      <h2 role="status" tabindex="-1">Loading lessons…</h2>
+      <button class="outline" type="button" id="clear" disabled>Clear all</button>
+    </div>
+    <div id="empty" hidden>
+      <div class="notice">
+        <h3>No lessons found</h3>
+        <p>Try a shorter phrase or clear all filters to browse every topic.</p>
+      </div>
+    </div>
     <div class="grid"></div>
   </main>
   <template id="error">
