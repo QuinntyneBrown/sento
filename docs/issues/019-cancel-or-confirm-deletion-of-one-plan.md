@@ -77,3 +77,10 @@ Run the two commands above against [control-personal-data.spec.mjs](../../tests/
 ## Notes
 
 Parent — [012 — Build and protect a personal routine](012-build-and-protect-a-personal-routine.md). J18 in [journeys](../journeys.md) — Remove personal data. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Dialog parity
+
+Delete, discard, clear and add dialogs match their default, busy and failed
+HTML states. Focus stays on Cancel while a removal is pending and after it
+fails, so a repeated Enter never retries a deletion. The failure explains that
+nothing was removed and keeps the retry beside Cancel.

@@ -4,11 +4,13 @@ import { AppShell } from './app-shell.mjs';
 export class PlanEditor extends AppShell {
   followError() { return this.goalError.click(); }
   constructor(page, origin, guided = false) {
-    super(page, origin);
-    this.path = guided ? '/guides/signals' : '/plans';
+    super(page, origin, /^(?:Retry save|Try again)$/);
+    this.path = guided ? '/guides/signals' : '/plans#goal';
+    this.start = this.main.getByRole('link', { name: 'Create personal plan' });
     this.goal = this.main.getByRole('textbox', { name: /Your goal/ });
     this.exercise = this.main.locator('form').getByRole('checkbox', { name: /Body scan/ });
-    this.submit = this.main.getByRole('button', { name: guided ? /^Start/ : 'Save plan' });
+    this.submit = this.main.getByRole('button', { name: guided ? /^Start/ : /^(?:Save plan|Retry save)$/ });
+    this.exit = this.main.getByRole('article').getByRole('link', { name: 'My plans' });
     this.notice = this.main.locator('.notice:has(~ * button, ~ button)');
     this.selected = this.main.locator('form').getByRole('checkbox', { checked: true });
     this.result = this.main.locator('#result');
@@ -18,8 +20,22 @@ export class PlanEditor extends AppShell {
     this.cancelButton = this.form.getByRole('button', { name: 'Cancel' });
     this.goalError = this.form.getByRole('link', { name: 'Enter a goal.' });
   }
-  open() { return super.open(this.origin + this.path); }
-  enter(value) { return this.goal.fill(value); }
+  // Leave the current plan before opening another draft.
+  async open() {
+    await super.open('about:blank');
+    return super.open(this.origin + this.path);
+  }
+  async begin() {
+    await this.goal.or(this.start).or(this.exit).filter({ visible: true }).first().waitFor();
+    if (await this.exit.isVisible()) await this.exit.click();
+    await this.goal.or(this.start).filter({ visible: true }).first().waitFor();
+    if (await this.start.isVisible()) await this.start.click();
+    await this.goal.waitFor();
+  }
+  async enter(value) {
+    await this.begin();
+    await this.goal.fill(value);
+  }
   choice(name) { return this.form.getByRole('checkbox', { name }); }
   remove(name) { return this.choice(name).uncheck(); }
   add(name) { return this.choice(name).check(); }
@@ -33,7 +49,7 @@ export class PlanEditor extends AppShell {
     await this.form.getByRole('checkbox', { name: /Compare two moments/ }).check();
     await this.form.getByRole('checkbox', { name: /Take one breath/ }).check();
     await this.save();
-    await this.main.getByRole('heading', { name: goal, exact: true }).waitFor();
+    await this.main.getByRole('article').getByRole('heading', { name: goal, exact: true }).waitFor();
   }
   async reselect() { await this.exercise.uncheck(); await this.select(); }
   save() { return this.submit.click(); }
@@ -86,20 +102,38 @@ export class PlanEditor extends AppShell {
 }
 
 export class PersonalPlanPage extends AppShell {
-  constructor(page, origin, retryLabel) {
+  constructor(page, origin, retryLabel = 'Retry update') {
     super(page, origin, retryLabel);
     this.rows = this.main.getByRole('article');
-    this.goals = this.rows.getByRole('heading');
-    this.items = this.rows.getByRole('listitem');
+    this.exit = this.rows.getByRole('link', { name: 'My plans' });
+    this.goals = this.rows.locator('h3, [id^="plan-"]');
+    this.items = this.rows.locator('[role=listitem] label');
+    this.completed = this.rows.getByText('Plan complete. Review your practice or start another plan.');
+    this.form = this.main.locator('form');
     this.progress = this.rows.getByRole('progressbar');
-    this.empty = this.main.getByText('No plans yet.');
+    this.empty = this.main.getByRole('heading', { name: 'Start with one small step.' });
+    this.create = this.main.getByRole('link', { name: 'Create personal plan' });
+  }
+  // Return to the list from an open or unavailable plan.
+  async list() {
+    const leave = this.exit.or(this.recovery.returnLink);
+    await leave.or(this.create).or(this.form).filter({ visible: true }).first().waitFor();
+    if (await this.form.isVisible()) await this.myPlans();
+    else if (await leave.isVisible()) {
+      // A removal in another tab can close the plan first.
+      await leave.click({ timeout: 2000 }).catch(() => {});
+    }
+    await this.create.waitFor();
   }
   goalNamed(value) { return this.goals.filter({ hasText: value }); }
   plan(goal) {
     const row = this.rows.filter({ has: this.page.getByRole('heading', { name: goal, exact: true }) });
     return {
       row,
-      open: () => row.getByRole('button', { name: /^Open plan / }).click(),
+      open: async () => {
+        await this.list();
+        await row.getByRole('button', { name: /^Open plan / }).click();
+      },
       mark(name) { return this.box(name).check(); },
       reverse(name) { return this.box(name).uncheck(); },
       toggle(name, touch = false) { return touch ? this.box(name).tap() : this.box(name).click(); },
@@ -108,10 +142,10 @@ export class PersonalPlanPage extends AppShell {
       reviewExercise() { return this.review.click(); },
       startPractice(name) { return this.practice(name).click(); },
       notice: new StatusNotice(row, true),
-      badge: row.locator('.tag'),
+      badge: row.locator('[data-state]'),
       refresh: row.getByRole('button', { name: 'Refresh' }),
       another: row.getByRole('button', { name: 'Create another plan' }),
-      practice: name => row.getByRole('link', { name: 'Practice ' + name, exact: true }),
+      practice: name => row.getByRole('link', { name: 'Review ' + name, exact: true }),
       review: row.getByRole('link', { name: 'Review Body scan' }),
       box: name => row.getByRole('checkbox', { name }),
       progress: row.getByRole('progressbar'),
@@ -131,15 +165,18 @@ export class PlansPage extends PersonalPlanPage {
   discard = this.main.getByRole('button', { name: 'Discard unreadable plan' });
   requestDiscard(index = 0) { return this.discard.nth(index).click(); }
   opener(index) { return this.rows.nth(index).getByRole('button', { name: 'Open plan ' + (index + 1), exact: true }); }
-  editButton(index) { return this.rows.nth(index).getByRole('button', { name: 'Edit plan' }); }
-  openPlan(index) {
-    return this.opener(index).click();
+  editButton() { return this.rows.getByRole('button', { name: 'Edit plan' }); }
+  async openPlan(index) {
+    await this.list();
+    await this.opener(index).click();
+    await this.exit.waitFor();
   }
   mark(index, name) { return this.checkState(index, name).check(); }
   enterPlan(index) { return this.opener(index).press('Enter'); }
   toggle(index, name) { return this.checkState(index, name).click(); }
+  // An open plan replaces the list, so its index only selects it.
   checkState(index, name) {
-    return this.rows.nth(index).getByRole('checkbox', { name });
+    return this.rows.getByRole('checkbox', { name });
   }
   edit(index) {
     return this.editButton(index).click();
@@ -149,12 +186,14 @@ export class PlansPage extends PersonalPlanPage {
 
 export class StatusNotice {
   constructor(container, progress = false) {
-    this.message = progress ? container.getByRole('status') : container.locator('#result');
+    this.message = progress ? container.locator('strong[role=status]') : container.locator('#result');
   }
 }
 
 export class RemovalPage extends PlansPage {
   clearAll() { return this.clear.click(); }
+  resumeGuide = this.main.getByRole('link', { name: /^Resume learning ·/ });
+  resumeGuided() { return this.resumeGuide.click(); }
   createPlan() { return this.createPersonal.click(); }
   browsePlans() { return this.browseGuides.click(); }
   progressBars = this.main.getByRole('progressbar');
@@ -165,15 +204,15 @@ export class RemovalPage extends PlansPage {
     super(page, origin, 'Retry deletion');
     this.confirmation = new ConfirmDialog(page, origin);
     this.status = new StatusNotice(page);
-    this.p = this.rows.filter({ hasText: 'Body scan' });
-    this.q = this.rows.filter({ hasText: 'Switch seats' });
-    this.remove = this.p.getByRole('button', { name: 'Delete plan' });
+    this.p = this.rows.filter({ hasText: '1 of 1 complete' });
+    this.q = this.rows.filter({ hasText: '0 of 1 complete' });
+    this.remove = this.rows.getByRole('button', { name: 'Delete plan' });
   }
   visit() { return this.open(this.origin + '/plans'); }
   completeP() { return this.checkState(0, 'Body scan').check(); }
   enterDelete() { return this.remove.press('Enter'); }
   request() { return this.remove.click(); }
-  requestQ() { return this.q.getByRole('button', { name: 'Delete plan' }).click(); }
+  requestQ() { return this.remove.click(); }
   holdConnection() {
     return this.page.evaluate(() => {
       const open = IDBFactory.prototype.open;

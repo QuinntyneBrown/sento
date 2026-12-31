@@ -1,5 +1,5 @@
 import { personalPlans, appendExercise } from './storage.js';
-import { validPlan, showWriteFailure } from './editor.js';
+import { address, validPlan } from './editor.js';
 
 function button(label, action) {
   const control = document.createElement('button');
@@ -16,7 +16,6 @@ export function planButton(activity, catalog) {
   return opener;
 
   function open() {
-    main.querySelector('#plan-result')?.remove();
     let pending;
     const dialog = document.createElement('dialog');
     dialog.className = 'panel';
@@ -46,7 +45,18 @@ export function planButton(activity, catalog) {
     dialog.oncancel = () => pending?.abort();
     cancel.className = '';
     cancel.autofocus = true;
-    destinations.after(create, cancel);
+    const busy = button('Adding…');
+    busy.className = '';
+    busy.disabled = busy.hidden = true;
+    busy.setAttribute('aria-busy', 'true');
+    destinations.after(create, cancel, busy);
+    function adding(active) {
+      // Keep a failure readable until its retry succeeds.
+      destinations.hidden = active && !destinations.querySelector('[role=alert]');
+      create.hidden = active;
+      busy.hidden = !active;
+      cancel.className = active ? 'outline' : '';
+    }
     const changes = new BroadcastChannel('sento-plan-removal');
     changes.onmessage = () => cancel.click();
     const hide = () => cancel.click();
@@ -64,9 +74,12 @@ export function planButton(activity, catalog) {
       if (!dialog.open) return;
       const alert = document.createElement('div');
       alert.role = 'alert';
-      alert.className = 'warn';
+      alert.className = 'warn row';
       alert.textContent = message;
-      const retry = button('Try again', action);
+      const retry = button('Try again', () => {
+        retry.disabled = true;
+        action();
+      });
       destinations.replaceChildren(alert, retry);
       retry.focus();
     }
@@ -93,32 +106,23 @@ export function planButton(activity, catalog) {
 
     async function add(plan) {
       pending = new AbortController();
-      if (!destinations.querySelector('[role=alert]')) destinations.textContent = 'Adding…';
-      create.disabled = true;
+      adding(true);
       cancel.focus();
       try {
         const result = await appendExercise(plan, activity.id, pending.signal);
         if (result === 'conflict') {
+          adding(false);
           failure('Plan changed. Choose again from the latest plans.', load);
           return;
         }
         dialog.close();
-        const status = main.querySelector('[role=status]') ?? document.createElement('p');
-        status.id = 'plan-result';
-        status.role = 'status';
-        status.className = 'notice';
-        status.textContent = 'Added to plan.';
-        opener.after(status);
+        location.assign(address(plan.id, '?added=1'));
       } catch {
         if (!dialog.open) return;
-        const alert = document.createElement('div');
-        alert.role = 'alert';
-        alert.className = 'warn stack';
-        destinations.replaceChildren(alert);
-        showWriteFailure(alert, 'Storage is unavailable. Nothing changed.', () => add(plan));
+        adding(false);
+        failure('Storage is unavailable. Nothing changed. Allow browser storage or free up space, then try again.', () => add(plan));
       } finally {
         pending = null;
-        create.disabled = false;
       }
     }
   }

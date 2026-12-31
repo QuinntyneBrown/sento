@@ -88,3 +88,15 @@ Before integration with 015, regression checks passed with `npm test` (3 viewer 
 ## Notes
 
 Parent — [012 — Build and protect a personal routine](012-build-and-protect-a-personal-routine.md). J06 in [journeys](../journeys.md) — Revise a saved plan. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## My plans layout parity
+
+My plans, the editor and an open plan now follow their separate HTML mocks
+instead of sharing one long page. The list numbers each personal plan beside
+guided progress. Opening a plan, saving a draft or adding an exercise moves to
+that plan and announces the outcome once. Back returns to the list.
+
+Personal data stays out of the address. Only a UUID key may appear, and an
+unknown key still shows the same unavailable message. The editor keeps its
+single-column actions below 576 px for L2-017.2, where the mock keeps Save and
+Cancel side by side. Checkboxes keep the stronger outline from 042.

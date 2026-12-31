@@ -10,7 +10,7 @@ A browser profile is the local storage boundary. Anyone using the same profile c
 
 Before any first write, the panel explains local persistence, shared access, loss on clearing browser data and avoidance of sensitive details. Prompts have no field, recorder or upload. A private route resolves an opaque fragment key locally. A miss shows a generic unavailable view with a link to the plan list. The guard validates each record before display and never sends values to diagnostics.
 
-The saved list links to `/plans#plan-<uuid>`. The browser sends only the public path to the server. The view checks the fragment against the local plan keys before rendering a single validated card. A missing or invalid key displays the same alert and return link. The list reads the current profile again on return.
+Opening a plan moves to `/plans#plan-<uuid>`. The browser sends only the public path to the server. The view checks the fragment against the local plan keys before rendering a single validated card. A missing or invalid key displays the same alert and return link. The list reads the current profile again on return.
 
 A confirmation dialog names the plan and explains permanent loss. Cancel closes without a transaction. Confirm deletes one key or clears both Sento stores atomically. After commit the guard drops matching drafts and cached views, broadcasts invalidation without values and replaces the route. History traversal and page restoration recheck storage before displaying details. A failed delete keeps the selection pending. Clear all leaves unrelated data intact.
 

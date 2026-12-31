@@ -40,6 +40,30 @@ export function banner(style, name, label) {
   return box;
 }
 
+// A failure with its own retry button, so the action sits below the message.
+export function problem(message, label, action, style = 'primary') {
+  const warning = banner('warn', 'alert', message);
+  warning.setAttribute('role', 'alert');
+  const retry = node('button', label, style);
+  retry.type = 'button';
+  if (style === 'primary') retry.append(icon('arrow', 19));
+  retry.onclick = () => {
+    retry.disabled = true;
+    action();
+  };
+  return [warning, retry];
+}
+
+export function loading(label) {
+  const status = node('div', label, 'stack');
+  status.setAttribute('role', 'status');
+  const shapes = node('div', '', 'stack');
+  shapes.setAttribute('aria-hidden', 'true');
+  shapes.append(node('div', '', 'skeleton'), node('div', '', 'skeleton'), node('div', '', 'skeleton'));
+  status.append(shapes);
+  return status;
+}
+
 const skies = {
   emotions: '--swatch-d6ddfa', regulate: '--swatch-f5d1db', empathy: '--swatch-c0e3d8',
   patterns: '--swatch-e3eab8', reflect: '--swatch-ffcfaa',

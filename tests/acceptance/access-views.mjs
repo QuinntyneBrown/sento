@@ -73,7 +73,7 @@ export async function views(page, origin, info, inspect) {
   await retryCaptions.click();
   await player.restored.waitFor();
   await inspect('restored captions');
-  await visit('/plans', editor.goal);
+  await visit('/plans#goal', editor.goal);
   await editor.save();
   await inspect('invalid');
   await editor.abortOnce();
@@ -83,21 +83,22 @@ export async function views(page, origin, info, inspect) {
   await editor.recovery.retry.waitFor();
   await inspect('save failed');
   await editor.recovery.restore();
-  await plans.openPlan(0);
   await plans.toggle(0, /Body scan/);
-  await plans.rows.getByText('Complete', { exact: true }).waitFor();
+  await plans.completed.waitFor();
   await inspect('complete');
   await plans.request();
   await inspect('delete');
   await plans.confirmation.escape();
+  await plans.list();
   await plans.clear.click();
   await inspect('clear');
   await plans.confirmation.escape();
+  await plans.openPlan(0);
   await plans.edit(0);
   await inspect('edit');
   await editor.cancel();
   const [record] = await editor.plans();
-  await visit('/plans#plan-' + record.id, plans.rows);
+  await visit('/plans#plan-' + record.id, plans.exit);
   await visit('/', page.locator('#resume'));
   await visit('/exercise/body-scan?release=v1', exercise.finish);
   await exercise.complete();
@@ -154,7 +155,7 @@ export class AccessView {
     this.namedControls = page.locator('a[href]:visible, button:visible, textarea:visible, input:visible, progress:visible');
     this.refresh = page.locator('meta[http-equiv=refresh]');
     this.alert = page.getByRole('alert');
-    this.badge = page.locator('article .tag');
+    this.badge = page.locator('[data-state]');
     this.controls = page.locator('dialog[open] button:enabled, body:not(:has(dialog[open])) :is(button:enabled,a[href],textarea,input:enabled,summary):not(.skip)');
     this.video = page.locator('video');
   }

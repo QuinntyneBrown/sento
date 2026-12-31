@@ -1,5 +1,5 @@
 import { validExercise, showPractice } from './exercise/practice.js';
-import { landscape, link, node, row } from './view.js';
+import { landscape, link, loading, node, row } from './view.js';
 
 const main = document.querySelector('main');
 const hasText = value => typeof value === 'string' && value.trim().length > 0;
@@ -94,10 +94,20 @@ function outlineLink(catalog, id) {
 }
 
 async function openLesson(retrying = false) {
-  const status = node('div', 'Loading lesson…');
-  status.setAttribute('role', 'status');
-  main.replaceChildren(status);
   let [, route, id, occurrence] = location.pathname.split('/');
+  if (route === 'plans') {
+    const plan = location.hash.startsWith('#plan-');
+    const draft = location.hash === '#goal' || new URLSearchParams(location.search).has('exercise');
+    const [kicker, title, label] = plan ? ['Personal plan', 'Personal plan', 'Loading personal progress…']
+      : draft ? ['Personal practice', 'Build your plan', 'Loading exercises…']
+        : ['Private to this browser', 'My plans', 'Loading my plans…'];
+    main.classList.toggle('narrow', plan || draft);
+    main.replaceChildren(node('span', kicker, 'tag'), node('h1', title), loading(label));
+  } else {
+    const status = node('div', 'Loading lesson…');
+    status.setAttribute('role', 'status');
+    main.replaceChildren(status);
+  }
   const guided = route === 'guides';
   let guidedLesson = false;
   const params = new URLSearchParams(location.search);
@@ -261,7 +271,7 @@ if (location.pathname.startsWith('/guides')) {
 
 if (location.pathname === '/plans') {
   window.addEventListener('hashchange', event => {
-    if ([event.oldURL, event.newURL].some(url => new URL(url).hash.startsWith('#plan-'))) openLesson();
+    if ([event.oldURL, event.newURL].some(url => /^#(?:plan-|goal$)/.test(new URL(url).hash))) openLesson();
   });
   document.querySelector('.skip').addEventListener('click', event => {
     event.preventDefault();

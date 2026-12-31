@@ -31,7 +31,6 @@ export function showPractice(item, planButton, session) {
   finish.addEventListener('click', () => {
     const finished = document.querySelector('#finished').content.cloneNode(true);
     const status = finished.querySelector('[role=status]');
-    main.querySelector('#plan-result')?.remove();
     draft.hidden = false;
     finish.replaceWith(finished);
     status.focus();

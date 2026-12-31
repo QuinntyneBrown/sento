@@ -199,19 +199,24 @@ export async function openGuide(catalog, id, occurrence) {
     main.append(link((justSaved ? 'Next · ' : 'Resume · ') + current.card.title, url(guide, current), 'primary', 24));
   } else {
     acknowledge('Plan complete. Revisit any step or build your own practice.');
-    main.append(link('Start a personal plan', '/plans', 'primary'));
+    main.append(link('Start a personal plan', '/plans#goal', 'primary'));
   }
   main.append(outline);
 }
 
 // Show only guides started in this profile, including an unfinished first step.
 export async function savedGuides(catalog) {
-  const links = [];
+  const panels = [];
   for (const guide of sequences(catalog, { allowEmpty: true })) {
     const saved = await guidedPlan(guide);
     if (!saved) continue;
     const next = guide.steps.find(step => !saved.includes(step.id));
-    links.push(link((next ? 'Resume · ' : 'Review · ') + guide.title, url(guide, next)));
+    const panel = node('section', '', 'panel stack');
+    const label = next ? 'Resume learning' : 'Review plan';
+    const open = link(label, url(guide, next), 'primary');
+    open.setAttribute('aria-label', label + ' · ' + guide.title);
+    panel.append(node('h3', guide.title), guideProgress(guide, saved), open);
+    panels.push(panel);
   }
-  return links;
+  return panels;
 }

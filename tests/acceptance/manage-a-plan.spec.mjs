@@ -83,14 +83,14 @@ matrix(() => {
     await editor.save();
     await expect(editor.goal).toBeFocused();
     await expect(editor.goal).toHaveAccessibleDescription(/Enter a goal/);
-    await expect(editor.exercise).toHaveAccessibleDescription(/Choose at least one exercise/);
-    await expect(plans.empty).toBeVisible();
+    await expect(editor.exercise).toHaveAccessibleDescription(/Select at least one exercise/);
+    expect(await editor.plans()).toEqual([]);
     await editor.enter('Pause');
     await editor.save();
     await expect(editor.exercise).toBeFocused();
-    await expect(editor.exercise).toHaveAccessibleDescription(/Choose at least one exercise/);
+    await expect(editor.exercise).toHaveAccessibleDescription(/Select at least one exercise/);
     await expect(editor.goal).toHaveValue('Pause');
-    await expect(plans.empty).toBeVisible();
+    expect(await editor.plans()).toEqual([]);
     await editor.select();
     for (const [value, explanation] of [['   ', /Enter a goal/], ['🌱'.repeat(201), /Shorten your goal to 200/]]) {
       await editor.enter(value);
@@ -100,9 +100,9 @@ matrix(() => {
       await expect(editor.goal).toHaveValue(value);
       await expect(editor.exercise).toBeChecked();
       await expect(editor.exercise).toHaveAccessibleDescription('');
-      await expect(plans.empty).toBeVisible();
+      expect(await editor.plans()).toEqual([]);
     }
-    await plans.reload();
+    await plans.reloadPlans();
     await expect(plans.empty).toBeVisible();
     await expect(plans.rows).toHaveCount(0);
   });
@@ -155,17 +155,18 @@ matrix(() => {
       await editor.select();
       await editor[fault]();
       await editor.save();
-      await expect(editor.recovery.message).toContainText('Plan not saved');
+      await expect(editor.recovery.message).toContainText('Couldn’t save');
       await expect(editor.goal).toHaveValue('Notice');
       await expect(editor.exercise).toBeChecked();
       await expect(editor.exercise).toHaveAccessibleDescription('');
-      await expect(plans.goals).toHaveText(['Pause']);
+      expect((await editor.plans()).map(plan => plan.goal)).toEqual(['Pause']);
       await editor.recovery.restore();
-      await expect(plans.rows).toHaveCount(2);
-      await plans.reload();
+      await expect(plans.goals).toHaveText(['Notice']);
+      await plans.reloadPlans();
       await expect(plans.rows).toHaveCount(2);
       expect((await plans.goals.allTextContents()).sort()).toEqual(['Notice', 'Pause']);
-      await expect(plans.items).toHaveText(['Body scan', 'Body scan']);
+      const items = (await editor.plans()).map(plan => plan.items.map(item => item.id));
+      expect(items).toEqual([['body-scan'], ['body-scan']]);
     });
   }
 });
@@ -193,15 +194,16 @@ matrix(() => {
     const plans = new PersonalPlanPage(page, origin);
     await editor.enter('Draft from lesson');
     await editor.save();
+    await expect(plans.items).toHaveText(['Compare two moments']);
+    await plans.list();
     await expect(plans.rows).toHaveCount(3);
-    await expect(plans.items).toHaveCount(3);
     await lesson.openArticle('patterns');
     await lesson.follow(hasTouch);
 
     await exercise.addToPlan();
     await chooser.choose(p.goal);
-    await expect(exercise.status).toHaveText('Added to plan.');
-    await page.reload();
+    await expect(editor.result).toHaveText('Exercise added once.');
+    await exercise.returnToPractice();
     await exercise.complete();
     await expect(exercise.status).toHaveText('Practice finished. Choose what comes next.');
     await exercise.addToPlan();
@@ -212,7 +214,8 @@ matrix(() => {
     await expect(editor.selected).toHaveCount(1);
     await expect(editor.selected).toHaveAccessibleName(/Compare two moments/);
     await plans.reload();
-    await expect(plans.rows).toHaveCount(3);
+    await expect(editor.selected).toHaveCount(1);
+    expect(await records(page)).toHaveLength(3);
     await editor.cancel();
     await expect(exercise.title).toHaveText('Compare two moments');
     await exercise.addToPlan();
@@ -231,7 +234,8 @@ matrix(() => {
     const exercise = await lesson.follow(hasTouch);
     await exercise.addToPlan();
     await chooser.choose(p.goal);
-    await expect(exercise.status).toHaveText('Added to plan.');
+    await expect(new PlanEditor(page, origin).result).toHaveText('Exercise added once.');
+    await exercise.returnToPractice();
     await exercise.addToPlan();
     await chooser.dismiss();
     await expect(exercise.add).toBeFocused();
@@ -242,7 +246,7 @@ matrix(() => {
     await chooser.choose(q.goal);
     await expect(chooser.recovery.retry).toBeFocused();
     await chooser.recovery.restore();
-    await expect(exercise.status).toHaveText('Added to plan.');
+    await expect(new PlanEditor(page, origin).result).toHaveText('Exercise added once.');
     expect(await records(page)).toEqual([added, { ...q, items: [...q.items, added.items[1]] }]);
   });
 
@@ -277,7 +281,7 @@ matrix(() => {
         expect(await records(page)).toEqual([p, q]);
         await chooser.recovery.restore();
       }
-      await expect(exercise.status).toHaveText('Added to plan.');
+      await expect(new PlanEditor(page, origin).result).toHaveText('Exercise added once.');
       expect(await records(page)).toEqual([added, q]);
     });
   }
@@ -290,16 +294,19 @@ async function prepare(editor, plans, single = false) {
     await editor.select();
     if (!single) await editor.selectAnother();
     await editor.save();
+    await expect(editor.result).toHaveText('Plan saved in this browser.');
+    await plans.list();
     await expect(plans.rows).toHaveCount(n);
   }
   for (const [index, name] of (single ? ['Body scan'] : ['Body scan', 'Switch seats']).entries()) {
     await plans.openPlan(index);
     await plans.mark(index, name);
-    await expect(plans.progress.nth(index)).toHaveAccessibleName(single ? '1 of 1 complete · 100%' : '1 of 2 complete · 50%');
+    await expect(plans.progress).toHaveAccessibleName(single ? '1 of 1 complete · 100%' : '1 of 2 complete · 50%');
   }
 }
 
 async function verifyPair(plans, revised = false) {
+  await plans.list();
   await expect(plans.goals).toHaveText([revised ? 'Listen' : 'Pause', 'Pause']);
   await expect(plans.opener(0)).toBeVisible();
   await plans.openPlan(0);
@@ -336,13 +343,14 @@ matrix(() => {
     await prepare(editor, plans);
     await plans.reload();
     await verifyPair(plans);
+    await plans.openPlan(0);
     await expect(plans.editButton(0)).toBeVisible();
     await plans.edit(0);
     await expect(editor.goal).toHaveValue('Pause');
     await editor.remove('Body scan');
     await editor.remove('Switch seats');
     await editor.saveChanges();
-    await expect(editor.exercise).toHaveAccessibleDescription(/Choose at least one exercise/);
+    await expect(editor.exercise).toHaveAccessibleDescription(/Select at least one exercise/);
     await editor.cancel();
     await expect(plans.editButton(0)).toBeVisible();
     await plans.edit(0);
@@ -352,7 +360,7 @@ matrix(() => {
     await editor.add('Compare two moments');
     await editor.denyTransaction();
     await editor.saveChanges();
-    await expect(editor.recovery.message).toContainText('Plan not saved');
+    await expect(editor.recovery.message).toContainText('Couldn’t save');
     await expect(editor.goal).toHaveValue('Listen');
     await expect(editor.choice('Compare two moments')).toBeChecked();
     const observer = await page.context().newPage();
@@ -362,7 +370,7 @@ matrix(() => {
     for (const fault of ['denied', 'abort']) {
       await failWrite(page, fault);
       await editor.recovery.restore();
-      await expect(editor.recovery.message).toContainText('Plan not saved');
+      await expect(editor.recovery.message).toContainText('Couldn’t save');
       await expect(editor.goal).toHaveValue('Listen');
       await observerPlans.reload();
       await verifyPair(observerPlans);
@@ -387,9 +395,9 @@ matrix(() => {
     await editor.enter('Discard this');
     await editor.remove('Body scan');
     await editor.saveChanges();
-    await expect(editor.recovery.message).toContainText('Choose at least one exercise');
+    await expect(editor.recovery.message).toContainText('Choose an exercise');
     await expect(editor.exercise).toBeFocused();
-    await expect(editor.exercise).toHaveAccessibleDescription(/Choose at least one exercise/);
+    await expect(editor.exercise).toHaveAccessibleDescription(/Select at least one exercise/);
     await editor.cancel();
     await expect(editor.recovery.message).toBeHidden();
     await expect(plans.goals).toBeFocused();
@@ -459,6 +467,7 @@ matrix(() => {
     await plans.reload();
     await p.open();
     await expect(p.box('Body scan')).not.toBeChecked();
+    await plans.list();
     await expect(plans.plan('Q').row).toContainText('0 of 3 complete · 0%');
   });
 
@@ -467,7 +476,7 @@ matrix(() => {
     await editor.denyTransaction();
     await expect(p.box('Body scan')).toBeVisible();
     await p.toggle('Body scan');
-    await expect(plans.recovery.message).toContainText('Progress not saved');
+    await expect(plans.recovery.message).toContainText('Update failed');
     await expect(p.box('Body scan')).not.toBeChecked();
     await expect(p.row).toContainText('0 of 3 complete · 0%');
     const other = await plans.otherView();
@@ -502,7 +511,7 @@ matrix(() => {
     await expect(p.box('Take one breath')).not.toBeChecked();
     await expect(p.badge).toHaveText('In progress');
     await expect(p.another).toBeHidden();
-    await expect(p.review).toBeHidden();
+    await expect(plans.completed).toBeHidden();
   });
 
   test('L2-011.2 reject stale change and refresh before reversing', async ({ page, origin }) => {
@@ -541,12 +550,13 @@ matrix(() => {
     await expect(q.row).toContainText('0 of 3 complete · 0%');
     await p.mark('Take one breath');
     await expect(p.notice.message).toHaveText('3 of 3 complete · 100%');
+    await expect(plans.completed).toBeVisible();
     await expect(p.review).toBeVisible();
     await expect(p.another).toBeVisible();
     await p.reverse('Take one breath');
     await expect(p.badge).toHaveText('In progress');
     await expect(p.another).toBeHidden();
-    await expect(p.review).toBeHidden();
+    await expect(plans.completed).toBeHidden();
     await p.mark('Take one breath');
     await expect(p.badge).toHaveText('Complete');
     await expect(p.progress).toHaveAccessibleName('3 of 3 complete · 100%');
@@ -561,6 +571,7 @@ matrix(() => {
     await expect(editor.goal).toHaveValue('');
     await expect(editor.exercise).not.toBeChecked();
     await editor.create('R');
+    await plans.list();
     await expect(plans.rows).toHaveCount(3);
     await other.reload();
     await q.open();
@@ -568,6 +579,7 @@ matrix(() => {
     for (const name of ['Body scan', 'Compare two moments', 'Take one breath']) {
       await expect(q.box(name)).not.toBeChecked();
     }
+    await other.list();
     await expect(other.plan('P').row).toContainText('3 of 3 complete · 100%');
     expect((await editor.plans()).find(plan => plan.goal === 'Q')).toEqual(original);
     await expect(other.plan('R').row).toContainText('0 of 3 complete · 0%');
@@ -575,6 +587,37 @@ matrix(() => {
 });
 
 matrix(() => {
+  test('L2-012.1 the list, editor and open plan are separate views', async ({ page, origin }) => {
+    const editor = new PlanEditor(page, origin);
+    const plans = new PlansPage(page, origin);
+    await plans.reloadPlans();
+    await expect(plans.empty).toBeVisible();
+    await expect(editor.form).toBeHidden();
+    await editor.open();
+    await expect(plans.empty).toBeHidden();
+    await editor.create('First');
+    await expect(page).toHaveURL(/\/plans#plan-[a-f0-9-]{36}$/);
+    await expect(plans.title).toHaveText('First');
+    await expect(plans.title).toBeFocused();
+    await expect(editor.form).toBeHidden();
+    await editor.create('Second');
+    await plans.list();
+    const [left, right] = [await plans.rows.nth(0).boundingBox(), await plans.rows.nth(1).boundingBox()];
+    if (page.viewportSize().width >= 992) expect(right.y).toBe(left.y);
+    else expect(right.y).toBeGreaterThanOrEqual(left.y + left.height);
+    const title = await plans.goals.first().textContent();
+    await plans.openPlan(0);
+    await expect(plans.title).toHaveText(title);
+    await expect(plans.rows).toHaveCount(1);
+    const box = await plans.checkState(0, 'Body scan').boundingBox();
+    const review = await plans.plan(title).review.boundingBox();
+    expect(review.x).toBeGreaterThan(box.x + box.width);
+    expect(review.y).toBeLessThan(box.y + box.height);
+    await page.goBack();
+    await expect(plans.rows).toHaveCount(2);
+    await expect(plans.title).toHaveText('My plans');
+  });
+
   test('L2-011.2 abort after put keeps the completed plan until retry', async ({ page, origin }) => {
     const { plans, p, editor } = await practice(page, origin);
     await twoDone(p);
@@ -583,7 +626,7 @@ matrix(() => {
     const before = await editor.plans();
     await editor.abortOnce('put');
     await p.toggle('Take one breath');
-    await expect(plans.recovery.message).toContainText('Progress not saved');
+    await expect(plans.recovery.message).toContainText('Update failed');
     await expect(p.box('Take one breath')).toBeChecked();
     await expect(p.notice.message).toHaveText('3 of 3 complete · 100%');
     expect(await editor.plans()).toEqual(before);

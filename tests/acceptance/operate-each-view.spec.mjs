@@ -31,7 +31,7 @@ async function journeys(page, origin, activate) {
   await activate(editor.goal, 'type');
   await activate(editor.exercise, 'Space');
   await activate(editor.submit);
-  await activate(plans.opener(0));
+  await expect(plans.goals).toBeFocused();
   const check = plans.checkState(0, /Body scan/);
   await activate(check, 'Space', true);
   await expect(plans.progress).toHaveAccessibleName('1 of 1 complete · 100%');
@@ -83,6 +83,7 @@ matrix(() => {
     const plans = new RemovalPage(page, origin);
     await editor.open();
     await editor.create('Observe');
+    await plans.list();
     await plans.enterPlan(0);
     const modal = plans.confirmation;
     await plans.enterDelete();
@@ -142,8 +143,8 @@ matrix(() => {
     await editor.enter('Observe');
     await editor.select();
     await editor.save();
-    await expect(editor.result).toHaveText('Plan saved.');
-    expect(await page.evaluate(() => window.saves)).toEqual(['Plan saved.']);
+    await expect(editor.result).toHaveText('Plan saved in this browser.');
+    expect(await page.evaluate(() => window.saves)).toEqual(['Plan saved in this browser.']);
     const guide = new OutlinePage(page, origin);
     await guide.visit();
     await guide.startPlan();
@@ -231,11 +232,11 @@ matrix(() => {
       }
       if (save) {
         await editor.save();
-        await expect(editor.result).toHaveText('Plan saved.');
+        await expect(editor.result).toHaveText('Plan saved in this browser.');
         expect((await editor.plans()).map(row => row.goal)).toEqual([goal]);
       } else {
         await editor.cancel();
-        await expect(editor.goal).toHaveValue('');
+        await expect(editor.form).toBeHidden();
         expect(await editor.plans()).toEqual([]);
       }
     }
@@ -312,7 +313,7 @@ matrix(() => {
     const shell = new AppShell(page, origin);
     for (const [path, section] of [
       ['/', 'Home'], ['/explore', 'Explore'], ['/lesson/pause', 'Explore'],
-      ['/guides/signals', 'Guided plans'], ['/plans', 'My plans'],
+      ['/guides/signals', 'Guided plans'], ['/plans#goal', 'My plans'],
     ]) {
       await shell.open(origin + path);
       await expect(shell.title).toBeVisible();

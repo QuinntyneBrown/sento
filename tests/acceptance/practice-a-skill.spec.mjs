@@ -256,18 +256,20 @@ matrix(() => {
         if (fault === 'abort') await editor.abortOnce();
         await editor.save();
         if (fault) {
-          await expect(editor.recovery.message).toContainText('Plan not saved');
+          await expect(editor.recovery.message).toContainText('Couldn’t save');
           await expect(editor.recovery.retry).toBeFocused();
           await expect(editor.goal).toHaveValue(goal);
           await expect(editor.choice(name)).toBeChecked();
           expect(await editor.plans()).toEqual(before);
           await editor.recovery.restore();
         }
-        await expect(editor.result).toHaveText('Plan saved.');
+        await expect(editor.result).toHaveText('Plan saved in this browser.');
         await expect(plans.goalNamed(goal)).toBeVisible();
-        await expect(plans.items).toHaveText(Array(before.length + 1).fill(name));
-        await expect(plans.rows).toContainText(Array(before.length + 1).fill('0 of 1 complete · 0%'));
+        await expect(plans.items).toHaveText([name]);
         await plans.reload();
+        await expect(plans.items).toHaveText([name]);
+        await plans.list();
+        await expect(plans.rows).toContainText(Array(before.length + 1).fill('0 of 1 complete · 0%'));
         await expect(plans.rows).toHaveCount(before.length + 1);
         await expect(editor.selected).toHaveCount(0);
         const after = await editor.plans();

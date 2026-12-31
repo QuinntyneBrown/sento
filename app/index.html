@@ -117,64 +117,43 @@
   </template>
   <template id="damaged">
     <div class="warn stack">
-      <h3>One plan couldn’t be read</h3>
+      <h2 class="compact">One plan couldn’t be read</h2>
       <p>Your other plans are available.</p>
       <button class="outline" type="button">Discard unreadable plan</button>
-      <dialog class="panel" aria-label="Discard unreadable plan?">
-        <div class="stack">
-          <h2>Discard unreadable plan?</h2>
-          <p>This permanently removes this plan and its progress. Other plans stay saved.</p>
-          <div class="warn" role="alert" hidden></div>
-          <div class="row">
-            <button autofocus class="outline" type="button">Cancel</button>
-            <button class="danger" type="button">Discard</button>
-          </div>
-        </div>
-      </dialog>
     </div>
   </template>
   <template id="empty-plans">
-    <div class="notice stack">
-      <strong>No plans yet.</strong>
-      <p>Start with one small step. Follow a guide or choose exercises for your own goal.</p>
-      <div class="row">
-        <a class="primary" href="/guides">Browse guided plans</a>
-        <a class="outline" href="#goal">Create personal plan</a>
+    <div class="hero split">
+      <div class="stack">
+        <h2>Start with one small step.</h2>
+        <p>Choose a guided plan or pair your own goal with exercises. Your plans will appear here.</p>
       </div>
     </div>
   </template>
-  <template id="plans">
-    <span class="tag">Personal practice</span>
-    <h1 tabindex="-1">Build your plan</h1>
-    <form class="stack" autocomplete="off">
-      <div class="warn stack" role="alert" hidden></div>
-      <label for="goal"><strong>Your goal (required)</strong></label>
+  <template id="editor">
+    <form class="stack" autocomplete="off" hidden>
+      <div role="alert" hidden></div>
+      <label class="full" for="goal"><strong>Your goal (required)</strong></label>
       <textarea id="goal" aria-describedby="help" aria-required="true" rows="3"
         placeholder="What would you like to practice?"></textarea>
       <span id="help">0 / 200</span>
       <fieldset class="panel">
         <legend>Choose at least one exercise</legend>
       </fieldset>
-      <span id="choices" class="error" hidden>Choose at least one exercise.</span>
+      <div class="full" id="choices"></div>
       <div class="row">
         <button class="primary" type="submit">Save plan</button>
         <button class="outline" type="reset">Cancel</button>
       </div>
     </form>
-    <p role="status" id="result" tabindex="-1"></p>
-    <section class="stack" aria-label="My plans">
-      <h2>My plans</h2>
-      <div class="stack" id="saved" tabindex="-1"></div>
-      <button id="clear-work" class="outline">Clear all data</button>
-    </section>
   </template>
   <template id="removal">
     <dialog class="panel" aria-labelledby="question" aria-describedby="selection detail">
       <div class="stack">
         <h2 id="question"></h2>
-        <p class="warn" role="alert" hidden></p>
         <p id="selection"></p>
         <p id="detail">This permanently removes this plan and its progress. Other plans stay saved.</p>
+        <div class="warn row" role="alert" hidden></div>
         <div class="row">
           <button class="outline" autofocus>Cancel</button>
           <button class="danger">Delete plan</button>

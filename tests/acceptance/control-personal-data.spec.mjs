@@ -64,10 +64,10 @@ async function saveGoal(page, origin, goal) {
   await editor.select();
   await editor.denyTransaction();
   await editor.save();
-  await expect.poll(async () => (await editor.recovery.message.textContent()).includes('Plan not saved')).toBe(true);
+  await expect.poll(async () => (await editor.recovery.message.textContent()).includes('Couldn’t save')).toBe(true);
   expect((await editor.plans()).length === 0).toBe(true);
   await editor.recovery.restore();
-  await expect.poll(async () => await editor.result.textContent() === 'Plan saved.').toBe(true);
+  await expect.poll(async () => await editor.result.textContent() === 'Plan saved in this browser.').toBe(true);
   const [{ id }] = await editor.plans();
   return { id, goal, items: [{ id: bodyScan.id, done: false }] };
 }
@@ -83,7 +83,7 @@ async function revise(plans, record, goal, audit) {
   await editor.enter(goal);
   await editor.denyTransaction();
   await editor.saveChanges();
-  await expect.poll(async () => (await editor.recovery.message.textContent()).includes('Plan not saved')).toBe(true);
+  await expect.poll(async () => (await editor.recovery.message.textContent()).includes('Couldn’t save')).toBe(true);
   expect(await audit(completed)).toEqual(clean);
   await editor.recovery.restore();
   await expect.poll(async () => await editor.result.textContent() === 'Changes saved.').toBe(true);
@@ -110,9 +110,8 @@ matrix(() => {
     expect(await audit(edited)).toEqual(clean);
     await plans.reload();
     await expect.poll(() => plans.shows(edited.goal)).toBe(true);
-    await expect.poll(() => plans.view.isVisible()).toBe(true);
     await plans.openPrivatePlan();
-    await expect.poll(() => plans.recovery.returnLink.isVisible()).toBe(true);
+    await expect.poll(() => plans.exit.isVisible()).toBe(true);
     await expect.poll(() => page.url() === plans.route(record.id)).toBe(true);
     await expect.poll(() => plans.shows(edited.goal)).toBe(true);
     expect(await audit(edited)).toEqual(clean);
@@ -154,7 +153,7 @@ matrix(() => {
       await other.close();
     }
     await owner.open(route);
-    await expect.poll(() => owner.recovery.returnLink.isVisible()).toBe(true);
+    await expect.poll(() => owner.exit.isVisible()).toBe(true);
     await expect.poll(() => owner.shows(markers[1])).toBe(true);
     expect(await owner.checkState(0, bodyScan.title).isChecked()).toBe(true);
     expect(await audit(edited)).toEqual(clean);
@@ -165,6 +164,7 @@ const p = { id: '00000000-0000-4000-8000-000000000001', goal: 'Notice a pause', 
 const q = { id: 'Q', goal: p.goal, items: [{ id: 'switch-seats', done: false }] };
 
 async function expectBoth(view) {
+  await view.list();
   await expect(view.goals).toHaveText([p.goal, q.goal]);
   await expect(view.p).toContainText('1 of 1 complete · 100%');
   await expect(view.q).toContainText('0 of 1 complete · 0%');
@@ -178,6 +178,7 @@ async function setup(page, origin) {
   await view.reload();
   await view.openPlan(0);
   await view.completeP();
+  await expect(view.progress).toHaveAccessibleName('1 of 1 complete · 100%');
   await expectBoth(view);
   await view.reload();
   await expectBoth(view);
@@ -199,8 +200,8 @@ matrix(() => {
       await expectBoth(view);
       await view.reload();
       await view.openPlan(0);
-      await view.openPlan(1);
       await expect(view.checkState(0, 'Body scan')).toBeChecked();
+      await view.openPlan(1);
       await expect(view.checkState(1, 'Switch seats')).not.toBeChecked();
       await expectBoth(view);
       await view.reload();
@@ -222,6 +223,7 @@ async function requestDeletion(view) {
 }
 
 async function expectOnlyQ(view) {
+  await view.list();
   await expect(view.rows).toHaveCount(1);
   await expect(view.p).toHaveCount(0);
   await expect(view.q).toContainText('0 of 1 complete · 0%');
@@ -244,12 +246,13 @@ matrix(() => {
     const confirm = await requestDeletion(view);
     await confirm.escape();
     await expectBoth(view);
+    await view.openPlan(0);
     await view.request();
     await confirm.confirm();
     await expect(view.status.message).toHaveText('Plan deleted. Your other work is unchanged.');
     await expect(view.status.message).toBeFocused();
     await expectOnlyQ(view);
-    await expect(editor.goal).toHaveValue('');
+    await expect(editor.form).toBeHidden();
     await expectOnlyQ(stale);
     await stale.reload();
     await expectOnlyQ(stale);
@@ -267,7 +270,7 @@ matrix(() => {
     await confirm.confirm();
     for (const fault of ['denied', 'aborted']) {
       await expect(view.recovery.message).toHaveText('Deletion failed. Nothing was removed. Allow browser storage or free up space, then try again.');
-      await expect(view.recovery.retry).toBeFocused();
+      await expect(confirm.cancelButton).toBeFocused();
       await expect(view.status.message).toBeEmpty();
       expect(await records(page)).toEqual([p, q]);
       if (fault === 'denied') await new PlanEditor(page, origin).abortOnce('delete');
@@ -300,6 +303,7 @@ matrix(() => {
     await expect(view.recovery.message).toContainText('Plan changed');
     await expect(confirm.confirmButton).toBeHidden();
     await confirm.cancel();
+    await view.list();
     await expect(view.goals).toHaveText([changed.goal, q.goal]);
     expect(await records(page)).toEqual([changed, q]);
     await view.openPlan(0);
@@ -361,10 +365,12 @@ matrix(() => {
     await expect(peer.goals).toHaveText(p.goal);
     await view.open(peer.route(p.id));
     await expect(view.goals).toHaveText(p.goal);
-    await view.recovery.returnToPlans();
+    await view.list();
     const confirm = await requestDeletion(view);
     await confirm.confirm();
     await expectOnlyQ(view);
+    await view.back();
+    await expect(page).toHaveURL(origin + '/plans');
     await view.back();
     await expect(page).toHaveURL(peer.route(p.id));
     for (const current of [view, peer]) {
@@ -373,7 +379,8 @@ matrix(() => {
       await current.reload();
       await expect(current.recovery.message).toBeVisible();
       await current.recovery.returnToPlans();
-      await expect(current.items).toHaveText(['Switch seats']);
+      await expect(current.rows).toHaveCount(1);
+      await expect(current.rows).toContainText('0 of 1 complete · 0%');
     }
   });
 });
@@ -395,7 +402,8 @@ matrix(() => {
     await expect(peer.recovery.message).toHaveText('Plan unavailable in this browser profile.');
     await expect(peer.rows).toHaveCount(0);
     await peer.recovery.returnToPlans();
-    await expect(peer.items).toHaveText(['Switch seats']);
+    await expect(peer.rows).toHaveCount(1);
+    await expect(peer.rows).toContainText('0 of 1 complete · 0%');
     expect(await records(page)).toEqual([q]);
   });
 });
@@ -421,24 +429,26 @@ matrix(() => {
     const home = new HomePage(await page.context().newPage(), origin);
     await home.visit();
     await expect(home.resume).toBeVisible();
+    await plans.list();
     await expect(plans.clear).toBeVisible();
     await plans.clearAll();
-    await expect(plans.confirmation.dialog).toContainText(/permanently.*personal.*guided/i);
+    await expect(plans.confirmation.dialog).toContainText(/personal plans and guided progress.*permanently removed/i);
     await plans.confirmation.cancel();
     await expect(plans.clear).toBeFocused();
     await plans.clearAll();
     await editor.denyTransaction();
     await plans.confirmation.confirmClear();
-    await expect(plans.recovery.message).toContainText('Nothing was removed');
+    await expect(plans.recovery.message).toContainText('Your records are intact');
     await editor.abortOnce('clear');
-    await plans.recovery.restore();
-    await expect(plans.recovery.retry).toBeFocused();
+    await plans.confirmation.confirmClear();
+    await expect(plans.confirmation.clear).toBeEnabled();
+    await expect(plans.confirmation.cancelButton).toBeFocused();
     await guide.visit();
     await expect(guide.count).toHaveText('1 of 7 complete');
     expect((await editor.plans())[0].items[0].done).toBe(true);
     await expect(home.resume).toBeVisible();
-    await plans.recovery.retryTwice();
-    await expect(plans.status.message).toContainText('Sento data cleared');
+    await plans.confirmation.clearTwice();
+    await expect(plans.status.message).toContainText('plans and progress cleared');
     await expect(plans.empty).toBeVisible();
     await expect(home.resume).toBeHidden();
     await home.visit();

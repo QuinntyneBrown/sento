@@ -79,7 +79,7 @@ matrix(() => {
     const exercise = new ExercisePage(fresh, origin);
     await returning.visit();
     await returning.resumePlans();
-    await resumed.choose('Resume · Know your signals');
+    await resumed.choose('Resume learning · Know your signals');
     for (let i = 1; i < steps.length; i++) {
       await expect(resumed.title).toHaveText(steps[i]);
       await expect(resumed.count).toHaveText(i + ' of 7 complete');
@@ -117,14 +117,14 @@ matrix(() => {
     await expect(editor.goalError).toHaveAttribute('href', '#goal');
     await editor.followError();
     await expect(editor.goal).toBeFocused();
-    await expect(plans.empty).toBeVisible();
+    expect(await editor.plans()).toEqual([]);
     await editor.enter(goal);
     await editor.select();
     await editor.add('Compare two moments');
     await expect(editor.selected).toHaveCount(2);
     await expect(editor.recovery.message).toBeHidden();
     await editor.save();
-    await expect(editor.result).toHaveText('Plan saved.');
+    await expect(editor.result).toHaveText('Plan saved in this browser.');
     await expect(plans.goals).toHaveText([goal]);
     await expect(plans.items).toHaveText(['Body scan', 'Compare two moments']);
     await expect(plans.progress).toHaveAccessibleName('0 of 2 complete · 0%');
@@ -136,7 +136,7 @@ matrix(() => {
     await editor.enter(revision);
     await fault.install('QuotaExceededError');
     await editor.saveChanges();
-    await expect(editor.recovery.message).toContainText('Plan not saved');
+    await expect(editor.recovery.message).toContainText('Couldn’t save');
     await expect(editor.recovery.retry).toBeFocused();
     await expect(editor.goal).toHaveValue(revision);
     await expect(editor.exercise).toBeChecked();

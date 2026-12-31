@@ -27,7 +27,7 @@ matrix(() => {
           const lesson = new LessonPage(page, origin, 'Compare two moments');
           const fault = new WriteFault(page);
           let status = new StatusNotice(page).message;
-          const recovery = action === 'add' ? chooser.recovery : editor.recovery;
+          const { recovery } = { add: chooser, check: plans }[action] ?? editor;
           await lesson.openArticle('patterns');
           await records(page, [p, q]);
           if (action === 'add') {
@@ -37,18 +37,21 @@ matrix(() => {
             await fault.install(name);
             await chooser.choose(p.goal);
           } else if (action === 'check') {
-            await editor.open();
+            await plans.reloadPlans();
             await plans.openPlan(0);
             status = plans.plan(p.goal).notice.message;
             await fault.install(name);
             await plans.toggle(0, 'Body scan');
           } else {
-            await editor.open();
+            await plans.reloadPlans();
             await expect(plans.goals).toHaveText([p.goal, q.goal]);
             if (action === 'edit') {
               await plans.openPlan(0);
               await plans.edit(0);
-            } else await editor.select();
+            } else {
+              await editor.begin();
+              await editor.select();
+            }
             await editor.enter(revised.goal);
             await fault.install(name);
             if (action === 'edit') await editor.saveChanges();
@@ -74,19 +77,23 @@ matrix(() => {
           }
           expect(await editor.fits()).toBe(true);
           if (criterion === 'L2-021.1') {
-            await expect(recovery.message).toContainText(/allow browser storage or free up space/i);
+            await expect(recovery.message).toContainText(action === 'check'
+              ? 'Retry the pending check when storage is available.' : /allow browser storage or free up space/i);
             return;
           }
           await fault.restore();
+          if (action === 'add') status = new StatusNotice(page).message;
           expect(await recovery.retryTwice()).toEqual({ visible: true, disabled: true });
           await expect(status).toHaveText({
-            create: 'Plan saved.', edit: 'Changes saved.',
-            add: 'Added to plan.', check: '1 of 1 complete · 100%',
+            create: 'Plan saved in this browser.', edit: 'Changes saved.',
+            add: 'Exercise added once.', check: '1 of 1 complete · 100%',
           }[action]);
           await expect(recovery.message).toBeHidden();
-          expect((await fault.inspect()).committed).toEqual([{ method: action === 'create' ? 'add' : 'put', key }]);
-          await plans.reload();
-          if (action === 'add') await editor.open();
+          // Adding opens the plan, which leaves the instrumented page.
+          if (action !== 'add') {
+            expect((await fault.inspect()).committed).toEqual([{ method: action === 'create' ? 'add' : 'put', key }]);
+          }
+          await plans.reloadPlans();
           const expected = action === 'create'
             ? [p, q, { ...revised, id: key }]
             : [{ add: added, edit: revised, check: checked }[action], q];
@@ -113,14 +120,17 @@ matrix(() => {
       const editor = new PlanEditor(page, origin);
       const plans = new PlansPage(page, origin);
       const fault = new WriteFault(page);
-      await editor.open();
+      await plans.reloadPlans();
       await records(page, [p, q]);
       await plans.reload();
       await expect(plans.goals).toHaveText([p.goal, q.goal]);
       if (action === 'edit') {
         await plans.openPlan(0);
         await plans.edit(0);
-      } else await editor.select();
+      } else {
+        await editor.begin();
+        await editor.select();
+      }
       await editor.enter(revised.goal);
       await fault.install('QuotaExceededError');
       if (action === 'edit') await editor.saveChanges();
@@ -133,10 +143,10 @@ matrix(() => {
       await peer.close();
       await fault.restore();
       await editor.recovery.restore();
-      await expect(editor.result).toHaveText(action === 'edit' ? 'Changes saved.' : 'Plan saved.');
+      await expect(editor.result).toHaveText(action === 'edit' ? 'Changes saved.' : 'Plan saved in this browser.');
       await expect(editor.recovery.message).toBeHidden();
       expect((await fault.inspect()).committed).toEqual([]);
-      await plans.reload();
+      await plans.reloadPlans();
       await expect(plans.goalNamed(revised.goal)).toHaveCount(1);
       expect(await records(page)).toEqual(expected);
     });
@@ -154,7 +164,7 @@ matrix(() => {
         const { recovery } = plans;
         const fault = new WriteFault(page);
         const status = new StatusNotice(page);
-        await editor.open();
+        await plans.reloadPlans();
         await records(page, [p, q]);
         await plans.reload();
         await expect(plans.goals).toHaveText([p.goal, q.goal]);
@@ -162,7 +172,8 @@ matrix(() => {
         await plans.request();
         await fault.install(name);
         await confirmation.confirm();
-        await expect(recovery.retry).toBeFocused();
+        await expect(recovery.retry).toBeEnabled();
+        await expect(confirmation.cancelButton).toBeFocused();
         await expect(confirmation.dialog).toContainText(p.goal);
         await expect(recovery.message).toContainText('Nothing was removed');
         await expect(status.message).toBeEmpty();
@@ -200,6 +211,7 @@ matrix(() => {
     await plans.reload();
     await plans.plan(intact.goal).open();
     await expect(plans.plan(intact.goal).box('Body scan')).toBeChecked();
+    await plans.list();
     await expect(plans.warning).toBeVisible();
     await expect(plans.main).not.toContainText('private-');
     await plans.requestDiscard();
@@ -284,7 +296,7 @@ matrix(() => {
     const plans = new PlansPage(page, origin);
     const peer = new RemovalPage(await context.newPage(), origin);
     const fault = new WriteFault(page);
-    await editor.open();
+    await plans.reloadPlans();
     await records(page, [checked, q]);
     await plans.reload();
     await plans.openPlan(0);
@@ -312,7 +324,7 @@ matrix(() => {
     const editor = new PlanEditor(page, origin);
     const plans = new PlansPage(page, origin);
     const peer = new RemovalPage(await context.newPage(), origin);
-    await editor.open();
+    await plans.reloadPlans();
     await records(page, [p, q]);
     await plans.reload();
     await plans.openPlan(0);
@@ -330,7 +342,7 @@ matrix(() => {
     await peer.requestDiscard();
     await peer.confirmation.discard();
     await expect(peer.status.message).toContainText('discarded');
-    await expect(editor.goal).toHaveValue('');
+    await expect(editor.form).toBeHidden();
     await expect(plans.goals).toHaveText([q.goal]);
     expect(await records(page)).toEqual([q]);
   });

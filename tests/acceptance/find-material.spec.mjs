@@ -396,7 +396,7 @@ matrix(() => {
   test('L2-001.2 empty list offers two starts without progress', async ({ page, origin }) => {
     const plans = new RemovalPage(page, origin);
     const editor = new PlanEditor(page, origin);
-    await editor.open();
+    await plans.visit();
     await expect(plans.empty).toBeVisible();
     await expect(plans.progressBars).toHaveCount(0);
     const start = plans.browseGuides;
@@ -430,9 +430,9 @@ matrix(() => {
       await expect(page).toHaveURL(origin + '/plans#saved');
       if (kind === 'personal') await expect(plans.goalNamed(goal)).toBeVisible();
       else {
-        await expect(guide.resume).toBeVisible();
+        await expect(plans.resumeGuide).toBeVisible();
         await expect(plans.empty).toBeHidden();
-        await guide.resumePlan();
+        await plans.resumeGuided();
         await expect(guide.title).toHaveText('What is this feeling?');
         await guide.myPlans();
       }

@@ -22,6 +22,10 @@ export class ExercisePage extends AppShell {
   text(value) { return this.main.getByText(value, { exact: true }); }
   open(id = 'body-scan') { return this.page.goto(this.origin + '/exercise/' + id + '/'); }
   returnToDiscovery() { return this.backToExplore.click(); }
+  async returnToPractice() {
+    await this.page.goBack();
+    await this.add.waitFor();
+  }
   addToPlan() { return this.add.click(); }
   async followVideo() {
     await this.page.goto(this.origin + '/video/ended');

@@ -9,10 +9,12 @@ import { PlansPage } from './plan-editor.mjs';
 export class ProfilePlans extends PlansPage {
   constructor(page, origin) {
     super(page, origin);
-    this.view = this.goals.getByRole('link');
   }
-  openPrivatePlan() { return this.view.click(); }
-  privateRoute() { return this.view.evaluate(link => link.href); }
+  async openPrivatePlan() {
+    await this.list();
+    await this.openPlan(0);
+  }
+  privateRoute() { return this.page.url(); }
   route(id) { return this.origin + '/plans#plan-' + id; }
   shows(goal) {
     return this.goals.evaluateAll((nodes, value) =>

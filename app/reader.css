@@ -105,7 +105,7 @@ html {
   counter-reset: step;
 }
 .sento .steps > li { counter-increment: step; }
-.sento .steps .quiet { gap: var(--space-2); }
+.sento :is(.steps, .plan) .quiet { gap: var(--space-2); }
 .sento .steps .ordinal::before { content: counter(step) " "; }
 
 .sento .guide-card {
@@ -197,8 +197,12 @@ html {
   border-radius: 0;
 }
 
-/* Keep a wrapped plan title inside one continuous hit and focus area. */
-.sento #saved h3 a { display: block; }
+/* Plan views share the page rhythm and swap in place. */
+.sento main > #saved:not([hidden]),
+.sento #saved .plan,
+.sento .plan [role="list"] { display: contents; }
+.sento :is(main, .plan) [hidden] { display: none; }
+.sento #result:empty { position: absolute; }
 
 @media (max-width: 575px) {
   .sento header nav a {

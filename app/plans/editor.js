@@ -1,20 +1,13 @@
 import { savedGuides } from '../guides.js';
-import { personalPlan, personalPlans, savePlan, discardRecord, clearWork } from './storage.js';
+import { banner, icon, landscape, link, loading, node, problem, progressBar, row } from '../view.js';
+import { personalPlans, savePlan, discardRecord, clearWork } from './storage.js';
 import { disclosure } from './disclosure.js';
 
-export function showWriteFailure(alert, message, retryAction, label = 'Try again') {
-  alert.textContent = message + ' Allow browser storage or free up space, then try again.';
-  const retry = document.createElement('button');
-  retry.type = 'button';
-  retry.className = 'outline';
-  retry.textContent = label;
-  retry.onclick = () => {
-    retry.disabled = true;
-    retryAction();
-  };
-  alert.append(retry);
-  alert.hidden = false;
-  retry.focus();
+const planKey = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
+
+// Only opaque keys may appear in an address.
+export function address(id, query = '') {
+  return '/plans' + query + (planKey.test(id) ? '#plan-' + id : '');
 }
 
 // Fragment navigation replaces the current view without unloading the module.
@@ -26,36 +19,43 @@ export function showEditor(cards, source, catalog) {
   const changes = new BroadcastChannel('sento-plan-removal');
   signal.addEventListener('abort', () => changes.close());
   window.addEventListener('pageshow', event => {
-    if (event.persisted) recheck();
+    if (event.persisted) refresh();
   }, { signal });
   changes.onmessage = event => {
-    if (event.data !== 'clear') return recheck();
+    if (event.data !== 'clear') return refresh();
     main.replaceChildren();
     location.replace('/plans');
   };
+
   const main = document.querySelector('main');
   const titles = new Map(cards.map(card => [card.id, card.title]));
-  const fragment = location.hash;
-  function recheck() {
-    if (fragment.startsWith('#plan-')) return showPrivatePlan(main, titles, fragment);
-    return refresh();
-  }
-  if (fragment.startsWith('#plan-')) {
-    window.addEventListener('pagehide', () => main.replaceChildren(), { signal });
-    return recheck();
-  }
-  main.replaceChildren(document.querySelector('#plans').content.cloneNode(true));
-  const form = main.querySelector('form');
+  const linked = location.hash.startsWith('#plan-') ? location.hash.slice('#plan-'.length) : null;
+  if (linked !== null && !planKey.test(linked)) return unavailable();
+
+  const kicker = node('span', '', 'tag');
+  const title = node('h1');
+  title.tabIndex = -1;
+  const result = node('p');
+  result.id = 'result';
+  result.tabIndex = -1;
+  result.setAttribute('role', 'status');
+  const readAlert = node('div', '', 'stack');
+  readAlert.hidden = true;
+  const saved = node('div');
+  saved.id = 'saved';
+  const form = document.querySelector('#editor').content.firstElementChild.cloneNode(true);
+  main.replaceChildren(kicker, title, result, readAlert, form, saved);
+
   const goal = form.querySelector('#goal');
   const help = form.querySelector('#help');
   const choices = form.querySelector('#choices');
   const alert = form.querySelector('[role=alert]');
   const fieldset = form.querySelector('fieldset');
   const submit = form.querySelector('[type=submit]');
+  const cancel = form.querySelector('[type=reset]');
   submit.parentElement.before(disclosure());
   const boxes = cards.map(card => {
-    const label = document.createElement('label');
-    label.className = 'row line';
+    const label = node('label', '', 'row line');
     const box = document.createElement('input');
     box.type = 'checkbox';
     box.checked = card.id === source?.id;
@@ -65,76 +65,168 @@ export function showEditor(cards, source, catalog) {
     return box;
   });
 
-  function validate(report) {
+  let records;
+  let guides = [];
+  let editing;
+  let removal;
+  let reported = false;
+  let failed = false;
+  let draftId = crypto.randomUUID();
+  let pending = false;
+  let refreshQueued = false;
+  let view = linked !== null ? { name: 'plan', id: linked }
+    : { name: source || location.hash === '#goal' ? 'editor' : 'list' };
+
+  // Announce one outcome at a time, below the current heading.
+  function announce(message) {
+    result.className = message ? 'notice row' : '';
+    result.replaceChildren(...message ? [icon('check'), node('strong', message)] : []);
+    saved.querySelector('[data-state]')?.parentElement.classList.toggle('visually-hidden', !!message);
+  }
+
+  function show(next) {
+    view = next;
+    const editor = view.name === 'editor';
+    // A plan page brings its own heading.
+    kicker.hidden = title.hidden = view.name === 'plan' && !!records;
+    kicker.textContent = editor ? 'Personal practice' : view.name === 'plan' ? 'Personal plan' : 'Private to this browser';
+    title.textContent = !editor ? view.name === 'plan' ? 'Personal plan' : 'My plans'
+      : editing ? 'Edit your plan' : 'Build your plan';
+    form.hidden = !editor;
+    saved.hidden = editor;
+    main.classList.toggle('narrow', view.name !== 'list');
+    if (records) return render();
+    saved.replaceChildren(loading(view.name === 'plan' ? 'Loading personal progress…' : 'Loading my plans…'));
+  }
+
+  function showList() {
+    history.replaceState(null, '', '/plans');
+    show({ name: 'list' });
+  }
+
+  function openPlan(id) {
+    announce('');
+    if (planKey.test(id)) history.pushState(null, '', address(id));
+    show({ name: 'plan', id });
+    focusPlan(id);
+  }
+
+  function focusPlan(id) {
+    document.getElementById('plan-' + id)?.focus();
+  }
+
+  // Never explain why a linked plan can't be shown.
+  function unavailable() {
+    activeView?.abort();
+    main.classList.remove('narrow');
+    const heading = node('h1', 'My plans');
+    heading.tabIndex = -1;
+    const warning = banner('warn', 'alert', 'Plan unavailable in this browser profile.');
+    warning.setAttribute('role', 'alert');
+    main.replaceChildren(node('span', 'Private to this browser', 'tag'), heading, warning,
+      link('Return to my plans', '/plans', 'primary'));
+    heading.focus();
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) location.reload();
+    }, { once: true });
+  }
+
+  function submitLabel() {
+    submit.textContent = failed ? 'Retry save' : editing ? 'Save changes' : 'Save plan';
+  }
+
+  function validate() {
     const count = [...goal.value.trim()].length;
     const error = !count ? 'Enter a goal.' : count > 200 ? 'Shorten your goal to 200 characters.' : '';
     const missing = !boxes.some(box => box.checked);
-    help.textContent = count + ' / 200' + (report && error ? ' · ' + error : '');
-    goal.setAttribute('aria-invalid', String(report && !!error));
-    choices.hidden = !report || !missing;
+    help.textContent = count + ' / 200' + (reported && error ? ' · ' + error : '');
+    goal.setAttribute('aria-invalid', String(reported && !!error));
+    choices.textContent = reported && missing ? 'Select at least one exercise before saving.' : '';
     for (const box of boxes) {
-      box.setAttribute('aria-invalid', String(report && missing));
-      if (choices.hidden) box.removeAttribute('aria-describedby');
-      else box.setAttribute('aria-describedby', 'choices');
+      box.setAttribute('aria-invalid', String(reported && missing));
+      if (choices.textContent) box.setAttribute('aria-describedby', 'choices');
+      else box.removeAttribute('aria-describedby');
     }
+    const invalid = error ? goal : missing ? boxes[0] : null;
+    if (failed) return invalid;
+    const problems = !reported ? [] : [error && [goal, error], missing && [boxes[0], 'Choose an exercise.']].filter(Boolean);
     // Keep an unchanged error summary quiet while the learner types.
-    const messages = report ? [error, missing && choices.textContent].filter(Boolean) : [];
-    if (alert.childElementCount === messages.length && alert.textContent === messages.join('')) {
-      return error ? goal : missing ? boxes[0] : null;
-    }
-    alert.replaceChildren();
-    if (report) {
-      for (const [field, message] of [[goal, error], [boxes[0], missing && choices.textContent]]) {
-        if (!message) continue;
-        const link = document.createElement('a');
-        link.href = '#' + field.id;
-        link.textContent = message;
-        alert.append(link);
-      }
-    }
-    alert.hidden = !alert.childElementCount;
-    return error ? goal : missing ? boxes[0] : null;
+    if (alert.className === 'warn invalid' && problems.length &&
+        alert.textContent === problems.map(([, message]) => message).join('')) return invalid;
+    alert.className = 'warn invalid';
+    alert.replaceChildren(...problems.map(([field, message]) => {
+      const target = link(message, '#' + field.id, '');
+      // Changing the fragment would replace this draft.
+      target.onclick = event => {
+        event.preventDefault();
+        field.focus();
+      };
+      return target;
+    }));
+    alert.hidden = !problems.length;
+    return invalid;
   }
 
-  const saved = main.querySelector('#saved');
-  const result = main.querySelector('#result');
+  function saveFailed(message) {
+    alert.className = 'warn row';
+    alert.replaceChildren(icon('alert'), node('strong', message));
+    alert.hidden = false;
+  }
+
+  function clearDraft() {
+    editing = undefined;
+    reported = failed = false;
+    goal.value = '';
+    for (const box of boxes) box.checked = false;
+    submitLabel();
+    validate();
+  }
+
   form.oninput = () => {
-    result.textContent = '';
-    validate(!alert.hidden);
+    announce('');
+    validate();
   };
-  const title = main.querySelector('h1');
-  let editing;
+
   function edit(record) {
+    clearDraft();
     editing = record;
-    saved.inert = true;
-    title.textContent = 'Edit your plan';
-    submit.textContent = 'Save changes';
     goal.value = record.goal;
     boxes.forEach((box, i) => {
       box.checked = record.items.some(item => item.id === cards[i].id);
     });
-    result.textContent = '';
-    validate(false);
+    announce('');
+    submitLabel();
+    validate();
+    show({ name: 'editor' });
     goal.focus();
   }
 
-  form.onreset = () => {
+  function createAnother() {
+    history.pushState(null, '', '/plans#goal');
+    clearDraft();
+    announce('');
+    show({ name: 'editor' });
+    goal.focus();
+  }
+
+  form.onreset = event => {
+    event.preventDefault();
     if (editing) {
-      saved.inert = false;
-      document.getElementById('plan-' + editing.id)?.focus();
-      editing = undefined;
-      title.textContent = 'Build your plan';
-      submit.textContent = 'Save plan';
+      const { id } = editing;
+      clearDraft();
+      show({ name: 'plan', id });
+      return focusPlan(id);
     }
-    if (!source) return queueMicrotask(() => validate(false));
+    clearDraft();
+    if (!source) {
+      showList();
+      return title.focus();
+    }
     const params = new URLSearchParams({ release: source.release });
     if (new URLSearchParams(location.search).get('from') !== 'lesson') params.set('from', 'practice');
     location.replace('/exercise/' + source.id + '?' + params);
   };
-  let draftId = crypto.randomUUID();
-  let pending = false;
 
-  let removal;
   window.addEventListener('pagehide', () => {
     saved.hidden = true;
     if (editing) form.hidden = true;
@@ -145,109 +237,148 @@ export function showEditor(cards, source, catalog) {
     if (!signal.aborted) changes.postMessage('refresh');
   }
 
-  let guides = [];
-  function render(records, expandedId) {
+  function render() {
     if (removal?.id && !records.some(record => record.id === removal.id)) removal.cancel();
+    if (view.name === 'plan') return renderPlan();
+    title.after(result);
+    if (view.name === 'editor') return;
+    const parts = [];
     let number = 0;
-    saved.replaceChildren(...guides, ...records.map(record => {
-      if (!validPlan(record)) return damagedCard(record, saved, result, notifyRemoval);
-      return planCard(record, titles, ++number, source ? null : edit, refresh, goal, remove, record.id === expandedId);
-    }));
-    if (!saved.childElementCount) showEmpty(saved);
+    const plans = [];
+    for (const record of records) {
+      if (!validPlan(record)) parts.push(damagedCard(record));
+      else plans.push(planCard(record, ++number));
+    }
+    if (guides.length) parts.push(node('h2', 'Guided learning'), ...guides);
+    if (plans.length) {
+      const split = node('div', '', 'split');
+      split.append(...plans);
+      parts.push(node('h2', 'Personal practice'), split);
+    }
+    const empty = !parts.length;
+    if (empty) {
+      const hero = document.querySelector('#empty-plans').content.firstElementChild.cloneNode(true);
+      hero.append(landscape('emotions'));
+      parts.push(hero);
+    }
+    const actions = row(link('Create personal plan', '/plans#goal', empty ? 'primary' : 'outline', 19),
+      link('Browse guided plans', '/guides'));
+    if (!empty) {
+      const clear = node('button', 'Clear all data');
+      clear.type = 'button';
+      clear.onclick = () => remove(null);
+      actions.append(clear);
+    }
+    saved.replaceChildren(...parts, actions);
   }
 
-  const clear = main.querySelector('#clear-work');
-  clear.onclick = () => remove(null);
+  function renderPlan() {
+    const plans = records.filter(record => validPlan(record));
+    const index = plans.findIndex(record => record.id === view.id);
+    if (!validPlan(plans[index], titles)) return view.id === linked ? unavailable() : showList();
+    const page = planPage(plans[index], index + 1);
+    saved.replaceChildren(page);
+    page.querySelector('h1').after(result);
+    announce(result.textContent);
+  }
 
   function remove(plan) {
     if (pending) return;
-    result.textContent = '';
-    removal = confirmRemoval(plan, titles, records => {
+    announce('');
+    removal = confirmRemoval(plan, titles, remaining => {
       removal = undefined;
-      if (records === undefined) return;
-      if (records === null) return refresh();
+      if (remaining === undefined) return;
+      if (remaining === null) return refresh();
+      records = remaining;
       if (!plan) guides = [];
-      render(records);
+      clearDraft();
+      showList();
       if (plan) {
         notifyRemoval();
-        result.textContent = 'Plan deleted. Your other work is unchanged.';
+        announce('Plan deleted. Your other work is unchanged.');
       } else {
         source = null;
-        history.replaceState(null, '', '/plans');
-        form.reset();
-        alert.replaceChildren();
-        alert.hidden = true;
         readAlert.hidden = true;
         changes.postMessage('clear');
-        result.textContent = 'Sento data cleared from this browser.';
+        announce('All Sento plans and progress cleared.');
       }
       result.focus();
     });
   }
 
   // List reads must not replace a failed edit's retry or validation messages.
-  const readAlert = alert.cloneNode(false);
-  saved.before(readAlert);
-  let refreshQueued = false;
   async function refresh(draft) {
     if (pending) {
       refreshQueued = true;
       return;
     }
-    clear.disabled = pending = true;
+    pending = true;
+    announce('');
     submit.textContent = draft ? 'Saving…' : 'Loading…';
     submit.setAttribute('aria-busy', 'true');
-    for (const control of form.elements) control.disabled = true;
-    result.textContent = '';
+    submit.disabled = goal.readOnly = true;
+    cancel.hidden = true;
+    for (const box of boxes) box.disabled = true;
+    let conflict = false;
     try {
-      const records = await personalPlans(draft, draft ? editing : undefined);
+      const latest = await personalPlans(draft, draft ? editing : undefined);
       if (!draft) {
         try {
           guides = await savedGuides(catalog);
         } catch {
-          const warning = document.createElement('div');
-          warning.className = 'warn';
-          warning.setAttribute('role', 'alert');
-          showWriteFailure(warning, 'Couldn’t read guided plans.', () => refresh());
-          guides = [warning];
+          guides = problem('Couldn’t read guided plans. Allow browser storage or free up space, then try again.',
+            'Try again', () => refresh());
         }
       }
-      if (!draft && editing && !records.some(record => record.id === editing.id)) form.reset();
-      if (records === null) {
-        alert.textContent = 'Plan changed in another tab. Reload to review it before editing again.';
-        alert.hidden = false;
-        queueMicrotask(() => goal.focus());
+      if (signal.aborted) return;
+      if (latest === null) {
+        conflict = true;
+        failed = false;
+        saveFailed('Plan changed in another tab. Reload to review it before editing again.');
         return;
       }
-      readAlert.replaceChildren();
+      records = latest;
       readAlert.hidden = true;
+      readAlert.replaceChildren();
       if (draft) {
-        alert.replaceChildren();
-        alert.hidden = true;
-      }
-      const updated = !!editing;
-      if (draft && source) {
+        const message = editing ? 'Changes saved.' : 'Plan saved in this browser.';
+        const { id } = draft;
         source = null;
-        history.replaceState(null, '', '/plans');
-      }
-      render(records, draft && editing?.id);
-      if (draft) {
         draftId = crypto.randomUUID();
-        form.reset();
-        result.textContent = updated ? 'Changes saved.' : 'Plan saved.';
-        document.getElementById('plan-' + draft.id).focus();
+        clearDraft();
+        history.replaceState(null, '', address(id));
+        show({ name: 'plan', id });
+        announce(message);
+        focusPlan(id);
+      } else if (editing && !records.some(record => record.id === editing.id)) {
+        clearDraft();
+        showList();
+      } else {
+        show(view);
+        if (view.name === 'plan' && document.activeElement === document.body) focusPlan(view.id);
       }
     } catch {
-      if (!draft) saved.textContent = 'Couldn’t load plans.';
-      const message = draft ? 'Plan not saved. Your draft is still here.' : 'Couldn’t read saved plans.';
-      showWriteFailure(draft ? alert : readAlert, message, () => refresh(draft));
+      if (signal.aborted) return;
+      if (draft) {
+        failed = true;
+        saveFailed('Couldn’t save. Allow browser storage or free up space, then retry. Your draft is still here.');
+      } else if (view.name === 'plan' && view.id === linked) {
+        unavailable();
+      } else {
+        if (!records) saved.replaceChildren();
+        readAlert.replaceChildren(...problem('Couldn’t read saved plans. Allow browser storage or free up space, then try again.',
+          'Try again', () => refresh()));
+        readAlert.hidden = false;
+        readAlert.querySelector('button').focus();
+      }
     } finally {
-      saved.hidden = false;
-      form.hidden = false;
-      clear.disabled = pending = false;
-      for (const control of form.elements) control.disabled = false;
+      pending = false;
+      submit.disabled = goal.readOnly = cancel.hidden = false;
+      for (const box of boxes) box.disabled = false;
       submit.removeAttribute('aria-busy');
-      submit.textContent = editing ? 'Save changes' : 'Save plan';
+      submitLabel();
+      if (failed) submit.focus();
+      if (conflict) goal.focus();
       if (refreshQueued) {
         refreshQueued = false;
         refresh();
@@ -258,18 +389,167 @@ export function showEditor(cards, source, catalog) {
   form.onsubmit = event => {
     event.preventDefault();
     if (pending) return;
-    const invalid = validate(true);
-    if (invalid) return invalid.focus();
+    reported = true;
+    // Keep an earlier failure readable until its retry succeeds.
+    const invalid = validate();
+    if (invalid) {
+      failed = false;
+      validate();
+      submitLabel();
+      return invalid.focus();
+    }
+    reported = false;
     const completed = new Set(editing?.items.filter(item => item.done).map(item => item.id));
     const items = cards.flatMap(({ id }, index) =>
       boxes[index].checked ? [{ id, done: completed.has(id) }] : []);
     refresh({ id: editing?.id ?? draftId, goal: goal.value.trim(), items });
   };
+
+  show(view);
+  validate();
+  const added = new URLSearchParams(location.search).has('added');
+  if (added) history.replaceState(null, '', '/plans' + location.hash);
   refresh().then(() => {
     if (signal.aborted || !readAlert.hidden) return;
-    if (fragment === '#goal') goal.focus();
-    if (fragment === '#saved') saved.focus();
+    if (added) announce('Exercise added once.');
+    if (location.hash === '#goal') goal.focus();
   });
+
+  function planCard(record, number) {
+    const panel = node('article', '', 'panel stack');
+    if (!validPlan(record, titles)) {
+      panel.textContent = 'This plan is unavailable.';
+      return panel;
+    }
+    const open = node('button', 'Open plan ' + number, 'outline');
+    open.type = 'button';
+    open.onclick = () => openPlan(record.id);
+    const { box } = progressOf(record);
+    panel.append(node('span', 'Plan ' + String(number).padStart(2, '0'), 'tag'), node('h3', record.goal), box, open);
+    return panel;
+  }
+
+  function planPage(record, number) {
+    const page = node('article', '', 'plan');
+    const tag = node('span', 'Personal plan · ' + String(number).padStart(2, '0'), 'tag');
+    const state = node('span');
+    state.dataset.state = '';
+    const suffix = node('span', ' · ');
+    suffix.append(state);
+    tag.append(suffix);
+    const heading = node('h1', record.goal);
+    heading.id = 'plan-' + record.id;
+    heading.tabIndex = -1;
+    const recovery = node('div', '', 'stack');
+    recovery.hidden = true;
+    const progress = progressOf(record);
+    progress.label.setAttribute('role', 'status');
+    const complete = banner('notice', 'check', 'Plan complete. Review your practice or start another plan.');
+    const another = node('button', 'Create another plan', 'primary');
+    another.type = 'button';
+    another.append(icon('arrow', 19));
+    another.onclick = createAnother;
+    const panel = node('section', '', 'panel stack');
+    const subtitle = node('h2');
+    const list = node('div');
+    list.setAttribute('role', 'list');
+    const boxes = record.items.map(item => {
+      const name = titles.get(item.id);
+      const line = node('div', '', 'line row between');
+      line.setAttribute('role', 'listitem');
+      const label = node('label', '', 'row');
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.onchange = () => change({
+        ...record, items: record.items.map(entry => entry.id === item.id ? { ...entry, done: box.checked } : entry),
+      }, box);
+      label.append(box, name);
+      const review = link('Review', '/exercise/' + item.id, 'quiet', 18);
+      review.setAttribute('aria-label', 'Review ' + name);
+      line.append(label, review);
+      list.append(line);
+      return box;
+    });
+    panel.append(subtitle, list);
+    const revise = node('button', 'Edit plan', 'outline');
+    revise.type = 'button';
+    revise.onclick = () => edit(record);
+    const removal = node('button', 'Delete plan');
+    removal.type = 'button';
+    removal.onclick = () => remove(record);
+    page.append(tag, heading, recovery, progress.box, complete, another, panel,
+      row(revise, removal, link('My plans', '/plans', 'quiet')));
+
+    function lock(disabled) {
+      for (const control of [revise, removal, ...boxes]) control.disabled = disabled;
+    }
+
+    function update() {
+      const done = record.items.every(item => item.done);
+      state.textContent = done ? 'Complete' : 'In progress';
+      complete.hidden = another.hidden = !done;
+      subtitle.textContent = done ? 'Review exercises' : 'Your exercises';
+      progress.update(record);
+      boxes.forEach((box, index) => { box.checked = record.items[index].done; });
+      lock(false);
+    }
+
+    function recover(message, action, retry) {
+      update();
+      recovery.replaceChildren(...problem(message, action, retry));
+      recovery.hidden = false;
+      recovery.querySelector('button').focus();
+    }
+
+    async function change(desired, box) {
+      const finished = record.items.every(item => item.done);
+      lock(true);
+      try {
+        if (!await savePlan(record, desired)) {
+          return recover('Plan changed in another view. Refresh to see the latest progress.', 'Refresh', async () => {
+            await refresh();
+            focusPlan(record.id);
+          });
+        }
+        recovery.hidden = true;
+        recovery.replaceChildren();
+        record = desired;
+        records = records.map(entry => entry.id === desired.id ? desired : entry);
+        update();
+        announce(finished ? 'Exercise unchecked. This plan is back in progress.' : '');
+        box.focus();
+      } catch {
+        recover('Update failed. Saved progress is unchanged. Retry the pending check when storage is available.',
+          'Retry update', () => change(desired, box));
+      }
+    }
+
+    update();
+    return page;
+  }
+
+  function damagedCard(record) {
+    const card = document.querySelector('#damaged').content.firstElementChild.cloneNode(true);
+    card.querySelector('button').onclick = () => {
+      announce('');
+      const dialog = confirmation({
+        question: 'Discard unreadable plan?', action: 'Discard', busy: 'Discarding…',
+        run: signal => discardRecord(record, signal),
+        conflict: 'Plan changed. Cancel and reload to review your plans.',
+        failure: 'Storage is unavailable. Nothing changed. Allow storage and try again.', plain: true,
+        finish(remaining) {
+          if (!remaining) return;
+          records = remaining;
+          render();
+          notifyRemoval();
+          announce('Unreadable record discarded. Your other plans are unchanged.');
+          result.focus();
+        },
+      });
+      removal = { cancel: dialog.cancel };
+    };
+    return card;
+  }
 }
 
 export function validPlan(record, titles) {
@@ -283,248 +563,60 @@ export function validPlan(record, titles) {
     new Set(record.items.map(item => item.id)).size === record.items.length;
 }
 
-function showEmpty(saved) {
-  saved.replaceChildren(document.querySelector('#empty-plans').content.cloneNode(true));
-}
-
-function damagedCard(record, saved, result, notifyRemoval) {
-  const card = document.querySelector('#damaged').content.firstElementChild.cloneNode(true);
-  const dialog = card.querySelector('dialog');
-  dialog.setAttribute('aria-description', dialog.querySelector('p').textContent);
-  const [open, cancel, confirm] = card.querySelectorAll('button');
-  const error = dialog.querySelector('[role=alert]');
-  let pending;
-  open.onclick = () => {
-    result.textContent = '';
-    error.hidden = true;
-    dialog.showModal();
-  };
-  cancel.onclick = () => {
-    pending?.abort();
-    dialog.close();
-  };
-  dialog.oncancel = () => pending?.abort();
-  confirm.onclick = async () => {
-    if (pending) return;
-    pending = new AbortController();
-    confirm.setAttribute('aria-busy', 'true');
-    confirm.disabled = true;
-    confirm.textContent = 'Discarding…';
-    try {
-      if (!await discardRecord(record, pending.signal)) {
-        error.textContent = 'Plan changed. Cancel and reload to review your plans.';
-        error.hidden = false;
-        return;
-      }
-      dialog.close();
-      card.remove();
-      notifyRemoval();
-      if (!saved.childElementCount) showEmpty(saved);
-      result.textContent = 'Unreadable record discarded. Your other plans are unchanged.';
-      result.focus();
-    } catch {
-      if (!pending.signal.aborted) {
-        error.textContent = 'Storage is unavailable. Nothing changed. Allow storage and try again.';
-        error.hidden = false;
-      }
-    } finally {
-      pending = null;
-      confirm.disabled = false;
-      confirm.removeAttribute('aria-busy');
-      confirm.textContent = 'Discard';
-      if (dialog.open && !error.hidden) confirm.focus();
-    }
-  };
-  return card;
-}
-
-const planKey = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
-
-async function showPrivatePlan(main, titles, fragment) {
-  const id = fragment.slice('#plan-'.length);
-  const heading = document.createElement('h1');
-  heading.tabIndex = -1;
-  heading.textContent = 'My plans';
-  const back = document.createElement('a');
-  back.href = '/plans';
-  back.className = 'primary';
-  back.textContent = 'Return to my plans';
-  const message = document.createElement('p');
-  message.className = 'warn';
-  message.setAttribute('role', 'alert');
-  message.textContent = 'Plan unavailable in this browser profile.';
-  main.replaceChildren(heading);
-  let plan;
-  try {
-    if (planKey.test(id)) plan = await personalPlan(id);
-  } catch {
-    // A denied read must not reveal whether the key exists.
+function progressOf(record) {
+  const box = node('div', '', 'stack');
+  const label = node('strong');
+  const bar = progressBar(0, record.items.length, '');
+  function update({ items }) {
+    const done = items.filter(item => item.done).length;
+    label.textContent = done + ' of ' + items.length + ' complete · ' + Math.round(100 * done / items.length) + '%';
+    bar.value = done;
+    bar.setAttribute('aria-label', label.textContent);
   }
-  if (location.hash !== fragment || !heading.isConnected) return;
-  main.append(validPlan(plan, titles) ? planCard(plan, titles) : message, back);
-  heading.focus();
-}
-
-function planCard(record, titles, number, edit, refresh, goal, requestRemoval, expanded = false) {
-  const panel = document.createElement('article');
-  panel.className = 'panel stack';
-  if (!validPlan(record, titles)) {
-    panel.textContent = 'This plan is unavailable.';
-    return panel;
-  }
-  const heading = document.createElement(number ? 'h3' : 'h2');
-  heading.id = 'plan-' + record.id;
-  heading.tabIndex = -1;
-  if (number && planKey.test(record.id)) {
-    const link = document.createElement('a');
-    link.href = '/plans#plan-' + record.id;
-    link.textContent = record.goal;
-    heading.append(link);
-  } else {
-    heading.textContent = record.goal;
-  }
-  const badge = document.createElement('span');
-  badge.className = 'tag';
-  const summary = document.createElement('strong');
-  summary.setAttribute('role', 'status');
-  const progress = document.createElement('progress');
-  progress.max = record.items.length;
-  const revise = document.createElement('button');
-  revise.type = 'button';
-  revise.className = 'outline';
-  revise.textContent = 'Edit plan';
-  revise.hidden = true;
-  revise.onclick = () => edit(record);
-  const open = document.createElement('button');
-  open.type = 'button';
-  open.className = 'outline';
-  function setExpanded(value) {
-    open.setAttribute('aria-expanded', String(value));
-    open.textContent = (value ? 'Close' : 'Open') + ' plan ' + number;
-    revise.hidden = remove.hidden = !value;
-    actions.hidden = !value || progress.value !== progress.max;
-    for (const box of boxes) {
-      box.hidden = box.disabled = !value;
-    }
-  }
-  open.onclick = () => setExpanded(open.getAttribute('aria-expanded') !== 'true');
-  const list = document.createElement('ul');
-  const alert = document.createElement('div');
-  alert.setAttribute('role', 'alert');
-  alert.className = 'warn row';
-  alert.hidden = true;
-  const actions = document.createElement('div');
-  actions.className = 'row';
-  for (const { id } of record.items) {
-    const review = document.createElement('a');
-    review.textContent = 'Review ' + titles.get(id);
-    review.href = '/exercise/' + id;
-    actions.append(review);
-  }
-  const another = document.createElement('button');
-  another.className = 'primary';
-  another.textContent = 'Create another plan';
-  another.onclick = () => goal.focus();
-  actions.append(another);
-
-  const boxes = record.items.map(item => {
-    const row = document.createElement('li');
-    row.className = 'row line';
-    const title = titles.get(item.id);
-    const box = document.createElement('input');
-    box.type = 'checkbox';
-    box.setAttribute('aria-label', 'Mark ' + title + ' complete');
-    box.hidden = !!number;
-    box.onchange = () => {
-      const items = record.items.map(entry => entry.id === item.id ? { ...entry, done: box.checked } : entry);
-      change({ ...record, items }, box);
-    };
-    const practice = document.createElement('a');
-    practice.textContent = title;
-    practice.setAttribute('aria-label', 'Practice ' + title);
-    practice.href = '/exercise/' + item.id;
-    row.append(box, practice);
-    list.append(row);
-    return box;
-  });
-
-  function render() {
-    open.disabled = remove.disabled = revise.disabled = false;
-    const count = record.items.filter(item => item.done).length;
-    const total = record.items.length;
-    actions.hidden = count !== total || open.getAttribute('aria-expanded') !== 'true';
-    badge.textContent = count === total ? 'Complete' : 'In progress';
-    summary.textContent = count + ' of ' + total + ' complete · ' + Math.round(100 * count / total) + '%';
-    progress.value = count;
-    progress.setAttribute('aria-label', summary.textContent);
-    boxes.forEach((box, index) => {
-      box.checked = record.items[index].done;
-      box.disabled = !number || box.hidden;
-    });
-  }
-
-  async function change(desired, box) {
-    open.disabled = remove.disabled = revise.disabled = true;
-    for (const input of boxes) input.disabled = true;
-    try {
-      if (!await savePlan(record, desired)) {
-        return recover('Plan changed in another view.', 'Refresh', async () => {
-          await refresh();
-          const current = document.getElementById(heading.id);
-          current?.parentElement.querySelector('[aria-expanded="false"]')?.click();
-          current?.focus();
-        });
-      }
-      alert.hidden = true;
-      alert.replaceChildren();
-      record = desired;
-      render();
-      box.focus();
-    } catch {
-      render();
-      showWriteFailure(alert, 'Progress not saved. Saved progress is unchanged.', () => change(desired, box));
-    }
-  }
-
-  function recover(message, action, retry) {
-    render();
-    alert.textContent = message + ' ';
-    const button = document.createElement('button');
-    button.textContent = action;
-    button.onclick = retry;
-    alert.append(button);
-    alert.hidden = false;
-    button.focus();
-  }
-
-  const remove = document.createElement('button');
-  remove.hidden = true;
-  remove.textContent = 'Delete plan';
-  remove.onclick = () => requestRemoval(record);
-  render();
-  if (number) setExpanded(expanded);
-  panel.append(heading, badge, summary, progress);
-  if (number) panel.append(open);
-  panel.append(list);
-  if (number) panel.append(alert, actions);
-  if (edit) panel.append(revise, remove);
-  return panel;
+  update(record);
+  box.append(label, bar);
+  return { box, label, update };
 }
 
 function confirmRemoval(plan, titles, finish) {
+  const dialog = plan ? confirmation({
+    question: 'Delete “' + plan.goal + '”?', selection: plan.items.map(item => titles.get(item.id)).join(', '),
+    action: 'Delete plan', busy: 'Deleting…', retry: 'Retry deletion',
+    run: signal => discardRecord(plan, signal),
+    conflict: 'Plan changed. Cancel and choose again from the latest plans.',
+    failure: 'Deletion failed. Nothing was removed. Allow browser storage or free up space, then try again.',
+    finish,
+  }) : confirmation({
+    question: 'Clear all Sento data?',
+    detail: 'All personal plans and guided progress in this browser will be permanently removed. Other sites are unaffected.',
+    action: 'Clear all', busy: 'Clearing…',
+    run: clearWork,
+    failure: 'Unable to clear browser storage. Your records are intact.',
+    finish,
+  });
+  return { id: plan?.id, cancel: dialog.cancel };
+}
+
+// Finish with the remaining records, null after a conflict or undefined after Cancel.
+function confirmation({ question, selection, detail, action, busy, retry = action, run, conflict, failure, plain, finish }) {
   const dialog = document.querySelector('#removal').content.firstElementChild.cloneNode(true);
-  if (plan) {
-    dialog.querySelector('#question').textContent = 'Delete “' + plan.goal + '”?';
-    dialog.querySelector('#selection').textContent = plan.items.map(item => titles.get(item.id)).join(', ');
-  } else {
-    dialog.querySelector('#question').textContent = 'Clear all Sento data?';
-    dialog.querySelector('#selection').textContent = 'This permanently removes all personal plans and guided progress in this browser.';
-    dialog.querySelector('#detail').textContent = 'Other site data stays untouched.';
-    dialog.querySelector('.danger').textContent = 'Clear all';
+  dialog.querySelector('#question').textContent = question;
+  if (selection) dialog.querySelector('#selection').textContent = selection;
+  else {
+    dialog.querySelector('#selection').remove();
+    dialog.setAttribute('aria-describedby', 'detail');
   }
+  if (detail) dialog.querySelector('#detail').textContent = detail;
   const cancel = dialog.querySelector('.outline');
   const confirm = dialog.querySelector('.danger');
+  confirm.textContent = action;
   const error = dialog.querySelector('[role=alert]');
+  const actions = cancel.parentElement;
+  function fail(message) {
+    error.replaceChildren(...plain ? [message] : [icon('alert'), node('strong', message)]);
+    if (!plain && !selection) actions.prepend(error);
+    error.hidden = false;
+  }
   let pending, records;
   cancel.onclick = () => {
     pending?.abort();
@@ -538,26 +630,29 @@ function confirmRemoval(plan, titles, finish) {
   confirm.onclick = async () => {
     pending = new AbortController();
     confirm.disabled = true;
-    confirm.textContent = 'Deleting…';
+    confirm.className = '';
+    confirm.textContent = busy;
     confirm.setAttribute('aria-busy', 'true');
+    // Stack the actions while the write is pending.
+    actions.after(cancel, confirm);
     cancel.focus();
     try {
-      records = plan ? await discardRecord(plan, pending.signal) : await clearWork(pending.signal);
+      records = await run(pending.signal);
     } catch {
       if (!dialog.open) return;
-      error.textContent = 'Deletion failed. Nothing was removed. Allow browser storage or free up space, then try again.';
-      error.hidden = false;
+      fail(failure);
       confirm.disabled = false;
-      confirm.removeAttribute('aria-busy');
-      confirm.textContent = 'Retry deletion';
-      confirm.focus();
+      confirm.textContent = retry;
       return;
     } finally {
       pending = null;
+      confirm.className = 'danger';
+      confirm.removeAttribute('aria-busy');
+      actions.append(cancel, confirm);
+      cancel.focus();
     }
     if (!records) {
-      error.textContent = 'Plan changed. Cancel and choose again from the latest plans.';
-      error.hidden = false;
+      fail(conflict);
       confirm.hidden = true;
       return;
     }
@@ -565,5 +660,5 @@ function confirmRemoval(plan, titles, finish) {
   };
   document.querySelector('main').append(dialog);
   dialog.showModal();
-  return { id: plan?.id, cancel: cancel.onclick };
+  return { cancel: cancel.onclick };
 }

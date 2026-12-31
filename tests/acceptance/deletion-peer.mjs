@@ -6,6 +6,12 @@ import { AppShell } from './app-shell.mjs';
 export class ConfirmDialog extends AppShell {
   confirmClear() { return this.clear.click(); }
   clear = this.main.getByRole("dialog").getByRole("button", { name: "Clear all", exact: true });
+  clearTwice() {
+    return this.clear.evaluate(button => {
+      button.click();
+      button.click();
+    });
+  }
   dialog = this.main.getByRole('dialog');
   confirmButton = this.dialog.getByRole('button', { name: 'Delete plan' });
   busy = this.dialog.getByRole('button', { name: 'Deleting…' });
