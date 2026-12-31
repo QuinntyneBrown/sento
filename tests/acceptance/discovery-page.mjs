@@ -10,6 +10,8 @@ export class DiscoveryPage extends AppShell {
     this.links = this.main.getByRole('link').filter({ visible: true });
     this.count = this.main.getByRole('status');
   }
+  refresh = this.main.getByRole("button", { name: "Refresh results" });
+  interrupt() { return this.page.route("**/catalog.json", route => route.abort(), { times: 1 }); }
   back() { return this.page.goBack(); }
   forward() { return this.page.goForward(); }
   next = this.main.getByRole('button', { name: /^Next / });

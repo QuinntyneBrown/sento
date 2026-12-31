@@ -5,6 +5,7 @@ import { ExercisePage } from './exercise-page.mjs';
 import { AppShell } from './app-shell.mjs';
 
 export class LessonPage extends AppShell {
+  discover = this.main.getByRole("link", { name: "Explore lessons" });
   explore = this.page.getByRole('banner').getByRole('link', { name: /explore/i });
   example = this.main.locator('section p');
   reading = this.main.locator('h1, h2, p, a');

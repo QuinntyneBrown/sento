@@ -127,7 +127,8 @@ export async function openGuide(catalog, id, occurrence) {
   const current = steps.find(step => !saved?.includes(step.id));
   if (occurrence) {
     const step = steps.find(item => item.id === occurrence);
-    if (!saved || !step || (step !== current && !saved.includes(step.id))) throw Error('Unavailable step');
+    if (!step) return { missing: true };
+    if (!saved || (step !== current && !saved.includes(step.id))) throw Error('Unavailable step');
     return session(guide, step, saved);
   }
   const list = node('ol', '', 'panel');

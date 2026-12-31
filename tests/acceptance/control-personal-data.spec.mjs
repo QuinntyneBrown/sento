@@ -401,6 +401,7 @@ matrix(() => {
 });
 
 import { OutlinePage } from './guides-page.mjs';
+import { HomePage } from './home-page.mjs';
 
 matrix(() => {
   test('L2-014.3 clear both stores atomically and invalidate open views', async ({ page, origin }) => {
@@ -417,6 +418,9 @@ matrix(() => {
     await plans.completeP();
     await expect.poll(async () => (await editor.plans())[0].items[0].done).toBe(true);
     await page.evaluate(() => localStorage.setItem('unrelated', 'keep'));
+    const home = new HomePage(await page.context().newPage(), origin);
+    await home.visit();
+    await expect(home.resume).toBeVisible();
     await expect(plans.clear).toBeVisible();
     await plans.clear.click();
     await expect(plans.confirmation.dialog).toContainText(/permanently.*personal.*guided/i);
@@ -432,8 +436,14 @@ matrix(() => {
     await guide.visit();
     await expect(guide.count).toHaveText('1 of 7 complete');
     expect((await editor.plans())[0].items[0].done).toBe(true);
+    await expect(home.resume).toBeVisible();
     await plans.recovery.retryTwice();
     await expect(plans.status.message).toContainText('Sento data cleared');
+    await expect(plans.empty).toBeVisible();
+    await expect(home.resume).toBeHidden();
+    await home.visit();
+    await expect(home.main).toHaveAttribute('aria-busy', 'false');
+    await expect(home.resume).toBeHidden();
     await expect(guide.start).toBeVisible();
     await expect(guide.count).toHaveText('0 of 7 complete');
     await page.reload();

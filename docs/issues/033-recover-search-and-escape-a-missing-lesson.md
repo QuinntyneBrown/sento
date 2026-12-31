@@ -50,14 +50,20 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
 - [ ] 3. Magic Patterns design confirmed (UI)
 - [ ] 4. HTML mocks match the design (UI)
 - [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+On `78f1ee4` the new 390 light case failed because filtered discovery lacked refresh and unknown steps showed a generic plan error without discovery. The criterion commands above pass across both themes and sizes on the synthetic candidate. Filtered results survive interrupted refresh and Back. Missing guided lessons offer both exits without changing progress.
+
+Regression commands are `npm run readiness` (including the full implemented acceptance suite) and `npm test`. Existing components and tokens cover this interaction, so step 5 needs no new primitives. Keep steps 3–4 and closure open for independent frame and mock review, admitted content with rights and editorial evidence, assistive technology and real devices. No release or journey credit.
 
 ## Notes
 

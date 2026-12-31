@@ -43,7 +43,8 @@ function resourceLink(card, topics, release) {
   return link;
 }
 
-function showLibrary({ topics, cards, release }) {
+function showLibrary({ topics, cards, release }, appliedQuery) {
+  filters.replaceChildren();
   cards.sort((a, b) => a.title.localeCompare(b.title, 'en') || (a.id < b.id ? -1 : 1));
 
   const form = document.querySelector('form');
@@ -110,20 +111,24 @@ function showLibrary({ topics, cards, release }) {
     button.onclick = () => select(key);
     filters.append(button);
   }
-  form.querySelector('button').disabled = false;
-  form.onsubmit = event => {
-    event.preventDefault();
-    const query = input.value.trim().toLowerCase();
-    // Keep public matches across Back without putting the learner's text in history.
-    searchIds = query ? new Set(cards.filter(card => {
+  // Only public matches go into history. Keep the submitted text in this view.
+  function matches(query) {
+    return query ? new Set(cards.filter(card => {
       const fields = [card.title, card.summary, ...card.topics.map(key => topics[key])];
       return fields.some(field => field.toLowerCase().includes(query));
     }).map(card => card.id)) : null;
+  }
+  form.onsubmit = event => {
+    event.preventDefault();
+    appliedQuery = input.value.trim().toLowerCase();
+    searchIds = matches(appliedQuery);
     select(selected);
   };
+  document.querySelector('#refresh').onclick = () => load(appliedQuery);
   const clear = document.querySelector('#clear');
-  clear.disabled = false;
+  lock(false);
   clear.onclick = () => {
+    appliedQuery = '';
     input.value = '';
     input.placeholder = 'Try “feeling”';
     searchIds = null;
@@ -132,34 +137,43 @@ function showLibrary({ topics, cards, release }) {
   };
   function restore() {
     const { topic, page, trigger, searchIds: saved } = history.state ?? {};
-    searchIds = saved instanceof Set ? saved : null;
+    searchIds = appliedQuery === undefined
+      ? (saved instanceof Set ? saved : null) : matches(appliedQuery);
     if (searchIds && !input.value) input.placeholder = 'Search again or clear filters';
     select(Object.hasOwn(topics, topic) ? topic : '',
       Number.isInteger(page) && page >= 0 ? page : 0, trigger);
     if (!trigger) (location.hash === '#search' ? input : heading).focus();
   }
   restore();
-  window.addEventListener('pageshow', event => {
+  window.onpageshow = event => {
     if (event.persisted) restore();
-  });
+  };
 }
 
-async function load() {
+function lock(disabled) {
+  for (const control of document.querySelectorAll('form input, form button, #refresh, #clear, [role=group] button')) {
+    control.disabled = disabled;
+  }
+}
+
+async function load(appliedQuery) {
+  window.onpageshow = null;
+  lock(true);
+  grid.replaceChildren();
+  pages.replaceChildren();
+  document.querySelector('#empty').hidden = true;
   count.textContent = 'Loading lessons…';
   try {
     const response = await fetch('/catalog.json', { redirect: 'error', signal: AbortSignal.timeout(10000) });
     if (!response.ok) throw new Error();
     const index = await response.json();
     if (!validIndex(index)) throw new Error();
-    showLibrary(index);
+    showLibrary(index, appliedQuery);
   } catch {
     count.textContent = '';
     grid.replaceChildren(document.querySelector('#error').content.cloneNode(true));
     const retry = grid.querySelector('button');
-    retry.onclick = () => {
-      grid.replaceChildren();
-      load();
-    };
+    retry.onclick = () => load(appliedQuery);
     retry.focus();
   }
 }

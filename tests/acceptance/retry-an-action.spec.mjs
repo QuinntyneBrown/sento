@@ -1,6 +1,6 @@
 // Acceptance Test — Recover media and unsaved changes
-// Traces to: L2-020.3, L2-020.4, L2-021.1, L2-021.2, L2-021.3
-// Description: Interrupt one guided resource at a time. Preserve a failed intent and verify one durable mutation after two retries. Isolate damaged plans and confirm a single discard.
+// Traces to: L2-020.1, L2-020.2, L2-020.3, L2-020.4, L2-021.1, L2-021.2, L2-021.3
+// Description: Retry filtered discovery and escape missing steps. Interrupt one guided resource at a time. Preserve a failed intent and verify one durable mutation after two retries. Isolate damaged plans and confirm a single discard.
 import { expect } from '@playwright/test';
 import { matrix, test } from './practice-fixture.mjs';
 import { PlanEditor, PlansPage, RemovalPage, StatusNotice } from './plan-editor.mjs';
@@ -398,4 +398,83 @@ matrix(() => {
       });
     }
   }
+});
+
+import { DiscoveryPage } from './discovery-page.mjs';
+
+matrix(() => {
+  test('L2-020.1 retry filtered discovery in place and on Back', async ({ page, origin }) => {
+    const library = new DiscoveryPage(page, origin);
+    await library.open();
+    await library.select('Practice empathy');
+    const query = '  PoInT  ';
+    const title = 'Another point of view';
+    await library.search(query);
+    await expect(library.titles).toHaveText([title]);
+    for (const back of [false, true]) {
+      if (back) {
+        const lesson = await library.card(title).open();
+        await expect(lesson.title).toHaveText(title);
+      }
+      await library.interrupt();
+      if (back) await library.back();
+      else {
+        await expect(library.refresh).toBeVisible();
+        await library.refresh.click();
+      }
+      await expect(library.recovery.retry).toBeFocused();
+      await expect(library.recovery.message).toContainText('couldn’t load the library');
+      await expect(library.count).toBeEmpty();
+      await expect(library.titles).toHaveCount(0);
+      await library.recovery.restore();
+      await expect(library.topic('Practice empathy')).toHaveAttribute('aria-pressed', 'true');
+      await expect(library.titles).toHaveText([title]);
+      await expect(library.count).toHaveText('1 result');
+      if (back) await expect(library.card(title).link).toBeFocused();
+      else await expect(library.input).toHaveValue(query);
+      expect(await library.fits()).toBe(true);
+    }
+  });
+
+  test('L2-020.2 retry a missing guided lesson file without advancing', async ({ page, origin }) => {
+    const guide = new OutlinePage(page, origin);
+    const lesson = new LessonPage(page, origin);
+    await guide.visit();
+    await guide.start.click();
+    await guide.complete.click();
+    await page.route('**/focus.json', route => route.fulfill({ status: 404 }), { times: 1 });
+    await guide.next.click();
+    await expect(lesson.recovery.message).toContainText('Lesson unavailable');
+    await expect(lesson.discover).toBeVisible();
+    await expect(guide.outline).toBeVisible();
+    await lesson.recovery.restore();
+    await expect(lesson.title).toHaveText('Feelings in focus');
+    await expect(lesson.title).toBeFocused();
+    await expect(guide.count).toHaveText('1 of 7 complete');
+  });
+
+  test('L2-020.2 missing guide lesson offers discovery and the unchanged outline', async ({ page, origin }) => {
+    const guide = new OutlinePage(page, origin);
+    const lesson = new LessonPage(page, origin);
+    const library = new DiscoveryPage(page, origin);
+    await guide.visit();
+    await guide.start.click();
+    await guide.complete.click();
+    await expect(guide.count).toHaveText('1 of 7 complete');
+    for (const explore of [false, true]) {
+      await guide.visit('signals/missing-step?release=v1');
+      await expect(lesson.recovery.message).toContainText('Lesson unavailable');
+      await expect(guide.complete).toHaveCount(0);
+      await expect(guide.outline).toBeVisible();
+      await expect(lesson.discover).toBeVisible();
+      if (explore) {
+        await lesson.discover.click();
+        await expect(library.titles.first()).toBeVisible();
+        await guide.browse();
+        await guide.choose('View outline · Know your signals');
+      } else await guide.outline.click();
+      await expect(guide.count).toHaveText('1 of 7 complete');
+      await expect(guide.rows.filter({ hasText: '✓' })).toHaveCount(1);
+    }
+  });
 });

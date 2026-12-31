@@ -70,6 +70,7 @@ async function openLesson(retrying = false) {
   main.replaceChildren(status);
   let [, route, id, occurrence] = location.pathname.split('/');
   const guided = route === 'guides';
+  let guidedLesson = false;
   const params = new URLSearchParams(location.search);
   const pinned = params.get('release');
   try {
@@ -83,6 +84,8 @@ async function openLesson(retrying = false) {
       const { openGuide } = await import('./guides.js');
       session = await openGuide(catalog, id, occurrence);
       if (session) {
+        guidedLesson = true;
+        if (session.missing) throw Error('Unknown lesson');
         route = session.card.format === 'exercise' ? 'exercise' : 'lesson';
         id = session.card.id;
       } else {
@@ -138,9 +141,11 @@ async function openLesson(retrying = false) {
     document.title = 'Lesson unavailable · Sento';
     const view = document.querySelector('#unavailable').content.cloneNode(true);
     if (guided) {
-      document.title = 'Plan unavailable · Sento';
-      view.querySelector('h1').textContent = 'Plan unavailable';
-      view.querySelector('[role=alert]').textContent = 'Plan unavailable. Check your connection and browser storage. Your progress hasn’t changed.';
+      document.title = guidedLesson ? 'Lesson unavailable · Sento' : 'Plan unavailable · Sento';
+      view.querySelector('h1').textContent = guidedLesson ? 'We couldn’t open this lesson' : 'Plan unavailable';
+      view.querySelector('[role=alert]').textContent = guidedLesson
+        ? 'Lesson unavailable. Your progress hasn’t changed.'
+        : 'Plan unavailable. Check your connection and browser storage. Your progress hasn’t changed.';
       if (occurrence) {
         const outline = element('a', 'Outline', 'outline');
         outline.href = location.pathname.split('/').slice(0, 3).join('/') + location.search;
@@ -154,6 +159,11 @@ async function openLesson(retrying = false) {
       view.querySelector('h1').textContent = 'We couldn’t open this lesson';
       view.querySelector('[role=alert]').textContent =
         'Lesson unavailable. Try again or go back to the previous page.';
+    }
+    if (guided || route === 'lesson') {
+      const explore = element('a', 'Explore lessons', 'outline');
+      explore.href = '/explore';
+      view.append(explore);
     }
     const retry = view.querySelector('button');
     retry.addEventListener('click', () => openLesson(true));

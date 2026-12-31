@@ -57,6 +57,8 @@ On `52a12b9` the new 390 light case failed because My plans lacked Clear all dat
 
 Regression commands are `npm run readiness` (including the full implemented acceptance suite) and `npm test`. Existing components and tokens cover this interaction, so step 5 needs no new primitives. Keep steps 3–4 and closure open for independent frame and mock review, admitted content with rights and editorial evidence, assistive technology and real devices. No release or journey credit.
 
+After integration with 030, the same test checks Resume on Home before clearing, after rollback, after commit in another tab and on reopening Home.
+
 ## Notes
 
 Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J18 in [journeys](../journeys.md) — Remove personal data. Block completion on missing prerequisite evidence or an unresolved acceptance failure.

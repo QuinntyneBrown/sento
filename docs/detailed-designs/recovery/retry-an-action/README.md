@@ -80,3 +80,12 @@ kind of committed removal. Keep an unrelated editor's failed intent and retry
 control intact. Reset an editor whose target disappeared. Compare the complete
 IndexedDB snapshot inside the retry transaction, including unexpected fields
 whose value is undefined. A changed row must survive for explicit review.
+
+### Refresh filtered results
+
+Local searches keep working from the loaded index. Refresh results requests
+only the public catalogue. Keep the input mounted and freeze the controls
+during refresh and retry. On success reapply the live query and selected
+topic to the validated replacement index. Retain public matching IDs for
+Back when a fresh document has no query text. Never persist the search term.
+A missing guided step offers Explore lessons and its outline without a write.
