@@ -1,3 +1,4 @@
+import { savedGuides } from '../guides.js';
 import { personalPlan, personalPlans, savePlan, discardRecord, clearWork } from './storage.js';
 import { disclosure } from './disclosure.js';
 
@@ -18,7 +19,7 @@ export function showWriteFailure(alert, message, retryAction, label = 'Try again
 
 // Fragment navigation replaces the current view without unloading the module.
 let activeView;
-export function showEditor(cards, source) {
+export function showEditor(cards, source, catalog) {
   activeView?.abort();
   activeView = new AbortController();
   const { signal } = activeView;
@@ -139,14 +140,15 @@ export function showEditor(cards, source) {
     if (!signal.aborted) changes.postMessage('refresh');
   }
 
+  let guides = [];
   function render(records) {
     if (removal?.id && !records.some(record => record.id === removal.id)) removal.cancel();
     let number = 0;
-    saved.replaceChildren(...records.map(record => {
+    saved.replaceChildren(...guides, ...records.map(record => {
       if (!validPlan(record)) return damagedCard(record, saved, result, notifyRemoval);
       return planCard(record, titles, ++number, source ? null : edit, refresh, goal, remove);
     }));
-    if (!records.length) saved.textContent = 'No plans yet.';
+    if (!saved.childElementCount) showEmpty(saved);
   }
 
   const clear = main.querySelector('#clear-work');
@@ -159,6 +161,7 @@ export function showEditor(cards, source) {
       removal = undefined;
       if (records === undefined) return;
       if (records === null) return refresh();
+      if (!plan) guides = [];
       render(records);
       if (plan) {
         notifyRemoval();
@@ -193,6 +196,17 @@ export function showEditor(cards, source) {
     result.textContent = '';
     try {
       const records = await personalPlans(draft, draft ? editing : undefined);
+      if (!draft) {
+        try {
+          guides = await savedGuides(catalog);
+        } catch {
+          const warning = document.createElement('div');
+          warning.className = 'warn';
+          warning.setAttribute('role', 'alert');
+          showWriteFailure(warning, 'Couldn’t read guided plans.', () => refresh());
+          guides = [warning];
+        }
+      }
       if (!draft && editing && !records.some(record => record.id === editing.id)) form.reset();
       if (records === null) {
         alert.textContent = 'Plan changed in another tab. Reload to review it before editing again.';
@@ -246,7 +260,11 @@ export function showEditor(cards, source) {
       boxes[index].checked ? [{ id, done: completed.has(id) }] : []);
     refresh({ id: editing?.id ?? draftId, goal: goal.value.trim(), items });
   };
-  refresh();
+  refresh().then(() => {
+    if (signal.aborted || !readAlert.hidden) return;
+    if (fragment === '#goal') goal.focus();
+    if (fragment === '#saved') saved.focus();
+  });
 }
 
 export function validPlan(record, titles) {
@@ -258,6 +276,10 @@ export function validPlan(record, titles) {
     record.items.every(item => typeof item?.id === 'string' && item.id.length > 0 &&
       Object.keys(item).length === 2 && typeof item.done === 'boolean' && (!titles || titles.has(item.id))) &&
     new Set(record.items.map(item => item.id)).size === record.items.length;
+}
+
+function showEmpty(saved) {
+  saved.replaceChildren(document.querySelector('#empty-plans').content.cloneNode(true));
 }
 
 function damagedCard(record, saved, result, notifyRemoval) {
@@ -292,7 +314,7 @@ function damagedCard(record, saved, result, notifyRemoval) {
       dialog.close();
       card.remove();
       notifyRemoval();
-      if (!saved.childElementCount) saved.textContent = 'No plans yet.';
+      if (!saved.childElementCount) showEmpty(saved);
       result.textContent = 'Unreadable record discarded. Your other plans are unchanged.';
       result.focus();
     } catch {

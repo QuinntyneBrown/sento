@@ -6,6 +6,8 @@ import { reviewIllustration } from './publication/illustration.mjs';
 import { grant, resize } from '../tests/candidate/illustration.mjs';
 
 const assets = new Map([
+  ['/', 'app/home.html'],
+  ['/home.js', 'app/home.js'],
   ['/sequences.mjs', 'app/sequences.mjs'],
   ['/plans/chooser.js', 'app/plans/chooser.js'],
   ['/guides.js', 'app/guides.js'],
@@ -57,9 +59,6 @@ export function candidate({ preview = true, videoFixture = false, discoveryFixtu
   const label = '<p class="notice">Local example data · Not approved for release</p>';
   return createServer(async (request, response) => {
     const path = request.url.split('?')[0];
-    if (preview && path === '/') {
-      return response.writeHead(302, { Location: '/lesson/body-cues' }).end();
-    }
     if (preview && path === '/credits') {
       return response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' })
         .end(`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width">

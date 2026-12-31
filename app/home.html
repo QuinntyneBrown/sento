@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · Sento</title>
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/components.css">
+  <link rel="stylesheet" href="/reader.css">
+  <script type="module" src="/home.js"></script>
+</head>
+<body class="sento">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav aria-label="Primary">
+      <a href="/" aria-label="Sento home"><img src="/lockup.svg" alt="Sento" width="152" height="40"></a>
+      <div class="row">
+        <a href="/explore">Explore</a>
+        <a href="/guides">Guided plans</a>
+        <a href="/plans">My plans</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1" aria-busy="true">
+    <section class="hero split">
+      <div class="stack">
+        <span class="tag">Emotional intelligence</span>
+        <h1>Make room for what you feel.</h1>
+        <p>Self-awareness starts with noticing how you feel. Maybe your jaw tightens when someone interrupts you. Can you name the frustration?</p>
+        <p>Emotional intelligence helps you use that clue to choose a response, like taking a breath and asking to finish your thought.</p>
+        <div class="row">
+          <a id="resume" class="primary" href="/plans#saved" hidden>Resume my plans</a>
+          <a class="primary" href="/explore">Explore topics</a>
+          <a class="outline" href="/explore#search">Search lessons</a>
+        </div>
+        <div class="warn stack" hidden>
+          <p role="alert">We couldn’t check for saved plans. Allow storage in this browser and try again.</p>
+          <button class="outline">Try again</button>
+        </div>
+      </div>
+      <svg aria-hidden="true" class="art" viewBox="0 0 440 330">
+        <path d="M28 210C28 90 109 8 220 8S411 96 411 210v86H28Z" fill="var(--swatch-d6ddfa)" />
+        <circle cx="222" cy="147" fill="var(--swatch-ff7544)" r="82" />
+        <path d="M10 176Q116 115 246 204T430 211V305H10Z" fill="var(--swatch-ffbe75)" />
+        <path d="M8 277Q82 273 211 205T432 154V305H8Z" fill="var(--swatch-518574)" />
+        <path d="M8 209Q126 194 247 255T432 272V305H8Z" fill="var(--swatch-163f36)" />
+        <path d="M235 184Q342 197 243 226T293 305H175Q112 252 214 226T235 184" fill="var(--swatch-fff4d8)" />
+        <g fill="var(--swatch-163f36)" transform="translate(354 56)">
+          <path d="M0 0Q3 29 25 31Q3 33 0 62Q-2 33-25 31Q-2 29 0 0" />
+          <circle cx="30" cy="5" r="5" />
+        </g>
+        <g fill="none" stroke="var(--swatch-163f36)" stroke-linecap="round" stroke-width="5">
+          <path d="M65 248Q99 183 74 100" />
+        </g>
+        <g fill="var(--swatch-163f36)">
+          <ellipse cx="68" cy="104" rx="12" ry="30" transform="rotate(-28 68 104)" />
+          <ellipse cx="104" cy="134" rx="13" ry="32" transform="rotate(40 104 134)" />
+          <ellipse cx="58" cy="162" rx="15" ry="32" transform="rotate(-48 58 162)" />
+        </g>
+      </svg>
+    </section>
+    <div class="row between">
+      <h2>Where would you like to start?</h2>
+      <div class="row">
+        <a class="outline" href="/guides">Browse guided plans</a>
+        <a class="outline" href="/plans#goal">Build a personal plan</a>
+      </div>
+    </div>
+    <div class="grid">
+      <a class="card" href="/lesson/body-cues" aria-labelledby="read">
+        <span class="tag">Read · 4 min</span><h3 id="read">What is this feeling?</h3>
+      </a>
+      <a class="card" href="/lesson/focus" aria-labelledby="watch">
+        <span class="tag">Watch · 1 min</span><h3 id="watch">Feelings in focus</h3>
+      </a>
+      <a class="card" href="/exercise/body-scan" aria-labelledby="try">
+        <span class="tag">Practice · 3 min</span><h3 id="try">Body scan</h3>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

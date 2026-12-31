@@ -67,3 +67,24 @@
 .sento ol.panel {
   padding-inline-start: var(--space-8);
 }
+
+.sento .hero ~ .grid .card {
+  color: var(--swatch-163f36);
+  background: var(--swatch-d6ddfa);
+  text-underline-offset: 0.2em;
+}
+.sento .hero ~ .grid .card:nth-child(2) { background: var(--swatch-ffbe75); }
+.sento .hero ~ .grid .card:nth-child(3) { background: var(--swatch-fff4d8); }
+
+.sento header nav .row {
+  gap: var(--space-4);
+  justify-content: center;
+}
+
+.sento header:has(nav) { padding: 0; }
+.sento header:has(nav) + .notice {
+  max-width: none;
+  text-align: center;
+  padding: var(--space-2);
+  border-radius: 0;
+}

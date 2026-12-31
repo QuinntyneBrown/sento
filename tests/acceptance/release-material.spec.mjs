@@ -308,6 +308,9 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
         const label = page.getByText('Local example data · Not approved for release', { exact: true });
         try {
           expect((await lesson.open(origin)).status()).toBe(200);
+          await expect(page).toHaveURL(origin + '/');
+          await expect(label).toBeVisible();
+          await lesson.main.getByRole('link', { name: 'What is this feeling?' }).click();
           await expect(page).toHaveURL(origin + '/lesson/body-cues');
           await expect(lesson.title).toHaveText('What is this feeling?');
           await expect(label).toBeVisible();
@@ -321,6 +324,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           await expect(label).toBeVisible();
           expect(await credits.fits()).toBe(true);
           await credits.returnToLesson();
+          await expect(page).toHaveURL(origin + '/lesson/body-cues');
           await expect(lesson.caption).toBeVisible();
           const exercise = await lesson.follow(width === 390);
           await expect(exercise.title).toHaveText('Body scan');

@@ -136,7 +136,7 @@ function showLibrary({ topics, cards, release }) {
     if (searchIds && !input.value) input.placeholder = 'Search again or clear filters';
     select(Object.hasOwn(topics, topic) ? topic : '',
       Number.isInteger(page) && page >= 0 ? page : 0, trigger);
-    if (!trigger) heading.focus();
+    if (!trigger) (location.hash === '#search' ? input : heading).focus();
   }
   restore();
   window.addEventListener('pageshow', event => {

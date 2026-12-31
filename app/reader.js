@@ -101,7 +101,7 @@ async function openLesson(retrying = false) {
       if (selected !== null && (!pinned || !source)) {
         throw new Error('Exercise unavailable');
       }
-      showEditor(activities.map(activity => activity.card), source?.body);
+      showEditor(activities.map(activity => activity.card), source?.body, catalog);
     } else if (route === 'exercise') {
       const activity = await exercise(catalog, id);
       document.title = activity.card.title + ' · Sento';
@@ -214,7 +214,7 @@ if (location.pathname.startsWith('/guides')) {
 }
 
 if (location.pathname === '/plans') {
-  const link = document.querySelector('header a');
+  const link = document.querySelector('header a[href="/plans"]');
   link.href = '/explore';
   link.textContent = 'Explore';
   window.addEventListener('hashchange', event => {

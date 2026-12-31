@@ -83,3 +83,7 @@ The Sento web app accesses catalog and plan summary through JSON and IndexedDB.
 `L2-003` — The index applies the topic before sorting matches. Clear all restores the full list after a miss.
 
 ![Find learning material — Search and recovery](diagrams/sequence-l2-003.png)
+
+### Home and saved work
+
+Serve the same home document at the preview and test roots. Use /explore#search for keyboard focus, /guides for both outlines and /plans#goal for drafting. Resume targets the saved section of /plans. Count both stores in one read-only transaction, including guides with zero finished steps. Refresh on history restoration and removal. List saved guides beside personal work and keep both starts available when empty. No goal or private identifier enters home.

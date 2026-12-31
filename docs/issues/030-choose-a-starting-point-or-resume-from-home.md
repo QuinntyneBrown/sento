@@ -58,14 +58,20 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
 - [ ] 3. Magic Patterns design confirmed (UI)
 - [ ] 4. HTML mocks match the design (UI)
 - [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+On 2ca99db the 390 light L2-001 cases returned 404 at the test root, with no guided start on the empty list, no resume for either saved profile and no read retry. The preview used to redirect to one article. The three criterion commands above pass across 390 touch and 1440 desktop in both themes. The first integrated run exposed a credits link returning to the new home. It now links directly to /lesson/body-cues. Verify the integrated preview from home through the same article, credit and practice with the L2-016.2 spec.
+
+Run find-material and release-material, then npm run readiness and npm test. The existing hero, cards, illustration and semantic tokens cover these states without new design primitives. Home uses the real video duration, a direct video card, both plan actions and a count-only resume check. Keep design comparison, independent accessibility and real device reviews open. Repeat against admitted content after prerequisites close.
 
 ## Notes
 

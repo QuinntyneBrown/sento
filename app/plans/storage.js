@@ -159,3 +159,11 @@ export function clearWork(signal) {
     return () => [];
   }, ['personal', 'guided']);
 }
+
+export function hasSavedWork() {
+  return transact('readonly', personal => {
+    const plans = personal.count();
+    const guides = personal.transaction.objectStore('guided').count();
+    return () => plans.result + guides.result > 0;
+  }, ['personal', 'guided']);
+}

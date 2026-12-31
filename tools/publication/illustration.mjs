@@ -41,6 +41,6 @@ export function reviewIllustration(grant, candidate) {
     credits: `<h1>Media credits</h1><article class="panel stack">
       <dl><dt>Illustration</dt><dd>${title} · ${creator}</dd>
       <dt>Permission</dt><dd>${license} · ${escape(match.description)}</dd></dl>
-      <p>${notice}</p></article><a href="/">Back to article</a>`
+      <p>${notice}</p></article><a href="/lesson/body-cues">Back to article</a>`
   };
 }

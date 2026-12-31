@@ -6,7 +6,7 @@ triggered it and choose a response they can practice.
 
 **Current status** — The repository contains the [project brief](docs/project-brief.md)
 and contributor tools from [Bozza](https://github.com/QuinntyneBrown/bozza).
-The first static reader runs locally with isolated candidate content. Release admission depends on issue 004.
+The home page, library, guides and personal plans run locally with isolated candidate content. Release admission depends on issue 004.
 
 ## Planned learning experience
 
@@ -40,7 +40,9 @@ commands from its root.
 ## Local development
 
 Run `npm run preview` and open [the local example](http://127.0.0.1:4322/).
-Read **What is this feeling?**, open **Media credits** under the illustration
+Choose **Browse guided plans** to preview either outline or **Build a personal plan** to choose a goal and exercises. After saving, select the Sento logo and **Resume my plans**. Home checks only whether this browser has saved work.
+
+From home, open **What is this feeling?**, open **Media credits** under the illustration
 and choose **Back to article**. The preview uses local example data and cannot publish.
 Follow **Try Body scan** to open its exercise.
 

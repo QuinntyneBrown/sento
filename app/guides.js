@@ -156,3 +156,15 @@ export async function openGuide(catalog, id, occurrence) {
   }
   main.append(node('h2', 'Your steps'), list);
 }
+
+// Show only guides started in this profile, including an unfinished first step.
+export async function savedGuides(catalog) {
+  const links = [];
+  for (const guide of sequences(catalog)) {
+    const saved = await guidedPlan(guide);
+    if (!saved) continue;
+    const next = guide.steps.find(step => !saved.includes(step.id));
+    links.push(link((next ? 'Resume · ' : 'Review · ') + guide.title, url(guide, next)));
+  }
+  return links;
+}

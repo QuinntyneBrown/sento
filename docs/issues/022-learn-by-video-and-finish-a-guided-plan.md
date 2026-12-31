@@ -40,7 +40,7 @@ Start G and complete the article. Initially resume opens the wrong step. Interru
 - [ ] [027 — Advance one guided step at a time](027-advance-one-guided-step-at-a-time.md) — L2-008.4 · The candidate advances once after retry and all seven steps of Listen with care pass in order.
 - [ ] [028 — Resume, review and reopen completed steps](028-resume-review-and-reopen-completed-steps.md) — L2-009.1, L2-009.2, L2-009.3 · Both candidate guides resume independently. All seven reviews, personal creation and reopening a gap pass.
 - [ ] [029 — Enforce the complete launch curriculum](029-enforce-the-complete-launch-curriculum.md) — L2-004.1 · Signed synthetic inventory and rendered candidate pass. Admission pending.
-- [ ] [030 — Choose a starting point or resume from home](030-choose-a-starting-point-or-resume-from-home.md) — L2-001.1, L2-001.2, L2-001.3
+- [ ] [030 — Choose a starting point or resume from home](030-choose-a-starting-point-or-resume-from-home.md) — L2-001.1, L2-001.2, L2-001.3 · Candidate home, both starts and private resume pass. Reviews pending.
 - [ ] [031 — Clear all Sento work without affecting other data](031-clear-all-sento-work-without-affecting-other-data.md) — L2-014.3 · Cancellation, denial, abort, retry and cross-tab guided reset preserve unrelated storage.
 - [ ] [032 — Restore playback and text tracks independently](032-restore-playback-and-text-tracks-independently.md) — L2-020.3, L2-020.4 · Both guided videos recover one resource in place with unchanged outline counts.
 - [ ] [033 — Recover search and escape a missing lesson](033-recover-search-and-escape-a-missing-lesson.md) — L2-020.1, L2-020.2

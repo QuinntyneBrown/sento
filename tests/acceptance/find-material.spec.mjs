@@ -1,5 +1,5 @@
 // Acceptance Test — Browse and search by topic
-// Traces to: L2-002.1, L2-002.2, L2-002.3, L2-003.1, L2-003.2, L2-003.3
+// Traces to: L2-001.1, L2-001.2, L2-001.3, L2-002.1, L2-002.2, L2-002.3, L2-003.1, L2-003.2, L2-003.3
 // Description: Check keyword filtering, clearing, published sets, resource handoff and return to the selected card.
 import { expect } from '@playwright/test';
 import { matrix, test } from './practice-fixture.mjs';
@@ -300,5 +300,115 @@ matrix(() => {
     await expect(article.link).toBeFocused();
     await library.recovery.clear.click();
     await expect(library.count).toHaveText('7 results');
+  });
+});
+
+import { HomePage } from './home-page.mjs';
+import { PlanEditor, RemovalPage } from './plan-editor.mjs';
+import { ProfilePlans } from './profile-audit.mjs';
+import { OutlinePage } from './guides-page.mjs';
+
+matrix(() => {
+  test.use({ discovery: false });
+  test('L2-001.1 home opens every learning path and both previews', async ({ page, origin }) => {
+    const home = new HomePage(page, origin);
+    const library = new DiscoveryPage(page, origin);
+    const guide = new OutlinePage(page, origin);
+    expect((await home.visit()).status()).toBe(200);
+    await expect(home.main).toContainText('Self-awareness');
+    await expect(home.main).toContainText('Emotional intelligence');
+    await expect(home.resume).toBeHidden();
+    expect(await home.fits()).toBe(true);
+    for (const [label, title] of [
+      ['Explore topics', 'Find a lesson'], ['Search lessons', 'Find a lesson'],
+      ['Build a personal plan', 'Build your plan'], ['Browse guided plans', 'Learn at your pace'],
+      ['What is this feeling?', 'What is this feeling?'], ['Body scan', 'Body scan'],
+      ['Feelings in focus', 'Feelings in focus']
+    ]) {
+      await home.link(label).click();
+      await expect(home.title).toHaveText(title);
+      if (label === 'Search lessons') {
+        await expect(library.input).toBeFocused();
+        await library.search('meeting');
+        await expect(library.card('What is this feeling?').link).toBeVisible();
+      }
+      if (label === 'Build a personal plan') await expect(new PlanEditor(page, origin).goal).toBeFocused();
+      if (label === 'Browse guided plans') {
+        for (const name of ['Know your signals', 'Listen with care']) {
+          await guide.choose(name);
+          await expect(guide.title).toHaveText(name);
+          await expect(guide.rows).toHaveCount(7);
+          await expect(guide.start).toBeVisible();
+          await page.goBack();
+        }
+      }
+      await home.home();
+      await expect(home.title).toHaveText('Make room for what you feel.');
+    }
+  });
+
+  test('L2-001.2 empty list offers two starts without progress', async ({ page, origin }) => {
+    const plans = new RemovalPage(page, origin);
+    const editor = new PlanEditor(page, origin);
+    await editor.open();
+    await expect(plans.empty).toBeVisible();
+    await expect(plans.main.getByRole('progressbar')).toHaveCount(0);
+    const start = plans.main.getByRole('link', { name: 'Browse guided plans' });
+    await expect(start).toBeVisible();
+    await start.click();
+    await expect(plans.title).toHaveText('Learn at your pace');
+    await plans.myPlans();
+    await plans.main.getByRole('link', { name: 'Create personal plan' }).click();
+    await expect(editor.goal).toBeFocused();
+  });
+
+  for (const kind of ['personal', 'guided']) {
+    test('L2-001.3 private resume and clear · ' + kind, async ({ page, origin }) => {
+      const home = new HomePage(page, origin);
+      const plans = new RemovalPage(page, origin);
+      const guide = new OutlinePage(page, origin);
+      const editor = new PlanEditor(page, origin);
+      const goal = 'Synthetic ' + crypto.randomUUID();
+      if (kind === 'personal') {
+        await editor.open();
+        await editor.create(goal);
+      } else {
+        await guide.visit();
+        await guide.start.click();
+        await expect(guide.title).toHaveText('What is this feeling?');
+      }
+      await home.visit();
+      await expect(home.resume).toBeVisible();
+      expect(await new ProfilePlans(page, origin).privateDetailsAbsent([goal])).toBe(true);
+      await home.resume.click();
+      await expect(page).toHaveURL(origin + '/plans#saved');
+      if (kind === 'personal') await expect(plans.goalNamed(goal)).toBeVisible();
+      else {
+        await expect(guide.resume).toBeVisible();
+        await expect(plans.empty).toBeHidden();
+        await guide.resume.click();
+        await expect(guide.title).toHaveText('What is this feeling?');
+        await guide.myPlans();
+      }
+      await plans.clear.click();
+      await plans.confirmation.clear.click();
+      await expect(plans.empty).toBeVisible();
+      await home.home();
+      await expect(home.title).toHaveText('Make room for what you feel.');
+      await expect(home.main).toHaveAttribute('aria-busy', 'false');
+      await expect(home.resume).toBeHidden();
+    });
+  }
+
+  test('L2-001.3 retry denied storage without blocking public lessons', async ({ page, origin }) => {
+    const home = new HomePage(page, origin);
+    await home.denyOnce();
+    await home.visit();
+    await expect(home.recovery.message).toBeVisible();
+    await expect(home.link('Explore topics')).toBeVisible();
+    await home.recovery.restore();
+    await expect(home.main).toHaveAttribute('aria-busy', 'false');
+    await expect(home.recovery.message).toBeHidden();
+    await expect(home.resume).toBeHidden();
   });
 });
