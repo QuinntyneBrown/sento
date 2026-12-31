@@ -87,3 +87,17 @@ The tests accelerate only the remaining playback to 4× and wait for the browser
 ## Notes
 
 Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J08 in [journeys](../journeys.md) — Watch a video lesson. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Seek from the ready player
+
+The [pause mock](../mocks/pages/video/pause.html?chrome=0) shows an
+active seek control before playback. The candidate now lets learners choose
+a starting point with touch or keyboard in the initial paused state. The
+clock shows the new position immediately. The browser waits until Play to
+load the clip and starts at the selected time. Failed media still disables
+seek until a retry loads metadata.
+
+The L2-006.3 ready-seek regression initially found a disabled control in all
+four device and theme cases. It checks the paused clock, confirms media
+metadata remains unloaded before Play, and measures a presented frame after
+playback starts at the selected position.

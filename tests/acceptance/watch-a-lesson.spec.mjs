@@ -30,6 +30,25 @@ matrix(() => {
     await expect(player.video).toHaveJSProperty('muted', false);
     expect(await lesson.fits()).toBe(true);
   });
+
+  test('L2-006.3 choose a starting point before the first play', async ({ page, origin }) => {
+    const lesson = new LessonPage(page, origin);
+    const player = new PlayerPanel(lesson);
+    await lesson.open(origin + '/lesson/pause?release=v1');
+    await expect(player.seek).toBeEnabled({ timeout: 2000 });
+    await player.chooseStartingPosition();
+    const position = await player.time();
+    expect(position).toBeGreaterThan(9);
+    expect(position).toBeLessThan(11);
+    await expect(player.clock).toHaveText(/^0:(09|10) \/ 0:20$/);
+    await expect(player.state).toHaveText('Paused');
+    await expect(player.video).toHaveJSProperty('readyState', 0);
+    await player.activate(player.play);
+    await expect(player.state).toHaveText('Playing');
+    const frame = await player.nextFrame();
+    expect(frame).toBeGreaterThanOrEqual(position - 0.25);
+    expect(frame).toBeLessThan(position + 1);
+  });
 });
 
 matrix(() => {

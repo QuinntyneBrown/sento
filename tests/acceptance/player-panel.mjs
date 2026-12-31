@@ -168,6 +168,14 @@ export class PlayerPanel {
       v.requestVideoFrameCallback((_, frame) => resolve(frame.mediaTime));
     }));
   }
+  async chooseStartingPosition() {
+    if (this.page.viewportSize().width === 390) {
+      await this.seek.tap();
+    } else {
+      for (let step = 0; step < 5; step++) await this.seek.press('PageUp');
+    }
+  }
+
   async moveForward(touch) {
     if (touch) await this.seek.tap();
     else await this.seek.press('ArrowRight');

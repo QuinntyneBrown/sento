@@ -56,7 +56,10 @@ export function player(title, { id, release, seconds }, activity) {
   }
   update();
   video.onloadedmetadata = () => { seek.disabled = false; };
-  seek.oninput = () => { video.currentTime = seek.valueAsNumber; };
+  seek.oninput = () => {
+    video.currentTime = seek.valueAsNumber;
+    update();
+  };
   video.ontimeupdate = update;
   let retrying = false;
   video.onplaying = () => {
