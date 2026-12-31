@@ -28,3 +28,17 @@
   flex: 1 1 var(--measure-215px);
   gap: var(--space-2);
 }
+
+.sento [data-catalogue-loading] h2 {
+  font: inherit;
+  letter-spacing: normal;
+}
+
+.sento [data-catalogue-loading] :is(#refresh, #clear),
+.sento main:not([data-catalogue-loading]) .library-loading {
+  display: none;
+}
+
+.sento .library-loading .skeleton {
+  height: var(--measure-88px);
+}

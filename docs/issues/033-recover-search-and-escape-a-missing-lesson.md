@@ -68,3 +68,15 @@ Regression commands are `npm run readiness` (including the full implemented acce
 ## Notes
 
 Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J20 in [journeys](../journeys.md) — Recover missing content. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Catalogue loading appearance
+
+The pending Explore view uses the three decorative placeholders from the
+[library loading mock](../mocks/pages/library/loading.html). It keeps the
+single loading announcement and the disabled search control. The placeholders
+leave when the catalogue resolves or the error replaces the loading state.
+
+The L2-020.1 test holds a real catalogue request and checks the loading state
+on both journey viewports and themes. All four cases initially found zero
+placeholders. All eight L2-020.1 cases then passed, including interruption,
+retry, and restoration of the learner's filtered results.

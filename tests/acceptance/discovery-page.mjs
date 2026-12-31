@@ -16,6 +16,16 @@ export class DiscoveryPage extends AppShell {
   }
   refresh = this.main.getByRole("button", { name: "Refresh results" });
   interrupt() { return this.page.route("**/catalog.json", route => route.abort(), { times: 1 }); }
+  placeholders = this.main.locator('.library-loading .skeleton');
+  async holdCatalogue() {
+    const pending = Promise.withResolvers();
+    await this.page.route('**/catalog.json', async route => {
+      await pending.promise;
+      await route.continue();
+    }, { times: 1 });
+    return pending.resolve;
+  }
+
   back() { return this.page.goBack(); }
   forward() { return this.page.goForward(); }
   next = this.main.getByRole('button', { name: /^Next / });

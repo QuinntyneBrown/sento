@@ -1,5 +1,6 @@
 import { sequences } from '../sequences.mjs';
 
+const main = document.querySelector('main');
 const heading = document.querySelector('h1');
 const filters = document.querySelector('[role=group]');
 const count = document.querySelector('[role=status]');
@@ -175,6 +176,7 @@ function lock(disabled) {
 async function load(appliedQuery) {
   window.onpageshow = null;
   lock(true);
+  main.toggleAttribute('data-catalogue-loading', true);
   grid.replaceChildren();
   pages.replaceChildren();
   document.querySelector('#empty').hidden = true;
@@ -191,6 +193,8 @@ async function load(appliedQuery) {
     const retry = grid.querySelector('button');
     retry.onclick = () => load(appliedQuery);
     retry.focus();
+  } finally {
+    main.removeAttribute('data-catalogue-loading');
   }
 }
 

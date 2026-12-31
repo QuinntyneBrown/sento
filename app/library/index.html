@@ -28,7 +28,7 @@
       </div>
     </nav>
   </header>
-  <main id="main" tabindex="-1">
+  <main id="main" tabindex="-1" data-catalogue-loading>
     <span class="tag">Explore · Learning library</span>
     <h1 tabindex="-1">Find a lesson</h1>
     <form class="row full" role="search">
@@ -48,6 +48,11 @@
         <h3>No lessons found</h3>
         <p>Try a shorter phrase or clear all filters to browse every topic.</p>
       </div>
+    </div>
+    <div class="stack library-loading" aria-hidden="true">
+      <div class="notice skeleton"></div>
+      <div class="notice skeleton"></div>
+      <div class="notice skeleton"></div>
     </div>
     <div class="grid"></div>
     <div class="row" id="pages"></div>

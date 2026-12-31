@@ -403,6 +403,27 @@ matrix(() => {
 import { DiscoveryPage } from './discovery-page.mjs';
 
 matrix(() => {
+  test('L2-020.1 show catalogue placeholders until results are ready', async ({ page, origin }) => {
+    const library = new DiscoveryPage(page, origin);
+    const release = await library.holdCatalogue();
+    try {
+      await library.open();
+      await expect(library.count).toHaveText('Loading lessons…');
+      await expect(library.placeholders).toHaveCount(3);
+      for (const placeholder of await library.placeholders.all()) {
+        await expect(placeholder).toBeVisible();
+      }
+      await expect(library.input).toBeDisabled();
+      await expect(library.refresh).toBeHidden();
+    } finally {
+      release();
+    }
+    await expect(library.input).toBeEnabled();
+    await expect(library.placeholders.first()).toBeHidden();
+    await expect(library.refresh).toBeVisible();
+    await expect(library.count).toHaveText(/results$/);
+  });
+
   test('L2-020.1 retry filtered discovery in place and on Back', async ({ page, origin }) => {
     const library = new DiscoveryPage(page, origin);
     await library.open();
@@ -425,6 +446,7 @@ matrix(() => {
       await expect(library.recovery.retry).toBeFocused();
       await expect(library.recovery.message).toContainText('couldn’t load the library');
       await expect(library.count).toBeEmpty();
+      await expect(library.placeholders.first()).toBeHidden();
       await expect(library.titles).toHaveCount(0);
       await library.recovery.restore();
       await expect(library.topic('Practice empathy')).toHaveAttribute('aria-pressed', 'true');
