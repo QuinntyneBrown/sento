@@ -13,7 +13,8 @@
   font: var(--text-body);
 }
 
-.sento a.primary {
+.sento a.primary,
+.sento a.outline {
   border-radius: var(--radius-full);
   font-weight: 600;
   text-underline-offset: 0.2em;

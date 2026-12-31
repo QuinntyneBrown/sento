@@ -1,7 +1,7 @@
 import { personalPlans } from './storage.js';
 import { disclosure } from './disclosure.js';
 
-export function showEditor(cards) {
+export function showEditor(cards, source) {
   const main = document.querySelector('main');
   main.replaceChildren(document.querySelector('#plans').content.cloneNode(true));
   const form = main.querySelector('form');
@@ -17,6 +17,7 @@ export function showEditor(cards) {
     label.className = 'row line';
     const box = document.createElement('input');
     box.type = 'checkbox';
+    box.checked = card.id === source?.id;
     box.id = 'exercise-' + card.id;
     label.append(box, card.title + ' · ' + card.minutes + ' min');
     fieldset.append(label);
@@ -55,7 +56,10 @@ export function showEditor(cards) {
     result.textContent = '';
     validate(!alert.hidden);
   };
-  form.onreset = () => queueMicrotask(() => validate(false));
+  form.onreset = () => {
+    if (source) location.replace(`/exercise/${source.id}?release=${source.release}`);
+    else queueMicrotask(() => validate(false));
+  };
   const titles = new Map(cards.map(card => [card.id, card.title]));
   let draftId = crypto.randomUUID();
   let pending = false;
@@ -73,6 +77,10 @@ export function showEditor(cards) {
       if (!records.length) saved.textContent = 'No plans yet.';
       if (draft) {
         draftId = crypto.randomUUID();
+        if (source) {
+          source = null;
+          history.replaceState(null, '', '/plans');
+        }
         form.reset();
         result.textContent = 'Plan saved.';
         saved.querySelector('#plan-' + draft.id).focus();

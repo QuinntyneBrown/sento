@@ -1,6 +1,7 @@
 // Acceptance Test — Read five examples and finish private practice
-// Traces to: L2-004.2, L2-004.3, L2-005.1
-// Description: Check reviewed examples and linked actions. Recover from mismatched releases and missing actions.
+// Traces to: L2-004.2, L2-004.3, L2-005.1, L2-005.2
+// Description: Check reviewed examples and linked actions. Recover from mismatched releases and missing actions. Cancel and retry practice drafts.
+import { PlanEditor, PersonalPlanPage } from './plan-editor.mjs';
 import { readFileSync } from 'node:fs';
 import { expect } from '@playwright/test';
 import { bodyScan, matrix, test } from './practice-fixture.mjs';
@@ -177,6 +178,77 @@ matrix(() => {
       expect(await exercise.fits()).toBe(true);
       await exercise.complete();
       await expect(exercise.status).toHaveText('Practice finished.');
+    });
+  }
+});
+
+matrix(() => {
+  for (const [, , , id, name] of examples) {
+    test('L2-005.2 skip reflection and carry ' + name + ' into a draft', async ({ page, origin }) => {
+      const exercise = new ExercisePage(page, origin);
+      const editor = new PlanEditor(page, origin);
+      const plans = new PersonalPlanPage(page, origin);
+      await exercise.open(id);
+      await expect(exercise.title).toHaveText(name);
+      await expect(exercise.controls).toHaveCount(0);
+      await exercise.complete();
+      await expect(exercise.status).toHaveText('Practice finished.');
+      await expect(exercise.add).toBeVisible();
+      await expect(exercise.explore).toHaveAttribute('href', '/explore');
+      await expect(exercise.controls).toHaveCount(0);
+      await exercise.addToPlan();
+      await expect(editor.choice(name)).toBeChecked();
+      await expect(editor.selected).toHaveCount(1);
+      await expect(editor.goal).toHaveValue('');
+      await editor.enter('Discard this draft');
+      await editor.cancel();
+      await expect(exercise.title).toHaveText(name);
+      expect(await editor.plans()).toEqual([]);
+
+      for (const [goal, fault] of [['First practice'], ['Second practice', 'denied'], ['Third practice', 'abort']]) {
+        await exercise.complete();
+        if (fault === 'abort') await exercise.interruptOnce(id);
+        await exercise.addToPlan();
+        if (fault === 'abort') {
+          await expect(editor.recovery.message).toContainText('Exercises unavailable');
+          await expect(editor.form).toHaveCount(0);
+          await editor.recovery.restore();
+        }
+        await expect(editor.goal).toHaveValue('');
+        await expect(editor.choice(name)).toBeChecked();
+        await expect(editor.notice).toContainText('Anyone sharing this profile');
+        expect(await editor.fits()).toBe(true);
+        await editor.enter(goal);
+        const before = await editor.plans();
+        if (fault === 'denied') await editor.denyTransaction();
+        if (fault === 'abort') await editor.abortOnce();
+        await editor.save();
+        if (fault) {
+          await expect(editor.recovery.message).toContainText('Plan not saved');
+          await expect(editor.recovery.retry).toBeFocused();
+          await expect(editor.goal).toHaveValue(goal);
+          await expect(editor.choice(name)).toBeChecked();
+          expect(await editor.plans()).toEqual(before);
+          await editor.recovery.restore();
+        }
+        await expect(editor.result).toHaveText('Plan saved.');
+        await expect(plans.goalNamed(goal)).toBeVisible();
+        await expect(plans.items).toHaveText(Array(before.length + 1).fill(name));
+        await expect(plans.rows).toContainText(Array(before.length + 1).fill('0 of 1 complete · 0%'));
+        await plans.reload();
+        await expect(plans.rows).toHaveCount(before.length + 1);
+        await expect(editor.selected).toHaveCount(0);
+        const after = await editor.plans();
+        expect(after).toHaveLength(before.length + 1);
+        expect(after).toEqual(expect.arrayContaining([...before, expect.objectContaining({
+          goal, items: [{ id, done: false }]
+        })]));
+        await exercise.open(id);
+      }
+      await exercise.complete();
+      await exercise.explore.click();
+      await expect(new DiscoveryPage(page, origin).title).toHaveText('Find a lesson');
+      expect(await editor.plans()).toHaveLength(3);
     });
   }
 });

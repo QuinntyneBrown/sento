@@ -62,7 +62,8 @@ async function openLesson(retrying = false) {
   status.setAttribute('role', 'status');
   main.replaceChildren(status);
   const [, route, id] = location.pathname.split('/');
-  const pinned = new URLSearchParams(location.search).get('release');
+  const params = new URLSearchParams(location.search);
+  const pinned = params.get('release');
   try {
     const catalog = await read('/catalog.json');
     if (!validId(catalog.release) || (pinned !== null && pinned !== catalog.release)) {
@@ -75,7 +76,12 @@ async function openLesson(retrying = false) {
       if (!cards.length) throw new Error('No exercises');
       const activities = await Promise.all(cards.map(card => exercise(catalog, card.id)));
       document.title = 'My plans · Sento';
-      showEditor(activities.map(activity => activity.card));
+      const selected = params.get('exercise');
+      const source = activities.find(activity => activity.card.id === selected);
+      if (selected !== null && (!pinned || !source)) {
+        throw new Error('Exercise unavailable');
+      }
+      showEditor(activities.map(activity => activity.card), source?.body);
     } else if (route === 'exercise') {
       const activity = await exercise(catalog, id);
       document.title = activity.card.title + ' · Sento';

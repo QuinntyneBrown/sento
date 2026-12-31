@@ -20,6 +20,8 @@ LessonReader checks the catalogue, article and exercise together before renderin
 
 **Five examples (011).** The candidate pairs each topic with one direct article and one exercise in the same catalogue. The article repeats the exercise actions in reading order. Reviewers check the example against dated excerpts before admission. For triggers, a single interruption fails review even if the exercise asks for two events. Restore the comparison and check the link and private finish again. The reader handles missing resources through the existing retry view.
 
+**Practice draft (014).** After Finish, Explore more opens discovery. Add to plan opens a [new plan](../../practice/manage-a-plan/README.md) with the validated exercise ID and release. The editor matches both against the catalogue before checking one choice. No answer, goal or progress travels in the link. Cancel returns to practice without a write. Only Save inserts a plan with zero completed exercises. On abort keep the draft, focus Try again and retry the same insert. The shared editor removes the draft parameters after saving. A reload shows the saved plan and a blank editor.
+
 **Acceptance test design.** Each row names a proposed test in `tests/acceptance/practice-a-skill.spec.mjs`. The [test strategy](../../README.md) defines shared fixtures, objects and evidence.
 
 | Test | Given, when, then | Setup and verification |

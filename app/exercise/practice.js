@@ -25,12 +25,11 @@ export function showPractice(item) {
   view.querySelector('#prompt').textContent = item.prompt;
   const finish = view.querySelector('button');
   finish.addEventListener('click', () => {
-    const status = document.createElement('p');
-    status.className = 'notice';
-    status.role = 'status';
-    status.tabIndex = -1;
-    status.textContent = 'Practice finished.';
-    finish.replaceWith(status);
+    const finished = document.querySelector('#finished').content.cloneNode(true);
+    const status = finished.querySelector('[role=status]');
+    const params = new URLSearchParams({ release: item.release, exercise: item.id });
+    finished.querySelector('[data-draft]').href = '/plans?' + params;
+    finish.replaceWith(finished);
     status.focus();
   });
   main.replaceChildren(view);

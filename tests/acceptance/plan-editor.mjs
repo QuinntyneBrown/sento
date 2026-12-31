@@ -8,9 +8,13 @@ export class PlanEditor extends AppShell {
     this.exercise = this.main.getByRole('checkbox', { name: /Body scan/ });
     this.submit = this.main.getByRole('button', { name: guided ? /^Start/ : 'Save plan' });
     this.notice = this.main.locator('.notice:has(~ * button, ~ button)');
+    this.selected = this.main.getByRole('checkbox', { checked: true });
+    this.result = this.main.locator('#result');
     this.form = this.main.locator('form');
   }
   open() { return super.open(this.origin + this.path); }
+  choice(name) { return this.main.getByRole('checkbox', { name }); }
+  cancel() { return this.main.getByRole('button', { name: 'Cancel' }).click(); }
   enter(value) { return this.goal.fill(value); }
   select() { return this.exercise.check(); }
   selectAnother() { return this.main.getByRole('checkbox', { name: /Switch seats/ }).check(); }
@@ -20,6 +24,22 @@ export class PlanEditor extends AppShell {
     return this.form.evaluate(form => {
       form.requestSubmit();
       form.requestSubmit();
+    });
+  }
+  plans() {
+    return this.page.evaluate(async () => {
+      if (!(await indexedDB.databases()).some(db => db.name === 'sento')) return [];
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open('sento');
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const db = request.result;
+          const read = db.transaction('personal').objectStore('personal').getAll();
+          read.onsuccess = () => resolve(read.result);
+          read.onerror = () => reject(read.error);
+          db.close();
+        };
+      });
     });
   }
   denyTransaction() {
@@ -57,5 +77,6 @@ export class PersonalPlanPage extends AppShell {
     this.progress = this.rows.getByRole('progressbar');
     this.empty = this.main.getByText('No plans yet.');
   }
+  goalNamed(value) { return this.goals.filter({ hasText: value }); }
   reload() { return this.page.reload(); }
 }

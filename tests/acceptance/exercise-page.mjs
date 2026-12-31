@@ -3,6 +3,8 @@ import { AppShell } from './app-shell.mjs';
 export class ExercisePage extends AppShell {
   constructor(page, origin) {
     super(page, origin);
+    this.add = this.main.getByRole('link', { name: 'Add to plan' });
+    this.explore = this.main.getByRole('link', { name: 'Explore more' });
     this.steps = this.main.locator('ol > li');
     this.finish = this.main.getByRole('button', { name: 'Finish without writing' });
     this.status = this.main.getByRole('status');
@@ -13,7 +15,8 @@ export class ExercisePage extends AppShell {
     this.buttons = this.main.getByRole('button');
   }
   text(value) { return this.main.getByText(value, { exact: true }); }
-  open() { return this.page.goto(this.origin + '/exercise/body-scan/'); }
+  open(id = 'body-scan') { return this.page.goto(this.origin + '/exercise/' + id + '/'); }
+  addToPlan() { return this.add.click(); }
   async followVideo() {
     await this.page.goto(this.origin + '/video/ended');
     await this.page.getByRole('link', { name: 'Try Body scan' }).click();

@@ -1,6 +1,6 @@
 # 014 — Skip reflection and carry practice into a draft
 
-**Status:** Open · **Type:** Slice · **Journey:** J03 · **Effort:** 1 day
+**Status:** Blocked · **Type:** Slice · **Journey:** J03 · **Effort:** 1 day
 
 ## Goal
 
@@ -42,14 +42,27 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+L1-002 → L2-005.2. Run the command above against the loopback candidate. The [spec](../../tests/acceptance/practice-a-skill.spec.mjs) uses ExercisePage and PlanEditor with the shared AppShell and RecoveryPanel. No browser exemptions apply.
+
+- Red at `30f2e22` — all 20 cases finished privately but found no Add to plan link. After integrating `53b0e95`, correcting a missing release query on the template link opened a blank editor. With only the release supplied, the same command with `--max-failures=1` reported Body scan unchecked.
+- Green — passing the exercise ID checked exactly the practiced activity. All 20 cases passed across five exercises, 390 × 844 touch and 1440 × 900 desktop, light and dark. Cancel left no plan. A fresh draft retained no discarded goal. Each explicit save started at zero. After integrating `20fe9c0`, the expanded cases check denial and abort separately, preserve prior IndexedDB records, retry once per fault and follow Explore more.
+- Design — Magic Patterns lists Private pause and New plan at the linked IDs. The checked editor derives from New plan. The success, preselected and error mocks fit five widths in both themes. The [forms pattern](../design-system/patterns/forms.html) covers the transition with existing tokens and controls.
+- Skills — implementing-issues, implementing-incrementally, engineering-requirements, writing-html-mocks, extracting-design-systems and writing-software-design-documents. Native HTML, CSS and JavaScript have no Angular, build, lint or type-check command.
+
+**Integration with 013.** At `7c64015` the shared editor replaced the temporary peer. The first integrated run with `--max-failures=1` showed Body scan unchecked. Passing the validated activity to the editor fixed all 20 cases. The tests also check a missing action during the handoff, retry, successful reload with no preselection and the unchanged earlier plans after each write fault. The isolated suite passed 148 tests before integration. The integrated regression commands are `npm test` and `npx playwright test`.
+
+**Blocked through 013 and 006.** J03 remains at 0% of two days pending approved content. Issue 004 requires the approved files, manifest, restricted inventory, detached signature and trusted reviewer key. Run the [release checks](../detailed-designs/publication/release-material/README.md) on those inputs, verify 005, 006 and 013, then repeat the command above against the admitted exercises before closing. No deployment or editorial approval is implied.
 
 ## Notes
 
