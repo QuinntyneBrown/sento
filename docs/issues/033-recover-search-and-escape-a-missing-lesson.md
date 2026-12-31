@@ -104,6 +104,25 @@ the copy and actions, then recover.
 
 An unknown address returns 404 with the
 [Page not found view](../mocks/pages/service/default.html?chrome=0) and links to
-Explore and Home. Missing data and media keep an empty 404. The error,
-maintenance, offline, restricted and unsupported service pages have no route.
-Their copy still needs design approval.
+Explore and Home. Missing data and media keep an empty 404.
+
+## Service pages
+
+Four more [service mocks](../mocks/pages/service/error.html) now answer real
+conditions on the candidate:
+
+- A page that can't be read returns 500 with Sento couldn't respond.
+- `/health` and `/review` return 403 with Access restricted. The operator tools
+  keep their own origins.
+- `node tools/candidate.mjs --maintenance` returns 503 and Retry-After for
+  Explore, guides, lessons and exercises. Home and My plans stay open.
+- A browser without modules, modal dialogs, IndexedDB or the other shared
+  features is sent to `/unsupported`. Someone who carries on isn't sent back.
+
+The pages style Home as the mocks do and announce no current section.
+
+The [offline mock](../mocks/pages/service/offline.html) has no route. It says
+saved plans can still be reviewed offline, but Sento keeps no offline copy of
+its pages, so My plans can't open without a connection. An offline copy or
+different wording needs the owner's decision. Explore keeps its own offline
+message when a refresh fails.

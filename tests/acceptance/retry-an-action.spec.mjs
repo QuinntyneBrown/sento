@@ -7,6 +7,7 @@ import { PlanEditor, PlansPage, RemovalPage, StatusNotice } from './plan-editor.
 import { AddDialog, records } from './lesson-plans.mjs';
 import { LessonPage } from './release-pages.mjs';
 import { ConfirmDialog } from './deletion-peer.mjs';
+import { ServicePage } from './service-page.mjs';
 import { WriteFault } from './write-fault.mjs';
 
 const p = { id: 'P', goal: 'Pause', items: [{ id: 'body-scan', done: false }] };
@@ -629,6 +630,57 @@ matrix(() => {
 });
 
 matrix(() => {
+  const services = [
+    ['maintenance', '/explore', 503, 'Lessons are being updated', 'Try again shortly or review a saved plan.', 'My plans'],
+    ['error', '/explore', 500, 'Sento couldn’t respond', 'Your browser still holds your saved plans.', 'Explore lessons'],
+    ['forbidden', '/review', 403, 'Access restricted', 'Only maintainers can open this area.', 'Explore lessons'],
+    ['forbidden', '/health', 403, 'Access restricted', 'Only maintainers can open this area.', 'Explore lessons'],
+  ];
+  for (const [name, path, status, title, message, action] of services) {
+    test('L2-020.2 ' + name + ' at ' + path + ' explains itself and offers a way back', async ({ page }) => {
+      const service = await ServicePage.start(page, name);
+      try {
+        const response = await service.open(service.origin + path);
+        expect(response.status()).toBe(status);
+        expect(await response.headerValue('retry-after')).toBe(name === 'maintenance' ? '300' : null);
+        await expect(service.title).toHaveText(title);
+        await expect(service.main).toContainText(message);
+        await expect(service.actions).toHaveText([action, 'Return home']);
+        await expect(service.currentSection).toHaveCount(0);
+        expect(await service.fits()).toBe(true);
+        // Requests for data keep an empty failure.
+        const data = await page.request.get(service.origin + path, { headers: { accept: 'application/json' } });
+        expect([data.status(), await data.text()]).toEqual([status, '']);
+      } finally { service.stop(); }
+    });
+  }
+
+  test('L2-020.2 a lesson update leaves home and saved plans open', async ({ page }) => {
+    const service = await ServicePage.start(page, 'maintenance');
+    try {
+      await service.open(service.origin + '/lesson/body-cues');
+      await expect(service.title).toHaveText('Lessons are being updated');
+      await service.follow('My plans');
+      await expect(service.title).toHaveText('My plans');
+      await expect(service.currentSection).toHaveText('My plans');
+      await service.open(service.origin + '/lesson/body-cues');
+      await service.follow('Return home');
+      await expect(service.title).toHaveText('Make room for what you feel.');
+    } finally { service.stop(); }
+  });
+
+  test('L2-020.2 an old browser is told to update and can still continue', async ({ page }) => {
+    const service = await ServicePage.start(page);
+    try {
+      await service.withoutDialogs();
+      await service.open(service.origin + '/plans');
+      await expect(service.title).toHaveText('This browser needs an update');
+      await expect(service.main).toContainText('Open Sento in a current browser to use captions and local plans.');
+      await service.follow('Explore lessons');
+      await expect(service.title).toHaveText('Find a lesson');
+    } finally { service.stop(); }
+  });
+
   test('L2-020.1 refresh by repeating a search or from the keyboard', async ({ page, origin }) => {
     const library = new DiscoveryPage(page, origin);
     await library.open();

@@ -1,6 +1,15 @@
+// Every view needs these. A learner who carries on from the explanation isn't sent back to it.
+const supported = 'HTMLDialogElement' in window && 'timeout' in AbortSignal &&
+  'checkVisibility' in Element.prototype && 'indexedDB' in window && 'BroadcastChannel' in window;
+if (!supported && location.pathname !== '/unsupported' && !document.referrer.endsWith('/unsupported')) {
+  location.replace('/unsupported');
+}
+
 const header = document.querySelector('header');
+// A service page can answer for any address, so it names no section.
+const service = header.querySelector('.active');
 const section = location.pathname.split('/')[1];
-const current = {
+const current = !service && {
   '': '/', explore: '/explore', lesson: '/explore', exercise: '/explore', credits: '/explore',
   guides: '/guides', plans: '/plans',
 }[section];

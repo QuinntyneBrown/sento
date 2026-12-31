@@ -25,20 +25,48 @@ const videoCredits = (id, disclosure) => `<div class="panel stack">
     ${disclosure ? '<strong>Local example data · Not approved for release</strong>' : ''}
   </div>`;
 
-const missing = `<h1>Page not found</h1>
-  <p>The address may have changed. Find a lesson in the library.</p>
-  <a class="primary" href="/explore">Explore lessons</a>
-  <a class="outline" href="/">Return home</a>`;
+const explore = '<a class="primary" href="/explore">Explore lessons</a>';
+const plans = '<a class="primary" href="/plans">My plans</a>';
+
+const views = {
+  missing: [404, 'Page not found', 'The address may have changed. Find a lesson in the library.', explore],
+  error: [500, 'Sento couldn’t respond', 'Try again in a moment. Your browser still holds your saved plans.', explore],
+  forbidden: [403, 'Access restricted', 'Only maintainers can open this area. Ask the release owner for access.', explore],
+  maintenance: [503, 'Lessons are being updated', 'Try again shortly or review a saved plan.', plans],
+  unsupported: [200, 'This browser needs an update',
+    'Open Sento in a current browser to use captions and local plans.', explore],
+};
 
 // Static pages share the learner header without the lesson reader.
-const page = (html, title, content) => html
+const staticPage = (html, title, content) => html
   .replace('<title>Loading lesson · Sento</title>', `<title>${title} · Sento</title>`)
   .replace('<script type="module" src="/reader.js"></script>', '')
   .replace('</main>', () => content + '</main>');
 
+// People get a way back. Missing data and media stay empty.
+async function sendService(request, response, name) {
+  const [status, title, message, action] = views[name];
+  if (name === 'maintenance') response.setHeader('Retry-After', '300');
+  if (request.method !== 'GET' || !request.headers.accept?.includes('text/html')) {
+    return response.writeHead(status).end();
+  }
+  const shell = await readFile(new URL('../app/index.html', import.meta.url), 'utf8').catch(() => '');
+  if (!shell) return response.writeHead(status).end();
+  const content = `<h1>${title}</h1>
+  <p>${message}</p>
+  ${action}
+  <a class="outline" href="/">Return home</a>`;
+  return response.writeHead(status, { 'Content-Type': types['.html'], 'Cache-Control': 'no-store' })
+    .end(staticPage(shell, title, content)
+      .replace('<main class="narrow"', '<main')
+      // The approved pages show Home as active. They belong to no section, so none is announced as current.
+      .replace('<a href="/">Home</a>', '<a class="active" href="/">Home</a>'));
+}
+
 const assets = new Map([
   ['/', 'app/home.html'],
   ['/header.js', 'app/header.js'],
+  ['/unsupported.js', 'app/unsupported.js'],
   ['/home.js', 'app/home.js'],
   ['/view.js', 'app/view.js'],
   ['/sequences.mjs', 'app/sequences.mjs'],
@@ -85,7 +113,8 @@ function sendClip(request, response, bytes) {
   response.end(bytes);
 }
 
-export function candidate({ secure = false, preview = true, videoFixture = false, discoveryFixture } = {}) {
+export function candidate({ secure = false, preview = true, videoFixture = false, discoveryFixture,
+  maintenance = false, read = readFile } = {}) {
   const art = preview && reviewIllustration(grant, {
     id: 'LAND-01', channel: 'web', edit: 'resize', svg: resize
   }, { imagePath: previewIllustration, lesson: 'What is this feeling?' });
@@ -99,6 +128,13 @@ export function candidate({ secure = false, preview = true, videoFixture = false
     }
     if (!['GET', 'HEAD'].includes(request.method)) return response.writeHead(401).end();
     const path = request.url.split('?')[0];
+    // Operator tools keep their own origins, so nothing here can open them.
+    if (/^\/(health|review)\/?$/.test(path)) return sendService(request, response, 'forbidden');
+    if (path === '/unsupported') return sendService(request, response, 'unsupported');
+    // A lesson update leaves home and saved plans open.
+    if (maintenance && !extname(path) && /^\/(explore|guides|lesson|exercise)(\/|$)/.test(path)) {
+      return sendService(request, response, 'maintenance');
+    }
     if (preview && path === previewIllustration) {
       return response.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'no-store' }).end(resize);
     }
@@ -122,13 +158,13 @@ export function candidate({ secure = false, preview = true, videoFixture = false
     if (!file && /^\/content\/[a-z0-9-]+\/[a-z0-9-]+\.(json|transcript\.json|mp4|vtt|png)$/.test(path)) file = 'tests/candidate' + path;
     try {
       if (file) {
-        const body = await readFile(new URL('../' + file, import.meta.url));
+        const body = await read(new URL('../' + file, import.meta.url));
         response.setHeader('Content-Type', types[extname(file)]);
         response.setHeader('Cache-Control', 'no-store');
         if (extname(file) === '.mp4') return sendClip(request, response, body);
         if (preview && path === '/credits') {
           const lesson = new URLSearchParams(request.url.split('?')[1]).get('lesson') ?? '';
-          const html = page(body.toString(), 'Media credits', '<span class="tag">Lesson details</span>' +
+          const html = staticPage(body.toString(), 'Media credits', '<span class="tag">Lesson details</span>' +
             art.credits + videoCredits(Object.hasOwn(videos, lesson) ? lesson : 'focus', Object.hasOwn(videos, lesson)));
           return response.end(html);
         }
@@ -141,19 +177,13 @@ export function candidate({ secure = false, preview = true, videoFixture = false
         return response.end(body);
       }
     } catch (error) {
-      if (error.code !== 'ENOENT') return response.writeHead(500).end();
+      if (error.code !== 'ENOENT') return sendService(request, response, 'error');
     }
-    // People get a way back. Missing data and media stay empty.
-    if (request.method === 'GET' && request.headers.accept?.includes('text/html')) {
-      const html = await readFile(new URL('../app/index.html', import.meta.url), 'utf8');
-      return response.writeHead(404, { 'Content-Type': types['.html'], 'Cache-Control': 'no-store' })
-        .end(page(html, 'Page not found', missing).replace('<main class="narrow"', '<main'));
-    }
-    response.writeHead(404).end();
+    sendService(request, response, 'missing');
   });
 }
 
 if (import.meta.main) {
   const ephemeral = process.argv.includes('--ephemeral');
-  console.log(await redirectTo(candidate({ secure: true }), ephemeral ? 0 : 4322, ephemeral ? 0 : 4323));
+  console.log(await redirectTo(candidate({ secure: true, maintenance: process.argv.includes('--maintenance') }), ephemeral ? 0 : 4322, ephemeral ? 0 : 4323));
 }
