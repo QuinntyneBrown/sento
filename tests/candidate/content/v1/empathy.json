@@ -1,0 +1,10 @@
+{
+  "id": "empathy",
+  "format": "article",
+  "release": "v1",
+  "objective": "Consider another explanation before you assume intent.",
+  "exampleTitle": "A short reply",
+  "example": "A friend replies “fine.” It sounds distant, but they might be hurrying for the bus. Ask how their day is going.",
+  "practice": "Recall a puzzling reply. Imagine a different explanation. Ask an open question.",
+  "exerciseId": "switch-seats"
+}

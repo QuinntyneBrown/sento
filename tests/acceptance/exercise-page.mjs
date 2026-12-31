@@ -18,8 +18,8 @@ export class ExercisePage extends AppShell {
     await this.page.goto(this.origin + '/video/ended');
     await this.page.getByRole('link', { name: 'Try Body scan' }).click();
   }
-  interruptOnce() {
-    return this.page.route('**/content/v1/body-scan.json', async route => {
+  interruptOnce(id = 'body-scan') {
+    return this.page.route('**/content/v1/' + id + '.json', async route => {
       const response = await route.fetch();
       const resource = await response.json();
       delete resource.actions;

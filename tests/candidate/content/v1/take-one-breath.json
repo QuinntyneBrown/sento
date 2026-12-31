@@ -1,0 +1,16 @@
+{
+  "id": "take-one-breath",
+  "format": "exercise",
+  "release": "v1",
+  "title": "Take one breath",
+  "skill": "Self-regulation",
+  "minutes": 3,
+  "purpose": "Create space between an impulse and a response.",
+  "actions": [
+    "Notice the urge to respond.",
+    "Take one slow breath.",
+    "Rephrase the first sentence."
+  ],
+  "finish": "Finish when you can choose a calmer reply.",
+  "prompt": "What did you notice?"
+}

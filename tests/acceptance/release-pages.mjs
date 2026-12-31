@@ -1,12 +1,17 @@
 // Acceptance Test — release preview objects
-// Traces to: L2-004.3, L2-016.2
+// Traces to: L2-004.2, L2-004.3, L2-016.2
 // Description: Navigate between the article, its exercise, its notice and a corrected preview.
 import { ExercisePage } from './exercise-page.mjs';
 import { AppShell } from './app-shell.mjs';
 
 export class LessonPage extends AppShell {
+  example = this.main.locator('section p');
   reading = this.main.locator('h1, h2, p, a');
-  activity = this.main.getByRole('link', { name: 'Try Body scan', exact: true });
+  constructor(page, origin, exerciseTitle = 'Body scan') {
+    super(page, origin);
+    this.activity = this.main.getByRole('link', { name: 'Try ' + exerciseTitle, exact: true });
+    this.topic = this.main.locator('.tag').first();
+  }
   openArticle(id) {
     return this.page.goto(this.origin + '/lesson/' + id);
   }

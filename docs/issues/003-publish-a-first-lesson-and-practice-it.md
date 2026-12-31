@@ -40,7 +40,7 @@ Open the first credited article from a filtered list. Initially its activity lin
 - [ ] [008 — Block releases with incomplete rights](008-block-releases-with-incomplete-rights.md) — L2-016.3 passes in isolation. Awaiting signed 007 integration.
 - [ ] [009 — Browse a topic and return to the same card](009-browse-a-topic-and-return-to-the-same-card.md) — L2-002.1, L2-002.2, L2-002.3
 - [ ] [010 — Search within a topic and clear zero results](010-search-within-a-topic-and-clear-zero-results.md) — L2-003.1, L2-003.2, L2-003.3
-- [ ] [011 — Teach all five skills with worked examples](011-teach-all-five-skills-with-worked-examples.md) — L2-004.2
+- [ ] [011 — Teach all five skills with worked examples](011-teach-all-five-skills-with-worked-examples.md) — L2-004.2 passes for five candidate pairs. Approval pending through 006.
 
 ## Notes
 

@@ -1,0 +1,16 @@
+{
+  "id": "one-small-discovery",
+  "format": "exercise",
+  "release": "v1",
+  "title": "One small discovery",
+  "skill": "Reflection",
+  "minutes": 3,
+  "purpose": "Use reflection to carry a useful insight forward.",
+  "actions": [
+    "Recall one moment that went well.",
+    "Notice what helped.",
+    "Pick one detail to try again."
+  ],
+  "finish": "Finish when you can choose one thing to repeat.",
+  "prompt": "What did you notice?"
+}

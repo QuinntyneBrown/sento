@@ -18,6 +18,8 @@ Direct practice opens `/exercise/body-scan/` without a guide. Check the resource
 
 LessonReader checks the catalogue, article and exercise together before rendering the article. The exercise link carries the release ID. A change of release during navigation or an invalid resource replaces the content with a retry action. Retry reads a fresh snapshot. The reader does not write progress.
 
+**Five examples (011).** The candidate pairs each topic with one direct article and one exercise in the same catalogue. The article repeats the exercise actions in reading order. Reviewers check the example against dated excerpts before admission. For triggers, a single interruption fails review even if the exercise asks for two events. Restore the comparison and check the link and private finish again. The reader handles missing resources through the existing retry view.
+
 **Acceptance test design.** Each row names a proposed test in `tests/acceptance/practice-a-skill.spec.mjs`. The [test strategy](../../README.md) defines shared fixtures, objects and evidence.
 
 | Test | Given, when, then | Setup and verification |

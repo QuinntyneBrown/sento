@@ -1,0 +1,16 @@
+{
+  "id": "switch-seats",
+  "format": "exercise",
+  "release": "v1",
+  "title": "Switch seats",
+  "skill": "Practice empathy",
+  "minutes": 3,
+  "purpose": "Consider another explanation before you assume intent.",
+  "actions": [
+    "Recall a puzzling reply.",
+    "Imagine a different explanation.",
+    "Ask an open question."
+  ],
+  "finish": "Finish when you can form a curious question.",
+  "prompt": "What did you notice?"
+}

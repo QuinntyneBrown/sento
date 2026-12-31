@@ -1,0 +1,16 @@
+{
+  "id": "compare-two-moments",
+  "format": "exercise",
+  "release": "v1",
+  "title": "Compare two moments",
+  "skill": "Notice patterns",
+  "minutes": 3,
+  "purpose": "Compare two events to spot a recurring trigger.",
+  "actions": [
+    "Recall two recent reactions.",
+    "Picture what happened just before each.",
+    "Look for a shared cue."
+  ],
+  "finish": "Finish when you can identify one similarity.",
+  "prompt": "What did you notice?"
+}

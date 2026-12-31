@@ -14,6 +14,46 @@
       "id": "body-scan", "format": "exercise", "title": "Body scan",
       "summary": "Notice one sensation and try a name for it.",
       "topics": ["emotions"], "minutes": 3, "path": "/content/v1/body-scan.json"
+    },
+    {
+      "id": "patterns", "format": "article", "title": "When a pattern repeats",
+      "summary": "Compare two events to spot a recurring trigger.",
+      "topics": ["patterns"], "minutes": 4, "path": "/content/v1/patterns.json"
+    },
+    {
+      "id": "compare-two-moments", "format": "exercise", "title": "Compare two moments",
+      "summary": "Look for a shared cue.",
+      "topics": ["patterns"], "minutes": 3, "path": "/content/v1/compare-two-moments.json"
+    },
+    {
+      "id": "empathy", "format": "article", "title": "Another point of view",
+      "summary": "Consider another explanation before you assume intent.",
+      "topics": ["empathy"], "minutes": 4, "path": "/content/v1/empathy.json"
+    },
+    {
+      "id": "switch-seats", "format": "exercise", "title": "Switch seats",
+      "summary": "Ask an open question.",
+      "topics": ["empathy"], "minutes": 3, "path": "/content/v1/switch-seats.json"
+    },
+    {
+      "id": "pause-before-replying", "format": "article", "title": "A pause before replying",
+      "summary": "Create space between an impulse and a response.",
+      "topics": ["regulate"], "minutes": 4, "path": "/content/v1/pause-before-replying.json"
+    },
+    {
+      "id": "take-one-breath", "format": "exercise", "title": "Take one breath",
+      "summary": "Rephrase the first sentence.",
+      "topics": ["regulate"], "minutes": 3, "path": "/content/v1/take-one-breath.json"
+    },
+    {
+      "id": "reflection", "format": "article", "title": "Looking back with care",
+      "summary": "Use reflection to carry a useful insight forward.",
+      "topics": ["reflect"], "minutes": 4, "path": "/content/v1/reflection.json"
+    },
+    {
+      "id": "one-small-discovery", "format": "exercise", "title": "One small discovery",
+      "summary": "Pick one detail to try again.",
+      "topics": ["reflect"], "minutes": 3, "path": "/content/v1/one-small-discovery.json"
     }
   ]
 }

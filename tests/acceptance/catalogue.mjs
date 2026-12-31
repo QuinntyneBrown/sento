@@ -7,7 +7,8 @@ function card(id, title, format, minutes, ...topicIds) {
 export const catalogue = {
   ...pair,
   cards: [
-    ...pair.cards,
+    // Keep the discovery fixture's synthetic titles distinct from the five-pair candidate.
+    ...pair.cards.filter(card => ['body-cues', 'body-scan'].includes(card.id)),
     card('signals', 'Know your signals', 'guide', 24, 'emotions', 'patterns'),
     card('focus', 'Feelings in focus', 'video', 3, 'emotions'),
     card('compare', 'Compare two moments', 'guide', 3, 'patterns'),
