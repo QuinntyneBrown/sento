@@ -5,6 +5,7 @@ import { ExercisePage } from './exercise-page.mjs';
 import { AppShell } from './app-shell.mjs';
 
 export class LessonPage extends AppShell {
+  explore = this.page.getByRole('banner').getByRole('link', { name: /explore/i });
   example = this.main.locator('section p');
   reading = this.main.locator('h1, h2, p, a');
   constructor(page, origin, exerciseTitle = 'Body scan', retryLabel) {

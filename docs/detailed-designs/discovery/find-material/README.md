@@ -16,6 +16,8 @@ At `/explore`, topic buttons filter the published index. Split sorted results in
 
 Only the live search field retains the query. A fresh document can show the same results with an empty field. Back restores the list before focusing that card. A missing card sends focus to the results heading. A single status region announces counts. Clear all empties both filters and focuses search. Direct links resolve by format and public ID without query text.
 
+The reader header links to Explore. Its return link and the exercise links traverse to the preceding library entry when the Navigation API exposes that same-tab route, including a single intervening lesson before practice. Direct visits, modified clicks and unsupported browsers use a normal link to /explore. Browser Back remains available. No query text crosses documents.
+
 **Acceptance test design.** Each row names a proposed test in `tests/acceptance/find-material.spec.mjs`. The [test strategy](../../README.md) defines shared fixtures, objects and evidence.
 
 | Test | Given, when, then | Setup and verification |

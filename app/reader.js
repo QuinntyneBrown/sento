@@ -138,6 +138,45 @@ async function openLesson(retrying = false) {
   }
 }
 
+// Return only along a marked card → lesson → practice path in this tab.
+function libraryEntry() {
+  const nav = window.navigation;
+  if (!nav?.currentEntry) return;
+  const entries = nav.entries();
+  let index = nav.currentEntry.index;
+  // Skip same-page anchors such as the skip-to-content link.
+  function before(url) {
+    while (index > 0 && entries[index - 1].url?.split('#')[0] === url) index--;
+    return entries[--index];
+  }
+  let destination = location.href.split('#')[0];
+  let entry = before(destination);
+  if (location.pathname.startsWith('/exercise/') &&
+      entry?.url?.startsWith(location.origin + '/lesson/')) {
+    destination = entry.url.split('#')[0];
+    entry = before(destination);
+  }
+  if (entry?.url?.split('#')[0] === location.origin + '/explore' &&
+      entry.getState()?.destination === destination) return entry;
+}
+
+if (location.pathname.startsWith('/lesson/')) {
+  const header = document.querySelector('header');
+  header.classList.add('row', 'between');
+  const link = element('a', libraryEntry() ? 'Back to explore' : 'Explore lessons');
+  link.href = '/explore';
+  header.append(link);
+}
+
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+      !event.target.closest('a[href="/explore"]')) return;
+  const entry = libraryEntry();
+  if (!entry) return;
+  event.preventDefault();
+  window.navigation.traverseTo(entry.key);
+});
+
 if (location.pathname === '/plans') {
   const link = document.querySelector('header a');
   link.href = '/explore';

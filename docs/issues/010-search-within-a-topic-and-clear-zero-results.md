@@ -1,6 +1,6 @@
 # 010 — Search within a topic and clear zero results
 
-**Status:** Open · **Type:** Slice · **Journey:** J11 · **Effort:** 2 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J11 · **Effort:** 2 days
 
 ## Goal
 
@@ -90,3 +90,12 @@ After integrating 011 at `30f2e22`, `npm test` passed 3 viewer checks, `npx play
 ## Notes
 
 Parent — [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md). J11 in [journeys](../journeys.md) — Search the catalogue. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Integrated development check after edf77a3
+
+The 390 light summary search found the correct article but the missing reader link prevented return. A padded mixed-case search for “meeting” in Name emotions now survives both reader return and Explore more after private practice. A miss followed by Clear all restores 12 cards and search focus. Only the public card destination is added to navigation state.
+
+The new return checks passed on 390 touch and 1440 desktop in both themes.
+Run `npx playwright test tests/acceptance/find-material.spec.mjs tests/acceptance/practice-a-skill.spec.mjs`,
+then `npm run readiness` and `npm test`. The [local walkthrough](../../README.md#local-development)
+uses synthetic data. Repeat with admitted material and independent accessibility and device reviews before sign-off.

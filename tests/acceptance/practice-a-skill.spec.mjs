@@ -180,6 +180,9 @@ matrix(() => {
       expect(await exercise.fits()).toBe(true);
       await exercise.complete();
       await expect(exercise.status).toHaveText('Practice finished.');
+      await exercise.returnToDiscovery();
+      await expect(library.title).toHaveText(topic);
+      await expect(library.card(title).link).toBeFocused();
     });
   }
 });

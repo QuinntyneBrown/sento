@@ -55,3 +55,11 @@
   background-color: var(--media-caption);
   color: var(--white);
 }
+
+.sento header a {
+  color: var(--swatch-163f36);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-comfortable);
+  text-underline-offset: 0.2em;
+}

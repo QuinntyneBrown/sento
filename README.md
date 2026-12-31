@@ -42,7 +42,13 @@ commands from its root.
 Run `npm run preview` and open [the local example](http://127.0.0.1:4322/).
 Read **What is this feeling?**, open **Media credits** under the illustration
 and choose **Back to article**. The preview uses local example data and cannot publish.
-Follow **Try Body scan** to open its exercise. Stop the server with Ctrl+C.
+Follow **Try Body scan** to open its exercise.
+
+Choose **Explore lessons** from the reader or open [the library](http://127.0.0.1:4322/explore).
+Try **Name emotions**, search for **meeting**, then open **What is this feeling?**.
+Finish Body scan without writing and choose **Explore more** to return to the matching card
+in browsers with the Navigation API. Elsewhere use browser Back twice for the same result.
+**Clear all** shows all five topics again. Stop the server with Ctrl+C.
 Open [Explore](http://127.0.0.1:4322/explore), choose **Name emotions**,
 open a card and use browser Back to return to it. The local candidate has five article and exercise pairs and two [original video lessons](docs/videos/README.md).
 Open [Feelings in focus](http://127.0.0.1:4322/lesson/focus) or

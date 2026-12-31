@@ -38,9 +38,9 @@ Open the first credited article from a filtered list. Initially its activity lin
 - [ ] [006 — Practice privately without writing an answer](006-practice-privately-without-writing-an-answer.md) — L2-005.1, L2-013.1 · Linked practice passes locally. Approved pair pending.
 - [ ] [007 — Show credits where permission requires them](007-show-credits-where-permission-requires-them.md) — L2-016.2 · Local reader and credits integrated. Signed review pending.
 - [ ] [008 — Block releases with incomplete rights](008-block-releases-with-incomplete-rights.md) — L2-016.3 passes in isolation. Awaiting signed 007 integration.
-- [ ] [009 — Browse a topic and return to the same card](009-browse-a-topic-and-return-to-the-same-card.md) — L2-002.1, L2-002.2, L2-002.3 · Candidate passes. Awaiting approved 006 content.
-- [ ] [010 — Search within a topic and clear zero results](010-search-within-a-topic-and-clear-zero-results.md) — L2-003.1, L2-003.2, L2-003.3 · Search checks pass. Awaiting 009.
-- [ ] [011 — Teach all five skills with worked examples](011-teach-all-five-skills-with-worked-examples.md) — L2-004.2 passes for five candidate pairs. Approval pending through 006.
+- [ ] [009 — Browse a topic and return to the same card](009-browse-a-topic-and-return-to-the-same-card.md) — L2-002.1, L2-002.2, L2-002.3 · Reader and exercise return links pass. Awaiting approved 006 content.
+- [ ] [010 — Search within a topic and clear zero results](010-search-within-a-topic-and-clear-zero-results.md) — L2-003.1, L2-003.2, L2-003.3 · Filtered return through practice passes. Awaiting 009 sign-off.
+- [ ] [011 — Teach all five skills with worked examples](011-teach-all-five-skills-with-worked-examples.md) — L2-004.2 passes through retry and return for five candidate pairs. Approval pending through 006.
 
 ## Notes
 

@@ -4,6 +4,7 @@
 import { expect } from '@playwright/test';
 import { matrix, test } from './practice-fixture.mjs';
 import { searchCards } from './catalogue.mjs';
+import { ExercisePage } from './exercise-page.mjs';
 import { DiscoveryPage } from './discovery-page.mjs';
 
 const emotions = ['Body scan', 'Feelings in focus', 'Know your signals', 'What is this feeling?'];
@@ -154,6 +155,37 @@ matrix(() => {
 
 matrix(() => {
   test.use({ discovery: false });
+
+  test('L2-002.3 L2-003.1 L2-003.3 reader links restore a summary match through practice', async ({ page, origin, hasTouch }) => {
+    const library = new DiscoveryPage(page, origin);
+    await library.open();
+    await library.select('Name emotions');
+    const practice = library.card('Body scan');
+    await practice.open();
+    await new ExercisePage(page, origin).returnToDiscovery();
+    await expect(practice.link).toBeFocused();
+    await library.search('  MeEtInG  ');
+    const title = 'What is this feeling?';
+    await expect(library.titles).toHaveText([title]);
+    const card = library.card(title);
+    const lesson = await card.open();
+    await expect(lesson.title).toHaveText(title);
+    await expect(lesson.explore).toBeVisible();
+    await lesson.explore.click();
+    await expect(card.link).toBeFocused();
+    await card.open();
+    const exercise = await lesson.follow(hasTouch);
+    await exercise.complete();
+    await exercise.explore.click();
+    await expect(library.title).toHaveText('Name emotions');
+    await expect(library.titles).toHaveText([title]);
+    await expect(card.link).toBeFocused();
+    await library.search('zz404');
+    await expect(library.count).toHaveText('0 results');
+    await library.recovery.clear.click();
+    await expect(library.count).toHaveText('12 results');
+    await expect(library.input).toBeFocused();
+  });
 
   test('L2-002.1 L2-002.2 L2-002.3 browse all five integrated pairs', async ({ page, origin }) => {
     const library = new DiscoveryPage(page, origin);

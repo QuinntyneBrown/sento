@@ -50,7 +50,7 @@ The [implementation plan](implementation-plan.md) lists only work to build. Jour
 - [007 — Show credits where permission requires them](007-show-credits-where-permission-requires-them.md) · J23 · 1d · Local reader and credits integrated. Signed review pending.
 - [008 — Block releases with incomplete rights](008-block-releases-with-incomplete-rights.md) · J23 · 2d · Blocked on signed 007 integration
 - [009 — Browse a topic and return to the same card](009-browse-a-topic-and-return-to-the-same-card.md) · J10 · 2d · Candidate passes. Blocked on 006.
-- [010 — Search within a topic and clear zero results](010-search-within-a-topic-and-clear-zero-results.md) · J11 · 2d · Search checks pass. Awaiting 009.
+- [010 — Search within a topic and clear zero results](010-search-within-a-topic-and-clear-zero-results.md) · J11 · 2d · Filtered return through practice passes. Awaiting 009 sign-off.
 - [011 — Teach all five skills with worked examples](011-teach-all-five-skills-with-worked-examples.md) · J07 · 1d · Blocked on approved material through 006
 
 ### [012 — Build and protect a personal routine](012-build-and-protect-a-personal-routine.md)

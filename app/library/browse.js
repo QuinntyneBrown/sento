@@ -88,7 +88,11 @@ function showLibrary({ topics, cards, release }) {
     let target = count;
     for (const card of visible) {
       const link = resourceLink(card, topics, release);
-      link.onclick = () => history.replaceState({ topic, page, searchIds, trigger: card.id }, '');
+      link.onclick = event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        history.replaceState({ topic, page, searchIds, trigger: card.id }, '');
+        window.navigation?.updateCurrentEntry({ state: { destination: link.href } });
+      };
       if (card.id === trigger) target = link;
       grid.append(link);
     }

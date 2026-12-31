@@ -82,3 +82,12 @@ The implementation used implementing-issues, implementing-incrementally, enginee
 ## Notes
 
 Parent — [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md). J07 in [journeys](../journeys.md) — Learn from everyday examples. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Integrated development check after edf77a3
+
+On 390 light, Back to explore after exercise retry and completion showed “Find a lesson” instead of “Name emotions”. The same return now focuses the originating article after retry and private completion on all five pairs. The existing worked examples and named exercises were retained.
+
+The new return checks passed on 390 touch and 1440 desktop in both themes.
+Run `npx playwright test tests/acceptance/find-material.spec.mjs tests/acceptance/practice-a-skill.spec.mjs`,
+then `npm run readiness` and `npm test`. The [local walkthrough](../../README.md#local-development)
+uses synthetic data. Repeat with admitted material and independent accessibility and device reviews before sign-off.
