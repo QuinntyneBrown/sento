@@ -12,9 +12,13 @@ The build expands lesson references and enumerates shipped files including image
 
 For L2-016.1, `npm run release:check -- <directory> <manifest> <ledger> <signature> <public-key>` checks an isolated candidate directory. The build manifest is a JSON array of assets with `id`, `path`, `sha256`, `kind` and `origin` (original or licensed). The ledger repeats these fields and adds `creator`, `source`, `rightsBasis`, `evidenceRef`, `credit` and an `author` for original lessons. The reviewer signs the exact ledger bytes with Ed25519. The release job supplies a trusted PEM public key independently of the candidate.
 
-`ReleaseGate.review` checks the detached binary signature, reconciles both lists with the files on disk and reports blocking IDs or unlisted paths. A zero exit means the inventory matches. Grant review and visible credit checks follow separately.
+`ReleaseGate.review` checks the detached binary signature, reconciles both lists with the files on disk and reports blocking IDs or unlisted paths. A zero exit means the inventory matches. Licensed images also undergo the grant check below. A reviewer checks visible placement separately.
 
 The gate compares the actual distribution and edits with the recorded grant at release time. A reviewer verifies visible attribution at the specified location. Missing proof, changed bytes, expiry or misplaced credit returns blocking asset IDs to the console. A corrected candidate repeats reconciliation and review. Only the authenticated release job promotes the reviewed digest after security and acceptance checks.
+
+**Illustration review.** For L2-016.2 a licensed image manifest entry supplies the intended `channel` and `edit`. Its signed record adds `title`, `license` (matching `rightsBasis`), public `notice`, `placement` (currently `figcaption`) and `renditions`. Each rendition specifies `channel`, `edit`, `sha256`, a public `description` and the exact `credit` required by the record. Other placements require review before support.
+
+A trusted record pairs each approved rendition digest with its edit and distribution channel. The review reads the candidate bytes before rendering. A channel mismatch, unlisted edit or unknown digest blocks that rendition. The reviewer can substitute the permitted resize and repeat the check. The article places the credit in the figure caption and links to the full notice. The public view receives only approved artwork and public attribution. An isolated preview uses the article example until the signed lesson is available.
 
 **Acceptance test design.** Each row names a proposed test in `tests/acceptance/release-material.spec.mjs`. The [test strategy](../../README.md) defines shared fixtures, objects and evidence.
 

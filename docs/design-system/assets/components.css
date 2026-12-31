@@ -37,6 +37,9 @@ body{margin:0}
 .sento .tag{font-size:var(--measure-p79rem);text-transform:uppercase;letter-spacing:var(--measure-p115em);font-weight:750}
 .sento .hero{padding:clamp(var(--measure-1p5rem),var(--measure-4vw),var(--measure-3p5rem));border-radius:var(--radius-xl);background:var(--hero)}
 .sento .hero+*{margin-top:var(--measure-1rem)}
+.sento .lesson-art{margin:0}
+.sento .lesson-art a{display:inline-block;min-height:var(--target-min)}
+.sento .lesson-art figcaption{font:var(--text-body);margin-block-start:var(--space-2)}
 .sento .art{width:100%;max-height:var(--measure-380px);display:block}
 .sento .card{border-radius:var(--radius-lg);padding:var(--space-6);display:flex;flex-direction:column;align-items:start;text-align:left;justify-content:space-between;gap:var(--measure-1rem)}
 .sento .card:is(:hover,[data-state="hover"]){box-shadow:inset 0 0 0 var(--measure-2px) var(--ink)}

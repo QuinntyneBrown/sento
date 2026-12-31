@@ -1,0 +1,17 @@
+// Acceptance Test — release preview objects
+// Traces to: L2-016.2
+// Description: Navigate between the article, its notice and a corrected preview.
+import { AppShell } from './app-shell.mjs';
+
+export class LessonPage extends AppShell {
+  image = this.page.getByRole('img', { name: 'Landscape' });
+  caption = this.page.locator('figure:has(img[alt="Landscape"]) > figcaption');
+  credits = this.caption.getByRole('link', { name: 'Media credits' });
+  readCredits() { return this.credits.click(); }
+}
+
+export class CreditsPage extends AppShell {
+  details = this.page.getByRole('definition');
+  notice = this.page.getByRole('article');
+  returnToLesson() { return this.page.getByRole('link', { name: 'Back to article' }).click(); }
+}

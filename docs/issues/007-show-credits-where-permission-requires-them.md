@@ -42,15 +42,27 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
 - [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
 
 ## Notes
 
 Parent — [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md). J23 in [journeys](../journeys.md) — Publish approved lessons. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Isolated review evidence
+
+L2-016.2 is partial. At `2f303b1`, 004 and 005 are open and the first signed lesson is absent. The [article source](https://github.com/QuinntyneBrown/sento/blob/af7164508261c7ea807e9e68867792d02e1d9ff8/docs/mocks/pages/article/default.html) records Quinntyne Brown as the introducing commit author. The [repository notice](../../LICENSE) covers modification and distribution. The isolated approval narrows the example to a web resize with a figure caption. These test conditions are separate from the MIT terms. They cannot authorize a release.
+
+The article and media credits IDs above match the Sento manifest and design index. Both use the existing content pattern and semantic tokens. The publisher keeps the blocked asset out of the learner view. The [review function](../../tools/publication/illustration.mjs) checks the candidate against an independently pinned digest and emits the figure and notice together.
+
+The command above ran [the browser spec](../../tests/acceptance/release-material.spec.mjs) on loopback. All four cases first decoded the 220px image and failed at the missing visible figure caption. All four then passed at 390 × 844 touch and 1440 × 900 in both themes. The cases inspect the caption, license and return link, reject a crop, relabeled bytes and print distribution, then verify the approved replacement after each rejection. No browser exemption applies.
+
+After integrating 004 at `847ed88`, the same command exposed a signed but unauthorized crop accepted with exit 0. The corrected gate returned 1 with LAND-01 for the crop, falsely labeled resize, wrong channel and wrong credit. It admitted the approved replacement. All five cases passed. This fifth test calls the release command directly because a browser cannot inspect restricted signature validation. The temporary signing key provides no editorial approval.
+
+**Integration pending.** Obtain the approved inventory and trusted reviewer key described in 004. Use the reviewed rendition, 005 lesson route and shared page objects in place of the isolated host. Repeat the criterion, `npm test` and `npx playwright test` on that revision. Attach signed attribution and accessibility review before release. Leave the epic item open until integrated.

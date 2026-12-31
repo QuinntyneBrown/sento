@@ -1,3 +1,4 @@
+import { checkRendition } from './publication/illustration.mjs';
 import { createHash, createPublicKey, verify } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -53,6 +54,10 @@ class ReleaseGate {
           !present(asset.sha256) || files.get(asset.path) !== asset.sha256 ||
           !rights.every(field => present(record[field])) ||
           (asset.origin === 'original' && !supportingMedia.has(asset.kind) && !present(record.author))) {
+        blocked.add(id);
+      }
+      if (asset.kind === 'image' && asset.origin === 'licensed' &&
+          (!checkRendition(record, asset).approved || record.rightsBasis !== record.license)) {
         blocked.add(id);
       }
       files.delete(asset.path);
