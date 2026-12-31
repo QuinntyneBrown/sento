@@ -14,6 +14,7 @@ import { startPublisher } from '../../tools/publisher.mjs';
 import { preview, grant, resize, crop } from './release-preview.mjs';
 import { PublisherPage } from './publisher-page.mjs';
 import { LessonPage, CreditsPage } from './release-pages.mjs';
+import { PlayerPanel } from './player-panel.mjs';
 
 test('L2-016.1 — require complete, matching authorship and rights records', ({}, info) => {
   const { privateKey, publicKey } = generateKeyPairSync('ed25519');
@@ -114,6 +115,11 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           const { inset, disclosureFits } = await lesson.previewVideoInset();
           expect(disclosureFits).toBe(true);
           expect(inset).toBeCloseTo(Math.min(56, Math.max(24, width * 0.04)), 1);
+          const player = new PlayerPanel(lesson);
+          const coverPath = '/assets/pause-cover.svg';
+          expect(await player.cover()).toEqual({ url: origin + coverPath, width: 440, height: 330 });
+          expect((await page.request.get(closedOrigin + coverPath)).status()).toBe(404);
+          await expect(player.video).toHaveJSProperty('src', origin + '/content/v1/pause.mp4');
         } finally {
           await context.close();
           await server[Symbol.asyncDispose]();

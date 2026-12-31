@@ -7,6 +7,7 @@ import { extname } from 'node:path';
 import { reviewIllustration } from './publication/illustration.mjs';
 import { grant, resize } from '../tests/candidate/illustration.mjs';
 
+const previewPauseCover = '/assets/pause-cover.svg';
 const previewIllustration = '/preview/landscape.svg';
 
 const assets = new Map([
@@ -95,7 +96,7 @@ export function candidate({ secure = false, preview = true, videoFixture = false
       return response.writeHead(200, { 'Content-Type': 'text/html' }).end(
         '<main><a href="/exercise/body-scan/">Try Body scan</a></main>');
     }
-    let file = assets.get(path);
+    let file = preview && path === previewPauseCover ? 'app/pause-cover.svg' : assets.get(path);
     if (/^\/guides(\/[a-z0-9-]+){0,2}\/?$/.test(path)) file = 'app/index.html';
     if (!file && /^\/(lesson|exercise)\/[^/]+\/?$/.test(path)) file = 'app/index.html';
     if (!file && /^\/content\/[a-z0-9-]+\/[a-z0-9-]+\.(json|transcript\.json|mp4|vtt|png)$/.test(path)) file = 'tests/candidate' + path;
@@ -108,7 +109,8 @@ export function candidate({ secure = false, preview = true, videoFixture = false
         if (preview && extname(file) === '.html') {
           const figure = /^\/lesson\/body-cues\/?$/.test(path)
             ? `<template id="local-art">${art.figure}</template>` : '';
-          return response.end(body.toString().replace('<main ', () => label + figure + '<main '));
+          const html = body.toString().replace('<video class=', '<video data-pause-cover="' + previewPauseCover + '" class=');
+          return response.end(html.replace('<main ', () => label + figure + '<main '));
         }
         return response.end(body);
       }

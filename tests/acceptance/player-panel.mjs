@@ -27,6 +27,15 @@ export class PlayerPanel {
     this.panel = lesson.main.getByRole('region', { name: 'Video lesson' });
   }
 
+  cover() {
+    return this.video.evaluate(async video => {
+      const image = new Image();
+      image.src = video.poster;
+      await image.decode();
+      return { url: image.src, width: image.naturalWidth, height: image.naturalHeight };
+    });
+  }
+
   toggleMute() { return this.mute.press('Enter'); }
 
   async muteInset() {

@@ -128,3 +128,19 @@ in flow so it stays readable. The secure preview regression measures that
 inset and verifies the disclosure fits between the sticky header and lesson
 metadata. Both phone cases previously used a 40.8 px inset where the HTML
 reference uses 24 px.
+
+## Pause preview cover
+
+The local pause preview uses the landscape from the ready HTML reference as
+its native video poster. The media source, clock, disclosure, playback status,
+and practice handoff still reflect the actual lesson. The preview cover is
+served only by the example-data candidate. The default poster comes from the
+lesson media. The secure-preview regression decodes the cover in both themes
+and journey sizes, checks the video source, and verifies that the closed
+preview does not serve the cover. Mute uses both reference wave strokes.
+
+At 1440, 768 and 390 px in light mode, the initial native player comparisons
+improved from 110,276 to 3,358, 62,305 to 3,625, and 26,367 to 2,291 differing
+pixels respectively. The runtime badge, playback clock and cover rasterization
+still differ, and the full page still needs an approved layout for the
+disclosure and runtime lesson actions.

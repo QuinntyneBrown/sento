@@ -30,7 +30,7 @@ export function player(title, { id, release, seconds }, activity) {
   mute.onclick = () => { video.muted = !video.muted; };
   const source = '/content/' + release + '/' + id;
   video.setAttribute('aria-label', title);
-  video.poster = source + '.png';
+  video.poster = (id === 'pause' && video.dataset.pauseCover) || source + '.png';
   const notice = panel.querySelector('[data-restored]');
   function restored(label) {
     notice.className = label ? 'notice' : '';
