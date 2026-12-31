@@ -1,7 +1,7 @@
 const header = document.querySelector('header');
 const section = location.pathname.split('/')[1];
 const current = {
-  '': '/', explore: '/explore', lesson: '/explore', exercise: '/explore',
+  '': '/', explore: '/explore', lesson: '/explore', exercise: '/explore', credits: '/explore',
   guides: '/guides', plans: '/plans',
 }[section];
 for (const link of header.querySelectorAll('nav .row a')) {

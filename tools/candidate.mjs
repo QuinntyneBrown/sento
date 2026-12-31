@@ -15,7 +15,9 @@ const pauseCredits = `<h1>Media credits</h1>
     <p>Original Sento candidate video, preview illustration, captions, and transcript.</p>
     <p class="notice">Local example data · Not approved for release</p>
   </article>
-  <a href="/lesson/pause?release=v1">Back to lesson</a>`;
+  <a class="primary credits-return" href="/lesson/pause?release=v1">Back to lesson<svg aria-hidden="true"
+    width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>`;
 
 const assets = new Map([
   ['/', 'app/home.html'],
@@ -82,15 +84,6 @@ export function candidate({ secure = false, preview = true, videoFixture = false
     if (preview && path === previewIllustration) {
       return response.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'no-store' }).end(resize);
     }
-    if (preview && path === '/credits') {
-      const lesson = new URLSearchParams(request.url.split('?')[1]).get('lesson');
-      const credits = lesson === 'pause' ? pauseCredits : art.credits;
-      return response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' })
-        .end(`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width">
-          <title>Media credits · Sento</title><link rel="stylesheet" href="/tokens.css">
-          <link rel="stylesheet" href="/components.css"><link rel="stylesheet" href="/reader.css">
-          <body class="sento"><main class="narrow">${credits}</main></body></html>`);
-    }
     if (discoveryFixture && path === '/catalog.json') {
       return response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(discoveryFixture.catalogue));
     }
@@ -105,6 +98,7 @@ export function candidate({ secure = false, preview = true, videoFixture = false
         '<main><a href="/exercise/body-scan/">Try Body scan</a></main>');
     }
     let file = preview && path === previewPauseCover ? 'app/pause-cover.svg' : assets.get(path);
+    if (preview && path === '/credits') file = 'app/index.html';
     if (/^\/guides(\/[a-z0-9-]+){0,2}\/?$/.test(path)) file = 'app/index.html';
     if (!file && /^\/(lesson|exercise)\/[^/]+\/?$/.test(path)) file = 'app/index.html';
     if (!file && /^\/content\/[a-z0-9-]+\/[a-z0-9-]+\.(json|transcript\.json|mp4|vtt|png)$/.test(path)) file = 'tests/candidate' + path;
@@ -114,6 +108,15 @@ export function candidate({ secure = false, preview = true, videoFixture = false
         response.setHeader('Content-Type', types[extname(file)]);
         response.setHeader('Cache-Control', 'no-store');
         if (extname(file) === '.mp4') return sendClip(request, response, body);
+        if (preview && path === '/credits') {
+          const lesson = new URLSearchParams(request.url.split('?')[1]).get('lesson');
+          const credits = lesson === 'pause' ? pauseCredits : art.credits;
+          const html = body.toString()
+            .replace('<title>Loading lesson · Sento</title>', '<title>Media credits · Sento</title>')
+            .replace('<script type="module" src="/reader.js"></script>', '')
+            .replace('</main>', () => '<span class="tag">Lesson details</span>' + credits + '</main>');
+          return response.end(html);
+        }
         if (preview && extname(file) === '.html') {
           const figure = /^\/lesson\/body-cues\/?$/.test(path)
             ? `<template id="local-art">${art.figure}</template>` : '';

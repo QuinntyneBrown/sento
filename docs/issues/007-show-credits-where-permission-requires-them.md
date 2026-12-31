@@ -80,3 +80,21 @@ Run `npx playwright test tests/acceptance/release-material.spec.mjs tests/accept
 The approved illustration now loads from the candidate preview origin. The secure preview policy previously blocked the embedded image, leaving the figure caption around an undecoded image.
 
 The L2-016.2 regression checks the decoded width, exact approved bytes, credits and preview notice in both themes and viewport sizes. It also confirms that the illustration route is absent outside preview and that the secure preview keeps its existing origin policy.
+
+## Credits page navigation
+
+The local article and pause-video credits now share the learner shell, with
+a skip link, the Explore section highlighted, and the Lesson details label
+from the credits mock. The video return uses the primary action and points
+to the same pinned lesson. The disclosure still appears in the credits.
+L2-024.5 verifies the secure preview on both journey widths and themes.
+
+The secure-preview check first failed in all four width and theme combinations
+at the missing Lesson details label. After the change, all eight checks passed
+across the secure preview and the credits-to-practice journey.
+
+The article credits put the complete license text in the keyboard-operable
+disclosure shown in the credits design. Attribution and permission remain
+visible on entry. The license disclosure check failed at the missing control
+in all four cases before the repair. All twelve targeted checks passed with
+the secure entry, license disclosure and credits-to-practice path together.

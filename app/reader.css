@@ -59,6 +59,11 @@ html {
   text-underline-offset: 0.2em;
 }
 
+.sento .credits-return {
+  color: var(--on-action);
+  text-decoration: none;
+}
+
 .sento :focus-visible {
   outline-color: var(--color-focus-ring);
 }

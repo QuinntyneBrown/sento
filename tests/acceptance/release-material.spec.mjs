@@ -129,6 +129,11 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           const credits = new CreditsPage(page);
           await expect(credits.title).toHaveText('Media credits');
           await expect(credits.videoDisclosure).toBeVisible();
+          await expect(credits.lessonDetails).toBeVisible();
+          await expect(credits.nav).toBeVisible();
+          await expect(credits.currentSection).toHaveText('Explore');
+          await credits.skipToContent();
+          await expect(credits.main).toBeFocused();
           await credits.returnToVideo();
           await expect(page).toHaveURL(origin + '/lesson/pause?release=v1');
           await lesson.open(closedOrigin + '/lesson/pause?release=v1');
@@ -163,6 +168,10 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           await expect(credits.notice).toBeVisible();
           await expect(credits.notice).toContainText('Copyright (c) 2026 Quinntyne Brown');
           await expect(credits.notice).toContainText('Permission is hereby granted');
+          await expect(credits.license).toBeVisible();
+          await expect(credits.licenseTerms).toBeHidden();
+          await credits.openLicense();
+          await expect(credits.licenseTerms).toBeVisible();
           expect(await credits.fits()).toBe(true);
           await credits.returnToLesson();
           await expect(lesson.caption).toContainText(credit);

@@ -60,8 +60,12 @@ export class LessonPage extends AppShell {
 }
 
 export class CreditsPage extends AppShell {
+  lessonDetails = this.main.getByText('Lesson details', { exact: true });
   details = this.page.getByRole('definition');
   notice = this.page.getByRole('article');
+  license = this.main.getByText('MIT license', { exact: true });
+  licenseTerms = this.main.getByText(/Permission is hereby granted/);
+  openLicense() { return this.license.press('Enter'); }
   videoDisclosure = this.main.getByText('Local example data · Not approved for release', { exact: true });
   returnToLesson() { return this.page.getByRole('link', { name: 'Back to article' }).click(); }
   returnToVideo() { return this.main.getByRole('link', { name: 'Back to lesson', exact: true }).click(); }
