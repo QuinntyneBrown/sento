@@ -12,6 +12,8 @@ The reader resolves `/lesson/:id` against the published index. It accepts typed 
 
 The release check assigns a distinct original article and exercise to each area. Reviewers compare a body cue with a named feeling, two events with a shared trigger, another person's viewpoint, a pause before a reply and a reflection prompt. The catalogue also supplies two original videos and two guides at minimum. Missing sections or dangling activity links block release. A stale link at runtime opens recovery.
 
+Direct practice opens `/exercise/body-scan/` without a guide. Check the resource tag, stable ID, positive whole minutes, text and nonempty action list before rendering. On failure focus Try again. Retry reads the same resource and moves focus to the title. Finish replaces the button with a local status, leaving plan progress untouched.
+
 **Acceptance test design.** Each row names a proposed test in `tests/acceptance/practice-a-skill.spec.mjs`. The [test strategy](../../README.md) defines shared fixtures, objects and evidence.
 
 | Test | Given, when, then | Setup and verification |

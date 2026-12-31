@@ -46,7 +46,7 @@ The [implementation plan](implementation-plan.md) lists only work to build. Jour
 
 - [004 — Record authorship before admitting a lesson](004-record-authorship-before-admitting-a-lesson.md) · J23 · 1d · Blocked on signed inventory
 - [005 — Read an example and open its exercise](005-read-an-example-and-open-its-exercise.md) · J07 · 2d
-- [006 — Practice privately without writing an answer](006-practice-privately-without-writing-an-answer.md) · J03 · 1d
+- [006 — Practice privately without writing an answer](006-practice-privately-without-writing-an-answer.md) · J03 · 1d · Fixture checks pass. Blocked on 005.
 - [007 — Show credits where permission requires them](007-show-credits-where-permission-requires-them.md) · J23 · 1d
 - [008 — Block releases with incomplete rights](008-block-releases-with-incomplete-rights.md) · J23 · 2d
 - [009 — Browse a topic and return to the same card](009-browse-a-topic-and-return-to-the-same-card.md) · J10 · 2d

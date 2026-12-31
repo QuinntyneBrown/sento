@@ -2,7 +2,7 @@
 |---|---|---:|---:|
 | Follow a guided plan | Preview the time commitment, then complete lessons and exercises in order. | 0% | 3 |
 | Create a personal plan | Set a goal, choose exercises and correct errors before saving. | 0% | 3 |
-| Practice an emotional skill | Follow an exercise independently, reflect privately or add it to a plan. | 0% | 2 |
+| Practice an emotional skill | Open [Body scan](issues/006-practice-privately-without-writing-an-answer.md#verification) directly, finish without writing, reflect privately or add it to a plan. Fixture verified, lesson integration pending. | 0% | 2 |
 | Track personal progress | Check or uncheck exercises, review progress and start another plan. | 0% | 2 |
 | Resume guided learning | Return to the first unfinished step or review completed lessons. | 0% | 2 |
 | Revise a saved plan | Change goals or exercises while keeping progress on retained activities. | 0% | 2 |

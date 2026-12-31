@@ -1,6 +1,6 @@
 # 006 — Practice privately without writing an answer
 
-**Status:** Open · **Type:** Slice · **Journey:** J03 · **Effort:** 1 day
+**Status:** Blocked · **Type:** Slice · **Journey:** J03 · **Effort:** 1 day
 
 ## Goal
 
@@ -50,14 +50,27 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+Run the two commands above from the repository root. To inspect the isolated candidate with Node 24, run `node tests/acceptance/practice-server.mjs` and open the printed URL. The fixture supplies the Body scan text from the default mock, plus a video end link. The page uses the shared Sento tokens and components. No Angular shell or build script exists at `847ed88`.
+
+| Criterion | Before implementation at the title-only 005 handoff fixture | After implementation |
+| --- | --- | --- |
+| L2-005.1 | All four cases reached Body scan but lacked “Finish when you can name one possible feeling.” | 4 passed. Numbered actions match the authored list. Removing actions hides Finish and focuses Try again. Restoring the response returns focus to Body scan and allows completion. |
+| L2-013.1 | All four cases lacked “Keep the answer in your thoughts. Nothing is recorded.” | 4 passed. Direct practice, video follow-up link and retry show the private invitation without editable, recording or upload controls. |
+
+Both Playwright specs ran at 390 × 844 touch and 1440 × 900 desktop in light and dark themes. Keyboard completion also passed at both widths. Regression checks passed with `npm test` (3), `npx playwright test` (38 including nine acceptance cases), mock coverage (148 states), design-system coverage (63 pages) and contrast (192 pairs). No browser exemptions.
+
+**Integration pending.** Issue 005 has no verified shell or authored pair on this revision. Issue 004 still needs a signed inventory. Keep J03 at 0% until the first of its two days is integrated. Reuse the 005 shell, recovery and page objects, resolve the approved exercise ID and rerun both commands against the linked lesson. Repeat the follow-up with real playback when 024 lands. Plan selection belongs to 014. No release or editorial approval is implied.
 
 ## Notes
 

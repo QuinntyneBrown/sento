@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Body scan · Sento</title>
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/components.css">
+  <script type="module" src="/exercise/practice.js"></script>
+</head>
+<body class="sento">
+  <main class="narrow"><p role="status">Loading exercise…</p></main>
+  <template id="practice">
+    <div class="row"><span class="tag" id="skill"></span><span class="tag" id="duration"></span></div>
+    <h1 tabindex="-1"></h1>
+    <p id="purpose"></p>
+    <section class="panel">
+      <h2>Try it now</h2>
+      <ol></ol>
+      <strong></strong>
+    </section>
+    <section class="notice stack">
+      <span class="tag"><span>Optional</span> · Only for you</span>
+      <h2 id="prompt"></h2>
+      <p>Keep the answer in your thoughts. Nothing is recorded.</p>
+    </section>
+    <button type="button" class="primary">Finish without writing</button>
+  </template>
+  <template id="unavailable">
+    <h1>Practice</h1>
+    <p role="alert">This exercise is unavailable. Your progress hasn’t changed.</p>
+    <button type="button" class="primary">Try again</button>
+  </template>
+</body>
+</html>
