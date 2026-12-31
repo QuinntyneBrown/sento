@@ -59,7 +59,7 @@ The [implementation plan](implementation-plan.md) lists only work to build. Jour
 - [014 — Skip reflection and carry practice into a draft](014-skip-reflection-and-carry-practice-into-a-draft.md) · J03 · 1d · Candidate passes. Blocked through 013 on approved exercises.
 - [015 — Add a lesson exercise to a saved plan](015-add-a-lesson-exercise-to-a-saved-plan.md) · J02 · 1d · Candidate passes. Blocked through 014 on approved exercises.
 - [016 — Count, reverse and finish personal practice](016-count-reverse-and-finish-personal-practice.md) · J04 · 2d
-- [017 — Reopen and revise one of two similar plans](017-reopen-and-revise-one-of-two-similar-plans.md) · J06 · 2d
+- [017 — Reopen and revise one of two similar plans](017-reopen-and-revise-one-of-two-similar-plans.md) · J06 · 2d · Candidate verified with synthetic progress. Awaiting 016.
 - [018 — Keep goals within the original browser profile](018-keep-goals-within-the-original-browser-profile.md) · J13 · 2d
 - [019 — Cancel or confirm deletion of one plan](019-cancel-or-confirm-deletion-of-one-plan.md) · J18 · 1d
 - [020 — Retry aborted plan changes exactly once](020-retry-aborted-plan-changes-exactly-once.md) · J14 · 2d

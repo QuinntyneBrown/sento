@@ -5,19 +5,22 @@ export class PlanEditor extends AppShell {
     super(page, origin);
     this.path = guided ? '/guided-preview' : '/plans';
     this.goal = this.main.getByRole('textbox', { name: /Your goal/ });
-    this.exercise = this.main.getByRole('checkbox', { name: /Body scan/ });
+    this.exercise = this.main.locator('form').getByRole('checkbox', { name: /Body scan/ });
     this.submit = this.main.getByRole('button', { name: guided ? /^Start/ : 'Save plan' });
     this.notice = this.main.locator('.notice:has(~ * button, ~ button)');
-    this.selected = this.main.getByRole('checkbox', { checked: true });
+    this.selected = this.main.locator('form').getByRole('checkbox', { checked: true });
     this.result = this.main.locator('#result');
     this.form = this.main.locator('form');
   }
   open() { return super.open(this.origin + this.path); }
-  choice(name) { return this.main.getByRole('checkbox', { name }); }
-  cancel() { return this.main.getByRole('button', { name: 'Cancel' }).click(); }
   enter(value) { return this.goal.fill(value); }
+  choice(name) { return this.form.getByRole('checkbox', { name }); }
+  remove(name) { return this.choice(name).uncheck(); }
+  add(name) { return this.choice(name).check(); }
+  cancel() { return this.form.getByRole('button', { name: 'Cancel' }).click(); }
+  saveChanges() { return this.form.getByRole('button', { name: 'Save changes' }).click(); }
   select() { return this.exercise.check(); }
-  selectAnother() { return this.main.getByRole('checkbox', { name: /Switch seats/ }).check(); }
+  selectAnother() { return this.main.locator('form').getByRole('checkbox', { name: /Switch seats/ }).check(); }
   async reselect() { await this.exercise.uncheck(); await this.select(); }
   save() { return this.submit.click(); }
   twice() {
@@ -79,4 +82,25 @@ export class PersonalPlanPage extends AppShell {
   }
   goalNamed(value) { return this.goals.filter({ hasText: value }); }
   reload() { return this.page.reload(); }
+}
+
+export class PlansPage extends PersonalPlanPage {
+  opener(index) { return this.rows.nth(index).getByRole('button', { name: 'Open plan ' + (index + 1), exact: true }); }
+  editButton(index) { return this.rows.nth(index).getByRole('button', { name: 'Edit plan' }); }
+  openPlan(index) {
+    return this.opener(index).click();
+  }
+  checkState(index, name) {
+    return this.rows.nth(index).getByRole('checkbox', { name });
+  }
+  edit(index) {
+    return this.editButton(index).click();
+  }
+
+}
+
+export class StatusNotice {
+  constructor(page) {
+    this.message = page.locator('#result');
+  }
 }

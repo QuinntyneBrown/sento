@@ -1,6 +1,20 @@
-// Read the list in the same transaction as an insert. Never expose a pending write.
-export function personalPlans(draft) {
+// Read the list in the same transaction as a write. Never expose a pending write.
+export function personalPlans(draft, original) {
   return transact(draft ? 'readwrite' : 'readonly', store => {
+    if (original) {
+      const read = store.get(original.id);
+      let records;
+      read.onsuccess = () => {
+        if (JSON.stringify(read.result) !== JSON.stringify(original)) return;
+        try {
+          store.put({ ...read.result, ...draft, id: original.id });
+          records = store.getAll();
+        } catch {
+          store.transaction.abort();
+        }
+      };
+      return () => records?.result ?? null;
+    }
     if (draft) store.add(draft);
     const records = store.getAll();
     return () => records.result;

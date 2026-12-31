@@ -1,9 +1,9 @@
-// Acceptance Test — Create a personal plan
-// Traces to: L2-010.1, L2-010.2, L2-010.3, L2-010.4
-// Description: Save boundary goals, recover invalid drafts and retry a denied insert. Add an exercise from its lesson.
-import { expect } from '@playwright/test';
+// Acceptance Test — Create, reopen and revise a personal plan
+// Traces to: L2-010.1, L2-010.2, L2-010.3, L2-010.4, L2-012.1, L2-012.2, L2-012.3
+// Description: Add lesson exercises, validate drafts, distinguish identical goals and preserve checks on save, retry or cancel.
+import { chromium, expect } from '@playwright/test';
 import { matrix, test } from './practice-fixture.mjs';
-import { PlanEditor, PersonalPlanPage } from './plan-editor.mjs';
+import { PlanEditor, PersonalPlanPage, PlansPage, StatusNotice } from './plan-editor.mjs';
 import { LessonPage } from './release-pages.mjs';
 import { AddDialog, records, failWrite } from './lesson-plans.mjs';
 
@@ -234,4 +234,165 @@ matrix(() => {
       expect(await records(page)).toEqual([added, q]);
     });
   }
+});
+
+async function prepare(editor, plans, single = false) {
+  await editor.open();
+  for (let n = 1; n <= (single ? 1 : 2); n++) {
+    await editor.enter('Pause');
+    await editor.select();
+    if (!single) await editor.selectAnother();
+    await editor.save();
+    await expect(plans.rows).toHaveCount(n);
+  }
+  // Isolate 016 until the candidate exposes progress controls.
+  const saved = await records(editor.page);
+  saved.forEach((plan, index) => { plan.items[index].done = true; });
+  await records(editor.page, saved);
+}
+
+async function verifyPair(plans, revised = false) {
+  await expect(plans.goals).toHaveText([revised ? 'Listen' : 'Pause', 'Pause']);
+  await expect(plans.opener(0)).toBeVisible();
+  await plans.openPlan(0);
+  await expect(plans.checkState(0, 'Body scan')).toBeChecked();
+  const unfinished = plans.checkState(0, revised ? 'Compare two moments' : 'Switch seats');
+  await expect(unfinished).toBeVisible();
+  await expect(unfinished).not.toBeChecked();
+  if (revised) await expect(plans.checkState(0, 'Switch seats')).toHaveCount(0);
+  await plans.openPlan(1);
+  await expect(plans.checkState(1, 'Body scan')).toBeVisible();
+  await expect(plans.checkState(1, 'Body scan')).not.toBeChecked();
+  await expect(plans.checkState(1, 'Switch seats')).toBeChecked();
+  expect(await plans.fits()).toBe(true);
+}
+
+const persistent = test.extend({
+  restart: async ({ viewport, hasTouch, colorScheme }, use, info) => {
+    let context;
+    try {
+      await use(async () => {
+        await context?.close();
+        context = await chromium.launchPersistentContext(info.outputPath('profile'), {
+          viewport, hasTouch, colorScheme,
+        });
+        return context.pages()[0];
+      });
+    } finally {
+      await context?.close();
+    }
+  },
+});
+
+async function reopen(restart, origin) {
+  const page = await restart();
+  await new PlanEditor(page, origin).open();
+  return new PlansPage(page, origin);
+}
+
+matrix(() => {
+  persistent('L2-012.1 opens equal goals separately after restart', async ({ origin, restart }) => {
+    const page = await restart();
+    await prepare(new PlanEditor(page, origin), new PlansPage(page, origin));
+    await verifyPair(await reopen(restart, origin));
+  });
+
+  persistent('L2-012.2 retains completed exercise after replacement and denied write', async ({ origin, restart }) => {
+    const page = await restart();
+    const editor = new PlanEditor(page, origin);
+    const plans = new PlansPage(page, origin);
+    const notice = new StatusNotice(page);
+    await prepare(editor, plans);
+    await plans.reload();
+    await verifyPair(plans);
+    await expect(plans.editButton(0)).toBeVisible();
+    await plans.edit(0);
+    await expect(editor.goal).toHaveValue('Pause');
+    await editor.remove('Body scan');
+    await editor.remove('Switch seats');
+    await editor.saveChanges();
+    await expect(editor.exercise).toHaveAccessibleDescription(/Choose at least one exercise/);
+    await editor.cancel();
+    await expect(plans.editButton(0)).toBeVisible();
+    await plans.edit(0);
+    await expect(editor.exercise).toBeChecked();
+    await editor.enter('Listen');
+    await editor.remove('Switch seats');
+    await editor.add('Compare two moments');
+    await editor.denyTransaction();
+    await editor.saveChanges();
+    await expect(editor.recovery.message).toContainText('Plan not saved');
+    await expect(editor.goal).toHaveValue('Listen');
+    await expect(editor.choice('Compare two moments')).toBeChecked();
+    const observer = await page.context().newPage();
+    const observerPlans = new PlansPage(observer, origin);
+    await new PlanEditor(observer, origin).open();
+    await verifyPair(observerPlans);
+    for (const fault of ['denied', 'abort']) {
+      await failWrite(page, fault);
+      await editor.recovery.restore();
+      await expect(editor.recovery.message).toContainText('Plan not saved');
+      await expect(editor.goal).toHaveValue('Listen');
+      await observerPlans.reload();
+      await verifyPair(observerPlans);
+    }
+    await observer.close();
+    await editor.recovery.restore();
+    await expect(editor.recovery.message).toBeHidden();
+    await expect(notice.message).toHaveText('Changes saved.');
+    await plans.reload();
+    await verifyPair(plans, true);
+    await verifyPair(await reopen(restart, origin), true);
+  });
+
+  test('L2-012.3 cancels an empty selection without changing the original', async ({ page, origin }) => {
+    const editor = new PlanEditor(page, origin);
+    const plans = new PlansPage(page, origin);
+    await prepare(editor, plans, true);
+    await plans.reload();
+    await plans.openPlan(0);
+    await expect(plans.editButton(0)).toBeVisible();
+    await plans.edit(0);
+    await editor.enter('Discard this');
+    await editor.remove('Body scan');
+    await editor.saveChanges();
+    await expect(editor.recovery.message).toContainText('Choose at least one exercise');
+    await expect(editor.exercise).toBeFocused();
+    await expect(editor.exercise).toHaveAccessibleDescription(/Choose at least one exercise/);
+    await editor.cancel();
+    await expect(editor.recovery.message).toBeHidden();
+    await expect(plans.goals).toBeFocused();
+    await plans.reload();
+    await plans.openPlan(0);
+    await expect(plans.goals).toHaveText(['Pause']);
+    await expect(plans.checkState(0, 'Body scan')).toBeChecked();
+    await expect(plans.progress).toHaveAccessibleName('1 of 1 complete · 100%');
+  });
+
+  test('L2-012.2 rejects a stale edit after another tab commits', async ({ page, origin }) => {
+    const editor = new PlanEditor(page, origin);
+    const plans = new PlansPage(page, origin);
+    await prepare(editor, plans, true);
+    await plans.reload();
+    await plans.openPlan(0);
+    await expect(plans.editButton(0)).toBeVisible();
+    await plans.edit(0);
+    await editor.enter('Stale');
+    const peer = await page.context().newPage();
+    const other = new PlanEditor(peer, origin);
+    const list = new PlansPage(peer, origin);
+    await other.open();
+    await list.openPlan(0);
+    await list.edit(0);
+    await other.enter('Newer');
+    await other.saveChanges();
+    await expect(list.goals).toHaveText(['Newer']);
+    await editor.saveChanges();
+    await expect(editor.recovery.message).toContainText('Plan changed');
+    await expect(editor.goal).toHaveValue('Stale');
+    await plans.reload();
+    await expect(plans.goals).toHaveText(['Newer']);
+    await plans.openPlan(0);
+    await expect(plans.checkState(0, 'Body scan')).toBeChecked();
+  });
 });

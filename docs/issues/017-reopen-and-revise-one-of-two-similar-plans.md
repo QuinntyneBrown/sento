@@ -1,6 +1,6 @@
 # 017 — Reopen and revise one of two similar plans
 
-**Status:** Open · **Type:** Slice · **Journey:** J06 · **Effort:** 2 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J06 · **Effort:** 2 days
 
 ## Goal
 
@@ -58,14 +58,30 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+The commands above run `tests/acceptance/manage-a-plan.spec.mjs` against the static candidate at 390 × 844 touch and 1440 × 900 desktop in light and dark themes. All personal data is synthetic. The page objects use real plan creation. Until 016 lands, the fixture sets opposite checks on the two records in IndexedDB before closing the browser.
+
+| Criterion | Observed failure | Passing rerun |
+| --- | --- | --- |
+| L2-012.1 | After Chromium restarted with the same profile, both goals showed 50% but Open plan 1 was missing. | Four passed. Each numbered action shows the correct pair of opposite checks. |
+| L2-012.2 | Edit plan was absent. Once editing worked, Body scan was unchecked after replacing Switch seats and reloading. | Eight passed. Cancel an empty edit, replace Switch seats with Compare two moments, deny the transaction, deny the replacement, abort after writing and verify both originals in a second tab. Retry saves only P. Its new goal, retained check and unfinished addition survive reload and restart. A stale tab cannot overwrite a newer edit. |
+| L2-012.3 | No Edit plan action on the single-item card. | Four passed. Saving an empty selection focuses the linked error. Cancel restores focus to the saved goal. Reopening shows the original title and sole completed exercise. |
+
+The implementing-issues and implementing-incrementally skills guided this flow. Engineering-requirements linked L1-005 and L2-012. Writing-html-mocks and extracting-design-systems covered the My plans, Edit plan, New plan and Saved changes frames on the Sento canvas. The four linked states fit both themes at 360, 390, 768, 1280 and 1440 pixels. The forms pattern uses existing components. Checks covered 148 mocks, 63 design pages and 192 contrast pairs. Writing-software-design-documents covered the plan design and its transaction boundary. The candidate uses native browser modules. Angular-developer and a build step do not apply. All three criteria have browser coverage.
+
+Before integration with 015, regression checks passed with `npm test` (3 viewer tests) and `npx playwright test` (204 tests including all implemented acceptance cases). The integrated suite also runs the lesson chooser and exercises its shared transaction helper.
+
+**Remaining checks.** Repeat the commands above using the real 016 progress controls. The dependency chain through 013 and 006 also awaits approved exercises. Follow 004 to verify the approved files, manifest, signed inventory and reviewer key before repeating on admitted content. J06 remains at 0% of two days pending prerequisite evidence. Human design and accessibility review remain separate.
 
 ## Notes
 
