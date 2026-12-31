@@ -107,7 +107,7 @@ export function player(title, { id, release, seconds }, activity) {
 }
 
 function captions(panel, video, source, restored) {
-  const toggle = panel.querySelector('[aria-label="Captions"]');
+  const toggle = panel.querySelector('.caption-control');
   const indicator = panel.querySelector('[data-caption-state]');
   const error = panel.querySelector('[data-caption-error]');
   const retry = error.querySelector('button');

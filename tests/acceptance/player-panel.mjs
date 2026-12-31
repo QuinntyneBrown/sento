@@ -17,7 +17,7 @@ export class PlayerPanel {
     this.retry = lesson.main.getByRole('button', { name: 'Retry playback' });
     this.read = lesson.main.getByRole("button", { name: "Read transcript" });
     this.restored = lesson.main.locator("[data-restored]");
-    this.captions = lesson.main.getByRole('button', { name: 'Captions', exact: true });
+    this.captions = lesson.main.getByRole('button', { name: 'Captions on or off', exact: true });
     this.mute = lesson.main.getByRole('button', { name: 'Mute', exact: true });
     this.playIcon = this.play.locator('svg');
     this.captionIndicator = lesson.main.locator('[data-caption-state]');
@@ -31,6 +31,17 @@ export class PlayerPanel {
   async muteInset() {
     const [mute, panel] = await Promise.all([this.mute.boundingBox(), this.panel.boundingBox()]);
     return panel.x + panel.width - mute.x - mute.width;
+  }
+
+  async readyGeometry() {
+    const [video, seek, play, captions, mute] = await Promise.all(
+      [this.video, this.seek, this.play, this.captions, this.mute].map(control => control.boundingBox())
+    );
+    return {
+      videoHeight: video.height,
+      seekHeight: seek.height,
+      controlsAligned: play.y === captions.y && play.y === mute.y,
+    };
   }
 
   block(extension) {

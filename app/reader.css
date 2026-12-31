@@ -62,11 +62,23 @@ html {
   outline-color: var(--color-focus-ring);
 }
 
-.sento .player video { aspect-ratio: 16 / 9; }
+.sento .player-stage { position: relative; }
+
+.sento .player-stage video {
+  object-fit: contain;
+}
+
+.sento .playback-status {
+  position: absolute;
+  inset: var(--space-2) auto auto var(--space-2);
+  max-inline-size: calc(100% - 2 * var(--space-2));
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--media-bg);
+  pointer-events: none;
+}
 
 .sento .player-controls .caption-control {
-  display: inline-flex;
-  align-items: center;
   margin-inline-start: auto;
 }
 
@@ -108,15 +120,6 @@ html {
     padding-inline: min(var(--space-2), 8px);
   }
 
-  .sento .player-controls [role=status] {
-    order: 1;
-    flex-basis: 100%;
-  }
-
-  .sento .player-controls button {
-    padding-inline: var(--space-2);
-  }
-
   .sento form > .row,
   .sento form[role="search"].row {
     display: grid;
@@ -150,8 +153,11 @@ html {
   color: var(--on-action);
 }
 
-.sento .player input[type=range] { min-height: var(--target-comfortable); }
-.sento .player [data-caption-state] { font-weight: 600; }
+/* Keep the seek hit area while using the design's 24px track slot. */
+.sento .player input[type=range] {
+  min-block-size: var(--target-comfortable);
+  margin-block: calc(var(--measure-2px) - (var(--target-comfortable) - var(--measure-24px)) / 2);
+}
 .sento .hero ~ .grid .card a {
   display: block;
   min-height: var(--target-min);

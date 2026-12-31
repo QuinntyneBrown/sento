@@ -87,3 +87,21 @@ The [pause mock](../mocks/pages/video/pause.html?chrome=0) and the [Magic Patter
 The added L2-006.1 acceptance case checks the right-aligned controls and toggles mute by keyboard in both themes on desktop and phone.
 
 The inherited sticky-header regression performs its skip-link actions through the shared page object so its existing assertions pass the release evidence source audit.
+
+## Player geometry follow-up
+
+The player now uses the video mock's responsive stage dimensions. The poster
+and decoded video fit inside the stage without cropping, and playback updates
+remain visible in a live status over the stage. The seek track occupies the
+mock's slot while retaining its 44 px hit area. The caption state is inside the
+caption button, so hovering and focusing highlight the whole control.
+
+The L2-006.1 control regression checks the stage height, seek target and
+aligned controls at 390 and 1440 px in both themes. It failed at both sizes on
+the preceding revision. The preview still shows the real lesson duration,
+media, transcript, and release disclosure. A runtime-compatible reference
+covering that content is still needed for exact full-page verification.
+
+The A/AA audit caught the visible caption state missing from the button's
+accessible name. The name now includes both state words and stays steady over
+activation. The pressed state communicates the current setting.

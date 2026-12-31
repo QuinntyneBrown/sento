@@ -18,6 +18,10 @@ matrix(() => {
     await expect(player.captionsIcon).toBeVisible();
     await expect(player.muteIcon).toBeVisible();
     expect(await player.muteInset()).toBe(16);
+    const geometry = await player.readyGeometry();
+    expect(geometry.videoHeight).toBe(page.viewportSize().width === 390 ? 130 : 265);
+    expect(geometry.seekHeight).toBeGreaterThanOrEqual(44);
+    expect(geometry.controlsAligned).toBe(true);
     await player.toggleMute();
     await expect(player.mute).toHaveAttribute('aria-pressed', 'true');
     await expect(player.video).toHaveJSProperty('muted', true);
