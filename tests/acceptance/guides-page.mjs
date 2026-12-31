@@ -1,0 +1,49 @@
+// Acceptance Test — Guided learning controls
+// Traces to: L2-008, L2-009
+// Description: Follow visible plan links and interrupt a local progress transaction.
+import { AppShell } from './app-shell.mjs';
+
+export class GuidesPage extends AppShell {
+  browse() { return this.open(this.origin + '/guides'); }
+  choose(title) { return this.main.getByRole('link', { name: title }).click(); }
+}
+
+export class OutlinePage extends GuidesPage {
+  rows = this.main.getByRole('listitem');
+  start = this.main.getByRole('button', { name: /^Start/ });
+  outline = this.main.getByRole('link', { name: 'Outline', exact: true });
+  visit(id = 'signals') { return this.open(this.origin + '/guides/' + id); }
+  deny() {
+    return this.page.evaluate(() => {
+      const transaction = IDBDatabase.prototype.transaction;
+      IDBDatabase.prototype.transaction = function (store, mode, ...rest) {
+        if (store === 'guided' && mode === 'readwrite') {
+          IDBDatabase.prototype.transaction = transaction;
+          throw new DOMException('Denied', 'SecurityError');
+        }
+        return transaction.call(this, store, mode, ...rest);
+      };
+    });
+  }
+  interrupt() {
+    return this.page.evaluate(() => {
+      const put = IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put = function (...args) {
+        const request = put.apply(this, args);
+        if (this.name === 'guided') {
+          IDBObjectStore.prototype.put = put;
+          request.addEventListener('success', () => this.transaction.abort());
+        }
+        return request;
+      };
+    });
+  }
+  breakOnce(change) {
+    return this.page.route('**/catalog.json', async route => {
+      const response = await route.fetch();
+      const json = await response.json();
+      if (json.guides) change(json.guides);
+      await route.fulfill({ response, json });
+    }, { times: 1 });
+  }
+}

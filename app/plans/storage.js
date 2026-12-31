@@ -53,7 +53,7 @@ function applyPlan(store, original, desired, ready) {
   };
 }
 
-function transact(mode, run) {
+function transact(mode, run, name = 'personal') {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open('sento', 1);
     request.onupgradeneeded = () => {
@@ -65,9 +65,9 @@ function transact(mode, run) {
       const db = request.result;
       let transaction;
       try {
-        transaction = db.transaction('personal', mode);
+        transaction = db.transaction(name, mode);
         transaction.onabort = () => reject(transaction.error);
-        const result = run(transaction.objectStore('personal'));
+        const result = run(transaction.objectStore(name));
         transaction.oncomplete = () => resolve(result());
       } catch (error) {
         transaction?.abort();
@@ -113,4 +113,28 @@ export function discardRecord(record, signal) {
     };
     return () => remaining?.result ?? null;
   });
+}
+
+export function guidedPlan(guide, start = false) {
+  return transact(start ? 'readwrite' : 'readonly', store => {
+    const read = store.get(guide.id);
+    let saved;
+    read.onsuccess = () => {
+      try {
+        saved = read.result;
+        if (saved === undefined && start) {
+          saved = [];
+          store.put(saved, guide.id);
+        }
+        if (saved !== undefined && (!Array.isArray(saved) ||
+            new Set(saved).size !== saved.length ||
+            !Array.from(saved).every(id => guide.steps.some(step => step.id === id)))) {
+          store.transaction.abort();
+        }
+      } catch {
+        store.transaction.abort();
+      }
+    };
+    return () => saved;
+  }, 'guided');
 }

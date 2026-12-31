@@ -68,3 +68,19 @@ The Sento web app accesses guide and progress through JSON and IndexedDB.
 `L2-009` — The session scans checks within one guide. A complete guide opens review instead of a new step.
 
 ![Follow a guided plan — Resume guided learning](diagrams/sequence-l2-009.png)
+
+## Candidate integration
+
+The candidate catalogue embeds two guide definitions alongside the lesson cards.
+Each occurrence has a stable ID independent of its position. The reader resolves
+`/guides/:id/:step` within the pinned release and renders the existing lesson,
+player or practice view. The list and outline use the same validated join.
+The development clips round up to one minute each. Both plans begin with the
+shared article for the independent resume check, so the second outline has
+seven steps. Review both differences against the pinned frames before release.
+
+Store only checked occurrence IDs under the guide key. Absence means unstarted.
+Read and modify that set inside one IndexedDB transaction. Never replace a
+malformed record or overwrite an existing set on a repeated start. Render
+success only on transaction completion. A failed mutation keeps its original
+intent available for retry and leaves the last confirmed count visible.

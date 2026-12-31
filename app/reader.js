@@ -67,7 +67,8 @@ async function openLesson(retrying = false) {
   const status = element('div', 'Loading lesson…');
   status.setAttribute('role', 'status');
   main.replaceChildren(status);
-  const [, route, id] = location.pathname.split('/');
+  let [, route, id, occurrence] = location.pathname.split('/');
+  const guided = route === 'guides';
   const params = new URLSearchParams(location.search);
   const pinned = params.get('release');
   try {
@@ -76,6 +77,18 @@ async function openLesson(retrying = false) {
       throw new Error('Release unavailable');
     }
 
+    let session;
+    if (guided) {
+      const { openGuide } = await import('./guides.js');
+      session = await openGuide(catalog, id, occurrence);
+      if (session) {
+        route = session.card.format === 'exercise' ? 'exercise' : 'lesson';
+        id = session.card.id;
+      } else {
+        if (retrying) main.querySelector('h1').focus();
+        return;
+      }
+    }
     if (route === 'plans') {
       const { showEditor } = await import('./plans/editor.js');
       const cards = catalog.cards.filter(card => card.format === 'exercise');
@@ -118,11 +131,21 @@ async function openLesson(retrying = false) {
       main.replaceChildren(element('span', label, 'tag'), heading,
         ...articleView(body, activity.card, catalog.release));
     }
+    session?.show();
     if (retrying) main.querySelector('h1').focus();
   } catch {
     document.title = 'Lesson unavailable · Sento';
     const view = document.querySelector('#unavailable').content.cloneNode(true);
-    if (route === 'plans') {
+    if (guided) {
+      document.title = 'Plan unavailable · Sento';
+      view.querySelector('h1').textContent = 'Plan unavailable';
+      view.querySelector('[role=alert]').textContent = 'Plan unavailable. Check your connection and browser storage. Your progress hasn’t changed.';
+      if (occurrence) {
+        const outline = element('a', 'Outline', 'outline');
+        outline.href = location.pathname.split('/').slice(0, 3).join('/') + location.search;
+        view.append(outline);
+      }
+    } else if (route === 'plans') {
       document.title = 'My plans · Sento';
       view.querySelector('h1').textContent = 'My plans';
       view.querySelector('[role=alert]').textContent = 'Exercises unavailable. Your plans haven’t changed.';

@@ -63,3 +63,7 @@
   min-height: var(--target-comfortable);
   text-underline-offset: 0.2em;
 }
+
+.sento ol.panel {
+  padding-inline-start: var(--space-8);
+}

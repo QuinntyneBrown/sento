@@ -1,0 +1,74 @@
+// Acceptance Test — Follow a guided plan
+// Traces to: L2-008.1, L2-008.2, L2-008.3
+// Description: Preview both sequences and recover an interrupted first save.
+import { expect } from '@playwright/test';
+import { matrix, test } from './practice-fixture.mjs';
+import { OutlinePage } from './guides-page.mjs';
+import { LessonPage } from './release-pages.mjs';
+
+const first = 'What is this feeling?';
+const signals = [first, 'Feelings in focus', 'Body scan', 'When a pattern repeats',
+  'Compare two moments', 'A pause before replying', 'Take one breath'];
+const empathy = [first, 'Another point of view', 'Switch seats', 'A moment to pause',
+  'Take one breath', 'Looking back with care', 'One small discovery'];
+
+matrix(() => {
+  test('L2-008.1 ordered previews include exercise time', async ({ page, origin }) => {
+    const guide = new OutlinePage(page, origin);
+    for (const [title, objective, titles, formats] of [
+      ['Know your signals', 'Name a feeling', signals, 'aveaeae'],
+      ['Listen with care', 'Consider another perspective', empathy, 'aaeveae']
+    ]) {
+      await guide.browse();
+      await expect(guide.title).toHaveText('Learn at your pace');
+      await guide.choose(title);
+      await expect(guide.title).toHaveText(title);
+      await expect(guide.main).toContainText(objective);
+      const minutes = { a: 4, v: 1, e: 3 };
+      const labels = { a: 'Article', v: 'Video', e: 'Exercise' };
+      const total = [...formats].reduce((sum, key) => sum + minutes[key], 0);
+      await expect(guide.main).toContainText('7 steps · ' + total + ' min');
+      await expect(guide.rows).toHaveText(titles.map((name, i) =>
+        name + ' · ' + labels[formats[i]] + ' · ' + minutes[formats[i]] + ' min'));
+      expect(await guide.fits()).toBe(true);
+    }
+  });
+
+  test('L2-008.2 five pairs required and missing references rejected', async ({ page, origin }) => {
+    const guide = new OutlinePage(page, origin);
+    for (const change of [
+      guides => {
+        for (const guide of guides) guide.steps = guide.steps.filter(step => step.resource !== 'take-one-breath');
+      },
+      guides => { guides[1].steps[1].id = guides[1].steps[0].id; },
+      guides => { guides[0].steps[0].resource = 'missing'; }
+    ]) {
+      await guide.breakOnce(change);
+      await guide.visit();
+      await expect(guide.recovery.message).toContainText('Plan unavailable');
+      await expect(guide.start).toHaveCount(0);
+      await guide.recovery.restore();
+      await expect(guide.start).toBeVisible();
+    }
+  });
+
+  test('L2-008.3 L2-013.2 disclose and retry start', async ({ page, origin }) => {
+    const guide = new OutlinePage(page, origin);
+    const lesson = new LessonPage(page, origin);
+    await guide.visit();
+    await expect(guide.main).toContainText('Saved in this browser only');
+    await guide.deny();
+    await guide.start.click();
+    await expect(guide.recovery.message).toContainText('Allow storage');
+    await expect(guide.main).toContainText('0 of 7 complete');
+    await guide.interrupt();
+    await guide.recovery.restore();
+    await expect(guide.recovery.retry).toBeEnabled();
+    await guide.recovery.retryTwice();
+    await expect(lesson.title).toHaveText(first);
+    await expect(lesson.main).toContainText('Step 1 of 7');
+    await guide.outline.click();
+    await expect(guide.title).toHaveText('Know your signals');
+    await expect(guide.start).toHaveCount(0);
+  });
+});

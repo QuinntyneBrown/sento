@@ -4,7 +4,7 @@ import { AppShell } from './app-shell.mjs';
 export class PlanEditor extends AppShell {
   constructor(page, origin, guided = false) {
     super(page, origin);
-    this.path = guided ? '/guided-preview' : '/plans';
+    this.path = guided ? '/guides/signals' : '/plans';
     this.goal = this.main.getByRole('textbox', { name: /Your goal/ });
     this.exercise = this.main.locator('form').getByRole('checkbox', { name: /Body scan/ });
     this.submit = this.main.getByRole('button', { name: guided ? /^Start/ : 'Save plan' });

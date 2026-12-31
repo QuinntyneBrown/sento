@@ -7,6 +7,7 @@ import { grant, resize } from '../tests/candidate/illustration.mjs';
 
 const assets = new Map([
   ['/plans/chooser.js', 'app/plans/chooser.js'],
+  ['/guides.js', 'app/guides.js'],
   ['/plans', 'app/index.html'],
   ['/plans/storage.js', 'app/plans/storage.js'],
   ['/plans/editor.js', 'app/plans/editor.js'],
@@ -79,7 +80,7 @@ export function candidate({ preview = true, videoFixture = false, discoveryFixtu
         '<main><a href="/exercise/body-scan/">Try Body scan</a></main>');
     }
     let file = assets.get(path);
-    if (videoFixture && path === '/guided-preview') file = 'tests/candidate/guided-preview.html';
+    if (/^\/guides(\/[a-z0-9-]+){0,2}\/?$/.test(path)) file = 'app/index.html';
     if (!file && /^\/(lesson|exercise)\/[^/]+\/?$/.test(path)) file = 'app/index.html';
     if (!file && /^\/content\/[a-z0-9-]+\/[a-z0-9-]+\.(json|transcript\.json|mp4|vtt|png)$/.test(path)) file = 'tests/candidate' + path;
     try {

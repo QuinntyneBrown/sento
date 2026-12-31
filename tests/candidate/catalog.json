@@ -65,5 +65,77 @@
       "summary": "Pick one detail to try again.",
       "topics": ["reflect"], "minutes": 3, "path": "/content/v1/one-small-discovery.json"
     }
+  ],
+  "guides": [
+    {
+      "id": "signals",
+      "title": "Know your signals",
+      "objective": "Name a feeling, spot a pattern and pause before replying.",
+      "steps": [
+        {
+          "id": "try-body-cues",
+          "resource": "body-cues"
+        },
+        {
+          "id": "try-focus",
+          "resource": "focus"
+        },
+        {
+          "id": "try-body-scan",
+          "resource": "body-scan"
+        },
+        {
+          "id": "try-patterns",
+          "resource": "patterns"
+        },
+        {
+          "id": "try-compare-two-moments",
+          "resource": "compare-two-moments"
+        },
+        {
+          "id": "try-pause-before-replying",
+          "resource": "pause-before-replying"
+        },
+        {
+          "id": "try-take-one-breath",
+          "resource": "take-one-breath"
+        }
+      ]
+    },
+    {
+      "id": "empathy",
+      "title": "Listen with care",
+      "objective": "Consider another perspective and reflect on how you respond.",
+      "steps": [
+        {
+          "id": "try-body-cues",
+          "resource": "body-cues"
+        },
+        {
+          "id": "try-empathy",
+          "resource": "empathy"
+        },
+        {
+          "id": "try-switch-seats",
+          "resource": "switch-seats"
+        },
+        {
+          "id": "try-pause",
+          "resource": "pause"
+        },
+        {
+          "id": "try-take-one-breath",
+          "resource": "take-one-breath"
+        },
+        {
+          "id": "try-reflection",
+          "resource": "reflection"
+        },
+        {
+          "id": "try-one-small-discovery",
+          "resource": "one-small-discovery"
+        }
+      ]
+    }
   ]
 }
