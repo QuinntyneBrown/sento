@@ -88,3 +88,19 @@ Confirmed the Sento playing, transcript, captions unavailable, transcript loadin
 ## Notes
 
 Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J09 in [journeys](../journeys.md) — Choose a video alternative. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Caption line and loading layout
+
+Captions appear on their own line between the picture and the seek bar, as in
+the [playing mock](../mocks/pages/video/playing.html?chrome=0), so they cover no
+part of the lesson. The text comes from the same caption track. While the video
+is paused the line shows the caption for the current position.
+
+Opening the transcript shows only its
+[loading message](../mocks/pages/video/transcript-loading.html?chrome=0) until
+the text arrives. The summary stays in place for keyboard users.
+
+Until the first frame arrives, an idle player shows the artwork and the
+[buffering message](../mocks/pages/video/loading.html?chrome=0). Pause, seek
+and captions stay in the focus order and return as soon as a pointer or the
+keyboard is in the player.

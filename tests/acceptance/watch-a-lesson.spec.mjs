@@ -354,3 +354,42 @@ matrix(() => {
     }
   }
 });
+
+matrix(() => {
+  test('L2-007.1 captions sit below the picture', async ({ page, origin }) => {
+    const lesson = new LessonPage(page, origin);
+    const player = new PlayerPanel(lesson);
+    await lesson.open(origin + '/lesson/focus?release=v1');
+    await expect(player.caption).toBeHidden();
+    await player.activate(player.captions);
+    await expect(player.caption).toHaveText('Guide: Before a talk, your heart beats faster.');
+    const place = await player.captionPlace();
+    expect(place.below).toBeGreaterThan(0);
+    expect(place.above).toBeGreaterThan(0);
+    await player.seek.fill('11');
+    await expect(player.caption).toHaveText('Coach: Or excitement about sharing your idea?');
+    await player.activate(player.captions);
+    await expect(player.caption).toBeHidden();
+    expect(await lesson.fits()).toBe(true);
+  });
+
+  test('L2-006.2 first loading shows only the message until the player is used', async ({ page, origin }) => {
+    const lesson = new LessonPage(page, origin);
+    const player = new PlayerPanel(lesson);
+    const release = await player.holdVideo();
+    try {
+      await lesson.open(origin + '/lesson/focus?release=v1');
+      await player.play.press('Enter');
+      await expect(player.state).toHaveText('Buffering… Your place is saved.');
+      expect(await player.clipped(player.seek)).toBe('none');
+      await player.idle();
+      expect(await player.clipped(player.seek)).not.toBe('none');
+      await player.enter();
+      expect(await player.clipped(player.seek)).toBe('none');
+      await expect(player.pause).toBeFocused();
+    } finally { release(); }
+    await expect(player.state).toHaveText('Playing');
+    await player.idle();
+    expect(await player.clipped(player.seek)).toBe('none');
+  });
+});

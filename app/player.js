@@ -16,6 +16,8 @@ export function player(title, { id, release, seconds }, activity, session) {
   const state = panel.querySelector('[role=status]');
   const clock = panel.querySelector('[role=timer]');
   const error = panel.querySelector('[data-video-error]');
+  const frame = panel.querySelector('.player');
+  const caption = panel.querySelector('.caption');
   const stage = [panel.querySelector('.player-stage'), seek, panel.querySelector('.player-controls')];
   const ended = panel.querySelector('[data-ended]');
   const play = panel.querySelector('.transport');
@@ -49,14 +51,18 @@ export function player(title, { id, release, seconds }, activity, session) {
     panel.append(credits);
   }
   video.poster = (id === 'pause' && video.dataset.pauseCover) || source + '.png';
-  if (cover) video.addEventListener('loadeddata', () => cover.remove(), { once: true });
+  let started = false;
+  video.addEventListener('loadeddata', () => {
+    started = true;
+    cover?.remove();
+  }, { once: true });
   const notice = panel.querySelector('[data-restored]');
   function restored(label) {
     notice.replaceChildren();
     notice.className = label ? 'notice row' : '';
     if (label) notice.append(icon('check'), node('strong', label + ' restored. Your progress is unchanged.'));
   }
-  captions(panel, video, source, restored, activity);
+  const showLine = captions(panel, video, source, restored, activity);
   const details = panel.querySelector('details');
   error.querySelector('[data-read]').onclick = () => {
     details.open = true;
@@ -74,6 +80,8 @@ export function player(title, { id, release, seconds }, activity, session) {
   function report(label) {
     state.textContent = label;
     state.classList.toggle('visually-hidden', label !== buffering);
+    // Before the first frame the art and its message can stand alone.
+    frame.toggleAttribute('data-buffering', label === buffering && !started);
     ended.hidden = !video.ended || label === buffering;
   }
 
@@ -81,6 +89,7 @@ export function player(title, { id, release, seconds }, activity, session) {
     clock.textContent = time(video.currentTime) + ' / ' + time(seconds);
     seek.value = video.currentTime;
     seek.setAttribute('aria-valuetext', clock.textContent);
+    showLine();
   }
   update();
   video.onloadedmetadata = () => { seek.disabled = false; };
@@ -111,7 +120,7 @@ export function player(title, { id, release, seconds }, activity, session) {
     seek.disabled = true;
     updateActivity();
     report('Stopped');
-    for (const part of stage) part.hidden = true;
+    for (const part of [...stage, caption]) part.hidden = true;
     error.hidden = false;
     retry.focus();
   }
@@ -129,6 +138,7 @@ export function player(title, { id, release, seconds }, activity, session) {
   retry.onclick = () => {
     error.hidden = true;
     for (const part of stage) part.hidden = false;
+    caption.hidden = caption.dataset.on === undefined;
     play.focus();
     retrying = true;
     video.load();
@@ -148,10 +158,22 @@ function captions(panel, video, source, restored, activity) {
   const indicator = panel.querySelector('[data-caption-state]');
   const error = panel.querySelector('[data-caption-error]');
   const retry = panel.querySelector('[data-caption-retry]');
+  const caption = panel.querySelector('.caption');
   let track = video.querySelector('track');
+
+  // Set the current line below the picture, where it covers no part of the lesson.
+  function line() {
+    const { activeCues, cues } = track.track;
+    const now = !video.paused ? activeCues
+      : Array.from(cues ?? []).filter(cue => cue.startTime <= video.currentTime && video.currentTime < cue.endTime);
+    caption.textContent = Array.from(now ?? [], cue => cue.text).join('\n') || '\u00a0';
+  }
 
   function reflect() {
     const on = track.track.mode === 'showing';
+    caption.toggleAttribute('data-on', on);
+    caption.hidden = !on || video.closest('[hidden]') !== null;
+    line();
     toggle.setAttribute('aria-pressed', String(on));
     indicator.textContent = on ? 'On' : 'Off';
   }
@@ -166,7 +188,9 @@ function captions(panel, video, source, restored, activity) {
 
   function watch(retrying = false) {
     track.onerror = failed;
+    track.track.oncuechange = line;
     track.onload = () => {
+      line();
       if (!track.track.cues?.length) return failed();
       if (retrying) restored('Captions');
     };
@@ -177,7 +201,7 @@ function captions(panel, video, source, restored, activity) {
     emphasize(activity);
     const previous = track;
     track = previous.cloneNode();
-    previous.onload = previous.onerror = null;
+    previous.onload = previous.onerror = previous.track.oncuechange = null;
     watch(true);
     previous.replaceWith(track);
     track.track.mode = 'showing';
@@ -195,6 +219,7 @@ function captions(panel, video, source, restored, activity) {
   };
   retry.onclick = restore;
   reflect();
+  return line;
 }
 
 function transcript(panel, details, source, id, release, updateActivity, restored, activity) {
@@ -207,6 +232,7 @@ function transcript(panel, details, source, id, release, updateActivity, restore
     if (retry.disabled || text.childElementCount) return;
     retry.disabled = true;
     status.textContent = 'Loading transcript…';
+    details.toggleAttribute('data-loading', true);
     try {
       const response = await fetch(source + '.transcript.json', {
         mode: 'same-origin', redirect: 'error', signal: AbortSignal.timeout(10000)
@@ -235,6 +261,7 @@ function transcript(panel, details, source, id, release, updateActivity, restore
       emphasize(activity);
     } finally {
       retry.disabled = false;
+      details.removeAttribute('data-loading');
       status.textContent = '';
     }
   }

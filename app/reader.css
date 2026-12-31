@@ -122,7 +122,7 @@ html {
 
 .sento .loading-art { block-size: var(--measure-180px); }
 
-.sento .player-stage { position: relative; }
+.sento :is(.player, .player-stage) { position: relative; }
 
 /* Paint the preview vector at the stage size until a video frame is ready. */
 .sento .player-stage .pause-preview-cover {
@@ -154,10 +154,40 @@ html {
   font-variant-numeric: tabular-nums;
 }
 
-.sento .player video::cue {
-  font-size: max(var(--font-size-md), 1.5vw);
-  background-color: var(--media-caption);
-  color: var(--white);
+/* The caption line below the picture replaces the browser's overlay. */
+.sento .player video::cue { visibility: hidden; }
+.sento .caption {
+  max-width: 100%;
+  white-space: pre-line;
+}
+
+/* Until the first frame, show only the art and its message. Controls return
+   whenever a pointer or the keyboard is in the player. */
+.sento .player[data-buffering]:not(:hover, :focus-within) > :is(input, .caption, .player-controls),
+.sento details[data-loading]:not(:has(summary:focus-visible)) > summary {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  min-block-size: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.sento .player[data-buffering]:not(:hover, :focus-within) .playback-status {
+  position: static;
+  padding: 0;
+  border-radius: 0;
+}
+.sento .player[data-buffering]:not(:hover, :focus-within) .player-stage {
+  display: grid;
+  gap: inherit;
+}
+.sento .player[data-buffering]:not(:hover, :focus-within) .pause-preview-cover { position: static; }
+.sento .player[data-buffering]:not(:hover, :focus-within) video:has(+ .pause-preview-cover) { display: none; }
+.sento details[data-loading]:not(:has(summary:focus-visible)) {
+  padding: 0;
+  border: 0;
+  background: none;
 }
 
 .sento ol.panel {

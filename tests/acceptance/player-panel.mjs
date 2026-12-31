@@ -25,6 +25,7 @@ export class PlayerPanel {
     this.captionIndicator = lesson.main.locator('[data-caption-state]');
     this.captionsIcon = this.captions.locator('svg');
     this.muteIcon = this.mute.locator('svg');
+    this.caption = lesson.main.locator('.caption');
     this.panel = lesson.main.getByRole('region', { name: 'Video lesson' });
   }
 
@@ -35,6 +36,34 @@ export class PlayerPanel {
       await image.decode();
       return { url: image.src, width: image.naturalWidth, height: image.naturalHeight };
     });
+  }
+
+  // Hold the clip so the player stays in its first loading state.
+  async holdVideo() {
+    const pending = Promise.withResolvers();
+    await this.page.route('**/*.mp4', async route => {
+      await pending.promise;
+      await route.continue();
+    });
+    return pending.resolve;
+  }
+
+  enter() { return this.pause.focus(); }
+
+  leave() { return this.transcript.focus(); }
+
+  // Move the pointer and focus off the player.
+  async idle() {
+    await this.page.mouse.move(0, 0);
+    await this.leave();
+  }
+
+  clipped(control) { return control.evaluate(el => getComputedStyle(el).clipPath); }
+
+  async captionPlace() {
+    const [video, caption, seek] = await Promise.all(
+      [this.video, this.caption, this.seek].map(part => part.boundingBox()));
+    return { below: caption.y - video.y - video.height, above: seek.y + seek.height / 2 - caption.y - caption.height };
   }
 
   toggleMute() { return this.mute.press('Enter'); }

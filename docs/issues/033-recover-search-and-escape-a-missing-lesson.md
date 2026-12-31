@@ -93,9 +93,6 @@ teaches it, and Explore. A lesson the release doesn't list offers no retry,
 because another request can't restore it. Screen readers also hear Lesson
 unavailable.
 
-The buffering player keeps its pause, seek and caption controls. The
-[buffering mock](../mocks/pages/video/loading.html?chrome=0) omits them.
-
 An interrupted guided step stays on its lesson with Retry step. Back to outline
 carries the unsaved step, and the outline shows the
 [failed outline mock](../mocks/pages/outline/failed.html?chrome=0) with the same
