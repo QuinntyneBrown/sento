@@ -12,10 +12,12 @@
 </head>
 <body class="sento">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="row">
-    <a href="/" aria-label="Sento home"><img src="/lockup.svg" alt="Sento" width="152" height="40"></a>
-    <a href="/plans">My plans</a>
-    <a href="/guides">Guided plans</a>
+  <header>
+    <nav aria-label="Primary">
+      <a href="/" aria-label="Sento home"><img src="/lockup.svg" alt="Sento" width="152" height="40"></a>
+      <a href="/plans">My plans</a>
+      <a href="/guides">Guided plans</a>
+    </nav>
   </header>
   <main id="main" tabindex="-1">
     <span class="tag">Explore · Learning library</span>
@@ -28,7 +30,7 @@
     </form>
     <div class="row" role="group" aria-label="Topics"></div>
     <div class="row between">
-      <h2 role="status" tabindex="-1">Loading lessons…</h2>
+      <h2><span role="status" tabindex="-1">Loading lessons…</span></h2>
       <button class="outline" type="button" id="refresh" disabled>Refresh results</button>
       <button class="outline" type="button" id="clear" disabled>Clear all</button>
     </div>

@@ -11,10 +11,12 @@
 </head>
 <body class="sento">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="row">
-    <a href="/" aria-label="Sento home"><img src="/lockup.svg" alt="Sento" width="152" height="40"></a>
-    <a href="/plans">My plans</a>
-    <a href="/guides">Guided plans</a>
+  <header>
+    <nav aria-label="Primary">
+      <a href="/" aria-label="Sento home"><img src="/lockup.svg" alt="Sento" width="152" height="40"></a>
+      <a href="/plans">My plans</a>
+      <a href="/guides">Guided plans</a>
+    </nav>
   </header>
   <main class="narrow" id="main" tabindex="-1"></main>
   <template id="video">
@@ -115,7 +117,7 @@
       <label for="goal"><strong>Your goal (required)</strong></label>
       <textarea id="goal" aria-describedby="help" aria-required="true" rows="3"
         placeholder="What would you like to practice?"></textarea>
-      <span id="help" role="status">0 / 200</span>
+      <span id="help">0 / 200</span>
       <fieldset class="panel">
         <legend>Choose at least one exercise</legend>
       </fieldset>

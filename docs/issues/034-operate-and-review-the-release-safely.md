@@ -38,7 +38,7 @@ Deny promotion by a reader. Initially the denied action changes the release. Ver
 - [ ] [037 — Alert on sustained outages and record recovery](037-alert-on-sustained-outages-and-record-recovery.md) — L2-023.1, L2-023.2, L2-023.3 · Candidate checks only, release pending.
 - [ ] [038 — Meet cold-load and interaction budgets](038-meet-cold-load-and-interaction-budgets.md) — L2-022.1, L2-022.2, L2-022.4 · local profile only, pending approved inputs
 - [ ] [039 — Sustain concurrent public reads](039-sustain-concurrent-public-reads.md) — L2-022.3
-- [ ] [040 — Operate every view by keyboard and screen reader](040-operate-every-view-by-keyboard-and-screen-reader.md) — L2-018.1, L2-018.2, L2-018.3, L2-018.4
+- [ ] [040 — Operate every view by keyboard and screen reader](040-operate-every-view-by-keyboard-and-screen-reader.md) — L2-018.1, L2-018.2, L2-018.3, L2-018.4 Candidate evidence in 040. Review pending.
 - [ ] [041 — Retain drafts across rotation and text enlargement](041-retain-drafts-across-rotation-and-text-enlargement.md) — L2-017.1, L2-017.2, L2-017.3
 - [ ] [042 — Verify contrast, touch targets and reduced motion](042-verify-contrast-touch-targets-and-reduced-motion.md) — L2-019.1, L2-019.2, L2-019.3, L2-019.4
 

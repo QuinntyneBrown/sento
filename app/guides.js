@@ -50,8 +50,12 @@ function action(label, save, style = 'primary') {
   return box;
 }
 
+function progressText(guide, saved) {
+  return (saved?.length ?? 0) + ' of ' + guide.steps.length + ' complete';
+}
+
 function count(guide, saved) {
-  const label = node('strong', (saved?.length ?? 0) + ' of ' + guide.steps.length + ' complete');
+  const label = node('strong', progressText(guide, saved));
   label.dataset.count = '';
   return label;
 }
@@ -69,8 +73,11 @@ function session(guide, step, saved) {
       bar.append(link('Outline', url(guide)),
         node('strong', guide.title + ' · Step ' + position + ' of ' + guide.steps.length));
       const controls = node('div', '', 'stack');
+      const progress = count(guide, saved);
+      progress.setAttribute('aria-live', 'polite');
       function render(checked) {
-        controls.replaceChildren(count(guide, checked));
+        progress.textContent = progressText(guide, checked);
+        controls.replaceChildren();
         const done = checked.includes(step.id);
         const next = guide.steps.find(item => !checked.includes(item.id));
         if (practice) {
@@ -92,7 +99,7 @@ function session(guide, step, saved) {
       }
       render(saved);
       main.prepend(bar);
-      main.append(controls);
+      main.append(progress, controls);
     }
   };
 }

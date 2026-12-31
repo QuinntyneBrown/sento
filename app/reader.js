@@ -4,6 +4,21 @@ const main = document.querySelector('main');
 const hasText = value => typeof value === 'string' && value.trim().length > 0;
 const validId = value => typeof value === 'string' && /^[a-z0-9-]+$/.test(value);
 
+// Native modal dialogs isolate the background and handle Escape. Wrap Tab
+// inside the current set of actions, including dynamically inserted retries.
+main.addEventListener('keydown', event => {
+  if (event.key !== 'Tab') return;
+  const dialog = event.target.closest('dialog:modal');
+  if (!dialog) return;
+  const actions = [...dialog.querySelectorAll('button:enabled, a[href]')]
+    .filter(action => action.checkVisibility());
+  const first = actions[0], last = actions.at(-1);
+  if (event.target === (event.shiftKey ? first : last)) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  }
+});
+
 async function read(path) {
   const response = await fetch(path, {
     mode: 'same-origin', redirect: 'error', signal: AbortSignal.timeout(10000)
@@ -89,7 +104,7 @@ async function openLesson(retrying = false) {
         route = session.card.format === 'exercise' ? 'exercise' : 'lesson';
         id = session.card.id;
       } else {
-        if (retrying) main.querySelector('h1').focus();
+        if (retrying || document.activeElement === document.body) main.querySelector('h1')?.focus();
         return;
       }
     }
@@ -136,7 +151,7 @@ async function openLesson(retrying = false) {
         ...articleView(body, activity.card, catalog.release, session));
     }
     session?.show();
-    if (retrying) main.querySelector('h1').focus();
+    if (retrying || document.activeElement === document.body) main.querySelector('h1')?.focus();
   } catch {
     document.title = 'Lesson unavailable · Sento';
     const view = document.querySelector('#unavailable').content.cloneNode(true);
@@ -195,7 +210,7 @@ function libraryEntry() {
 }
 
 if (location.pathname.startsWith('/lesson/')) {
-  const header = document.querySelector('header');
+  const header = document.querySelector('header nav');
   header.classList.add('row', 'between');
   const link = element('a', libraryEntry() ? 'Back to explore' : 'Explore lessons');
   link.href = '/explore';

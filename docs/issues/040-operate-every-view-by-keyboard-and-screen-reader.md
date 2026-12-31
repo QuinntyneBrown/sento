@@ -72,9 +72,15 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 - [ ] 4. HTML mocks match the design (UI)
 - [ ] 5. Design system updated (UI)
 - [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
 
 ## Notes
 
 Parent — [034 — Operate and review the release safely](034-operate-and-review-the-release-safely.md). J15 in [journeys](../journeys.md) — Navigate with assistive technology. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Verification
+
+The mapped cases initially found reverse tab order after expansion, Tab leaving the dialog, missing primary navigation and a second live region for validation. Escape already restored the trigger. The four Chromium configurations now exercise both plan paths, including playback, modal boundaries, accessible names and single mutations for search and guided progress. Health uses manual refresh so reading is uninterrupted while probes continue.
+
+Run the commands above, then `npm run readiness` and `npm test`. The linked requirements, design, mocks and tokens are existing inputs. Keep sign-off open for prerequisite approvals, design comparison, focus visibility and actual speech logs on both devices. Check every dialog, retry and validation state with a screen reader, including single utterances for corrected saves and progress. DOM evidence cannot establish speech output.

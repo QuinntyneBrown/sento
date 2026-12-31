@@ -138,7 +138,6 @@ function render(ready, states, metrics, history) {
     <p>First failure ${row.first}<br>Opened ${row.opened}<br>
     ${row.resolved ? 'Resolved ' + row.resolved : 'Check the delivery origin.'}</p></li>`).join('');
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-    ${ready ? '<meta http-equiv="refresh" content="60">' : ''}
     <title>Delivery health · Sento</title><style>${styles}</style><body class="sento">
     <main class="stack"><span class="tag">Operations · Release ${release}</span><h1>Delivery health</h1>
     ${ready ? `<p>One probe per minute. Times in UTC. Only aggregate traffic is shown.</p>

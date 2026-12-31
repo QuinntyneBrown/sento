@@ -77,6 +77,11 @@ export function showEditor(cards, source, catalog) {
       if (choices.hidden) box.removeAttribute('aria-describedby');
       else box.setAttribute('aria-describedby', 'choices');
     }
+    // Keep an unchanged error summary quiet while the learner types.
+    const messages = report ? [error, missing && choices.textContent].filter(Boolean) : [];
+    if (alert.childElementCount === messages.length && alert.textContent === messages.join('')) {
+      return error ? goal : missing ? boxes[0] : null;
+    }
     alert.replaceChildren();
     if (report) {
       for (const [field, message] of [[goal, error], [boxes[0], missing && choices.textContent]]) {
@@ -501,8 +506,10 @@ function planCard(record, titles, number, edit, refresh, goal, requestRemoval) {
   remove.textContent = 'Delete plan';
   remove.onclick = () => requestRemoval(record);
   render();
-  panel.append(heading, badge, summary, progress, list);
-  if (number) panel.append(open, alert, actions);
+  panel.append(heading, badge, summary, progress);
+  if (number) panel.append(open);
+  panel.append(list);
+  if (number) panel.append(alert, actions);
   if (edit) panel.append(revise, remove);
   return panel;
 }
