@@ -16,3 +16,13 @@ export function accepts(metric, samples) {
     samples.every(value => Number.isFinite(value) && value >= 0 && (metric !== 'lcp' || value > 0)) &&
     rank(samples, fraction) <= limit;
 }
+
+export function readSummary(samples) {
+  const failures = samples.filter(s => s.ok !== true).length;
+  const p95 = rank(samples.map(s => s.ms), .95);
+  return {
+    attempts: samples.length, failures, p95,
+    passed: samples.length === 30000 && failures < 300 && p95 < 500 &&
+      samples.every(s => Number.isFinite(s.ms) && s.ms >= 0),
+  };
+}

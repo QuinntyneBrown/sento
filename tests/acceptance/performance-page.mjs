@@ -21,7 +21,7 @@ export async function evidence(info, browser, samples, summary) {
     workload: info.titlePath,
     revision: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
     host: [platform(), release(), arch(), cpus()[0].model], browser: browser?.version(),
-    cache: 'disabled', seed, samples, summary,
+    cache: browser ? 'disabled' : 'no-store', seed: browser ? seed : 'catalogue-order-v1', samples, summary,
   }));
   await info.attach('measurements', { contentType: 'application/json', path });
 }

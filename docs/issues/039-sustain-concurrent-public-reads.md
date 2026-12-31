@@ -36,14 +36,32 @@ Non-browser scope — Concurrent reads measure the service boundary directly. Us
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
 - [ ] 3. N/A — Concurrent reads measure the service boundary directly.
 - [ ] 4. N/A — Concurrent reads measure the service boundary directly.
 - [ ] 5. N/A — Concurrent reads measure the service boundary directly.
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+On 9daea2b the baseline accepted 30,000 responses taking exactly 500 ms.
+The boundary case now rejects this, 300 failures and a missing sample.
+It accepts 299 failures when p95 is below 500 ms. The full case above
+starts a fresh ten-minute window with a local candidate and records every
+attempt in measurements.json under the Playwright output directory.
+
+The first integrated run on top of 9daea2b completed 30,000 reads in
+600.001 s. Each class had 15,000 attempts. No requests failed, p95 was
+1.03 ms and the largest scheduling delay was 4.21 ms rounded up.
+All 665 readiness and three viewer tests passed before integrating 040.
+
+Run `npm run readiness` for the complete window alongside the browser
+budgets and all other regressions, then `npm test`. Steps 3–5 are N/A
+for this service check. Keep J26 open through 038 and repeat against an
+authorized isolated production replica with approved inputs before release.
 
 ## Notes
 

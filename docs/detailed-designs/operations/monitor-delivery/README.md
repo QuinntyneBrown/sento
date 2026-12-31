@@ -77,6 +77,16 @@ IndexedDB. Time from pointer down or key down through the frame after the
 correct visible label appears. Keep raw measurements in the Playwright output
 directory. No learner data or client instrumentation ships with the benchmark.
 
+For public reads, 100 independent keep-alive clients share 30,000 slots
+spaced 20 ms apart on a monotonic clock. Each gets one turn every two
+seconds and alternates between the catalogue and one of five article JSON
+files. The client pins IPv4 loopback and follows no redirects. Measure
+dispatch through the last byte and comparison with the expected file.
+Count non-200 responses, wrong content and 1.8 s timeouts as failures.
+Include failed timings in the nearest-rank p95. Reject a missed window or
+one second of scheduling backlog. This measures the local HTTP boundary
+and excludes production infrastructure, TLS and Internet latency.
+
 ### Service health and diagnosis
 
 `L2-023` — A probe updates one resource class. The evaluator distinguishes an open incident from sustained recovery.

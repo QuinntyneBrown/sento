@@ -1,11 +1,12 @@
 // Acceptance Test — private delivery diagnostics and performance budgets
-// Traces to: L2-022.1, L2-022.2, L2-022.4, L2-023.1, L2-023.2, L2-023.3
+// Traces to: L2-022.1, L2-022.2, L2-022.3, L2-022.4, L2-023.1, L2-023.2, L2-023.3
 // Description: Measure cold entries and painted interactions. Advance a minute per real loopback probe round, inspect transitions and aggregate sinks.
 import { expect } from '@playwright/test';
 import { matrix, test } from './practice-fixture.mjs';
 import { rehearsal } from './health-fixture.mjs';
 import { AppShell } from './app-shell.mjs';
-import { accepts, rank } from '../../tools/performance.mjs';
+import { publicReads } from './public-reads.mjs';
+import { accepts, rank, readSummary } from '../../tools/performance.mjs';
 import { HomePage } from './home-page.mjs';
 import { GuidesPage } from './guides-page.mjs';
 import { PlanEditor, PersonalPlanPage } from './plan-editor.mjs';
@@ -204,4 +205,31 @@ matrix(() => {
       await page.close();
     }
   });
+});
+
+test('L2-022.3 reject slow, incomplete and failed reads at strict boundaries', async () => {
+  const samples = Array(30000).fill({ ms: 500, ok: true });
+  expect(readSummary(samples).passed).toBe(false);
+  samples.fill({ ms: 499, ok: true });
+  samples.fill({ ms: 1800, ok: false }, 0, 300);
+  expect(readSummary(samples).passed).toBe(false);
+  samples[0] = { ms: 499, ok: true };
+  expect(readSummary(samples).passed).toBe(true);
+  expect(readSummary(samples.slice(1)).passed).toBe(false);
+  await expect(publicReads('https://invalid.example')).rejects.toThrow('Loopback fixture required');
+});
+
+test('L2-022.3 sustain 100 readers at 50 public reads per second for ten minutes', async ({ origin }, info) => {
+  test.setTimeout(630000);
+  const { samples, duration } = await publicReads(origin);
+  const summary = readSummary(samples);
+  const articles = samples.filter(s => s.article).length;
+  const maxLag = Math.max(...samples.map((s, i) => s.sent - i * 20));
+  await evidence(info, null, samples, { ...summary, articles, duration, maxLag });
+  expect(duration).toBeGreaterThanOrEqual(600000);
+  expect(samples.at(-1).sent).toBeLessThan(600000);
+  expect(maxLag).toBeLessThan(1000);
+  expect(articles).toBe(15000);
+  expect(new Set(samples.map(s => s.reader)).size).toBe(100);
+  expect(summary.passed).toBe(true);
 });
