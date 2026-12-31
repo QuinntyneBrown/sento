@@ -8,6 +8,8 @@ import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 import { syntheticReport } from './security-report.mjs';
+import { candidate as candidateServer } from '../../tools/candidate.mjs';
+import { listen } from '../../tools/loopback.mjs';
 import { startPublisher } from '../../tools/publisher.mjs';
 import { preview, grant, resize, crop } from './release-preview.mjs';
 import { PublisherPage } from './publisher-page.mjs';
@@ -81,6 +83,37 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
   for (const colorScheme of ['light', 'dark']) {
     test.describe(`${width} × ${height} ${colorScheme}`, () => {
       test.use({ viewport: { width, height }, hasTouch: width === 390, colorScheme });
+      test('L2-016.2 — render approved art in the secure preview', async ({ browser }) => {
+        const server = candidateServer({ secure: true });
+        const nonPreview = candidateServer({ secure: true, preview: false });
+        const context = await browser.newContext({
+          ignoreHTTPSErrors: true, viewport: { width, height }, colorScheme,
+        });
+        try {
+          const origin = 'https://' + await listen(server);
+          const closedOrigin = 'https://' + await listen(nonPreview);
+          const page = await context.newPage();
+          const lesson = new LessonPage(page);
+          const response = await lesson.open(origin + '/lesson/body-cues?release=v1');
+          await expect(lesson.candidateLabel).toBeVisible();
+          await expect(lesson.image).toHaveJSProperty('naturalWidth', 220);
+          await expect(lesson.caption).toContainText(grant.credit);
+          const image = new URL(await lesson.image.evaluate(element => element.currentSrc));
+          expect(image.origin).toBe(origin);
+          expect(response.headers()['content-security-policy']).toContain("default-src 'self'");
+          expect(response.headers()['content-security-policy']).not.toContain('data:');
+          const asset = await page.request.get(image.href);
+          expect(createHash('sha256').update(await asset.body()).digest('hex')).toBe(grant.renditions[0].sha256);
+          expect((await page.request.get(closedOrigin + image.pathname)).status()).toBe(404);
+          await lesson.readCredits();
+          await expect(new CreditsPage(page).title).toHaveText('Media credits');
+        } finally {
+          await context.close();
+          await server[Symbol.asyncDispose]();
+          await nonPreview[Symbol.asyncDispose]();
+        }
+      });
+
       test('L2-016.2 — review licensed art and replace a blocked adaptation', async ({ page }) => {
         const { origin, server } = await preview();
         const lesson = new LessonPage(page);

@@ -6,7 +6,7 @@
   "tests/acceptance/monitor-delivery.spec.mjs": 55,
   "tests/acceptance/operate-each-view.spec.mjs": 72,
   "tests/acceptance/practice-a-skill.spec.mjs": 118,
-  "tests/acceptance/release-material.spec.mjs": 88,
+  "tests/acceptance/release-material.spec.mjs": 97,
   "tests/acceptance/retry-an-action.spec.mjs": 138,
   "tests/acceptance/verify-journeys.spec.mjs": 97,
   "tests/acceptance/watch-a-lesson.spec.mjs": 124

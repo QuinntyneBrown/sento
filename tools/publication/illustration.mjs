@@ -24,7 +24,7 @@ export function checkRendition(grant, { id, channel, edit, sha256 }) {
   return { approved: true, id, match };
 }
 
-export function reviewIllustration(grant, candidate) {
+export function reviewIllustration(grant, candidate, { imagePath } = {}) {
   const bytes = Buffer.from(candidate.svg);
   const digest = createHash('sha256').update(bytes).digest('hex');
   const result = checkRendition(grant, { ...candidate, sha256: digest });
@@ -32,10 +32,11 @@ export function reviewIllustration(grant, candidate) {
   const { id, match } = result;
   const [title, creator, license, credit, notice] =
     [grant.title, grant.creator, grant.license, match.credit, grant.notice].map(escape);
+  const source = imagePath ?? 'data:image/svg+xml;base64,' + bytes.toString('base64');
   return {
     approved: true, id, digest,
     figure: `<figure class="lesson-art">
-      <img class="art" alt="${title}" src="data:image/svg+xml;base64,${bytes.toString('base64')}">
+      <img class="art" alt="${title}" src="${escape(source)}">
       <figcaption>${credit} <a href="/credits">Media credits</a></figcaption>
     </figure>`,
     credits: `<h1>Media credits</h1><article class="panel stack">

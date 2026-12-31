@@ -73,3 +73,10 @@ The loopback root initially returned 404. The linked L2-016.2 cases now pass at 
 
 See [review instructions](../../README.md#prepare-the-first-pair-for-review).
 Run `npx playwright test tests/acceptance/release-material.spec.mjs tests/acceptance/practice-a-skill.spec.mjs`, then `npm run readiness` and `npm test`. This entry supersedes earlier integration notes for development only.
+
+
+## Secure preview rendering
+
+The approved illustration now loads from the candidate preview origin. The secure preview policy previously blocked the embedded image, leaving the figure caption around an undecoded image.
+
+The L2-016.2 regression checks the decoded width, exact approved bytes, credits and preview notice in both themes and viewport sizes. It also confirms that the illustration route is absent outside preview and that the secure preview keeps its existing origin policy.

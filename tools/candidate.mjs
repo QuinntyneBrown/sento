@@ -7,6 +7,8 @@ import { extname } from 'node:path';
 import { reviewIllustration } from './publication/illustration.mjs';
 import { grant, resize } from '../tests/candidate/illustration.mjs';
 
+const previewIllustration = '/preview/landscape.svg';
+
 const assets = new Map([
   ['/', 'app/home.html'],
   ['/header.js', 'app/header.js'],
@@ -58,7 +60,7 @@ function sendClip(request, response, bytes) {
 export function candidate({ secure = false, preview = true, videoFixture = false, discoveryFixture } = {}) {
   const art = preview && reviewIllustration(grant, {
     id: 'LAND-01', channel: 'web', edit: 'resize', svg: resize
-  });
+  }, { imagePath: previewIllustration });
   if (preview && !art.approved) throw new Error(art.id + ': ' + art.reason);
   const label = '<p class="notice">Local example data · Not approved for release</p>';
   const serve = secure ? handler => secureServer(localTLS(), handler) : createServer;
@@ -70,6 +72,9 @@ export function candidate({ secure = false, preview = true, videoFixture = false
     }
     if (!['GET', 'HEAD'].includes(request.method)) return response.writeHead(401).end();
     const path = request.url.split('?')[0];
+    if (preview && path === previewIllustration) {
+      return response.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'no-store' }).end(resize);
+    }
     if (preview && path === '/credits') {
       return response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' })
         .end(`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width">
