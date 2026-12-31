@@ -154,7 +154,8 @@ matrix(() => {
       const library = new DiscoveryPage(page, origin);
       await library.open();
       await library.select(topic);
-      await expect(library.titles).toHaveText([title, name].sort((a, b) => a.localeCompare(b, 'en')));
+      const video = { 'body-cues': 'Feelings in focus', 'pause-before-replying': 'A moment to pause' };
+      await expect(library.titles).toHaveText([title, name, video[id]].filter(Boolean).sort((a, b) => a.localeCompare(b, 'en')));
       await library.card(title).open();
       await expect(lesson.title).toHaveText(title);
       await expect(lesson.activity).toBeVisible();

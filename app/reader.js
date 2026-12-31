@@ -87,6 +87,17 @@ async function openLesson(retrying = false) {
       document.title = activity.card.title + ' · Sento';
       const chooser = pinned && params.get('from') !== 'practice' ? await import('./plans/chooser.js') : null;
       showPractice(activity.body, chooser?.planButton(activity.card, catalog));
+    } else if (catalog.cards.some(card => card.id === id && card.format === 'video')) {
+      const { card, body } = await resource(catalog, id, 'video');
+      if (!Number.isSafeInteger(body.seconds) || body.seconds <= 0 ||
+          Math.ceil(body.seconds / 60) !== card.minutes) throw new Error('Invalid duration');
+      const { player } = await import('./player.js');
+      const panel = player(card.title, body);
+      const heading = element('h1', card.title);
+      heading.tabIndex = -1;
+      document.title = card.title + ' · Sento';
+      main.replaceChildren(element('span', catalog.topics[card.topics[0]] + ' · Video · ' + card.minutes + ' min', 'tag'),
+        heading, panel);
     } else {
       const { card, body } = await resource(catalog, id, 'article');
       if (![body.objective, body.exampleTitle, body.example, body.practice].every(hasText)) {

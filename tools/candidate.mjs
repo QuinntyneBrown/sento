@@ -16,11 +16,33 @@ const assets = new Map([
   ['/components.css', 'docs/design-system/assets/components.css'],
   ['/reader.css', 'app/reader.css'],
   ['/exercise/practice.js', 'app/exercise/practice.js'],
+  ['/player.js', 'app/player.js'],
   ['/reader.js', 'app/reader.js'],
   ['/catalog.json', 'tests/candidate/catalog.json']
 ]);
-const types = { '.json': 'application/json', '.css': 'text/css', '.js': 'text/javascript',
+const types = { '.mp4': 'video/mp4', '.vtt': 'text/vtt', '.png': 'image/png',
+  '.json': 'application/json', '.css': 'text/css', '.js': 'text/javascript',
   '.html': 'text/html', '.svg': 'image/svg+xml' };
+
+// The candidate clips fit in memory. Serve one byte range per media request.
+function sendClip(request, response, bytes) {
+  const size = bytes.length;
+  response.setHeader('Accept-Ranges', 'bytes');
+  const range = request.headers.range;
+  if (request.method === 'GET' && range) {
+    const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+    if (match && (match[1] || match[2])) {
+      const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
+      const end = match[1] && match[2] ? Math.min(size - 1, Number(match[2])) : size - 1;
+      if (start > end) return response.writeHead(416, { 'Content-Range': 'bytes */' + size }).end();
+      response.statusCode = 206;
+      response.setHeader('Content-Range', `bytes ${start}-${end}/${size}`);
+      bytes = bytes.subarray(start, end + 1);
+    }
+  }
+  response.setHeader('Content-Length', bytes.length);
+  response.end(bytes);
+}
 
 export function candidate({ videoFixture = false, discoveryFixture } = {}) {
   return createServer(async (request, response) => {
@@ -41,11 +63,13 @@ export function candidate({ videoFixture = false, discoveryFixture } = {}) {
     let file = assets.get(path);
     if (videoFixture && path === '/guided-preview') file = 'tests/candidate/guided-preview.html';
     if (!file && /^\/(lesson|exercise)\/[^/]+\/?$/.test(path)) file = 'app/index.html';
-    if (!file && /^\/content\/[a-z0-9-]+\/[a-z0-9-]+\.json$/.test(path)) file = 'tests/candidate' + path;
+    if (!file && /^\/content\/[a-z0-9-]+\/[a-z0-9-]+\.(json|mp4|vtt|png)$/.test(path)) file = 'tests/candidate' + path;
     try {
       if (file) {
         const body = await readFile(new URL('../' + file, import.meta.url));
-        response.writeHead(200, { 'Content-Type': types[extname(file)], 'Cache-Control': 'no-store' });
+        response.setHeader('Content-Type', types[extname(file)]);
+        response.setHeader('Cache-Control', 'no-store');
+        if (extname(file) === '.mp4') return sendClip(request, response, body);
         return response.end(body);
       }
     } catch (error) {

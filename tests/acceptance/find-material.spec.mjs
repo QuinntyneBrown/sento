@@ -158,22 +158,23 @@ matrix(() => {
   test('L2-002.1 L2-002.2 L2-002.3 browse all five integrated pairs', async ({ page, origin }) => {
     const library = new DiscoveryPage(page, origin);
     const pairs = [
-      ['Name emotions', 'What is this feeling?', 'Body scan'],
+      ['Name emotions', 'What is this feeling?', 'Body scan', 'Feelings in focus'],
       ['Notice patterns', 'When a pattern repeats', 'Compare two moments'],
       ['Practice empathy', 'Another point of view', 'Switch seats'],
-      ['Self-regulation', 'A pause before replying', 'Take one breath'],
+      ['Self-regulation', 'A pause before replying', 'Take one breath', 'A moment to pause'],
       ['Reflection', 'Looking back with care', 'One small discovery'],
     ];
     await library.open();
-    for (const [topic, article, exercise] of pairs) {
-      const titles = [article, exercise].sort();
+    for (const [topic, article, exercise, video] of pairs) {
+      const titles = [article, exercise, video].filter(Boolean).sort();
       await library.select(topic);
       await expect(library.title).toHaveText(topic);
       await expect(library.titles).toHaveText(titles);
       for (const title of titles) {
         const card = library.card(title);
         await expect(card.topics).toHaveText(topic);
-        await expect(card.details).toHaveText(title === article ? 'Article · 4 min' : 'Exercise · 3 min');
+        await expect(card.details).toHaveText(title === video ? 'Video · 1 min' :
+          title === article ? 'Article · 4 min' : 'Exercise · 3 min');
         const lesson = await card.open();
         await expect(lesson.title).toHaveText(title);
         await expect(lesson.title).toBeVisible();

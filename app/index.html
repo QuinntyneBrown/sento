@@ -13,6 +13,23 @@
   <a class="skip" href="#main">Skip to content</a>
   <header><img src="/lockup.svg" alt="Sento" width="152" height="40"></header>
   <main class="narrow" id="main" tabindex="-1"></main>
+  <template id="video">
+    <section class="player stack" aria-label="Video lesson">
+      <video class="full" playsinline preload="none">
+        <track kind="captions" srclang="en" label="English">
+      </video>
+      <div class="row">
+        <button class="transport" type="button">Play</button>
+        <span role="timer"></span>
+        <span role="status">Paused</span>
+        <button type="button" aria-pressed="false">Captions</button>
+      </div>
+      <div class="warn row" role="alert" hidden>
+        Video unavailable. Check your connection and try again.
+        <button type="button">Retry playback</button>
+      </div>
+    </section>
+  </template>
   <template id="example">
     <section class="split panel">
       <div class="stack">

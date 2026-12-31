@@ -23,3 +23,19 @@
 .sento :focus-visible {
   outline-color: var(--color-focus-ring);
 }
+
+.sento .player video { aspect-ratio: 16 / 9; }
+
+.sento .player .transport {
+  background: var(--white);
+  color: var(--media-bg);
+}
+
+.sento .player .transport:hover {
+  background: var(--swatch-ffbe75);
+}
+
+.sento .player [role=timer] {
+  font-variant-numeric: tabular-nums;
+  margin-inline: var(--space-2);
+}

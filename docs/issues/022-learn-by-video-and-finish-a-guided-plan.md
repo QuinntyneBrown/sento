@@ -33,7 +33,7 @@ Start G and complete the article. Initially resume opens the wrong step. Interru
 
 ## Slices
 
-- [ ] [023 — Start real paused video on both devices](023-start-real-paused-video-on-both-devices.md) — L2-006.1, L2-006.2
+- [ ] [023 — Start real paused video on both devices](023-start-real-paused-video-on-both-devices.md) — L2-006.1, L2-006.2 · Candidate playback verified. Awaiting 007 and 009.
 - [ ] [024 — Seek, replay and continue into practice](024-seek-replay-and-continue-into-practice.md) — L2-006.3, L2-005.3
 - [ ] [025 — Offer synchronized captions and independent descriptions](025-offer-synchronized-captions-and-independent-descriptions.md) — L2-007.1, L2-007.2, L2-007.3
 - [ ] [026 — Preview and start two ordered learning plans](026-preview-and-start-two-ordered-learning-plans.md) — L2-008.1, L2-008.2, L2-008.3

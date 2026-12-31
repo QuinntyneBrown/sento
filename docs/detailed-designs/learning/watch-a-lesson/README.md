@@ -12,6 +12,8 @@ The panel creates a paused HTML video with inline playback, a reserved aspect ra
 
 The session toggles an English WebVTT track between showing and disabled. A separate text request loads selectable transcript paragraphs even after a rejected play promise. The publishing review aligns speech, speaker changes and sound cues to the audio. Narration explains each necessary visual action. Each failed resource has its own retry. Replacing the stream retains the lesson, caption preference and last playable time.
 
+**Candidate delivery (023).** The reader checks the release and video ID against the catalogue. It derives the poster, MP4 and caption paths from that pair. The server accepts single byte ranges and reports the full size on an unsatisfiable request. Retry reloads the same source. The browser decodes frames locally. Tests measure the interval from activation to a changed frame and two seconds of media time. Release admission still requires the signed inventory.
+
 **Acceptance test design.** Each row names a proposed test in `tests/acceptance/watch-a-lesson.spec.mjs`. The [test strategy](../../README.md) defines shared fixtures, objects and evidence.
 
 | Test | Given, when, then | Setup and verification |

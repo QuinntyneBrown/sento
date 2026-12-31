@@ -1,6 +1,6 @@
 # 023 — Start real paused video on both devices
 
-**Status:** Open · **Type:** Slice · **Journey:** J08 · **Effort:** 2 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J08 · **Effort:** 2 days
 
 ## Goal
 
@@ -50,14 +50,28 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+**Candidate scope.** Both [original lessons](../videos/README.md) have a twenty-second 1080p H.264 stream with 480 frames, AAC narration, a poster and a separate English WebVTT file. The source decks, scripts, timing and rebuild instructions document their origin. The local eSpeak NG voice kept synthesis offline. FFprobe verified both streams. Neither clip carries release approval.
+
+**L2-006.1.** The first command above failed all eight cases at the missing Paused state on `076ffcb`. The reader showed Lesson unavailable. All eight passed after adding the two catalogue entries, release-checked manifests and inline player. The discovery regression also failed on the missing Feelings in focus card. It now checks the format, estimate, destination and return focus for both videos alongside all five pairs.
+
+**L2-006.2.** The second command initially found no Play control in 16 browser cases. Both direct requests returned 404. With the paused view alone, Play produced no decoded picture or clock sample within five seconds. The player and range handler brought all 18 cases to green. Each cold start and retry checks the requested MP4, HTTP 206, a changed picture sampled inside a video frame callback, the media clock and the visible timer. The 16 measured starts and retries reached two seconds in 2,248 to 2,346 ms with at least 49 presented frames. The test corrupts the first stream, checks the alert and focused retry, then restores real bytes. It also checks caption cues and pause. Two supplemental HTTP cases compare full, bounded, suffix and open ranges and check 416 because the browser chooses its own ranges.
+
+**Environment.** The [spec](../../tests/acceptance/watch-a-lesson.spec.mjs) uses LessonPage, AppShell, RecoveryPanel and PlayerPanel on loopback Chromium at 390 × 844 touch and 1440 × 900 desktop in both themes. Playback uses 4× CPU slowdown, 10 Mbps down, 2 Mbps up and 100 ms latency. No browser exemption applies. The static JavaScript app has no Angular workspace, build, type-check or lint command.
+
+**Preparation and regressions.** Implementing-issues and implementing-incrementally guided the work. Engineering-requirements checked L1-003 against L2-006. Writing-html-mocks and extracting-design-systems covered the Sento canvas IDs, player semantics and responsive states. The ready, playing, mobile, error, loading, restored and paused mocks and the live player fit five widths in both themes. Writing-software-design-documents clarified delivery and decoding. Creating-videos guided the media build with switchable captions. Checks cover 148 mocks, 63 design pages and 192 contrast pairs. After integrating 019, 020, 021 and the 024 practice return, `npm test` passed all 3 viewer tests and `npx playwright test --output=../sento-023-results` passed all 422 cases. Keep transient Chromium profiles outside the checkout for the privacy audit.
+
+**Blocked on prerequisites.** Issue 007 has isolated credit evidence and 009 has candidate discovery evidence. Both still depend on admission through 004. Obtain the approved files and manifest, rights proofs, signed ledger, detached signature and independently trusted reviewer key. Include the new media and authorship records, run the [release check](../detailed-designs/publication/release-material/README.md) and repeat 007, 009 and both commands above against admitted content. Attach editorial, design and assistive technology reviews before sign-off. J08 earns no completed days yet. Issue 024 owns seek and the ended practice handoff. Issue 025 owns the independent transcript and synchronization review.
 
 ## Notes
 

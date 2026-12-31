@@ -1,0 +1,37 @@
+# Candidate video sources
+
+These two original mini-lessons serve learners opening a video for the first time. Each takes 20 seconds, rounded up to one minute in discovery. The narration gives every instruction. The sun and hills are decorative. The player loads English WebVTT separately so learners can turn it off.
+
+- [Feelings in focus](01-focus/README.md) connects a sensation to two possible feelings.
+- [A moment to pause](02-pause/README.md) turns an impulsive reply into a question.
+
+## Source and review
+
+OpenAI Codex generated the scripts, slide layouts, vector artwork and cues for Sento issue 023 under the repository [license](../../LICENSE). The illustrations use Sento’s existing palette. The build generates synthetic narration locally with the eSpeak NG 1.52 English US formant voice, without a recording of a speaker, external speech service, music or stock media. The MP4 contains the sound and rendered pictures. The poster is the first slide. No font files or speech engine are redistributed.
+
+These are candidate sources. Before distribution, record the responsible author, creator and evidence for each exported asset in the 004 inventory. Have the reviewer check the script, voice output, rights, captions and required notices against the exact bytes. Never reuse a test signature for admission.
+
+## Rebuild from the root
+
+Use Node 22 or later with Playwright Chromium, eSpeak NG and FFmpeg with libx264 and AAC. Run the audio check, generate each five-second beat with silence after speech, then check slide order and inspect the PNGs before encoding.
+
+```sh
+for folder in docs/videos/01-focus docs/videos/02-pause; do
+  node tools/video-audio/generate-audio.mjs "$folder" --dry-run
+  node tools/video-audio/generate-audio.mjs "$folder"
+  node tools/video-build/build.mjs "$folder" --check
+  node tools/video-build/build.mjs "$folder" --slides-only
+done
+```
+
+Check the images in `.cache/01-focus` and `.cache/02-pause`. Keep the generated MP3s and timing files there for the build. Regenerate and recheck all outputs together if a line or voice changes.
+
+```sh
+for folder in docs/videos/01-focus docs/videos/02-pause; do
+  node tools/video-build/build.mjs "$folder"
+done
+for clip in tests/candidate/content/v1/*.mp4; do
+  ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,nb_frames "$clip"
+done
+npx playwright test tests/acceptance/watch-a-lesson.spec.mjs
+```
