@@ -40,18 +40,14 @@ html {
 
 .sento .player video { aspect-ratio: 16 / 9; }
 
-.sento .player .transport {
-  background: var(--white);
-  color: var(--media-bg);
-}
-
-.sento .player .transport:hover {
-  background: var(--swatch-ffbe75);
+.sento .player-controls .caption-control {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: auto;
 }
 
 .sento .player [role=timer] {
   font-variant-numeric: tabular-nums;
-  margin-inline: var(--space-2);
 }
 
 .sento .player video::cue {
@@ -97,6 +93,15 @@ html {
 .sento #saved h3 a { display: block; }
 
 @media (max-width: 575px) {
+  .sento .player-controls [role=status] {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .sento .player-controls button {
+    padding-inline: var(--space-2);
+  }
+
   .sento form > .row,
   .sento form[role="search"].row {
     display: grid;
@@ -136,7 +141,6 @@ html {
 }
 
 .sento .player input[type=range] { min-height: var(--target-comfortable); }
-.sento .caption-control { display: inline-flex; align-items: center; }
 .sento .player [data-caption-state] { font-weight: 600; }
 .sento .hero ~ .grid .card a {
   display: block;

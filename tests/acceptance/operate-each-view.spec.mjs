@@ -316,8 +316,7 @@ matrix(() => {
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
       expect(await page.evaluate(() => window.scrollY), path).toBeGreaterThan(0);
       expect((await shell.header.boundingBox()).y, path).toBe(0);
-      await shell.skip.focus();
-      await shell.skip.click();
+      await shell.skipToContent();
       await expect(shell.main).toBeFocused();
       expect((await shell.main.boundingBox()).y).toBeGreaterThanOrEqual((await shell.header.boundingBox()).height);
     }

@@ -9,6 +9,26 @@ import { LessonPage } from './release-pages.mjs';
 import { PlayerPanel } from './player-panel.mjs';
 
 matrix(() => {
+  test('L2-006.1 lesson controls group captions and mute on the right', async ({ page, origin }) => {
+    const lesson = new LessonPage(page, origin);
+    const player = new PlayerPanel(lesson);
+    await lesson.open(origin + '/lesson/pause?release=v1');
+    await expect(player.playIcon).toBeVisible();
+    await expect(player.captionIndicator).toHaveText('Off');
+    await expect(player.captionsIcon).toBeVisible();
+    await expect(player.muteIcon).toBeVisible();
+    expect(await player.muteInset()).toBe(16);
+    await player.toggleMute();
+    await expect(player.mute).toHaveAttribute('aria-pressed', 'true');
+    await expect(player.video).toHaveJSProperty('muted', true);
+    await player.toggleMute();
+    await expect(player.mute).toHaveAttribute('aria-pressed', 'false');
+    await expect(player.video).toHaveJSProperty('muted', false);
+    expect(await lesson.fits()).toBe(true);
+  });
+});
+
+matrix(() => {
   for (const [id, title] of [['focus', 'Feelings in focus'], ['pause', 'A moment to pause']]) {
     test('L2-006.1 paused ' + id, async ({ page, origin }) => {
       const lesson = new LessonPage(page, origin);

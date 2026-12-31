@@ -78,3 +78,12 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 ## Notes
 
 Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J08 in [journeys](../journeys.md) — Watch a video lesson. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+
+## Playback control alignment
+
+The [pause mock](../mocks/pages/video/pause.html?chrome=0) and the [Magic Patterns video-ready frame](https://www.magicpatterns.com/os/dC7ErYgr5cuaNXbDczt2vP?file=bzHpxCdDRPnNvvr9ZhzkCn) show icon controls for playback, captions and mute. The candidate uses that layout with its actual media, preview disclosure and live playback status. On narrow screens the status wraps below the controls. The mock has a static illustration and illustrative duration.
+
+The added L2-006.1 acceptance case checks the right-aligned controls and toggles mute by keyboard in both themes on desktop and phone.
+
+The inherited sticky-header regression performs its skip-link actions through the shared page object so its existing assertions pass the release evidence source audit.

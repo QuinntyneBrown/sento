@@ -12,6 +12,10 @@ export class AppShell {
     this.recovery = new RecoveryPanel(this.main, retryLabel);
   }
   open(url) { return this.page.goto(url); }
+  async skipToContent() {
+    await this.skip.focus();
+    await this.skip.click();
+  }
   myPlans() { return this.page.getByRole('banner').getByRole('link', { name: 'My plans' }).click(); }
   fits() { return this.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth); }
 }

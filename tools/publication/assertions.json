@@ -9,5 +9,5 @@
   "tests/acceptance/release-material.spec.mjs": 88,
   "tests/acceptance/retry-an-action.spec.mjs": 138,
   "tests/acceptance/verify-journeys.spec.mjs": 97,
-  "tests/acceptance/watch-a-lesson.spec.mjs": 114
+  "tests/acceptance/watch-a-lesson.spec.mjs": 124
 }

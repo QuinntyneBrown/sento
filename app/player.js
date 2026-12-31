@@ -14,6 +14,20 @@ export function player(title, { id, release, seconds }, activity) {
   const error = panel.querySelector('[role=alert]');
   const play = panel.querySelector('.transport');
   const retry = error.querySelector('button');
+  const icons = play.querySelectorAll('[data-transport]');
+  function transport(label) {
+    play.setAttribute('aria-label', label);
+    for (const icon of icons) icon.toggleAttribute('hidden', icon.dataset.transport !== label);
+  }
+  const mute = panel.querySelector('[aria-label="Mute"]');
+  const audible = mute.querySelector('[data-audible]');
+  const muted = mute.querySelector('[data-muted]');
+  video.onvolumechange = () => {
+    mute.setAttribute('aria-pressed', String(video.muted));
+    audible.toggleAttribute('hidden', video.muted);
+    muted.toggleAttribute('hidden', !video.muted);
+  };
+  mute.onclick = () => { video.muted = !video.muted; };
   const source = '/content/' + release + '/' + id;
   video.setAttribute('aria-label', title);
   video.poster = source + '.png';
@@ -51,14 +65,14 @@ export function player(title, { id, release, seconds }, activity) {
       retrying = false;
     }
     state.textContent = 'Playing';
-    play.textContent = 'Pause';
+    transport('Pause');
   };
   video.onpause = video.onended = video.onseeked = () => {
     update();
     updateActivity();
     if (!error.hidden || !video.paused) return;
     state.textContent = video.ended ? 'End of lesson. Replay or try the exercise.' : 'Paused';
-    play.textContent = video.ended ? 'Replay' : 'Play';
+    transport(video.ended ? 'Replay' : 'Play');
   };
   function failed() {
     restored();
@@ -75,7 +89,7 @@ export function player(title, { id, release, seconds }, activity) {
     if (video.ended) video.currentTime = 0;
     updateActivity();
     state.textContent = 'Loading…';
-    play.textContent = 'Pause';
+    transport('Pause');
     video.play().catch(reason => {
       if (reason.name !== 'AbortError') failed();
     });
