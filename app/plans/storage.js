@@ -131,10 +131,14 @@ export function guidedPlan(guide, intent) {
             !Array.from(saved).every(id => guide.steps.some(step => step.id === id)))) {
           throw Error('Invalid progress');
         }
-        if (intent?.step && !saved.includes(intent.step)) {
-          const current = guide.steps.find(step => !saved.includes(step.id));
-          if (current?.id !== intent.step) throw Error('Step out of order');
-          saved.push(intent.step);
+        if (intent?.step && intent.done !== saved.includes(intent.step)) {
+          if (!intent.done) {
+            saved = saved.filter(id => id !== intent.step);
+          } else {
+            const current = guide.steps.find(step => !saved.includes(step.id));
+            if (current?.id !== intent.step) throw Error('Step out of order');
+            saved.push(intent.step);
+          }
           store.put(saved, guide.id);
         }
       } catch {

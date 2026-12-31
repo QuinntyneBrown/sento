@@ -58,15 +58,25 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
 - [ ] 3. Magic Patterns design confirmed (UI)
 - [ ] 4. HTML mocks match the design (UI)
 - [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+On `dfd6be6` the new 390 light cases in `tests/acceptance/follow-a-plan.spec.mjs` failed because the restarted list had no resume links and the finished outline had no review links. Rerun the criterion commands above across both sizes and themes. Both candidate guides resume independently. All seven reviews, personal creation and reopening a gap pass.
+
+Before publication run the guided and disclosure cases, `npm run readiness` and `npm test`. The candidate uses existing Sento components and tokens. Step 5 needs no new primitives. Keep steps 3–4 open for review of the shared first article and actual video lengths against the frames. Repeat with admitted content, signed editorial and rights evidence, assistive technology and real devices before closing. No journey credit yet.
 
 ## Notes
 
 Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J05 in [journeys](../journeys.md) — Resume guided learning. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+The extra L2-005.3 case initially opened standalone practice without step three.
+After explicit completion the transcript link now follows the matching next
+exercise within the guide. The four device and theme combinations pass.

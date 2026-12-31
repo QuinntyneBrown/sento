@@ -1,8 +1,8 @@
 // Acceptance Test — Create, track, reopen and revise a personal plan
 // Traces to: L2-010.1, L2-010.2, L2-010.3, L2-010.4, L2-011.1, L2-011.2, L2-011.3, L2-012.1, L2-012.2, L2-012.3
 // Description: Add lesson exercises, validate drafts, reverse and complete progress, distinguish identical goals and preserve checks on save, retry or cancel.
-import { chromium, expect } from '@playwright/test';
-import { matrix, test } from './practice-fixture.mjs';
+import { expect } from '@playwright/test';
+import { matrix, persistent, test } from './practice-fixture.mjs';
 import { PlanEditor, PersonalPlanPage, PlansPage, StatusNotice } from './plan-editor.mjs';
 import { LessonPage } from './release-pages.mjs';
 import { AddDialog, records, failWrite } from './lesson-plans.mjs';
@@ -314,23 +314,6 @@ async function verifyPair(plans, revised = false) {
   await expect(plans.checkState(1, 'Switch seats')).toBeChecked();
   expect(await plans.fits()).toBe(true);
 }
-
-const persistent = test.extend({
-  restart: async ({ viewport, hasTouch, colorScheme }, use, info) => {
-    let context;
-    try {
-      await use(async () => {
-        await context?.close();
-        context = await chromium.launchPersistentContext(info.outputPath('profile'), {
-          viewport, hasTouch, colorScheme,
-        });
-        return context.pages()[0];
-      });
-    } finally {
-      await context?.close();
-    }
-  },
-});
 
 async function reopen(restart, origin) {
   const page = await restart();

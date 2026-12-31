@@ -1,9 +1,10 @@
 // Acceptance Test — Follow a guided plan
-// Traces to: L2-008.1, L2-008.2, L2-008.3, L2-008.4
+// Traces to: L2-008.1, L2-008.2, L2-008.3, L2-008.4, L2-009.1, L2-009.2, L2-009.3
 // Description: Preview both sequences and recover an interrupted first save.
 import { PlayerPanel } from './player-panel.mjs';
 import { expect } from '@playwright/test';
-import { matrix, test } from './practice-fixture.mjs';
+import { PlansPage } from './plan-editor.mjs';
+import { matrix, persistent, test } from './practice-fixture.mjs';
 import { OutlinePage } from './guides-page.mjs';
 import { LessonPage } from './release-pages.mjs';
 
@@ -122,5 +123,94 @@ matrix(() => {
     }
     await guide.choose('View completed plan');
     await expect(guide.count).toHaveText('7 of 7 complete');
+  });
+
+  persistent('L2-009.1 repeated shared step survives browser restart only in G', async ({ restart, origin }) => {
+    const page = await restart();
+    const guide = new OutlinePage(page, origin);
+    await guide.visit('empathy');
+    await guide.start.click();
+    await expect(guide.title).toHaveText(first);
+    await guide.visit();
+    await guide.start.click();
+    await expect(guide.title).toHaveText(first);
+    const peer = new OutlinePage(await page.context().newPage(), origin);
+    await peer.open(page.url());
+    await expect(peer.complete).toBeVisible();
+    await guide.complete.click();
+    await expect(guide.count).toHaveText('1 of 7 complete');
+    await peer.complete.click();
+    await expect(peer.count).toHaveText('1 of 7 complete');
+    const fresh = new OutlinePage(await restart(), origin);
+    await fresh.browse();
+    await expect(fresh.resume).toHaveCount(2);
+    await fresh.choose('Resume · Know your signals');
+    await expect(fresh.title).toHaveText(signals[1]);
+    await expect(fresh.count).toHaveText('1 of 7 complete');
+    await fresh.browse();
+    await fresh.choose('Resume · Listen with care');
+    await expect(fresh.title).toHaveText(first);
+    await expect(fresh.count).toHaveText('0 of 7 complete');
+  });
+
+  test('L2-009.2 review every step and start a personal plan', async ({ page, origin }) => {
+    const guide = new OutlinePage(page, origin);
+    await guide.finish(signals);
+    await expect(guide.main).toContainText('Plan complete');
+    await expect(guide.reviews).toHaveCount(7);
+    expect(await guide.fits()).toBe(true);
+    for (const title of signals) {
+      await guide.choose('Review · ' + title);
+      await expect(guide.title).toHaveText(title);
+      await expect(guide.uncheck).toBeVisible();
+      await guide.outline.click();
+      await expect(guide.count).toHaveText('7 of 7 complete');
+    }
+    await guide.choose('Create a personal plan');
+    await expect(new PlansPage(page, origin).title).toHaveText('Build your plan');
+  });
+
+  test('L2-009.3 uncheck only after explicit retry and resume the gap', async ({ page, origin }) => {
+    const guide = new OutlinePage(page, origin);
+    await guide.finish(signals);
+    await expect(guide.reviews).toHaveCount(7);
+    await guide.choose('Review · Feelings in focus');
+    await expect(guide.count).toHaveText('7 of 7 complete');
+    await guide.deny();
+    await guide.uncheck.click();
+    await expect(guide.recovery.message).toContainText('Allow storage');
+    await guide.interrupt();
+    await guide.recovery.retryTwice();
+    await expect(guide.recovery.retry).toBeEnabled();
+    await expect(guide.count).toHaveText('7 of 7 complete');
+    await guide.recovery.retryTwice();
+    await expect(guide.count).toHaveText('6 of 7 complete');
+    await guide.outline.click();
+    await expect(guide.reviews).toHaveCount(6);
+    await expect(guide.count).toHaveText('6 of 7 complete');
+    await guide.choose('Continue · Feelings in focus');
+    await expect(guide.main).toContainText('Step 2 of 7');
+    await guide.complete.click();
+    await guide.choose('View completed plan');
+    await expect(guide.count).toHaveText('7 of 7 complete');
+  });
+
+  test('L2-009.1 L2-005.3 transcript practice keeps the resumed guide after explicit completion', async ({ page, origin }) => {
+    const guide = new OutlinePage(page, origin);
+    const lesson = new LessonPage(page, origin);
+    const player = new PlayerPanel(lesson);
+    await guide.visit();
+    await guide.start.click();
+    await guide.complete.click();
+    await guide.next.click();
+    await player.transcript.click();
+    await expect(lesson.activity).toBeVisible();
+    await expect(guide.count).toHaveText('1 of 7 complete');
+    await guide.complete.click();
+    await expect(guide.count).toHaveText('2 of 7 complete');
+    await lesson.activity.click();
+    await expect(lesson.title).toHaveText('Body scan');
+    await expect(guide.main).toContainText('Step 3 of 7');
+    await expect(guide.count).toHaveText('2 of 7 complete');
   });
 });

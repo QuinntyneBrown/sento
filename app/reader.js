@@ -47,20 +47,21 @@ function element(tag, text, className = '') {
   return node;
 }
 
-function practiceLink(activity, release) {
+function practiceLink(activity, release, session) {
   const link = element('a', 'Try ' + activity.title, 'primary');
   link.href = `/exercise/${activity.id}?release=${release}`;
+  session?.practice(link, activity.id);
   return link;
 }
 
-function articleView(body, activity, release) {
+function articleView(body, activity, release, session) {
   const panel = document.querySelector('#example').content.cloneNode(true);
   panel.querySelector('h2').textContent = body.exampleTitle;
   panel.querySelector('p').textContent = body.example;
   const art = document.querySelector('#local-art');
   if (art) panel.append(art.content.cloneNode(true));
   return [element('p', body.objective), panel, element('h2', 'Try this'),
-    element('p', body.practice), practiceLink(activity, release)];
+    element('p', body.practice), practiceLink(activity, release, session)];
 }
 
 async function openLesson(retrying = false) {
@@ -112,7 +113,7 @@ async function openLesson(retrying = false) {
           Math.ceil(body.seconds / 60) !== card.minutes) throw new Error('Invalid duration');
       const { player } = await import('./player.js');
       const activity = await exercise(catalog, body.exerciseId);
-      const panel = player(card.title, body, practiceLink(activity.card, catalog.release));
+      const panel = player(card.title, body, practiceLink(activity.card, catalog.release, session));
       const heading = element('h1', card.title);
       heading.tabIndex = -1;
       document.title = card.title + ' · Sento';
@@ -129,7 +130,7 @@ async function openLesson(retrying = false) {
       const heading = element('h1', card.title);
       heading.tabIndex = -1;
       main.replaceChildren(element('span', label, 'tag'), heading,
-        ...articleView(body, activity.card, catalog.release));
+        ...articleView(body, activity.card, catalog.release, session));
     }
     session?.show();
     if (retrying) main.querySelector('h1').focus();
@@ -199,6 +200,12 @@ document.addEventListener('click', event => {
   event.preventDefault();
   window.navigation.traverseTo(entry.key);
 });
+
+if (location.pathname.startsWith('/guides')) {
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) openLesson();
+  });
+}
 
 if (location.pathname === '/plans') {
   const link = document.querySelector('header a');

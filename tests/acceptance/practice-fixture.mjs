@@ -1,4 +1,4 @@
-import { test as base } from '@playwright/test';
+import { chromium, test as base } from '@playwright/test';
 import { once } from 'node:events';
 import { practiceServer } from './practice-server.mjs';
 export { bodyScan } from './practice-server.mjs';
@@ -28,3 +28,20 @@ export function matrix(cases) {
     }
   }
 }
+
+export const persistent = test.extend({
+  restart: async ({ viewport, hasTouch, colorScheme }, use, info) => {
+    let context;
+    try {
+      await use(async () => {
+        await context?.close();
+        context = await chromium.launchPersistentContext(info.outputPath('profile'), {
+          viewport, hasTouch, colorScheme,
+        });
+        return context.pages()[0];
+      });
+    } finally {
+      await context?.close();
+    }
+  },
+});

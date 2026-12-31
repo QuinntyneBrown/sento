@@ -10,6 +10,19 @@ export class GuidesPage extends AppShell {
 
 export class OutlinePage extends GuidesPage {
   rows = this.main.getByRole('listitem');
+  uncheck = this.main.getByRole('button', { name: 'Uncheck step' });
+  reviews = this.main.getByRole('link', { name: /^Review ·/ });
+  resume = this.main.getByRole('link', { name: /^Resume ·/ });
+  async finish(titles) {
+    await this.visit();
+    await this.start.click();
+    for (const title of titles.slice(1)) {
+      await this.complete.click();
+      await this.choose('Next · ' + title);
+    }
+    await this.complete.click();
+    await this.choose('View completed plan');
+  }
   complete = this.main.getByRole('button', { name: 'Mark step complete' });
   next = this.main.getByRole('link', { name: /^Next ·/ });
   count = this.main.locator('[data-count]');
