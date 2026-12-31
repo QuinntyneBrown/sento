@@ -25,7 +25,7 @@ export function sequences({ guides, cards, release, topics }) {
     });
     if (new Set(steps.map(step => step.card.format)).size !== 3) throw Error('Missing format');
     const minutes = steps.reduce((sum, step) => sum + step.card.minutes, 0);
-    return { ...guide, steps, summary: `${steps.length} steps · ${minutes} min`, release };
+    return { ...guide, steps, minutes, summary: `${steps.length} steps · ${minutes} min`, release };
   });
   for (const topic of ['emotions', 'patterns', 'regulate', 'empathy', 'reflect']) {
     if (!coverage.has(topic + ':lesson') || !coverage.has(topic + ':exercise')) throw Error('Missing skill');

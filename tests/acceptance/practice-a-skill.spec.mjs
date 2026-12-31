@@ -156,7 +156,12 @@ matrix(() => {
       await library.open();
       await library.select(topic);
       const video = { 'body-cues': 'Feelings in focus', 'pause-before-replying': 'A moment to pause' };
-      await expect(library.titles).toHaveText([title, name, video[id]].filter(Boolean).sort((a, b) => a.localeCompare(b, 'en')));
+      const signals = 'Know your signals', care = 'Listen with care';
+      const plans = {
+        'body-cues': [signals, care], patterns: [signals], empathy: [care],
+        'pause-before-replying': [signals, care], reflection: [care],
+      };
+      await expect(library.titles).toHaveText([title, name, video[id], ...plans[id]].filter(Boolean).sort((a, b) => a.localeCompare(b, 'en')));
       await library.card(title).open();
       await expect(lesson.title).toHaveText(title);
       await expect(lesson.activity).toBeVisible();
@@ -347,8 +352,8 @@ matrix(() => {
       await expect(review.approve).toBeDisabled();
       const library = new DiscoveryPage(page, origin);
       await library.open();
-      await expect(library.titles).toHaveCount(catalog.cards.length);
-      for (const card of catalog.cards) await expect(library.card(card.title).link).toBeVisible();
+      await expect(library.titles).toHaveCount(catalog.cards.length + catalog.guides.length);
+      for (const card of [...catalog.cards, ...catalog.guides]) await expect(library.card(card.title).link).toBeVisible();
       const guides = new GuidesPage(page, origin);
       for (const guide of catalog.guides) {
         await guides.browse();

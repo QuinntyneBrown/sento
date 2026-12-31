@@ -5,7 +5,8 @@ function card(id, title, format, minutes, ...topicIds) {
 }
 
 export const catalogue = {
-  ...pair,
+  // Standalone plan cards replace embedded guides in this isolated index.
+  release: pair.release, topics: pair.topics,
   cards: [
     // Keep the discovery fixture's synthetic titles distinct from the five-pair candidate.
     ...pair.cards.filter(card => ['body-cues', 'body-scan'].includes(card.id)),

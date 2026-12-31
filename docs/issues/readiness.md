@@ -55,7 +55,7 @@ The live command takes precedence over this snapshot.
 |---|---|
 | 004, 005, 006 | The inventory gate checks signed synthetic records. The reader links the body-cue article to private practice. Repeat on admitted files. |
 | 007, 008 | The isolated illustration preview and strict publisher tests exercise credit and denial. The 005 reader now displays the synthetic rendition. Repeat with the actual approved illustration when available. Keep 007 open. |
-| 009, 010, 011 | Browse, Back and search share discovery. Five topic pairs exist. Some destination tests use substitutes. Repeat with real guide destinations and the launch catalogue. |
+| 009, 010, 011 | Browse, Back and search share discovery. Five topic pairs exist. Integrated cases open both embedded outlines alongside all 12 resources. Separate flat fixtures cover pagination and ties. Repeat on the approved catalogue. |
 | 013, 014, 015 | Save, private practice handoff and adding to an existing plan use the candidate editor. Replace the guided disclosure preview with the real start in 026. |
 | 016, 017, 018 | Revision tests now operate real progress checkboxes. Restart and profile checks cover local privacy. Repeat when guided storage lands. |
 | 019, 020, 021 | The deletion peer is now a page object over the real dialog. Retry and damaged-record tests exercise candidate storage. Extend faults to guided writes and clear-all. |

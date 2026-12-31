@@ -8,8 +8,9 @@ import catalog from '../candidate/catalog.json' with { type: 'json' };
 
 const seed = 'sample42';
 export const seeded = { ...catalog, cards: [...catalog.cards] };
-while (seeded.cards.length < 1000) {
-  const id = seed + '-' + seeded.cards.length;
+// Both embedded guides count toward the 1,000 searchable items.
+while (seeded.cards.length + seeded.guides.length < 1000) {
+  const id = seed + '-' + (seeded.cards.length + seeded.guides.length);
   seeded.cards.push({ ...catalog.cards[0], id, title: 'Practice ' + id,
     path: '/content/' + catalog.release + '/' + id + '.json' });
 }

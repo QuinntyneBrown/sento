@@ -97,3 +97,9 @@ The new return checks passed on 390 touch and 1440 desktop in both themes.
 Run `npx playwright test tests/acceptance/find-material.spec.mjs tests/acceptance/practice-a-skill.spec.mjs`,
 then `npm run readiness` and `npm test`. The [local walkthrough](../../README.md#local-development)
 uses synthetic data. Repeat with admitted material and independent accessibility and device reviews before sign-off.
+
+## Embedded guide integration after b95228b
+
+On the 390 light candidate, `npx playwright test tests/acceptance/find-material.spec.mjs -g '390 light.*(search embedded|browse all five)'` failed before the repair. Name emotions listed three resources and omitted both plans. Verify all five exact topic sets, plan metadata, outline navigation, Back focus and retry after an invalid step.
+
+The integrated cases now pass on 390 touch and 1440 desktop in both themes. Explore indexes 12 resources and two validated plans. Isolated discovery tests retain their separate flat catalogue. Rerun the discovery and practice commands above plus the guided and restart suites, full readiness and viewer checks. Development evidence only. Existing approval dependencies remain open.

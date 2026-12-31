@@ -28,13 +28,13 @@ matrix(() => {
     await home.choose('Explore topics');
     await library.select('Name emotions');
     await expect(library.title).toHaveText('Name emotions');
-    await expect(library.count).toHaveText('3 results');
+    await expect(library.count).toHaveText('5 results');
     await library.search('zz404');
     await expect(library.count).toHaveText('0 results');
     await expect(library.empty).toBeVisible();
     await library.recovery.clearSearch();
     await expect(library.input).toHaveValue('');
-    await expect(library.count).toHaveText('12 results');
+    await expect(library.count).toHaveText('14 results');
     await library.select('Name emotions');
     const lesson = await library.card(steps[0]).open();
     await expect(lesson.title).toHaveText(steps[0]);

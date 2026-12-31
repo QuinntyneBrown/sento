@@ -183,8 +183,53 @@ matrix(() => {
     await library.search('zz404');
     await expect(library.count).toHaveText('0 results');
     await library.recovery.clearSearch();
-    await expect(library.count).toHaveText('12 results');
+    await expect(library.count).toHaveText('14 results');
     await expect(library.input).toBeFocused();
+  });
+
+  const plans = [
+    ['Know your signals', 'signals', 'Name emotions · Notice patterns · Self-regulation', 'spot a pattern'],
+    ['Listen with care', 'empathy', 'Name emotions · Practice empathy · Self-regulation · Reflection', 'another perspective'],
+  ];
+
+  test('L2-002.1 reject broken guide references and recover the full index', async ({ page, origin }) => {
+    const library = new DiscoveryPage(page, origin);
+    await library.replaceOnce(data => { data.guides[0].steps[0].resource = 'missing'; });
+    await library.open();
+    await expect(library.recovery.retry).toBeFocused();
+    await expect(library.titles).toHaveCount(0);
+    await library.recovery.restore();
+    await expect(library.count).toHaveText('14 results');
+  });
+
+  test('L2-003.1 L2-002.3 search embedded guides and return from each outline', async ({ page, origin }) => {
+    const library = new DiscoveryPage(page, origin);
+    const guide = new OutlinePage(page, origin);
+    await library.open();
+    for (const [title, id, , objective] of plans) {
+      await library.select('All topics');
+      await library.search(title);
+      await expect(library.titles).toHaveText([title]);
+      await library.select('Name emotions');
+      await library.search('  ' + title.toUpperCase() + '  ');
+      await expect(library.titles).toHaveText([title]);
+      const card = library.card(title);
+      await card.open();
+      await expect(page).toHaveURL(origin + '/guides/' + id + '?release=v1');
+      await expect(guide.title).toHaveText(title);
+      await expect(guide.main).toContainText('7 steps · 22 min');
+      await expect(guide.rows).toHaveCount(7);
+      await expect(guide.start).toBeVisible();
+      await library.back();
+      await expect(card.link).toBeFocused();
+      await expect(library.title).toHaveText('Name emotions');
+      await expect(library.titles).toHaveText([title]);
+      await library.search(objective);
+      await expect(library.titles).toHaveText([title]);
+    }
+    await library.select('Practice empathy');
+    await library.search('Another point of view');
+    await expect(library.titles).toHaveText(['Another point of view']);
   });
 
   test('L2-002.1 L2-002.2 L2-002.3 browse all five integrated pairs', async ({ page, origin }) => {
@@ -198,14 +243,16 @@ matrix(() => {
     ];
     await library.open();
     for (const [topic, article, exercise, video] of pairs) {
-      const titles = [article, exercise, video].filter(Boolean).sort();
+      const related = plans.filter(([, , labels]) => labels.split(' · ').includes(topic));
+      const titles = [article, exercise, video, ...related.map(([title]) => title)].filter(Boolean).sort();
       await library.select(topic);
       await expect(library.title).toHaveText(topic);
       await expect(library.titles).toHaveText(titles);
       for (const title of titles) {
         const card = library.card(title);
-        await expect(card.topics).toHaveText(topic);
-        await expect(card.details).toHaveText(title === video ? 'Video · 1 min' :
+        const plan = related.find(([name]) => name === title);
+        await expect(card.topics).toHaveText(plan ? plan[2] : topic);
+        await expect(card.details).toHaveText(plan ? 'Plan · 22 min' : title === video ? 'Video · 1 min' :
           title === article ? 'Article · 4 min' : 'Exercise · 3 min');
         const lesson = await card.open();
         await expect(lesson.title).toHaveText(title);

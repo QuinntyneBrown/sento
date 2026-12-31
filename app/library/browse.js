@@ -1,3 +1,5 @@
+import { sequences } from '../sequences.mjs';
+
 const heading = document.querySelector('h1');
 const filters = document.querySelector('[role=group]');
 const count = document.querySelector('[role=status]');
@@ -43,12 +45,23 @@ function resourceLink(card, topics, release) {
   return link;
 }
 
-function showLibrary({ topics, cards, release }, appliedQuery) {
+// Guide IDs and resource IDs belong to separate namespaces.
+function keyOf(card) {
+  return card.format + ':' + card.id;
+}
+
+function showLibrary(catalog, appliedQuery) {
+  const { topics, release } = catalog;
+  const plans = catalog.guides === undefined ? [] : sequences(catalog);
+  const cards = catalog.cards.concat(plans.map(({ id, title, objective, steps, minutes }) => ({
+    id, title, format: 'guide', summary: objective, minutes,
+    topics: [...new Set(steps.flatMap(step => step.card.topics))],
+  })));
   filters.replaceChildren();
   cards.sort((a, b) => a.title.localeCompare(b.title, 'en') || (a.id < b.id ? -1 : 1));
 
   const index = cards.map(card => ({
-    id: card.id,
+    id: keyOf(card),
     fields: [card.title, card.summary, ...card.topics.map(key => topics[key])]
       .map(field => field.toLowerCase()),
   }));
@@ -77,8 +90,8 @@ function showLibrary({ topics, cards, release }, appliedQuery) {
       button.className = active ? 'active' : 'outline';
     }
     const matches = cards.filter(card =>
-      (!topic || card.topics.includes(topic)) && (!searchIds || searchIds.has(card.id)));
-    const position = matches.findIndex(card => card.id === trigger);
+      (!topic || card.topics.includes(topic)) && (!searchIds || searchIds.has(keyOf(card))));
+    const position = matches.findIndex(card => keyOf(card) === trigger);
     const lastPage = Math.max(0, Math.ceil(matches.length / pageSize) - 1);
     page = position >= 0 ? Math.floor(position / pageSize) : Math.min(page, lastPage);
     const start = page * pageSize;
@@ -96,10 +109,10 @@ function showLibrary({ topics, cards, release }, appliedQuery) {
       const link = resourceLink(card, topics, release);
       link.onclick = event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        history.replaceState({ topic, page, searchIds, trigger: card.id }, '');
+        history.replaceState({ topic, page, searchIds, trigger: keyOf(card) }, '');
         window.navigation?.updateCurrentEntry({ state: { destination: link.href } });
       };
-      if (card.id === trigger) target = link;
+      if (keyOf(card) === trigger) target = link;
       grid.append(link);
     }
 
