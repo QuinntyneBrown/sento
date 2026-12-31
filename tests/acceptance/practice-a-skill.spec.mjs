@@ -1,6 +1,6 @@
 // Acceptance Test — Read five examples and finish private practice
-// Traces to: L2-004.2, L2-004.3, L2-005.1, L2-005.2
-// Description: Check reviewed examples and linked actions. Recover from mismatched releases and missing actions. Cancel and retry practice drafts.
+// Traces to: L2-004.2, L2-004.3, L2-005.1, L2-005.2, L2-005.3
+// Description: Check reviewed examples and linked actions. Recover from mismatched releases and missing actions. Cancel and retry practice drafts. Return from a standalone exercise without finishing.
 import { PlanEditor, PersonalPlanPage } from './plan-editor.mjs';
 import { readFileSync } from 'node:fs';
 import { expect } from '@playwright/test';
@@ -251,4 +251,35 @@ matrix(() => {
       expect(await editor.plans()).toHaveLength(3);
     });
   }
+});
+
+async function checkHandoff(lesson, id, name, touch) {
+  const { page, origin } = lesson;
+  await expect(lesson.activity).toBeVisible();
+  await expect(lesson.activity).toHaveAttribute('href', '/exercise/' + id + '?release=v1');
+  const activity = await lesson.follow(touch);
+  await expect(activity.title).toHaveText(name);
+  await expect(activity.finish).toBeVisible();
+  await expect(activity.backToExplore).toBeVisible();
+  await activity.returnToDiscovery();
+  await expect(new DiscoveryPage(page, origin).title).toHaveText('Find a lesson');
+}
+
+matrix(() => {
+  test('L2-005.3 standalone articles lead to practice and back without a finish', async ({ page, origin, hasTouch }) => {
+    for (const [id, , , exerciseId, name] of examples) {
+      const lesson = new LessonPage(page, origin, name);
+      await lesson.openArticle(id);
+      await checkHandoff(lesson, exerciseId, name, hasTouch);
+      await lesson.openArticle(id);
+      await expect(lesson.activity).toBeVisible();
+      await new ExercisePage(page, origin).interruptOnce(exerciseId);
+      const activity = await lesson.follow(hasTouch);
+      await expect(activity.recovery.message).toContainText('Lesson unavailable');
+      await activity.recovery.restore();
+      await expect(activity.title).toHaveText(name);
+      await activity.returnToDiscovery();
+      await expect(new DiscoveryPage(page, origin).title).toHaveText('Find a lesson');
+    }
+  });
 });

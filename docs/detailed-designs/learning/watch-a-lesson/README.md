@@ -8,7 +8,7 @@ A video lesson combines moving images, speech and described actions. Captions ar
 
 **Components and dependencies.** `PlayerPanel` presents the interaction. `PlaybackSession.load` maps `MediaSet` to `PlayerState`. The [shared contracts](../../README.md) connect this feature to L2-004, L2-016, L2-020.
 
-The panel creates a paused HTML video with inline playback, a reserved aspect ratio and metadata duration from the manifest. Play starts a same-origin byte-range request. Playing, pause, seeked and ended events drive labelled controls. The position display follows media time. A slider and tap controls seek after metadata loads. End offers Replay from zero and a named exercise. No player event writes progress.
+The panel creates a paused HTML video with inline playback, a reserved aspect ratio and metadata duration from the manifest. Play starts a same-origin byte-range request. Playing, pause, seeked and ended events drive labelled controls. The position display follows media time. A slider and tap controls seek after metadata loads. End offers Replay from zero and a named exercise. A later seek supersedes an unfinished seek. Read the settled position from the media element. Replay clears the end notice and starts at zero. No player event writes progress.
 
 The session toggles an English WebVTT track between showing and disabled. A separate text request loads selectable transcript paragraphs even after a rejected play promise. The publishing review aligns speech, speaker changes and sound cues to the audio. Narration explains each necessary visual action. Each failed resource has its own retry. Replacing the stream retains the lesson, caption preference and last playable time.
 

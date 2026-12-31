@@ -7,7 +7,7 @@
 | Resume guided learning | Return to the first unfinished step or review completed lessons. | 0% | 2 |
 | Revise a saved plan | [017](issues/017-reopen-and-revise-one-of-two-similar-plans.md#verification) covers reopening equal goals and revising one plan while retaining checks. Integration awaits 016. | 0% | 2 |
 | Learn from everyday examples | Explore emotions, triggers, empathy, self-regulation and reflection through five practical articles. [005](issues/005-read-an-example-and-open-its-exercise.md) covers 2 of 4 days. [011](issues/011-teach-all-five-skills-with-worked-examples.md) adds one day for four more pairs. All five pairs pass candidate checks. Completion awaits admission under 004 and the catalogue audit in 029. | 0% | 4 |
-| Watch a video lesson | Play, pause, seek, replay or continue to a related activity. | 0% | 4 |
+| Watch a video lesson | Play, pause, seek, replay or continue to a related activity. [024](issues/024-seek-replay-and-continue-into-practice.md#verification) covers two days of playback and practice navigation. | 0% | 4 |
 | Choose a video alternative | Toggle captions, hear visual descriptions or read the transcript independently. | 0% | 3 |
 | Browse by topic | Compare formats and durations in [five topics](issues/009-browse-a-topic-and-return-to-the-same-card.md), open a lesson and return to the same card. Candidate verified. Awaiting approved 006 content. | 0% | 2 |
 | Search the catalogue | Filter by topic and keywords, then clear filters and return to search. [010](issues/010-search-within-a-topic-and-clear-zero-results.md) passes on the candidate and awaits 009. | 0% | 2 |

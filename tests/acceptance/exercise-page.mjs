@@ -6,6 +6,7 @@ export class ExercisePage extends AppShell {
     this.add = this.main.getByRole('link', { name: 'Add to plan' })
       .or(this.main.getByRole('button', { name: 'Add to plan', exact: true }));
     this.explore = this.main.getByRole('link', { name: 'Explore more' });
+    this.backToExplore = this.main.getByRole('link', { name: 'Back to explore' });
     this.steps = this.main.locator('ol > li');
     this.finish = this.main.getByRole('button', { name: 'Finish without writing' });
     this.status = this.main.getByRole('status');
@@ -17,6 +18,7 @@ export class ExercisePage extends AppShell {
   }
   text(value) { return this.main.getByText(value, { exact: true }); }
   open(id = 'body-scan') { return this.page.goto(this.origin + '/exercise/' + id + '/'); }
+  returnToDiscovery() { return this.backToExplore.click(); }
   addToPlan() { return this.add.click(); }
   async followVideo() {
     await this.page.goto(this.origin + '/video/ended');

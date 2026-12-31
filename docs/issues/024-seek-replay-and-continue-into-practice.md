@@ -1,6 +1,6 @@
 # 024 — Seek, replay and continue into practice
 
-**Status:** Open · **Type:** Slice · **Journey:** J08 · **Effort:** 2 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J08 · **Effort:** 2 days
 
 ## Goal
 
@@ -50,14 +50,24 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
 - [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+The Sento canvas confirms Paused at midpoint, Lesson ended, Article and Exercise against the manifest IDs above. The existing mocks and player page fit 360, 390, 768, 1280 and 1440 pixels in light and dark. Checks passed for 148 mocks, 63 design pages and 192 contrast pairs. The player contract now separates Replay from the named exercise link.
+
+**L2-005.3 articles.** On `4d4602e` the command above failed in all four device and theme combinations. The exercise only offered discovery after finishing. All four passed after adding Back to explore. Each covers five named activities, missing actions, retry and return without recording completion.
+
+**Scope.** Implementing-issues and implementing-incrementally guide the browser checks. Engineering-requirements, writing-html-mocks, extracting-design-systems and writing-software-design-documents cover the requirements and handoff design. The static JavaScript reader has no Angular project, build, type check or lint command.
+
+**Prerequisites.** Keep J08 at 0% of four days pending 023 and 011. Issue 011 needs approved content and independent rights evidence through 004. Repeat the commands above on admitted resources.
 
 ## Notes
 

@@ -16,7 +16,7 @@ Direct practice opens `/exercise/body-scan/` without a guide. Check the resource
 
 **First shell (005).** Native HTML, CSS and JavaScript serve the static reader without a bundler. A Node loopback host maps direct lesson and exercise routes to the shell. A static HTTPS host needs the same two rewrites and same-origin JSON. No deployment runs here. The candidate uses the body cue text from the article and exercise mocks until 004 supplies an admitted pair.
 
-LessonReader checks the catalogue, article and exercise together before rendering the article. The exercise link carries the release ID. A change of release during navigation or an invalid resource replaces the content with a retry action. Retry reads a fresh snapshot. The reader does not write progress.
+LessonReader checks the catalogue, article and exercise together before rendering the article. Articles and ended videos link directly to the named exercise with the release ID. Explore more returns to discovery without requiring completion. A change of release during navigation or an invalid resource replaces the content with a retry action. Retry reads a fresh snapshot. The reader does not write progress.
 
 **Five examples (011).** The candidate pairs each topic with one direct article and one exercise in the same catalogue. The article repeats the exercise actions in reading order. Reviewers check the example against dated excerpts before admission. For triggers, a single interruption fails review even if the exercise asks for two events. Restore the comparison and check the link and private finish again. The reader handles missing resources through the existing retry view.
 
