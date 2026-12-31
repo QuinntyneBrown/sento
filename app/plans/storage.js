@@ -67,7 +67,7 @@ function transact(mode, run, name = 'personal') {
       try {
         transaction = db.transaction(name, mode);
         transaction.onabort = () => reject(transaction.error);
-        const result = run(transaction.objectStore(name));
+        const result = run(transaction.objectStore(Array.isArray(name) ? name[0] : name));
         transaction.oncomplete = () => resolve(result());
       } catch (error) {
         transaction?.abort();
@@ -147,4 +147,15 @@ export function guidedPlan(guide, intent) {
     };
     return () => saved;
   }, 'guided');
+}
+
+export function clearWork(signal) {
+  return transact('readwrite', personal => {
+    signal.throwIfAborted();
+    const transaction = personal.transaction;
+    signal.addEventListener('abort', () => transaction.abort(), { once: true });
+    personal.clear();
+    transaction.objectStore('guided').clear();
+    return () => [];
+  }, ['personal', 'guided']);
 }

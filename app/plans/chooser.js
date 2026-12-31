@@ -38,7 +38,15 @@ export function planButton(activity, catalog) {
     cancel.className = '';
     cancel.autofocus = true;
     destinations.after(create, cancel);
-    dialog.onclose = () => dialog.remove();
+    const changes = new BroadcastChannel('sento-plan-removal');
+    changes.onmessage = () => cancel.click();
+    const hide = () => cancel.click();
+    window.addEventListener('pagehide', hide);
+    dialog.onclose = () => {
+      changes.close();
+      window.removeEventListener('pagehide', hide);
+      dialog.remove();
+    };
     main.append(dialog);
     dialog.showModal();
     load();

@@ -1,5 +1,5 @@
 // Acceptance Test — Private reflection and control of saved plans
-// Traces to: L2-013.1, L2-013.2, L2-013.3, L2-013.4, L2-014.1, L2-014.2
+// Traces to: L2-013.1, L2-013.2, L2-013.3, L2-013.4, L2-014.1, L2-014.2, L2-014.3
 // Description: Inspect private prompts, disclosures, local goals, foreign links and deletion among matching goals.
 import { expect } from '@playwright/test';
 import { bodyScan, matrix, test } from './practice-fixture.mjs';
@@ -397,5 +397,50 @@ matrix(() => {
     await peer.recovery.returnToPlans();
     await expect(peer.items).toHaveText(['Switch seats']);
     expect(await records(page)).toEqual([q]);
+  });
+});
+
+import { OutlinePage } from './guides-page.mjs';
+
+matrix(() => {
+  test('L2-014.3 clear both stores atomically and invalidate open views', async ({ page, origin }) => {
+    const editor = new PlanEditor(page, origin);
+    const plans = new RemovalPage(page, origin);
+    const guide = new OutlinePage(await page.context().newPage(), origin);
+    await guide.visit();
+    await guide.start.click();
+    await guide.complete.click();
+    await expect(guide.count).toHaveText('1 of 7 complete');
+    await editor.open();
+    await editor.create('Notice a signal');
+    await plans.openPlan(0);
+    await plans.completeP();
+    await expect.poll(async () => (await editor.plans())[0].items[0].done).toBe(true);
+    await page.evaluate(() => localStorage.setItem('unrelated', 'keep'));
+    await expect(plans.clear).toBeVisible();
+    await plans.clear.click();
+    await expect(plans.confirmation.dialog).toContainText(/permanently.*personal.*guided/i);
+    await plans.confirmation.cancel();
+    await expect(plans.clear).toBeFocused();
+    await plans.clear.click();
+    await editor.denyTransaction();
+    await plans.confirmation.clear.click();
+    await expect(plans.recovery.message).toContainText('Nothing was removed');
+    await editor.abortOnce('clear');
+    await plans.recovery.restore();
+    await expect(plans.recovery.retry).toBeFocused();
+    await guide.visit();
+    await expect(guide.count).toHaveText('1 of 7 complete');
+    expect((await editor.plans())[0].items[0].done).toBe(true);
+    await plans.recovery.retryTwice();
+    await expect(plans.status.message).toContainText('Sento data cleared');
+    await expect(guide.start).toBeVisible();
+    await expect(guide.count).toHaveText('0 of 7 complete');
+    await page.reload();
+    await expect(plans.empty).toBeVisible();
+    expect(await editor.plans()).toEqual([]);
+    await guide.browse();
+    await expect(guide.count).toHaveCount(0);
+    expect(await page.evaluate(() => localStorage.getItem('unrelated'))).toBe('keep');
   });
 });

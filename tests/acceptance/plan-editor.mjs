@@ -58,7 +58,7 @@ export class PlanEditor extends AppShell {
     return this.page.evaluate(() => {
       const original = IDBDatabase.prototype.transaction;
       IDBDatabase.prototype.transaction = function (store, mode, ...args) {
-        if (store === 'personal' && mode === 'readwrite') {
+        if ((store === 'personal' || Array.isArray(store) && store.includes('personal')) && mode === 'readwrite') {
           IDBDatabase.prototype.transaction = original;
           throw new DOMException('Denied', 'SecurityError');
         }
@@ -140,6 +140,7 @@ export class StatusNotice {
 }
 
 export class RemovalPage extends PlansPage {
+  clear = this.main.getByRole("button", { name: "Clear all data" });
   constructor(page, origin) {
     super(page, origin, 'Retry deletion');
     this.confirmation = new ConfirmDialog(page, origin);

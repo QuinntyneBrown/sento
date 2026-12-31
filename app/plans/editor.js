@@ -1,4 +1,4 @@
-import { personalPlan, personalPlans, savePlan, discardRecord } from './storage.js';
+import { personalPlan, personalPlans, savePlan, discardRecord, clearWork } from './storage.js';
 import { disclosure } from './disclosure.js';
 
 export function showWriteFailure(alert, message, retryAction, label = 'Try again') {
@@ -27,7 +27,11 @@ export function showEditor(cards, source) {
   window.addEventListener('pageshow', event => {
     if (event.persisted) recheck();
   }, { signal });
-  changes.onmessage = () => recheck();
+  changes.onmessage = event => {
+    if (event.data !== 'clear') return recheck();
+    main.replaceChildren();
+    location.replace('/plans');
+  };
   const main = document.querySelector('main');
   const titles = new Map(cards.map(card => [card.id, card.title]));
   const fragment = location.hash;
@@ -136,7 +140,7 @@ export function showEditor(cards, source) {
   }
 
   function render(records) {
-    if (removal && !records.some(record => record.id === removal.id)) removal.cancel();
+    if (removal?.id && !records.some(record => record.id === removal.id)) removal.cancel();
     let number = 0;
     saved.replaceChildren(...records.map(record => {
       if (!validPlan(record)) return damagedCard(record, saved, result, notifyRemoval);
@@ -144,6 +148,9 @@ export function showEditor(cards, source) {
     }));
     if (!records.length) saved.textContent = 'No plans yet.';
   }
+
+  const clear = main.querySelector('#clear-work');
+  clear.onclick = () => remove(null);
 
   function remove(plan) {
     if (pending) return;
@@ -153,8 +160,19 @@ export function showEditor(cards, source) {
       if (records === undefined) return;
       if (records === null) return refresh();
       render(records);
-      notifyRemoval();
-      result.textContent = 'Plan deleted. Your other work is unchanged.';
+      if (plan) {
+        notifyRemoval();
+        result.textContent = 'Plan deleted. Your other work is unchanged.';
+      } else {
+        source = null;
+        history.replaceState(null, '', '/plans');
+        form.reset();
+        alert.replaceChildren();
+        alert.hidden = true;
+        readAlert.hidden = true;
+        changes.postMessage('clear');
+        result.textContent = 'Sento data cleared from this browser.';
+      }
       result.focus();
     });
   }
@@ -168,7 +186,7 @@ export function showEditor(cards, source) {
       refreshQueued = true;
       return;
     }
-    pending = true;
+    clear.disabled = pending = true;
     submit.textContent = draft ? 'Saving…' : 'Loading…';
     submit.setAttribute('aria-busy', 'true');
     for (const control of form.elements) control.disabled = true;
@@ -207,7 +225,7 @@ export function showEditor(cards, source) {
     } finally {
       saved.hidden = false;
       form.hidden = false;
-      pending = false;
+      clear.disabled = pending = false;
       for (const control of form.elements) control.disabled = false;
       submit.removeAttribute('aria-busy');
       submit.textContent = editing ? 'Save changes' : 'Save plan';
@@ -469,8 +487,15 @@ function planCard(record, titles, number, edit, refresh, goal, requestRemoval) {
 
 function confirmRemoval(plan, titles, finish) {
   const dialog = document.querySelector('#removal').content.firstElementChild.cloneNode(true);
-  dialog.querySelector('#question').textContent = 'Delete “' + plan.goal + '”?';
-  dialog.querySelector('#selection').textContent = plan.items.map(item => titles.get(item.id)).join(', ');
+  if (plan) {
+    dialog.querySelector('#question').textContent = 'Delete “' + plan.goal + '”?';
+    dialog.querySelector('#selection').textContent = plan.items.map(item => titles.get(item.id)).join(', ');
+  } else {
+    dialog.querySelector('#question').textContent = 'Clear all Sento data?';
+    dialog.querySelector('#selection').textContent = 'This permanently removes all personal plans and guided progress in this browser.';
+    dialog.querySelector('#detail').textContent = 'Other site data stays untouched.';
+    dialog.querySelector('.danger').textContent = 'Clear all';
+  }
   const cancel = dialog.querySelector('.outline');
   const confirm = dialog.querySelector('.danger');
   const error = dialog.querySelector('[role=alert]');
@@ -491,7 +516,7 @@ function confirmRemoval(plan, titles, finish) {
     confirm.setAttribute('aria-busy', 'true');
     cancel.focus();
     try {
-      records = await discardRecord(plan, pending.signal);
+      records = plan ? await discardRecord(plan, pending.signal) : await clearWork(pending.signal);
     } catch {
       if (!dialog.open) return;
       error.textContent = 'Deletion failed. Nothing was removed. Allow browser storage or free up space, then try again.';
@@ -514,5 +539,5 @@ function confirmRemoval(plan, titles, finish) {
   };
   document.querySelector('main').append(dialog);
   dialog.showModal();
-  return { id: plan.id, cancel: cancel.onclick };
+  return { id: plan?.id, cancel: cancel.onclick };
 }

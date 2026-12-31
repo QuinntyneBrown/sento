@@ -202,6 +202,12 @@ document.addEventListener('click', event => {
 });
 
 if (location.pathname.startsWith('/guides')) {
+  const changes = new BroadcastChannel('sento-plan-removal');
+  changes.onmessage = event => {
+    if (event.data !== 'clear') return;
+    main.replaceChildren();
+    location.replace(location.pathname.split('/').slice(0, 3).join('/') + location.search);
+  };
   window.addEventListener('pageshow', event => {
     if (event.persisted) openLesson();
   });
