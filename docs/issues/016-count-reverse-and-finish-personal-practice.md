@@ -1,6 +1,6 @@
 # 016 — Count, reverse and finish personal practice
 
-**Status:** Open · **Type:** Slice · **Journey:** J04 · **Effort:** 2 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J04 · **Effort:** 2 days
 
 ## Goal
 
@@ -58,14 +58,30 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+Run the three commands above. The [browser spec](../../tests/acceptance/manage-a-plan.spec.mjs) creates synthetic P and Q through the 013 editor on `/plans`. Both select Body scan, Compare two moments and Take one breath. The [page objects](../../tests/acceptance/plan-editor.mjs) extend AppShell and reuse its RecoveryPanel. PersonalPlanPage scopes each StatusNotice to one saved card. All cases run at 390 × 844 touch and 1440 × 900 desktop in light and dark. No browser exemptions apply.
+
+| Criterion | Observed red | Green |
+|---|---|---|
+| L2-011.1 | Four duplicate and four denial cases lacked a saved checkbox. The predicted double count could not occur on the read-only list. | Eight passed. Two views submit true from the same initial state. Reload shows 1 of 3 and 33%. Reversing E1 restores zero. Denial keeps the saved record visible in another tab and retry commits once. |
+| L2-011.2 | Four missing incomplete badges and four stale writes offering retry instead of refresh. | Twelve passed including four added abort regressions. Refresh recovers the completed snapshot. Unchecking E3 leaves 2 of 3 and 67% after reload. Aborting after put preserves both records until retry. |
+| L2-011.3 | Four missing review links at 100%. | Four passed. Both actions disappear on reversal and return after rechecking. Review opens Body scan. Create another focuses the draft and saving R leaves Q identical. |
+
+Implementing-issues and implementing-incrementally guided one progress flow. Engineering-requirements traced L1-005 to L2-011. Writing-software-design-documents covered the saved card, transaction and recovery contract. Writing-html-mocks and extracting-design-systems covered the Progress, Plan complete, Progress undone, Plan created and Update failed frames, [undo](../mocks/notifications/progress/updated.html), [failed write](../mocks/notifications/progress/danger.html), badges and labelled progress bar. Checks passed for 148 mocks, 63 design pages, 192 contrast pairs and 20 layout combinations. This native browser candidate has no Angular, build, type-check or lint command.
+
+Regression checks passed on the integrated candidate with `npm test` (3 viewer tests) and `npx playwright test` (236 tests after integrating 015, including 24 progress cases). After integrating the numbered Open plan controls from 017, all 40 progress and revision cases passed together. The restart and edit tests now check exercises through the UI instead of seeding flags. Repeat the full suite before publication.
+
+**Blocked through 013.** The candidate editor is integrated. Approved exercises remain outstanding through 006 and 004. Obtain the approved files, manifest, signed rights inventory, detached signature and independent reviewer key. Verify admission under 004, repeat 005, 006 and 013, then repeat these commands with admitted exercises before closing J04. Human design and assistive technology review remain separate. No deployment.
 
 ## Notes
 

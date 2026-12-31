@@ -1,4 +1,4 @@
-import { personalPlans } from './storage.js';
+import { personalPlans, savePlan } from './storage.js';
 import { disclosure } from './disclosure.js';
 
 export function showEditor(cards, source) {
@@ -109,7 +109,7 @@ export function showEditor(cards, source) {
         source = null;
         history.replaceState(null, '', '/plans');
       }
-      saved.replaceChildren(...records.map((record, index) => planCard(record, titles, index + 1, source ? null : edit)));
+      saved.replaceChildren(...records.map((record, index) => planCard(record, titles, index + 1, source ? null : edit, refresh, goal)));
       if (!records.length) saved.textContent = 'No plans yet.';
       if (draft) {
         draftId = crypto.randomUUID();
@@ -162,7 +162,7 @@ export function validPlan(record, titles) {
     new Set(record.items.map(item => item.id)).size === record.items.length;
 }
 
-function planCard(record, titles, number, edit) {
+function planCard(record, titles, number, edit, refresh, goal) {
   const panel = document.createElement('article');
   panel.className = 'panel stack';
   if (!validPlan(record, titles)) {
@@ -173,14 +173,12 @@ function planCard(record, titles, number, edit) {
   heading.id = 'plan-' + record.id;
   heading.tabIndex = -1;
   heading.textContent = record.goal;
-  const count = record.items.filter(item => item.done).length;
-  const total = record.items.length;
+  const badge = document.createElement('span');
+  badge.className = 'tag';
   const summary = document.createElement('strong');
-  summary.textContent = count + ' of ' + total + ' complete · ' + Math.round(100 * count / total) + '%';
+  summary.setAttribute('role', 'status');
   const progress = document.createElement('progress');
-  progress.max = total;
-  progress.value = count;
-  progress.setAttribute('aria-label', summary.textContent);
+  progress.max = record.items.length;
   const revise = document.createElement('button');
   revise.type = 'button';
   revise.className = 'outline';
@@ -197,21 +195,97 @@ function planCard(record, titles, number, edit) {
     open.setAttribute('aria-expanded', String(!expanded));
     open.textContent = (expanded ? 'Open' : 'Close') + ' plan ' + number;
     revise.hidden = expanded;
-    for (const box of list.querySelectorAll('input')) box.hidden = expanded;
+    actions.hidden = expanded || progress.value !== progress.max;
+    for (const box of boxes) {
+      box.hidden = expanded;
+      box.disabled = expanded;
+    }
   };
   const list = document.createElement('ul');
-  for (const item of record.items) {
+  const alert = document.createElement('div');
+  alert.setAttribute('role', 'alert');
+  alert.className = 'warn row';
+  alert.hidden = true;
+  const actions = document.createElement('div');
+  actions.className = 'row';
+  for (const { id } of record.items) {
+    const review = document.createElement('a');
+    review.textContent = 'Review ' + titles.get(id);
+    review.href = '/exercise/' + id;
+    actions.append(review);
+  }
+  const another = document.createElement('button');
+  another.className = 'primary';
+  another.textContent = 'Create another plan';
+  another.onclick = () => goal.focus();
+  actions.append(another);
+
+  const boxes = record.items.map(item => {
     const row = document.createElement('li');
+    const label = document.createElement('label');
+    label.className = 'row line';
     const box = document.createElement('input');
     box.type = 'checkbox';
-    box.checked = item.done;
-    box.disabled = true;
     box.hidden = true;
-    box.setAttribute('aria-label', titles.get(item.id));
-    row.append(box, titles.get(item.id));
+    box.onchange = () => {
+      const items = record.items.map(entry => entry.id === item.id ? { ...entry, done: box.checked } : entry);
+      change({ ...record, items }, box);
+    };
+    label.append(box, titles.get(item.id));
+    row.append(label);
     list.append(row);
+    return box;
+  });
+
+  function render() {
+    open.disabled = revise.disabled = false;
+    const count = record.items.filter(item => item.done).length;
+    const total = record.items.length;
+    actions.hidden = count !== total || open.getAttribute('aria-expanded') !== 'true';
+    badge.textContent = count === total ? 'Complete' : 'In progress';
+    summary.textContent = count + ' of ' + total + ' complete · ' + Math.round(100 * count / total) + '%';
+    progress.value = count;
+    progress.setAttribute('aria-label', summary.textContent);
+    boxes.forEach((box, index) => {
+      box.checked = record.items[index].done;
+      box.disabled = box.hidden;
+    });
   }
-  panel.append(heading, summary, progress, list, open);
+
+  async function change(desired, box) {
+    alert.hidden = true;
+    open.disabled = revise.disabled = true;
+    for (const input of boxes) input.disabled = true;
+    try {
+      if (!await savePlan(record, desired)) {
+        return recover('Plan changed in another view.', 'Refresh', async () => {
+          await refresh();
+          const current = document.getElementById(heading.id);
+          current?.parentElement.querySelector('[aria-expanded="false"]')?.click();
+          current?.focus();
+        });
+      }
+      record = desired;
+      render();
+      box.focus();
+    } catch {
+      recover('Progress not saved.', 'Try again', () => change(desired, box));
+    }
+  }
+
+  function recover(message, action, retry) {
+    render();
+    alert.textContent = message + ' ';
+    const button = document.createElement('button');
+    button.textContent = action;
+    button.onclick = retry;
+    alert.append(button);
+    alert.hidden = false;
+    button.focus();
+  }
+
+  render();
+  panel.append(heading, badge, summary, progress, list, open, alert, actions);
   if (edit) panel.append(revise);
   return panel;
 }

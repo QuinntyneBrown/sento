@@ -18,6 +18,8 @@ On selection, read the same key again inside one write transaction. Append one u
 
 The service coalesces concurrent submits by draft ID. A transaction inserts once or replaces the expected record. Edits intersect completed IDs with retained choices and initialize additions as unfinished. Cancel drops the draft. The list numbers plans in IndexedDB key order. Each Open plan button reveals that record’s exercise states and edit action. The editor keeps the original record apart from the form. It reads the key again inside the write transaction and rejects a missing or changed record before replacement. A retry repeats this check. Cancel returns focus to the original plan. A restart reads each plan independently.
 
+The saved card on `/plans` compares the goal and ordered ID/flag pairs inside a personal store transaction. An identical result needs no write. On conflict the card offers Refresh, preserving the editor draft. On denial or abort Try again repeats the same desired state. Review links open the corresponding exercise. Create another plan focuses the goal field without erasing pending input.
+
 Each explicit check sets a Boolean by exercise ID. The summary displays done count, total and `round(100 × done / total)`. Equality of counts alone enables Review and Create another. Removing a check clears completion after commit. Failed edits retain the draft for retry.
 
 **Acceptance test design.** Each row names a proposed test in `tests/acceptance/manage-a-plan.spec.mjs`. The [test strategy](../../README.md) defines shared fixtures, objects and evidence.

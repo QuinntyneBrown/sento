@@ -21,6 +21,14 @@ export class PlanEditor extends AppShell {
   saveChanges() { return this.form.getByRole('button', { name: 'Save changes' }).click(); }
   select() { return this.exercise.check(); }
   selectAnother() { return this.main.locator('form').getByRole('checkbox', { name: /Switch seats/ }).check(); }
+  async create(goal) {
+    await this.enter(goal);
+    await this.select();
+    await this.form.getByRole('checkbox', { name: /Compare two moments/ }).check();
+    await this.form.getByRole('checkbox', { name: /Take one breath/ }).check();
+    await this.save();
+    await this.main.getByRole('heading', { name: goal, exact: true }).waitFor();
+  }
   async reselect() { await this.exercise.uncheck(); await this.select(); }
   save() { return this.submit.click(); }
   twice() {
@@ -57,17 +65,17 @@ export class PlanEditor extends AppShell {
       };
     });
   }
-  abortOnce() {
-    return this.page.evaluate(() => {
-      const original = IDBObjectStore.prototype.add;
-      IDBObjectStore.prototype.add = function (...args) {
+  abortOnce(operation = 'add') {
+    return this.page.evaluate(method => {
+      const original = IDBObjectStore.prototype[method];
+      IDBObjectStore.prototype[method] = function (...args) {
         if (this.name !== 'personal') return original.apply(this, args);
-        IDBObjectStore.prototype.add = original;
+        IDBObjectStore.prototype[method] = original;
         const request = original.apply(this, args);
         request.onsuccess = () => this.transaction.abort();
         return request;
       };
-    });
+    }, operation);
   }
 }
 
@@ -81,6 +89,26 @@ export class PersonalPlanPage extends AppShell {
     this.empty = this.main.getByText('No plans yet.');
   }
   goalNamed(value) { return this.goals.filter({ hasText: value }); }
+  plan(goal) {
+    const row = this.rows.filter({ has: this.page.getByRole('heading', { name: goal, exact: true }) });
+    return {
+      row,
+      open: () => row.getByRole('button', { name: /^Open plan / }).click(),
+      notice: new StatusNotice(row, true),
+      badge: row.locator('.tag'),
+      refresh: row.getByRole('button', { name: 'Refresh' }),
+      another: row.getByRole('button', { name: 'Create another plan' }),
+      review: row.getByRole('link', { name: 'Review Body scan' }),
+      box: name => row.getByRole('checkbox', { name }),
+      progress: row.getByRole('progressbar'),
+    };
+  }
+  async otherView() {
+    const view = new PersonalPlanPage(await this.page.context().newPage(), this.origin);
+    await view.open(this.origin + '/plans');
+    return view;
+  }
+  reloadPlans() { return this.open(this.origin + '/plans'); }
   reload() { return this.page.reload(); }
 }
 
@@ -100,7 +128,7 @@ export class PlansPage extends PersonalPlanPage {
 }
 
 export class StatusNotice {
-  constructor(page) {
-    this.message = page.locator('#result');
+  constructor(container, progress = false) {
+    this.message = progress ? container.getByRole('status') : container.locator('#result');
   }
 }

@@ -36,7 +36,7 @@ Start with a blank goal. Initially correction yields no saved plan. Retry a fail
 - [ ] [013 — Save a validated goal with distinct exercises](013-save-a-validated-goal-with-distinct-exercises.md) — L2-010.1, L2-010.2, L2-010.3, L2-013.2. [Candidate verified](013-save-a-validated-goal-with-distinct-exercises.md#verification), pending approved exercises through 006.
 - [ ] [014 — Skip reflection and carry practice into a draft](014-skip-reflection-and-carry-practice-into-a-draft.md) — L2-005.2 passes with 013 on the candidate. Both await approved exercises.
 - [ ] [015 — Add a lesson exercise to a saved plan](015-add-a-lesson-exercise-to-a-saved-plan.md) — L2-010.4. [Candidate verified](015-add-a-lesson-exercise-to-a-saved-plan.md#verification), pending approved exercises through 014.
-- [ ] [016 — Count, reverse and finish personal practice](016-count-reverse-and-finish-personal-practice.md) — L2-011.1, L2-011.2, L2-011.3
+- [ ] [016 — Count, reverse and finish personal practice](016-count-reverse-and-finish-personal-practice.md) — L2-011.1, L2-011.2, L2-011.3. [Candidate verified](016-count-reverse-and-finish-personal-practice.md#verification), pending 013 admission.
 - [ ] [017 — Reopen and revise one of two similar plans](017-reopen-and-revise-one-of-two-similar-plans.md) — L2-012.1, L2-012.2, L2-012.3 · Candidate verified with synthetic progress. Awaiting 016.
 - [ ] [018 — Keep goals within the original browser profile](018-keep-goals-within-the-original-browser-profile.md) — L2-013.3, L2-013.4
 - [ ] [019 — Cancel or confirm deletion of one plan](019-cancel-or-confirm-deletion-of-one-plan.md) — L2-014.1, L2-014.2

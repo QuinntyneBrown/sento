@@ -87,34 +87,34 @@
 <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do dont</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
 </header>
 <section class="ds-section" id="overview"><h2>01 · Overview</h2>
-<p>Extracted from the linked screen. Additional variants illustrate the shared contract.</p><p>Show how much of a plan is complete. Avoid inventing a percentage during loading.</p><div class="sento demo"><label>1 of 3 complete<progress max="3" value="1"></progress></label></div></section>
+<p>Extracted from the linked screen. Additional variants illustrate the shared contract.</p><p>Show how much of a plan is complete. Avoid inventing a percentage during loading.</p><div class="sento demo"><label>1 of 3 complete · 33%<progress max="3" value="1"></progress></label></div></section>
 <section class="ds-section" id="anatomy"><h2>02 · Anatomy</h2>
-<div class="ds-anatomy"><figure class="ds-anatomy__figure sento"><label>1 of 3 complete<progress max="3" value="1"></progress></label></figure><ol class="ds-anatomy__list"><li>Label</li><li>Track</li><li>Value</li></ol></div></section>
+<div class="ds-anatomy"><figure class="ds-anatomy__figure sento"><label>1 of 3 complete · 33%<progress max="3" value="1"></progress></label></figure><ol class="ds-anatomy__list"><li>Label</li><li>Track</li><li>Value</li></ol></div></section>
 <section class="ds-section" id="variants"><h2>03 · Variants</h2>
-<p>Start with determinate. Give a count as well as a percentage.</p><div class="samples"><div class="sento demo"><small class="caption-label">Determinate</small><label>1 of 3 complete<progress max="3" value="1"></progress></label></div>
+<p>Start with determinate. Give a count as well as a percentage.</p><div class="samples"><div class="sento demo"><small class="caption-label">Determinate</small><label>1 of 3 complete · 33%<progress max="3" value="1"></progress></label></div>
 <div class="sento demo"><small class="caption-label">Indeterminate</small><label>Saving…<progress max="3" ></progress></label></div>
-<div class="sento demo"><small class="caption-label">Labelled</small><label>1 of 3 complete<progress max="3" value="1"></progress></label></div>
-<div class="sento demo"><small class="caption-label">Success</small><label>3 of 3 complete<progress max="3" value="3"></progress></label></div>
-<div class="sento demo"><small class="caption-label">Danger</small><label>1 of 3 complete<progress max="3" value="1"></progress></label>! Sync failed</div>
+<div class="sento demo"><small class="caption-label">Labelled</small><label>1 of 3 complete · 33%<progress max="3" value="1"></progress></label></div>
+<div class="sento demo"><small class="caption-label">Success</small><label>3 of 3 complete · 100%<progress max="3" value="3"></progress></label></div>
+<div class="sento demo"><small class="caption-label">Danger</small><label>1 of 3 complete · 33%<progress max="3" value="1"></progress></label>! Sync failed</div>
 </div></section>
 <section class="ds-section" id="sizes"><h2>04 · Sizes</h2>
-<p>One fluid size follows its container. Let the track fill the available width.</p><div class="samples"><div class="sento demo"><small class="caption-label">Md</small><label>1 of 3 complete<progress max="3" value="1"></progress></label></div>
+<p>One fluid size follows its container. Let the track fill the available width.</p><div class="samples"><div class="sento demo"><small class="caption-label">Md</small><label>1 of 3 complete · 33%<progress max="3" value="1"></progress></label></div>
 </div></section>
 <section class="ds-section" id="states"><h2>05 · States</h2>
-<p>Frozen examples show visual states. Use the linked mocks for full journeys. Static elements have no pointer or keyboard states.</p><details class="matrix" open><summary>Determinate · 2 states</summary><div class="samples"><div class="sento demo"><small class="caption-label">Default</small><label>1 of 3 complete<progress max="3" value="1"></progress></label></div>
-<div class="sento demo"><small class="caption-label">Complete</small><label>3 of 3 complete<progress max="3" value="3"></progress></label></div>
+<p>Frozen examples show visual states. Use the linked mocks for full journeys. Static elements have no pointer or keyboard states.</p><details class="matrix" open><summary>Determinate · 2 states</summary><div class="samples"><div class="sento demo"><small class="caption-label">Default</small><label>1 of 3 complete · 33%<progress max="3" value="1"></progress></label></div>
+<div class="sento demo"><small class="caption-label">Complete</small><label>3 of 3 complete · 100%<progress max="3" value="3"></progress></label></div>
 </div></details>
 <details class="matrix" ><summary>Indeterminate · 2 states</summary><div class="samples"><div class="sento demo"><small class="caption-label">Default</small><label>Saving…<progress max="3" ></progress></label></div>
 <div class="sento demo"><small class="caption-label">Complete</small><label>Saving…<progress max="3" ></progress></label></div>
 </div></details>
-<details class="matrix" ><summary>Labelled · 2 states</summary><div class="samples"><div class="sento demo"><small class="caption-label">Default</small><label>1 of 3 complete<progress max="3" value="1"></progress></label></div>
-<div class="sento demo"><small class="caption-label">Complete</small><label>3 of 3 complete<progress max="3" value="3"></progress></label></div>
+<details class="matrix" ><summary>Labelled · 2 states</summary><div class="samples"><div class="sento demo"><small class="caption-label">Default</small><label>1 of 3 complete · 33%<progress max="3" value="1"></progress></label></div>
+<div class="sento demo"><small class="caption-label">Complete</small><label>3 of 3 complete · 100%<progress max="3" value="3"></progress></label></div>
 </div></details>
-<details class="matrix" ><summary>Success · 2 states</summary><div class="samples"><div class="sento demo"><small class="caption-label">Default</small><label>3 of 3 complete<progress max="3" value="3"></progress></label></div>
-<div class="sento demo"><small class="caption-label">Complete</small><label>3 of 3 complete<progress max="3" value="3"></progress></label></div>
+<details class="matrix" ><summary>Success · 2 states</summary><div class="samples"><div class="sento demo"><small class="caption-label">Default</small><label>3 of 3 complete · 100%<progress max="3" value="3"></progress></label></div>
+<div class="sento demo"><small class="caption-label">Complete</small><label>3 of 3 complete · 100%<progress max="3" value="3"></progress></label></div>
 </div></details>
-<details class="matrix" ><summary>Danger · 2 states</summary><div class="samples"><div class="sento demo"><small class="caption-label">Default</small><label>1 of 3 complete<progress max="3" value="1"></progress></label>! Sync failed</div>
-<div class="sento demo"><small class="caption-label">Complete</small><label>3 of 3 complete<progress max="3" value="3"></progress></label>! Sync failed</div>
+<details class="matrix" ><summary>Danger · 2 states</summary><div class="samples"><div class="sento demo"><small class="caption-label">Default</small><label>1 of 3 complete · 33%<progress max="3" value="1"></progress></label>! Sync failed</div>
+<div class="sento demo"><small class="caption-label">Complete</small><label>3 of 3 complete · 100%<progress max="3" value="3"></progress></label>! Sync failed</div>
 </div></details>
 </section>
 <section class="ds-section" id="responsive"><h2>06 · Responsive</h2>
@@ -122,9 +122,9 @@
 <tr><td>360px</td><td>Stack related content and allow labels to wrap.</td></tr>
 <tr><td>768px</td><td>Use the eight-column grid and 24px gutters.</td></tr>
 <tr><td>1280px</td><td>Use twelve columns inside the 1140px shell.</td></tr>
-</tbody></table></div><div class="sento demo"><label>1 of 3 complete<progress max="3" value="1"></progress></label>! Sync failed</div></section>
+</tbody></table></div><div class="sento demo"><label>1 of 3 complete · 33%<progress max="3" value="1"></progress></label>! Sync failed</div></section>
 <section class="ds-section" id="theming"><h2>07 · Theming</h2>
-<p>Override semantic roles at the theme boundary. Keep text and surface pairs together.</p><div class="ds-themes"><div class="sento" data-theme="light"><label>1 of 3 complete<progress max="3" value="1"></progress></label></div><div class="sento" data-theme="dark"><label>1 of 3 complete<progress max="3" value="1"></progress></label></div></div></section>
+<p>Override semantic roles at the theme boundary. Keep text and surface pairs together.</p><div class="ds-themes"><div class="sento" data-theme="light"><label>1 of 3 complete · 33%<progress max="3" value="1"></progress></label></div><div class="sento" data-theme="dark"><label>1 of 3 complete · 33%<progress max="3" value="1"></progress></label></div></div></section>
 <section class="ds-section" id="accessibility"><h2>08 · Accessibility</h2>
 <p>Native progress with visible label. See the <a href="https://www.w3.org/WAI/ARIA/apg/patterns/">WAI-ARIA Authoring Practices</a>.</p><div class="ds-table-wrap"><table class="ds-table"><thead><tr><th scope="col">Key</th><th scope="col">Effect</th></tr></thead><tbody>
 <tr><td>Tab / Shift+Tab</td><td>Keep the reading position stable and leave static content out of the Tab order.</td></tr>

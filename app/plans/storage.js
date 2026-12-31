@@ -21,15 +21,20 @@ export function personalPlans(draft, original) {
   });
 }
 
-export function appendExercise(plan, id, signal) {
+export async function appendExercise(plan, id, signal) {
+  const desired = { ...plan, items: [...plan.items, { id, done: false }] };
+  return await savePlan(plan, desired, signal) ? 'added' : 'conflict';
+}
+
+// Compare and write under the same lock. A matching replay needs no put.
+export function savePlan(plan, desired, signal) {
   return transact('readwrite', store => {
-    signal.throwIfAborted();
-    signal.addEventListener('abort', () => store.transaction.abort(), { once: true });
+    signal?.throwIfAborted();
+    signal?.addEventListener('abort', () => store.transaction.abort(), { once: true });
     const read = store.get(plan.id);
-    let result = 'conflict';
+    let result = false;
     read.onsuccess = () => {
       const current = read.result;
-      const desired = { ...plan, items: [...plan.items, { id, done: false }] };
       if (JSON.stringify(current) === JSON.stringify(plan)) {
         try {
           store.put(desired);
@@ -38,7 +43,7 @@ export function appendExercise(plan, id, signal) {
           return;
         }
       } else if (JSON.stringify(current) !== JSON.stringify(desired)) return;
-      result = 'added';
+      result = true;
     };
     return () => result;
   });
