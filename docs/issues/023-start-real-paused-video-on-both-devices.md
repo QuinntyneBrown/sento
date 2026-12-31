@@ -105,3 +105,17 @@ covering that content is still needed for exact full-page verification.
 The A/AA audit caught the visible caption state missing from the button's
 accessible name. The name now includes both state words and stays steady over
 activation. The pressed state communicates the current setting.
+
+## Lesson entry spacing
+
+Direct video entry uses the format and actual duration in the metadata strip.
+The back action fits beside the tag on the journey devices. The required
+preview label occupies space above the lesson, and the transcript follows the
+player without a blank live-region row. Restoration messages still appear
+and are announced when the player recovers.
+
+Direct entry leaves the keyboard at the document start so Tab reaches the
+skip link. Guided reading and recovery still focus their destination heading.
+The paused-lesson checks cover both videos, both themes, first Tab, and
+transcript spacing on desktop and phone. The secure preview test also
+checks that the pause lesson exposes its disclosure and fits its metadata row.

@@ -33,6 +33,13 @@ export class LessonPage extends AppShell {
   caption = this.page.locator('figure:has(img[alt="Landscape"]) > figcaption');
   credits = this.caption.getByRole('link', { name: 'Media credits' });
   readCredits() { return this.credits.click(); }
+  tabFromEntry() { return this.page.keyboard.press('Tab'); }
+
+  async videoMetadataAligned() {
+    const back = this.main.getByRole('link', { name: 'Back to explore', exact: true });
+    const [tag, link] = await Promise.all([this.topic.boundingBox(), back.boundingBox()]);
+    return Math.abs(tag.y + tag.height / 2 - link.y - link.height / 2) < 1;
+  }
 }
 
 export class CreditsPage extends AppShell {

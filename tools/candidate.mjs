@@ -62,7 +62,7 @@ export function candidate({ secure = false, preview = true, videoFixture = false
     id: 'LAND-01', channel: 'web', edit: 'resize', svg: resize
   }, { imagePath: previewIllustration });
   if (preview && !art.approved) throw new Error(art.id + ': ' + art.reason);
-  const label = '<p class="notice">Local example data · Not approved for release</p>';
+  const label = '<p class="notice preview-disclosure">Local example data · Not approved for release</p>';
   const serve = secure ? handler => secureServer(localTLS(), handler) : createServer;
   return serve(async (request, response) => {
     if (secure) {

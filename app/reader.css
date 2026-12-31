@@ -47,7 +47,7 @@ html {
   text-underline-offset: 0.2em;
 }
 
-.sento main {
+.sento main:not(:has(> .player)) {
   font: var(--text-body);
 }
 
@@ -61,6 +61,16 @@ html {
 .sento :focus-visible {
   outline-color: var(--color-focus-ring);
 }
+
+/* The preview notice can use the space above the lesson without overlapping it. */
+.sento .preview-disclosure + main:has(> .player) {
+  padding-block-start: max(0px, calc(
+    clamp(var(--measure-1p5rem), var(--measure-4vw), var(--measure-3p5rem)) - 1lh - 2 * var(--space-2)
+  ));
+}
+
+/* Keep the live region present without an empty grid row before the transcript. */
+.sento [data-restored]:empty { position: absolute; }
 
 .sento .player-stage { position: relative; }
 

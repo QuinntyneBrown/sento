@@ -143,7 +143,7 @@ async function openLesson(retrying = false) {
       const heading = element('h1', card.title);
       heading.tabIndex = -1;
       document.title = card.title + ' · Sento';
-      main.replaceChildren(lessonMeta(catalog.topics[card.topics[0]] + ' · Video · ' + card.minutes + ' min'),
+      main.replaceChildren(lessonMeta('Video lesson · ' + card.minutes + ' min'),
         heading, panel);
     } else {
       const { card, body } = await resource(catalog, id, 'article');
@@ -159,7 +159,10 @@ async function openLesson(retrying = false) {
         ...articleView(body, activity.card, catalog.release, session));
     }
     session?.show();
-    if (retrying || document.activeElement === document.body) main.querySelector('h1')?.focus();
+    const directVideo = !guided && main.querySelector('video');
+    if (retrying || (!directVideo && document.activeElement === document.body)) {
+      main.querySelector('h1')?.focus();
+    }
   } catch {
     document.title = 'Lesson unavailable · Sento';
     const view = document.querySelector('#unavailable').content.cloneNode(true);

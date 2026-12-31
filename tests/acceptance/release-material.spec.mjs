@@ -107,6 +107,10 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           expect((await page.request.get(closedOrigin + image.pathname)).status()).toBe(404);
           await lesson.readCredits();
           await expect(new CreditsPage(page).title).toHaveText('Media credits');
+          await lesson.open(origin + '/lesson/pause?release=v1');
+          await expect(lesson.title).toHaveText('A moment to pause');
+          await expect(lesson.candidateLabel).toBeVisible();
+          expect(await lesson.videoMetadataAligned()).toBe(true);
         } finally {
           await context.close();
           await server[Symbol.asyncDispose]();

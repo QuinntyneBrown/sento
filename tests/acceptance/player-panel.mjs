@@ -7,7 +7,8 @@ export class PlayerPanel {
     this.page = lesson.page;
     this.video = lesson.main.locator('video');
     this.state = lesson.main.getByRole('status');
-    this.transcript = lesson.main.locator('summary');
+    this.transcriptPanel = lesson.main.locator('details');
+    this.transcript = this.transcriptPanel.locator('summary');
     this.paragraphs = lesson.main.locator('details p');
     this.clock = lesson.main.getByRole('timer');
     this.play = lesson.main.getByRole('button', { name: 'Play', exact: true });
@@ -42,6 +43,11 @@ export class PlayerPanel {
       seekHeight: seek.height,
       controlsAligned: play.y === captions.y && play.y === mute.y,
     };
+  }
+
+  async transcriptGap() {
+    const [player, transcript] = await Promise.all([this.panel.boundingBox(), this.transcriptPanel.boundingBox()]);
+    return transcript.y - player.y - player.height;
   }
 
   block(extension) {

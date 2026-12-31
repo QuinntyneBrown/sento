@@ -42,7 +42,11 @@ matrix(() => {
       await expect(player.state).toBeVisible();
       await expect(lesson.title).toHaveText(title);
       await expect(lesson.title).toBeVisible();
-      await expect(lesson.topic).toContainText('Video · 1 min');
+      await expect(lesson.topic).toHaveText('Video lesson · 1 min');
+      expect(await lesson.videoMetadataAligned()).toBe(true);
+      expect(await player.transcriptGap()).toBe(page.viewportSize().width === 390 ? 16 : 24);
+      await lesson.tabFromEntry();
+      await expect(lesson.skip).toBeFocused();
       await expect(player.clock).toHaveText('0:00 / 0:20');
       await expect(player.clock).toBeVisible();
       await expect(player.video).toBeVisible();
