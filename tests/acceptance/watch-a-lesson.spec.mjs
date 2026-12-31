@@ -98,6 +98,29 @@ matrix(() => {
   for (const [id, exerciseId, name] of [
     ['focus', 'body-scan', 'Body scan'], ['pause', 'take-one-breath', 'Take one breath']
   ]) {
+    test('L2-007.2 practice from transcript without video ' + id, async ({ page, origin, hasTouch }) => {
+      const lesson = new LessonPage(page, origin, name);
+      const player = new PlayerPanel(lesson);
+      await player.block('mp4');
+      await lesson.open(origin + '/lesson/' + id);
+      await expect(lesson.activity).toBeHidden();
+      await player.activate(player.transcript);
+      await expect(player.paragraphs).toHaveCount(5);
+      await expect(lesson.activity).toBeVisible();
+      await expect(player.video).toHaveJSProperty('currentTime', 0);
+      await player.activate(player.transcript);
+      await expect(lesson.activity).toBeHidden();
+      await player.activate(player.play);
+      await expect(lesson.recovery.message).toContainText('Video unavailable');
+      await player.activate(player.transcript);
+      await expect(lesson.activity).toHaveAttribute('href', '/exercise/' + exerciseId + '?release=v1');
+      expect(await lesson.fits()).toBe(true);
+      const exercise = await lesson.follow(hasTouch);
+      await expect(exercise.title).toHaveText(name);
+      await exercise.returnToDiscovery();
+      await expect(new DiscoveryPage(page, origin).title).toHaveText('Find a lesson');
+    });
+
     test('L2-006.3 pause, recover an interrupted seek, replay and practice ' + id, async ({ page, origin, hasTouch }) => {
       const lesson = new LessonPage(page, origin, name);
       const player = new PlayerPanel(lesson);

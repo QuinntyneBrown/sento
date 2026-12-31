@@ -80,6 +80,8 @@ The tests accelerate only the remaining playback to 4× and wait for the browser
 
 **Scope.** Implementing-issues and implementing-incrementally guide the browser checks. Engineering-requirements, writing-html-mocks, extracting-design-systems and writing-software-design-documents cover the requirements and handoff design. The static JavaScript reader has no Angular project, build, type check or lint command.
 
+**Transcript handoff.** The [025 integration cases](025-offer-synchronized-captions-and-independent-descriptions.md#verification) also exercise the same named link from the open transcript without requiring a playback event.
+
 **Prerequisites.** Keep J08 at 0% of four days pending 023 and 011. Both have candidate implementations. Admission through 004 still needs approved files, manifest, signed inventory, detached signature, independent reviewer key and rights proofs. Run the [release check](../detailed-designs/publication/release-material/README.md), recheck 011 and 023 and repeat both commands above on admitted resources. Editorial, design and assistive technology sign-off remain separate.
 
 ## Notes

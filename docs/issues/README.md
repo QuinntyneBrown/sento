@@ -69,7 +69,7 @@ The [implementation plan](implementation-plan.md) lists only work to build. Jour
 
 - [023 — Start real paused video on both devices](023-start-real-paused-video-on-both-devices.md) · J08 · 2d · Candidate playback verified. Awaiting 007 and 009.
 - [024 — Seek, replay and continue into practice](024-seek-replay-and-continue-into-practice.md) · J08 · 2d · Candidate handoff verified. Awaiting 023 and 011 approval.
-- [025 — Offer synchronized captions and independent descriptions](025-offer-synchronized-captions-and-independent-descriptions.md) · J09 · 3d · Both candidate clips pass. Awaiting 023 approval and signed review.
+- [025 — Offer synchronized captions and independent descriptions](025-offer-synchronized-captions-and-independent-descriptions.md) · J09 · 3d · Both candidate transcripts lead to practice without playback. Awaiting 023 approval and signed review.
 - [026 — Preview and start two ordered learning plans](026-preview-and-start-two-ordered-learning-plans.md) · J01 · 2d
 - [027 — Advance one guided step at a time](027-advance-one-guided-step-at-a-time.md) · J01 · 1d
 - [028 — Resume, review and reopen completed steps](028-resume-review-and-reopen-completed-steps.md) · J05 · 2d

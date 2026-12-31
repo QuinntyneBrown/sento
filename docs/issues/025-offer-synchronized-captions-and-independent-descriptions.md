@@ -69,6 +69,10 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Verification
 
+**Integrated practice from text (023–025).** On `5fffe5b`, all eight new cases failed because the practice link stayed hidden after the transcript loaded. Run `npx playwright test tests/acceptance/watch-a-lesson.spec.mjs -g 'practice from transcript'`. Both lessons now pass at 390 × 844 touch and 1440 × 900 keyboard in light and dark. Open the text without starting video, collapse it, block playback and reopen the text. The same release-specific link opens Body scan or Take one breath and the learner can return to discovery. This uses the existing transcript mock and practice control. No new component, token or media file was needed.
+
+All 82 combined player cases passed with `npx playwright test tests/acceptance/watch-a-lesson.spec.mjs --fully-parallel --workers=4 --output=../video`. Run `npm run readiness` and `npm test` for regressions. Keep the candidate separate from release evidence.
+
 The three commands above exercise [watch-a-lesson.spec.mjs](../../tests/acceptance/watch-a-lesson.spec.mjs) on both 023 lessons at 390 × 844 touch and 1440 × 900 desktop in both themes. Before 023 arrived, a temporary fixture exposed a missing speaker change, empty transcript and silent return action. All 20 isolated cases passed. The fixture was retired and the tests repeated against d1608c7 before editing its player or clips.
 
 - L2-007.1 failed 16 cases on missing Coach labels and absent track recovery. All 16 passed on the rebuilt clips. The tests follow each active cue during playback, compare its start with the [independent sheet](../videos/alternatives.md), toggle off, on and off again, and retry a failed track without closing the transcript.

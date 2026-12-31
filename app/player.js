@@ -18,7 +18,12 @@ export function player(title, { id, release, seconds }, activity) {
   video.setAttribute('aria-label', title);
   video.poster = source + '.png';
   captions(panel, video, source);
-  transcript(panel, source, id, release);
+  const details = panel.querySelector('details');
+  function updateActivity() {
+    const reading = details.open && details.querySelector('[data-text] p');
+    activity.hidden = !video.ended && !reading;
+  }
+  transcript(details, source, id, release, updateActivity);
   video.src = source + '.mp4';
 
   function update() {
@@ -36,14 +41,14 @@ export function player(title, { id, release, seconds }, activity) {
   };
   video.onpause = video.onended = video.onseeked = () => {
     update();
-    activity.hidden = !video.ended;
+    updateActivity();
     if (!error.hidden || !video.paused) return;
     state.textContent = video.ended ? 'End of lesson. Replay or try the exercise.' : 'Paused';
     play.textContent = video.ended ? 'Replay' : 'Play';
   };
   function failed() {
     seek.disabled = true;
-    activity.hidden = true;
+    updateActivity();
     state.textContent = 'Stopped';
     play.hidden = true;
     error.hidden = false;
@@ -52,7 +57,7 @@ export function player(title, { id, release, seconds }, activity) {
   video.onerror = failed;
   function start() {
     if (video.ended) video.currentTime = 0;
-    activity.hidden = true;
+    updateActivity();
     state.textContent = 'Loading…';
     play.textContent = 'Pause';
     video.play().catch(reason => {
@@ -118,8 +123,7 @@ function captions(panel, video, source) {
   reflect();
 }
 
-function transcript(panel, source, id, release) {
-  const details = panel.querySelector('details');
+function transcript(details, source, id, release, updateActivity) {
   const text = details.querySelector('[data-text]');
   const status = details.querySelector('[aria-live]');
   const error = details.querySelector('[role=alert]');
@@ -142,6 +146,7 @@ function transcript(panel, source, id, release) {
         p.textContent = line;
         text.append(p);
       }
+      updateActivity();
       if (!error.hidden && details.open) details.querySelector('summary').focus();
       error.hidden = true;
     } catch {
@@ -152,6 +157,9 @@ function transcript(panel, source, id, release) {
     }
   }
 
-  details.ontoggle = () => { if (details.open) load(); };
+  details.ontoggle = () => {
+    updateActivity();
+    if (details.open) load();
+  };
   retry.onclick = load;
 }
