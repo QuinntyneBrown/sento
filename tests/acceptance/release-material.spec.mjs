@@ -3,7 +3,7 @@
 // Description: Check build files before any browser view exists, then correct rejected assets. Inspect visible attribution and revalidate before atomic approval.
 import { test, expect } from '@playwright/test';
 import { createHash, generateKeyPairSync, sign } from 'node:crypto';
-import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
@@ -293,6 +293,27 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
     test.describe(width + ' ' + colorScheme, () => {
       test.use({ viewport: { width, height }, hasTouch: width === 390, colorScheme });
       test.use({ ignoreHTTPSErrors: true });
+      test('L2-016.3 — wait for a submission and retry an unreadable one', async ({ page }, info) => {
+        const fixture = candidate(info);
+        const { server, url, maintainer } = await startPublisher(fixture);
+        try {
+          const ui = new PublisherPage(page);
+          await ui.authenticate(url, maintainer);
+          await ui.open(url);
+          await expect(ui.empty).toBeVisible();
+          await expect(ui.approve).toHaveCount(0);
+          fixture.prepare();
+          chmodSync(fixture.inputs[1], 0o000);
+          await ui.refresh();
+          await expect(ui.interruption).toBeVisible();
+          await expect(ui.approve).toHaveCount(0);
+          chmodSync(fixture.inputs[1], 0o600);
+          await ui.retry();
+          await expect(ui.approve).toBeEnabled();
+          expect(readFileSync(fixture.live, 'utf8')).toBe('previous');
+        } finally { server.close(); }
+      });
+
       for (const fault of ['expired', 'missing', 'hidden']) {
         test('L2-016.3 — ' + fault + ' blocks approval until corrected', async ({ page }, info) => {
           const fixture = candidate(info);
@@ -309,6 +330,8 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
             await ui.authenticate(url, maintainer);
             await ui.open(url);
             await expect(ui.recovery.message).toContainText('C1');
+            await expect(ui.record('C1')).toContainText('Permission · ' +
+              { expired: 'Expired', missing: 'Missing evidence', hidden: 'Recorded' }[fault]);
             await expect(ui.approve).toBeDisabled();
             if (fault === 'missing') {
               await ui.holdFormNavigation();

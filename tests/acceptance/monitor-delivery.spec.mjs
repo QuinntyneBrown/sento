@@ -85,6 +85,9 @@ matrix(() => {
   test('L2-023.3 retain aggregate counts and latency without private fields', async ({ page }) => {
     const job = await rehearsal(page);
     try {
+      const empty = new HealthPage(page);
+      await empty.open(job.url);
+      await expect(empty.empty).toBeVisible();
       for (let i = 0; i < 3; i++) await job.minute(paths);
       await job.minute();
       for (const path of paths) {
@@ -104,7 +107,14 @@ matrix(() => {
         expect(metric.histogram.reduce((sum, n) => sum + n, 0)).toBe(5);
         expect(snapshot.logs.filter(row => row.resource === name)).toHaveLength(5);
       }
-      await expect(ui.main).toContainText('4 failures');
+      await expect(ui.review).toContainText(/p95 \d+ ms · Error rate 80\.0%/);
+      expect(await ui.refreshOpacity(false)).toBe('0');
+      expect(await ui.refreshOpacity(true)).toBe('1');
+      await expect(ui.counts.first()).toBeHidden();
+      await ui.showCounts();
+      await expect(ui.counts).toHaveCount(3);
+      for (const name of classes) await expect(ui.counts.filter({ hasText: name })).toContainText('4 failures');
+      expect(await ui.fits()).toBe(true);
     } finally { job.close(); }
   });
 });

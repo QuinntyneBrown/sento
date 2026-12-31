@@ -47,8 +47,20 @@ export async function rehearsal(page) {
 }
 
 export class HealthPage extends AppShell {
-  history = this.main.getByRole('listitem');
+  constructor(page) { super(page, undefined, 'Retry'); }
   loading = this.main.getByRole('status').filter({ hasText: 'Loading delivery health' });
   alerts = this.main.getByRole('alert');
-  refresh() { return this.main.getByRole('button', { name: 'Refresh' }).click(); }
+  empty = this.main.getByText('No probes have reported yet.');
+  review = this.main.getByText('Load review');
+  counts = this.main.getByRole('group').getByRole('listitem');
+  history = this.main.getByRole('list').first().getByRole('listitem');
+  refreshButton = this.main.getByRole('button', { name: 'Refresh' });
+  refresh() { return this.refreshButton.click(); }
+  showCounts() { return this.main.getByText('One probe per minute.').click(); }
+  // Refresh stays out of sight until the page is hovered or its button takes focus.
+  async refreshOpacity(focused) {
+    await this.page.mouse.move(0, 0);
+    if (focused) await this.refreshButton.focus();
+    return this.refreshButton.evaluate(button => getComputedStyle(button.form).opacity);
+  }
 }

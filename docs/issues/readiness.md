@@ -119,7 +119,8 @@ rights check cannot certify a launch.
 - `SENTO_ACCEPTANCE` points to UTF-8 JSON containing the unfiltered
   `revision`, `cases` and successful `readiness` from the reporter.
   Include `viewer: true` only after a successful `npm test` on that revision.
-  Use the reviewed inventory digest shown in the publisher as `version`.
+  Use the reviewed inventory digest as `version`. The publisher gives it as the
+  title of the asset summary and after `approve=` in the approval form.
   Admission compares the full list with fresh Playwright discovery at HEAD.
 - Add `history` keyed by each full criterion ID. Each entry needs the spec
   `file`, exact issue `command`, `failure: "assertion"`, a nonempty

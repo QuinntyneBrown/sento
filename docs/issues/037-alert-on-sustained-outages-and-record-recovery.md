@@ -87,3 +87,21 @@ contains no delivery metrics or incident data.
 Authenticated Refresh and Try again show the delivery loading status and
 skeletons during the form navigation. The focused tests hold form submission
 after activation to verify the pending view, then repeat the normal recovery.
+
+## Match the health mocks
+
+The Health view now follows the six health mocks at 390 and 1440 in both
+themes. Each resource card shows its status with an icon and its latest reading.
+Incident history uses one line per incident with UTC times. The load review line
+gives the p95 latency and error rate over the recorded reads. An outage offers
+Retry in place of Try again.
+
+Two controls have no place in the mocks, so they stay out of the resting layout:
+
+- Refresh appears when the page is hovered or the button takes focus.
+- The counts for each resource open from the line "One probe per minute.
+  Aggregate latency and failures only."
+
+An older incident names its day so it can't be read as current. The mocks mark
+Home as active although Health belongs to no learner section. The page repeats
+that styling without `aria-current`.

@@ -75,3 +75,16 @@ The packet test initially lacked a generator. The strict command rejects an empt
 
 See [review instructions](../../README.md#prepare-the-first-pair-for-review).
 Run `npx playwright test tests/acceptance/release-material.spec.mjs tests/acceptance/practice-a-skill.spec.mjs`, then `npm run readiness` and `npm test`. This entry supersedes earlier integration notes for development only.
+
+## Match the publisher mocks
+
+Publisher review now follows the seven publisher mocks at 390 and 1440 in both
+themes. Each asset has its own card with creator, permission or source, and
+credit. One blocked asset explains itself on its card. Several blocked assets
+share one alert that names them all. The blocked card says whether permission is
+expired, recorded or missing its evidence.
+
+The review waits when no submission has arrived and offers Retry when the store
+can't be read. Neither state shows an approval button. L2-016.3 covers both, and
+the version and approval checks are unchanged. The inventory digest is now the
+title of the asset summary.

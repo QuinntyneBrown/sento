@@ -7,9 +7,10 @@ import { createServer } from 'node:https';
 import { dirname, join } from 'node:path';
 import { ReleaseGate } from './release-material.mjs';
 import { operatorLoading, operatorLoadingPolicy } from './operator-loading.mjs';
+import { escape, interrupted, operatorPage, outcome, refused } from './operator-page.mjs';
 
-const styles = ['tokens/tokens.css', 'assets/components.css'].map(path =>
-  readFileSync(new URL('../docs/design-system/' + path, import.meta.url), 'utf8')).join('\n');
+const kinds = { image: 'Original art', video: 'Video lesson', article: 'Article', exercise: 'Exercise',
+  catalog: 'Catalogue', caption: 'Captions', transcript: 'Transcript', audio: 'Audio' };
 
 function promote(store, review) {
   const stage = mkdtempSync(join(store, '.stage-'));
@@ -30,30 +31,70 @@ function promote(store, review) {
   }
 }
 
-const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+// Say which part of a blocked record stops the release.
+function permission(row) {
+  if (row.distributionAllowed !== true) return 'Missing evidence';
+  if (Date.parse(row.expiresAt) <= Date.now()) return 'Expired';
+  return row.creditRequired && row.creditVisible !== true ? 'Recorded' : 'Missing evidence';
+}
 
-function render(path, { failures, records, version }, approved) {
-  const blocked = failures.length > 0;
-  const cards = records.map(row => `<section class="panel stack">
-    <span class="tag">${escape(row.id)}</span><h2>${escape(row.kind)}</h2>
-    <p>Creator · ${escape(row.creator)}<br>Source · ${escape(row.source)}<br>Credit · ${escape(row.credit)}</p>
-  </section>`).join('');
-  return `<!doctype html><html lang="en"><meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Publisher review · Sento</title><style>${styles}</style>
-    <body class="sento"><main><span class="tag">Publisher · Release review</span>
-    <h1>Review lesson rights</h1><div class="stack" data-operator-content><div class="split">${cards}</div>
-    ${blocked ? `<div class="warn" role="alert">Release blocked. ${escape(failures.join(', '))}.
-      Check proof, permission dates and visible credit.</div>`
-      : `<div class="notice" role="status">${approved ? 'Release approved' : 'Evidence complete for inventory and security'} · ${version}</div>`}
-    <form action="${path}" data-operator-refresh><button class="outline">${blocked ? 'Preview corrected record' : 'Review again'}</button></form>
+function details(row, blocked) {
+  const creator = 'Creator · ' + escape(row.creator || 'Unverified');
+  if (blocked) {
+    return [creator, 'Permission · ' + permission(row),
+      'Credit · ' + (row.creditVisible === false || !row.credit ? 'Pending' : escape(row.credit))].join('<br>');
+  }
+  return row.creditRequired
+    ? [creator, row.origin === 'original' ? 'Original work' : 'Licensed · ' + escape(row.source), 'Credit recorded'].join(' · ')
+    : [creator, 'Source · ' + escape(row.source), 'Credit · ' + escape(row.credit)].join('<br>');
+}
+
+function render(path, { failures, records, version }, approved, { label, learner }) {
+  const flagged = new Set(records.filter(row => failures.includes(row.id)));
+  // One blocked record explains itself. Anything wider is explained once above the records.
+  const single = failures.length === 1 && flagged.size === 1;
+  const refresh = `<form action="${path}" data-operator-refresh><button class="outline">${
+    failures.length ? 'Preview corrected record' : 'Review again'}</button></form>`;
+  const holder = failures.length ? [...flagged][0] : records.findLast(row => row.creditRequired);
+  const cards = records.map(row => {
+    const blocked = flagged.has(row);
+    const status = blocked ? outcome('warn', 'alert',
+      `Release blocked. Supply current permission and visible attribution for ${escape(row.id)}.`, single ? 'alert' : '')
+      : row.creditRequired ? '<div class="notice">Evidence recorded. Review complete.</div>'
+        : outcome('notice', 'check', 'Source recorded. Ready for review.');
+    return `<section class="panel stack" aria-labelledby="${escape(row.id)}">
+      <span class="tag" id="${escape(row.id)}">${escape(row.id)}${row.title ? ' · ' + escape(row.title) : ''}</span>
+      <h2>${escape(kinds[row.kind] ?? row.kind)}</h2><p>${details(row, blocked)}</p>${status}
+      ${row === holder ? refresh : ''}</section>`;
+  }).join('');
+  const summary = [label, records.length + (records.length === 1 ? ' asset' : ' assets'),
+    failures.length ? failures.length + (failures.length === 1 ? ' needs attention' : ' need attention') : 'Evidence complete'];
+  return operatorPage('Publisher review', `<span class="tag">Publisher · Release review</span>
+    <h1>Review lesson rights</h1><div class="stack" data-operator-content>
+    <p${failures.length || approved ? '' : ' role="status"'}${version ? ` title="${version}"` : ''}>${escape(summary.join(' · '))}</p>
+    ${failures.length && !single ? `<div class="warn" role="alert">Release blocked. ${escape(failures.join(', '))}.
+      Check proof, permission dates and visible credit.</div>` : ''}
+    ${cards ? `<div class="split">${cards}</div>` : ''}${holder ? '' : refresh}
     <form method="post" action="${path}?approve=${version}">
-      <button class="primary" ${blocked || approved ? 'disabled' : ''}>Approve release</button>
-    </form></div>${operatorLoading('Loading publisher review…', 'split', 2)}</main></body></html>`;
+      <button class="primary"${failures.length || approved ? ' disabled' : ''}>Approve release</button></form>
+    <p>Access restricted to authorized maintainers. Read-only visitors cannot publish.</p>
+    ${approved ? `<div class="notice" role="status">Review approved. Ready for publication.<span
+      class="visually-hidden"> Release approved · ${version}</span></div>` : ''}</div>
+    ${operatorLoading('Loading publisher review…', 'split', 2)}`, learner);
+}
+
+// Before a submission arrives, or while its store can't be read.
+function waiting(path, pending, learner) {
+  return operatorPage('Publisher review', `<h1>Review lesson rights</h1><div class="stack" data-operator-content>
+    ${pending ? '<p>No releases are awaiting review. Check again after the next submission.</p>'
+    : interrupted}
+    <form action="${path}" data-operator-refresh><button class="primary">${pending ? 'Refresh' : 'Retry'}</button></form></div>
+    ${operatorLoading('Loading publisher review…', 'split', 2)}`, learner);
 }
 
 // The trusted job supplies all paths. The browser can only preview or approve this candidate.
-export async function startPublisher({ inputs, proof, store, security, acceptance = {} }) {
+export async function startPublisher({ inputs, proof, store, security, acceptance = {},
+  label = 'Release candidate', learner = 'http://127.0.0.1:4322' }) {
   if (inputs.length !== 5 || !proof || !store) throw new Error('Missing release inputs');
   const path = '/' + randomUUID();
   let preview;
@@ -69,10 +110,7 @@ export async function startPublisher({ inputs, proof, store, security, acceptanc
       const denied = token === reader && Date.now() < expires;
       if (!denied) res.setHeader('WWW-Authenticate', 'Bearer');
       return res.writeHead(denied ? 403 : 401, { 'Content-Type': 'text/html; charset=utf-8' })
-        .end(`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width">
-          <title>Access denied · Sento</title><style>${styles}</style><body class="sento">
-          <main class="narrow"><h1>Publication restricted</h1><p role="alert" class="warn">
-          Maintainer access required. Ask the job owner for a new review session.</p></main></body></html>`);
+        .end(refused(learner));
     }
     const approve = req.method === 'POST';
     if (req.headers.host !== host || (approve
@@ -96,10 +134,14 @@ export async function startPublisher({ inputs, proof, store, security, acceptanc
       const approved = approve && !review.failures.length;
       if (approved) promote(store, review);
       preview = approved || review.failures.length ? undefined : review.version;
-      res.end(render(path, review, approved));
-    } catch {
+      res.end(render(path, review, approved, { label, learner }));
+    } catch (error) {
       preview = undefined;
-      res.writeHead(500).end(render(path, { failures: ['Review unavailable'], records: [] }, false));
+      // No submission yet, a store that can't be read, or a packet that fails its own checks.
+      const pending = error.code === 'ENOENT';
+      res.writeHead(pending ? 200 : 500).end(error.code
+        ? waiting(path, pending, learner)
+        : render(path, { failures: ['Review unavailable'], records: [] }, false, { label, learner }));
     }
   });
   return { server, reader, maintainer, url: 'https://' + await listen(server) + path };

@@ -10,6 +10,8 @@ export class PublisherPage extends AppShell {
     this.status = this.main.getByRole('status');
     this.loading = this.status.filter({ hasText: 'Loading publisher review' });
     this.reviewAgain = this.main.getByRole('button', { name: 'Review again' });
+    this.empty = this.main.getByText('No releases are awaiting review.');
+    this.interruption = this.main.getByRole('alert').filter({ hasText: 'The connection was interrupted.' });
     this.approve = this.main.getByRole('button', { name: 'Approve release' });
   }
   authenticate(url, authorization) {
@@ -17,5 +19,8 @@ export class PublisherPage extends AppShell {
       headers: { ...route.request().headers(), authorization }
     }));
   }
+  record(id) { return this.main.getByRole('region', { name: id }); }
+  refresh() { return this.main.getByRole('button', { name: 'Refresh' }).click(); }
+  retry() { return this.main.getByRole('button', { name: 'Retry' }).click(); }
   publish() { return this.approve.click(); }
 }
