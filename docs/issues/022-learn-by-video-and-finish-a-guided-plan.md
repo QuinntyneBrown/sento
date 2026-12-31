@@ -42,7 +42,7 @@ Start G and complete the article. Initially resume opens the wrong step. Interru
 - [ ] [029 — Enforce the complete launch curriculum](029-enforce-the-complete-launch-curriculum.md) — L2-004.1 · Signed synthetic inventory and rendered candidate pass. Admission pending.
 - [ ] [030 — Choose a starting point or resume from home](030-choose-a-starting-point-or-resume-from-home.md) — L2-001.1, L2-001.2, L2-001.3
 - [ ] [031 — Clear all Sento work without affecting other data](031-clear-all-sento-work-without-affecting-other-data.md) — L2-014.3 · Cancellation, denial, abort, retry and cross-tab guided reset preserve unrelated storage.
-- [ ] [032 — Restore playback and text tracks independently](032-restore-playback-and-text-tracks-independently.md) — L2-020.3, L2-020.4
+- [ ] [032 — Restore playback and text tracks independently](032-restore-playback-and-text-tracks-independently.md) — L2-020.3, L2-020.4 · Both guided videos recover one resource in place with unchanged outline counts.
 - [ ] [033 — Recover search and escape a missing lesson](033-recover-search-and-escape-a-missing-lesson.md) — L2-020.1, L2-020.2
 
 ## Notes

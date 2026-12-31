@@ -1,6 +1,6 @@
-// Acceptance Test — Recover an unsaved plan change
-// Traces to: L2-021.1, L2-021.2, L2-021.3
-// Description: Preserve a failed intent and verify one durable mutation after two retries. Isolate damaged plans and confirm a single discard.
+// Acceptance Test — Recover media and unsaved changes
+// Traces to: L2-020.3, L2-020.4, L2-021.1, L2-021.2, L2-021.3
+// Description: Interrupt one guided resource at a time. Preserve a failed intent and verify one durable mutation after two retries. Isolate damaged plans and confirm a single discard.
 import { expect } from '@playwright/test';
 import { matrix, test } from './practice-fixture.mjs';
 import { PlanEditor, PlansPage, RemovalPage, StatusNotice } from './plan-editor.mjs';
@@ -334,4 +334,68 @@ matrix(() => {
     await expect(plans.goals).toHaveText([q.goal]);
     expect(await records(page)).toEqual([q]);
   });
+});
+
+import { OutlinePage } from './guides-page.mjs';
+import { PlayerPanel } from './player-panel.mjs';
+
+matrix(() => {
+  for (const [id, steps, phrase] of [['signals', 1, 'Before a talk'], ['empathy', 3, 'A friend cancels']]) {
+    for (const [criterion, extension, label] of [
+      ['L2-020.3', 'mp4', 'Video'],
+      ['L2-020.4', 'vtt', 'Captions'],
+      ['L2-020.4', 'transcript.json', 'Transcript'],
+    ]) {
+      test(criterion + ' ' + id + ' recover ' + label, async ({ page, origin }) => {
+        const guide = new OutlinePage(page, origin);
+        const lesson = new LessonPage(page, origin, undefined, 'Retry ' + label.toLowerCase());
+        const player = new PlayerPanel(lesson);
+        await guide.visit(id);
+        await guide.start.click();
+        await player.block(extension);
+        for (let i = 0; i < steps; i++) {
+          await guide.complete.click();
+          await guide.next.click();
+        }
+        const count = steps + ' of 7 complete';
+        await expect(guide.count).toHaveText(count);
+        const url = page.url();
+        await player.activate(player.play);
+        if (label !== 'Video') {
+          await expect(player.state).toHaveText('Playing');
+          await player.activate(player.captions);
+          await player.activate(player.transcript);
+        }
+        await expect(lesson.recovery.message).toContainText(label + ' unavailable');
+        if (label === 'Video') {
+          await expect(player.read).toBeVisible();
+          await player.activate(player.read);
+        }
+        if (label !== 'Transcript') await expect(player.paragraphs.first()).toBeVisible();
+        if (label === 'Transcript') await expect.poll(() => player.cues()).not.toHaveLength(0);
+        const requests = [];
+        page.on('request', request => {
+          const path = new URL(request.url()).pathname;
+          if (/\.(vtt|json|mp4)$/.test(path)) requests.push(path);
+        });
+        const time = await player.time();
+        await player.restore(extension);
+        if (label === 'Video') await player.activate(player.retry);
+        else await lesson.recovery.restore();
+        await expect(lesson.recovery.message).toBeHidden();
+        await expect.poll(() => player.time()).toBeGreaterThan(time);
+        await expect(player.paragraphs.filter({ hasText: phrase }).first()).toBeVisible();
+        if (label !== 'Video') {
+          await expect.poll(async () => (await player.cues()).flat().join(' ')).toContain(phrase);
+          await expect(player.restored).toContainText(label + ' restored');
+        }
+        expect(requests.length).toBeGreaterThan(0);
+        expect(requests.every(path => path.endsWith('.' + extension))).toBe(true);
+        await expect(page).toHaveURL(url);
+        await expect(guide.count).toHaveText(count);
+        await guide.outline.click();
+        await expect(guide.count).toHaveText(count);
+      });
+    }
+  }
 });

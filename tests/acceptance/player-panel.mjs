@@ -14,6 +14,8 @@ export class PlayerPanel {
     this.replay = lesson.main.getByRole('button', { name: 'Replay', exact: true });
     this.seek = lesson.main.getByRole('slider', { name: 'Seek' });
     this.retry = lesson.main.getByRole('button', { name: 'Retry playback' });
+    this.read = lesson.main.getByRole("button", { name: "Read transcript" });
+    this.restored = lesson.main.locator("[data-restored]");
     this.captions = lesson.main.getByRole('button', { name: 'Captions', exact: true });
   }
 

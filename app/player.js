@@ -17,13 +17,22 @@ export function player(title, { id, release, seconds }, activity) {
   const source = '/content/' + release + '/' + id;
   video.setAttribute('aria-label', title);
   video.poster = source + '.png';
-  captions(panel, video, source);
+  const notice = panel.querySelector('[data-restored]');
+  function restored(label) {
+    notice.className = label ? 'notice' : '';
+    notice.textContent = label ? label + ' restored. Your progress is unchanged.' : '';
+  }
+  captions(panel, video, source, restored);
   const details = panel.querySelector('details');
+  error.querySelector('[data-read]').onclick = () => {
+    details.open = true;
+    details.querySelector('summary').focus();
+  };
   function updateActivity() {
     const reading = details.open && details.querySelector('[data-text] p');
     activity.hidden = !video.ended && !reading;
   }
-  transcript(details, source, id, release, updateActivity);
+  transcript(details, source, id, release, updateActivity, restored);
   video.src = source + '.mp4';
 
   function update() {
@@ -75,7 +84,7 @@ export function player(title, { id, release, seconds }, activity) {
   return panel;
 }
 
-function captions(panel, video, source) {
+function captions(panel, video, source, restored) {
   const toggle = panel.querySelector('[aria-label="Captions"]');
   const error = panel.querySelector('[data-caption-error]');
   const retry = error.querySelector('button');
@@ -88,15 +97,17 @@ function captions(panel, video, source) {
   }
 
   function failed() {
+    restored();
     track.track.mode = 'disabled';
     error.hidden = false;
     reflect();
   }
 
-  function watch() {
+  function watch(retrying = false) {
     track.onerror = failed;
     track.onload = () => {
-      if (!track.track.cues?.length) failed();
+      if (!track.track.cues?.length) return failed();
+      if (retrying) restored('Captions');
     };
   }
 
@@ -104,7 +115,8 @@ function captions(panel, video, source) {
     error.hidden = true;
     const previous = track;
     track = previous.cloneNode();
-    watch();
+    previous.onload = previous.onerror = null;
+    watch(true);
     previous.replaceWith(track);
     track.track.mode = 'showing';
     reflect();
@@ -123,7 +135,7 @@ function captions(panel, video, source) {
   reflect();
 }
 
-function transcript(details, source, id, release, updateActivity) {
+function transcript(details, source, id, release, updateActivity, restored) {
   const text = details.querySelector('[data-text]');
   const status = details.querySelector('[aria-live]');
   const error = details.querySelector('[role=alert]');
@@ -147,9 +159,13 @@ function transcript(details, source, id, release, updateActivity) {
         text.append(p);
       }
       updateActivity();
-      if (!error.hidden && details.open) details.querySelector('summary').focus();
+      if (!error.hidden) {
+        restored('Transcript');
+        if (details.open) details.querySelector('summary').focus();
+      }
       error.hidden = true;
     } catch {
+      restored();
       error.hidden = false;
     } finally {
       retry.disabled = false;

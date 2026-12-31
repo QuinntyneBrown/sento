@@ -30,14 +30,16 @@
         <button type="button" aria-label="Captions" aria-pressed="false">Captions off</button>
       </div>
       <div class="warn row" role="alert" hidden>
-        Video unavailable. Check your connection and try again.
+        Video unavailable. Read the transcript or try again.
         <button type="button">Retry playback</button>
+        <button class="outline" type="button" data-read>Read transcript</button>
       </div>
     </section>
     <div class="warn row" role="alert" data-caption-error hidden>
       Captions unavailable.
       <button class="primary" type="button">Retry captions</button>
     </div>
+    <div data-restored aria-live="polite"></div>
     <details class="panel">
       <summary><strong>Transcript</strong></summary>
       <div aria-live="polite"></div>
