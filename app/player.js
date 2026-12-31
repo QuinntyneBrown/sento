@@ -13,12 +13,12 @@ export function player(title, { id, release, seconds }, activity) {
   const clock = panel.querySelector('[role=timer]');
   const error = panel.querySelector('[role=alert]');
   const play = panel.querySelector('.transport');
-  const captions = panel.querySelector('[aria-pressed]');
   const retry = error.querySelector('button');
   const source = '/content/' + release + '/' + id;
   video.setAttribute('aria-label', title);
   video.poster = source + '.png';
-  video.querySelector('track').src = source + '.vtt';
+  captions(panel, video, source);
+  transcript(panel, source, id, release);
   video.src = source + '.mp4';
 
   function update() {
@@ -67,10 +67,91 @@ export function player(title, { id, release, seconds }, activity) {
     video.load();
     start();
   };
-  captions.onclick = () => {
-    const show = captions.getAttribute('aria-pressed') !== 'true';
-    video.textTracks[0].mode = show ? 'showing' : 'disabled';
-    captions.setAttribute('aria-pressed', String(show));
-  };
   return panel;
+}
+
+function captions(panel, video, source) {
+  const toggle = panel.querySelector('[aria-label="Captions"]');
+  const error = panel.querySelector('[data-caption-error]');
+  const retry = error.querySelector('button');
+  let track = video.querySelector('track');
+
+  function reflect() {
+    const on = track.track.mode === 'showing';
+    toggle.setAttribute('aria-pressed', String(on));
+    toggle.textContent = on ? 'Captions on' : 'Captions off';
+  }
+
+  function failed() {
+    track.track.mode = 'disabled';
+    error.hidden = false;
+    reflect();
+  }
+
+  function watch() {
+    track.onerror = failed;
+    track.onload = () => {
+      if (!track.track.cues?.length) failed();
+    };
+  }
+
+  function restore() {
+    error.hidden = true;
+    const previous = track;
+    track = previous.cloneNode();
+    watch();
+    previous.replaceWith(track);
+    track.track.mode = 'showing';
+    reflect();
+    toggle.focus();
+  }
+
+  watch();
+  track.src = source + '.vtt';
+  video.textTracks.addEventListener('change', reflect);
+  toggle.onclick = () => {
+    if (!error.hidden) return restore();
+    track.track.mode = track.track.mode === 'showing' ? 'disabled' : 'showing';
+    reflect();
+  };
+  retry.onclick = restore;
+  reflect();
+}
+
+function transcript(panel, source, id, release) {
+  const details = panel.querySelector('details');
+  const text = details.querySelector('[data-text]');
+  const status = details.querySelector('[aria-live]');
+  const error = details.querySelector('[role=alert]');
+  const retry = error.querySelector('button');
+
+  async function load() {
+    if (retry.disabled || text.childElementCount) return;
+    retry.disabled = true;
+    status.textContent = 'Loading transcript…';
+    try {
+      const response = await fetch(source + '.transcript.json', {
+        mode: 'same-origin', redirect: 'error', signal: AbortSignal.timeout(10000)
+      });
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      if (data.id !== id || data.release !== release || !Array.isArray(data.paragraphs) || !data.paragraphs.length ||
+          !data.paragraphs.every(line => typeof line === 'string' && line.trim())) throw new Error();
+      for (const line of data.paragraphs) {
+        const p = document.createElement('p');
+        p.textContent = line;
+        text.append(p);
+      }
+      if (!error.hidden && details.open) details.querySelector('summary').focus();
+      error.hidden = true;
+    } catch {
+      error.hidden = false;
+    } finally {
+      retry.disabled = false;
+      status.textContent = '';
+    }
+  }
+
+  details.ontoggle = () => { if (details.open) load(); };
+  retry.onclick = load;
 }

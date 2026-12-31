@@ -17,6 +17,8 @@ try {
   for (const [i, { text, start }] of cues.entries()) {
     const slide = slides.nth(i);
     if (await slide.getAttribute('data-cue') !== text) throw Error('Missing cue ' + text);
+    cues[i].visual = (await slide.innerText()).trim();
+    if (!cues[i].speaker || !cues[i].visual) throw Error('Missing speaker or action');
     console.log(start, text);
     if (process.argv.includes('--check')) continue;
     await page.evaluate(index => location.hash = index, i + 1);
@@ -28,8 +30,15 @@ try {
 }
 if (!process.argv.includes('--check') && !process.argv.includes('--slides-only')) {
   const stamp = seconds => '00:00:' + String(seconds).padStart(2, '0') + '.000';
-  writeFileSync(out + '.vtt', 'WEBVTT\n\n' + cues.map(({ text, start }) =>
-    stamp(start) + ' --> ' + stamp(start + 5) + '\n' + text + '\n').join('\n'));
+  const lines = cues.map(({ text, start, speaker, visual }) =>
+    ({ start, text: speaker + ': ' + text, visual }));
+  lines.splice(1, 0, { start: 4, text: '[Soft chime]' });
+  writeFileSync(out + '.vtt', 'WEBVTT\n\n' + lines.map(({ text, start }, i) =>
+    stamp(start) + ' --> ' + stamp(lines[i + 1]?.start ?? 20) + '\n' + text + '\n').join('\n'));
+  const paragraphs = lines.map(({ visual, text }) => visual ? visual + ' · ' + text : text);
+  writeFileSync(out + '.transcript.json', JSON.stringify({
+    id: basename(out), release: 'v1', paragraphs
+  }, null, 2) + '\n');
   copyFileSync(cache + '/0.png', out + '.png');
   run('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '1/5', '-i', cache + '/%d.png',
     '-i', cache + '/voice.mp3', '-vf',

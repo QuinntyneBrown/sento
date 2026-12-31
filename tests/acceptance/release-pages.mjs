@@ -7,8 +7,8 @@ import { AppShell } from './app-shell.mjs';
 export class LessonPage extends AppShell {
   example = this.main.locator('section p');
   reading = this.main.locator('h1, h2, p, a');
-  constructor(page, origin, exerciseTitle = 'Body scan') {
-    super(page, origin);
+  constructor(page, origin, exerciseTitle = 'Body scan', retryLabel) {
+    super(page, origin, retryLabel);
     this.activity = this.main.getByRole('link', { name: 'Try ' + exerciseTitle, exact: true });
     this.topic = this.main.locator('.tag').first();
   }

@@ -2,7 +2,7 @@
 
 ## Notice
 
-Your name is next. Your stomach flutters.
+Before a talk, your heart beats faster.
 
 ## Compare
 

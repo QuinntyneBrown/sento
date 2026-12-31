@@ -1,13 +1,13 @@
 # Candidate video sources
 
-These two original mini-lessons serve learners opening a video for the first time. Each takes 20 seconds, rounded up to one minute in discovery. The narration gives every instruction. The sun and hills are decorative. The player loads English WebVTT separately so learners can turn it off.
+These two original mini-lessons serve learners opening a video for the first time. Each takes 20 seconds, rounded up to one minute in discovery. The narration gives every instruction. The sun and hills are decorative. The player loads English WebVTT separately so learners can turn it off. Open Transcript before or during playback, including when the stream fails. See the [timed action review](alternatives.md).
 
 - [Feelings in focus](01-focus/README.md) connects a sensation to two possible feelings.
 - [A moment to pause](02-pause/README.md) turns an impulsive reply into a question.
 
 ## Source and review
 
-OpenAI Codex generated the scripts, slide layouts, vector artwork and cues for Sento issue 023 under the repository [license](../../LICENSE). The illustrations use Sento’s existing palette. The build generates synthetic narration locally with the eSpeak NG 1.52 English US formant voice, without a recording of a speaker, external speech service, music or stock media. The MP4 contains the sound and rendered pictures. The poster is the first slide. No font files or speech engine are redistributed.
+OpenAI Codex generated the scripts, slide layouts, vector artwork and cues for Sento issue 023 under the repository [license](../../LICENSE). The illustrations use Sento’s existing palette. The build generates synthetic narration locally with the eSpeak NG 1.52 English US formant voices (Guide en-us+f2 and Coach en-us), without a recording of a speaker, external speech service, music or stock media. A generated 740 Hz tone fades over 400 ms at the handoff. The build combines each slide heading with its spoken line in a separate transcript JSON file. The MP4 contains the sound and rendered pictures. The poster is the first slide. No font files or speech engine are redistributed.
 
 These are candidate sources. Before distribution, record the responsible author, creator and evidence for each exported asset in the 004 inventory. Have the reviewer check the script, voice output, rights, captions and required notices against the exact bytes. Never reuse a test signature for admission.
 

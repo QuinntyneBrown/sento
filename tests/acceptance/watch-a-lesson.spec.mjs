@@ -1,6 +1,6 @@
 // Acceptance Test — Watch a lesson
-// Traces to: L2-006.1, L2-006.2, L2-006.3
-// Description: Verify shaped playback, interrupted seeking, replay and the exercise handoff.
+// Traces to: L2-006.1, L2-006.2, L2-006.3, L2-007.1, L2-007.2, L2-007.3, L2-025
+// Description: Verify shaped playback, interrupted seeking, replay and the exercise handoff, captions, independent text and audible actions.
 import { ExercisePage } from './exercise-page.mjs';
 import { DiscoveryPage } from './discovery-page.mjs';
 import { expect } from '@playwright/test';
@@ -151,5 +151,120 @@ matrix(() => {
       await expect(discovery.title).toHaveText('Find a lesson');
       await expect(discovery.titles.first()).toBeVisible();
     });
+  }
+});
+
+// Storyboard and independently measured audio onsets, separate from the generated tracks.
+const sheets = {
+  focus: {
+    visuals: ['Before a talk', 'Worried?', 'Excited?', 'Which fits?'],
+    speech: ['Guide: Before a talk, your heart beats faster.',
+      'Coach: Is it worry about losing your place?',
+      'Coach: Or excitement about sharing your idea?',
+      'Coach: Try both words. Which one fits right now?'],
+    times: [0, 4, 5, 10, 15.054],
+    hash: '613a1d869230a83ff9f2f0e2df99620b97523141b32eedf1758287fcbcb48c41'
+  },
+  pause: {
+    visuals: ['Plans change', 'One breath', 'Disappointed', 'A new invitation'],
+    speech: ['Guide: A friend cancels. You start typing, again?',
+      'Coach: Before you send it, take one slow breath.',
+      'Coach: Name the feeling. I feel disappointed.',
+      'Coach: Try a question. Could we meet tomorrow?'],
+    times: [0, 4, 5.015, 10, 15.054],
+    hash: '9ae3e509b2ed3aa8fc39cb6ceebc6c0eb68f1ebd5dfcbda7938e84956ada0a98'
+  }
+};
+
+matrix(() => {
+  for (const [id, sheet] of Object.entries(sheets)) {
+    const sounds = [sheet.speech[0], '[Soft chime]', ...sheet.speech.slice(1)];
+    const script = sheet.visuals.map((title, i) => title + ' · ' + sheet.speech[i]);
+    script.splice(1, 0, '[Soft chime]');
+    const { times } = sheet;
+
+    test('L2-007.1 synchronized captions ' + id, async ({ page, origin }) => {
+      const lesson = new LessonPage(page, origin);
+      const player = new PlayerPanel(lesson);
+      await lesson.open(origin + '/lesson/' + id);
+      await player.activate(player.play);
+      await expect(player.state).toHaveText('Playing');
+      await player.activate(player.captions);
+      await expect.poll(() => player.cues()).not.toHaveLength(0);
+      const cues = await player.cues();
+      expect(cues.map(([, text]) => text)).toContain(sheet.speech[1]);
+      expect(cues.map(([, text]) => text)).toEqual(sounds);
+      await expect(player.video).toBeInViewport();
+      for (const [i, text] of sounds.entries()) {
+        expect(Math.abs(cues[i][0] - times[i])).toBeLessThanOrEqual(1);
+        await expect.poll(async () => (await player.active())?.text,
+          { timeout: 6500, intervals: [100] }).toBe(text);
+        expect(Math.abs((await player.active()).time - times[i])).toBeLessThanOrEqual(1);
+      }
+      await player.activate(player.captions);
+      expect(await player.captionState()).toEqual(['disabled', 0]);
+      await player.activate(player.captions);
+      await expect.poll(async () => (await player.active())?.text).toBe(sounds.at(-1));
+      await player.activate(player.captions);
+      await expect(player.captions).toHaveAttribute('aria-pressed', 'false');
+    });
+
+    test('L2-007.2 read without playback ' + id, async ({ page, origin }) => {
+      const lesson = new LessonPage(page, origin);
+      const player = new PlayerPanel(lesson);
+      await player.block('mp4');
+      await lesson.open(origin + '/lesson/' + id);
+      await player.activate(player.play);
+      await expect(lesson.recovery.message).toContainText('Video unavailable');
+      await expect(player.transcript).toBeVisible();
+      await player.activate(player.transcript);
+      await expect(player.paragraphs).toHaveText(script);
+      for (const line of await player.paragraphs.all()) await expect(line).toBeVisible();
+      expect(await player.select()).toEqual(script);
+      expect(await lesson.fits()).toBe(true);
+      await player.restore('mp4');
+      await player.activate(player.retry);
+      await expect(player.state).toHaveText('Playing');
+      await expect(player.paragraphs).toHaveText(script);
+    });
+
+    test('L2-007.3 audio-only actions ' + id, async ({ page, origin }) => {
+      const lesson = new LessonPage(page, origin);
+      const player = new PlayerPanel(lesson);
+      await lesson.open(origin + '/lesson/' + id);
+      await expect(player.video).toBeVisible();
+      const { levels, hash } = await player.listen();
+      for (const [i, text] of sounds.entries()) expect(levels[i], text).toBeGreaterThan(0.01);
+      expect(hash).toBe(sheet.hash);
+    });
+
+    for (const [criterion, extension, label] of [
+      ['L2-007.1', 'vtt', 'captions'], ['L2-007.2', 'transcript.json', 'transcript']
+    ]) {
+      test(criterion + ' retry ' + label + ' ' + id, async ({ page, origin }) => {
+        const lesson = new LessonPage(page, origin, undefined, 'Retry ' + label);
+        const player = new PlayerPanel(lesson);
+        await player.block(extension);
+        await lesson.open(origin + '/lesson/' + id);
+        await player.activate(player.captions);
+        if (label === 'transcript') {
+          await expect(player.transcript).toBeVisible();
+          await player.activate(player.transcript);
+        }
+        await expect(lesson.recovery.message).toContainText(new RegExp(label + ' unavailable', 'i'));
+        if (label === 'captions') {
+          await player.activate(player.transcript);
+          await expect(player.paragraphs).toHaveText(script);
+        } else {
+          await expect.poll(() => player.cues()).toHaveLength(sounds.length);
+        }
+        await player.restore(extension);
+        await lesson.recovery.restore();
+        await expect(lesson.recovery.message).toBeHidden();
+        await expect(player.paragraphs).toHaveText(script);
+        await expect.poll(() => player.cues()).toHaveLength(sounds.length);
+        await expect(player.captions).toHaveAttribute('aria-pressed', 'true');
+      });
+    }
   }
 });

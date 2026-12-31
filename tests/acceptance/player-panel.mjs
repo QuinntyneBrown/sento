@@ -1,18 +1,63 @@
 // Acceptance Test — PlayerPanel
-// Traces to: L2-006.1, L2-006.2, L2-006.3, L2-005.3
+// Traces to: L2-006.1, L2-006.2, L2-006.3, L2-005.3, L2-007.1, L2-007.2, L2-007.3, L2-025
 // Description: Observe actual presented frames and the media clock from user activation.
 export class PlayerPanel {
   constructor(lesson) {
     this.page = lesson.page;
     this.video = lesson.main.locator('video');
     this.state = lesson.main.getByRole('status');
+    this.transcript = lesson.main.locator('summary');
+    this.paragraphs = lesson.main.locator('details p');
     this.clock = lesson.main.getByRole('timer');
     this.play = lesson.main.getByRole('button', { name: 'Play', exact: true });
     this.pause = lesson.main.getByRole('button', { name: 'Pause', exact: true });
     this.replay = lesson.main.getByRole('button', { name: 'Replay', exact: true });
     this.seek = lesson.main.getByRole('slider', { name: 'Seek' });
     this.retry = lesson.main.getByRole('button', { name: 'Retry playback' });
-    this.captions = lesson.main.getByRole('button', { name: 'Captions' });
+    this.captions = lesson.main.getByRole('button', { name: 'Captions', exact: true });
+  }
+
+  block(extension) {
+    return this.page.route('**/*.' + extension, route => route.abort());
+  }
+
+  restore(extension) { return this.page.unroute('**/*.' + extension); }
+
+  select() {
+    return this.paragraphs.evaluateAll(nodes => nodes.map(node => {
+      const selection = getSelection();
+      selection.selectAllChildren(node);
+      return selection.toString();
+    }));
+  }
+
+  cues() {
+    return this.video.evaluate(video =>
+      Array.from(video.textTracks[0].cues ?? [], c => [c.startTime, c.text]));
+  }
+
+  active() {
+    return this.video.evaluate(video => {
+      const track = video.textTracks[0];
+      const cue = track.activeCues?.[0];
+      if (!video.paused && track.mode === 'showing' && cue) {
+        return { text: cue.text, time: video.currentTime };
+      }
+    });
+  }
+
+  listen() {
+    return this.video.evaluate(async video => {
+      const bytes = await (await fetch(video.src)).arrayBuffer();
+      const digest = await crypto.subtle.digest('SHA-256', bytes);
+      const audio = await new OfflineAudioContext(1, 1, 24000).decodeAudioData(bytes);
+      const samples = audio.getChannelData(0);
+      const levels = [0, 4, 5, 10, 15].map(start => {
+        const segment = samples.slice(start * audio.sampleRate, (start + 0.6) * audio.sampleRate);
+        return Math.sqrt(segment.reduce((sum, x) => sum + x * x, 0) / segment.length);
+      });
+      return { levels, hash: new Uint8Array(digest).toHex() };
+    });
   }
 
   async shape() {

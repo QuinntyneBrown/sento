@@ -63,7 +63,7 @@ export function candidate({ videoFixture = false, discoveryFixture } = {}) {
     let file = assets.get(path);
     if (videoFixture && path === '/guided-preview') file = 'tests/candidate/guided-preview.html';
     if (!file && /^\/(lesson|exercise)\/[^/]+\/?$/.test(path)) file = 'app/index.html';
-    if (!file && /^\/content\/[a-z0-9-]+\/[a-z0-9-]+\.(json|mp4|vtt|png)$/.test(path)) file = 'tests/candidate' + path;
+    if (!file && /^\/content\/[a-z0-9-]+\/[a-z0-9-]+\.(json|transcript\.json|mp4|vtt|png)$/.test(path)) file = 'tests/candidate' + path;
     try {
       if (file) {
         const body = await readFile(new URL('../' + file, import.meta.url));

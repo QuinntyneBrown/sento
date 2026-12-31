@@ -1,6 +1,6 @@
 # 025 — Offer synchronized captions and independent descriptions
 
-**Status:** Open · **Type:** Slice · **Journey:** J09 · **Effort:** 3 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J09 · **Effort:** 3 days
 
 ## Goal
 
@@ -58,14 +58,28 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
+
+## Verification
+
+The three commands above exercise [watch-a-lesson.spec.mjs](../../tests/acceptance/watch-a-lesson.spec.mjs) on both 023 lessons at 390 × 844 touch and 1440 × 900 desktop in both themes. Before 023 arrived, a temporary fixture exposed a missing speaker change, empty transcript and silent return action. All 20 isolated cases passed. The fixture was retired and the tests repeated against d1608c7 before editing its player or clips.
+
+- L2-007.1 failed 16 cases on missing Coach labels and absent track recovery. All 16 passed on the rebuilt clips. The tests follow each active cue during playback, compare its start with the [independent sheet](../videos/alternatives.md), toggle off, on and off again, and retry a failed track without closing the transcript.
+- L2-007.2 failed 16 cases at the missing Transcript disclosure. All 16 passed with only MP4 blocked, all five paragraphs selected in order, restored playback and independent text retry while captions stay enabled.
+- L2-007.3 failed eight cases on the missing transition sound. Muting the third instruction in temporary copies also failed eight cases on the missing excitement or disappointment line. Restoring the reviewed files passed all eight. Audio-only transcription checked the actions separately. Human confirmation remains open.
+
+Confirmed the Sento playing, transcript, captions unavailable, transcript loading and transcript unavailable frames. Reviewed both themes and the recovery mock. Structure and contrast checks passed for 148 mocks, 63 design pages and 192 pairs. Used implementing-issues, implementing-incrementally, engineering-requirements, writing-html-mocks, extracting-design-systems and writing-software-design-documents. Checked angular-developer applicability. This static reader has no Angular or build command. Used creating-videos with the existing offline eSpeak NG and FFmpeg workflow. Both dry runs, deck checks, slide previews and builds passed. FFprobe confirmed 480 frames per 20-second 1080p clip with AAC and H.264. No browser exemption.
+
+**Regression.** `npm test` passed all three viewer cases. `npx playwright test --output=../sento-025-results --workers=4 --fully-parallel` passed all 462 tests before the 024 handoff arrived, including 40 for this issue. The live player fit both viewports and themes at all five sampled positions. Repeat the same checks with the 024 seek controls and practice handoff integrated. Keep transient Chromium profiles outside the checkout for the privacy audit.
+
+**Outstanding.** 023 still awaits 007 and 009 through 004. Obtain approved sources, rights evidence, signed visual-action transcripts and the independently verified ledger for these exact files. Repeat on admitted media and attach human editorial and assistive technology reviews. J09 earns no completed days before sign-off.
 
 ## Notes
 

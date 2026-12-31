@@ -23,13 +23,26 @@
         <button class="transport" type="button">Play</button>
         <span role="timer"></span>
         <span role="status">Paused</span>
-        <button type="button" aria-pressed="false">Captions</button>
+        <button type="button" aria-label="Captions" aria-pressed="false">Captions off</button>
       </div>
       <div class="warn row" role="alert" hidden>
         Video unavailable. Check your connection and try again.
         <button type="button">Retry playback</button>
       </div>
     </section>
+    <div class="warn row" role="alert" data-caption-error hidden>
+      Captions unavailable.
+      <button class="primary" type="button">Retry captions</button>
+    </div>
+    <details class="panel">
+      <summary><strong>Transcript</strong></summary>
+      <div aria-live="polite"></div>
+      <div class="warn row" role="alert" hidden>
+        Transcript unavailable.
+        <button class="primary" type="button">Retry transcript</button>
+      </div>
+      <div data-text></div>
+    </details>
   </template>
   <template id="example">
     <section class="split panel">

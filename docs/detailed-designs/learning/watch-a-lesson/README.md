@@ -14,6 +14,8 @@ The session toggles an English WebVTT track between showing and disabled. A sepa
 
 **Candidate delivery (023).** The reader checks the release and video ID against the catalogue. It derives the poster, MP4 and caption paths from that pair. The server accepts single byte ranges and reports the full size on an unsatisfiable request. Retry reloads the same source. The browser decodes frames locally. Tests measure the interval from activation to a changed frame and two seconds of media time. Release admission still requires the signed inventory.
 
+Keep the caption and transcript controls outside the video element. The browser clocks cues against the media timeline. Load the transcript on demand and render its paragraphs as plain text. Verify the lesson identifier before showing text. Compare the audio without picture against an independent action list and bind the review to the exact media bytes. A changed clip needs fresh review.
+
 **Acceptance test design.** Each row names a proposed test in `tests/acceptance/watch-a-lesson.spec.mjs`. The [test strategy](../../README.md) defines shared fixtures, objects and evidence.
 
 | Test | Given, when, then | Setup and verification |
