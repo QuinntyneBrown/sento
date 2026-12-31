@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Rights and provenance
+actor "Publisher" as user
+box "Frontend — Sento publisher tools" #E0F2FE
+ participant "ReleaseConsole" as view
+end box
+box "Backend — Sento automation" #ECFDF3
+ participant "ReleaseGate" as core
+end box
+box "Backend — Sento automation" #FFF4E5
+ participant "Candidate and rights ledger" as data
+end box
+user -> view : Submit candidate
+view -> core : Check release scope
+core -> core : L2-016 — Identify candidate digest
+alt Valid request
+ core -> data : Read inventory and proof
+ data --> core : Rights basis and required credits
+else Invalid request or unavailable adapter
+ core -> core : Collect blocking IDs
+end
+alt Primary outcome
+ core --> view : Decision
+ view --> user : Return reviewed digest
+else Alternate outcome
+ core --> view : Alternate state
+ view --> user : Block by asset ID
+end
+@enduml

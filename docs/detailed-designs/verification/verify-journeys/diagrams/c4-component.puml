@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Verify both journeys
+Container_Boundary(s, "Sento maintainer tools") {
+ Component(view, "CoverageReport", "Presentation", "Verify both journeys")
+ Component(core, "EvidenceGate", "Application logic", "check(CaseResult)")
+ Component(port, "Data adapter", "Isolated test environment", "Candidate and test evidence")
+}
+Rel(view, core, "check")
+Rel(core, port, "Accesses candidate and test evidence")
+@enduml

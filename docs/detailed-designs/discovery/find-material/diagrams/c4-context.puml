@@ -1,0 +1,8 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Find learning material
+Person(user, "Learner", "Find learning material")
+System(s, "Sento", "Emotional intelligence education")
+Rel(user, s, "Find learning material")
+@enduml

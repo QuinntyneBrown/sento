@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Control personal data
+Container_Boundary(s, "Sento web app") {
+ Component(view, "PrivacyPanel", "Presentation", "Control personal data")
+ Component(core, "ProfileGuard", "Application logic", "confirm(Removal)")
+ Component(port, "Data adapter", "IndexedDB", "Local profile")
+}
+Rel(view, core, "confirm")
+Rel(core, port, "Accesses local profile")
+@enduml

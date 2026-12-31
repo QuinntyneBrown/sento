@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Acceptance evidence
+actor "Maintainer" as user
+box "Frontend — Sento maintainer tools" #E0F2FE
+ participant "CoverageReport" as view
+end box
+box "Backend — Sento automation" #ECFDF3
+ participant "EvidenceGate" as core
+end box
+box "Backend — Sento automation" #FFF4E5
+ participant "Candidate and test evidence" as data
+end box
+user -> view : Review coverage
+view -> core : Load criterion list
+core -> core : L2-025 — Join criteria and revision
+alt Valid request
+ core -> data : Read red and green records
+ data --> core : Paths and assertion outcomes
+else Invalid request or unavailable adapter
+ core -> core : Reject incomplete mapping
+end
+alt Primary outcome
+ core --> view : Coverage
+ view --> user : Report complete coverage
+else Alternate outcome
+ core --> view : Alternate state
+ view --> user : Block missing evidence
+end
+@enduml

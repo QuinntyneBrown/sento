@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Manage a personal plan
+Person(user, "Learner", "Manage a personal plan")
+System_Boundary(s, "Sento") {
+ Container(app, "Sento web app", "Web interface", "Manage a personal plan")
+ Container(data, "Exercise list and plans", "JSON and IndexedDB", "Feature data")
+}
+Rel(user, app, "Manage a personal plan")
+Rel(app, data, "Accesses", "JSON and IndexedDB")
+@enduml

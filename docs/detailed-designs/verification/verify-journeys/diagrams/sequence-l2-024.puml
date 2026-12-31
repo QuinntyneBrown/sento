@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Journey regression tests
+actor "Maintainer" as user
+box "Frontend — Sento maintainer tools" #E0F2FE
+ participant "CoverageReport" as view
+end box
+box "Backend — Sento automation" #ECFDF3
+ participant "EvidenceGate" as core
+end box
+box "Backend — Sento automation" #FFF4E5
+ participant "Candidate and test evidence" as data
+end box
+user -> view : Run journeys
+view -> core : Check candidate revision
+core -> core : L2-024 — Check both projects
+alt Valid request
+ core -> data : Read device reports
+ data --> core : Visible assertions by device
+else Invalid request or unavailable adapter
+ core -> core : Mark missing project
+end
+alt Primary outcome
+ core --> view : Coverage
+ view --> user : Show journey outcomes
+else Alternate outcome
+ core --> view : Alternate state
+ view --> user : Flag missing transition
+end
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Practice a skill
+Container_Boundary(s, "Sento web app") {
+ Component(view, "LessonPage", "Presentation", "Practice a skill")
+ Component(core, "LessonReader", "Application logic", "open(Lesson)")
+ Component(port, "Data adapter", "JSON", "Lesson bundle")
+}
+Rel(view, core, "open")
+Rel(core, port, "Accesses lesson bundle")
+@enduml

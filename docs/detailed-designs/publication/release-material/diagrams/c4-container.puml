@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Release approved material
+Person(user, "Publisher", "Release approved material")
+System_Boundary(s, "Sento") {
+ Container(app, "Sento publisher tools", "Web interface", "Release approved material")
+ Container(data, "Candidate and rights ledger", "Restricted build storage", "Feature data")
+}
+Rel(user, app, "Release approved material")
+Rel(app, data, "Accesses", "Restricted build storage")
+@enduml

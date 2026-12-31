@@ -1,0 +1,8 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Release approved material
+Person(user, "Publisher", "Release approved material")
+System(s, "Sento", "Emotional intelligence education")
+Rel(user, s, "Release approved material")
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Retry an interrupted action
+Person(user, "Learner", "Retry an interrupted action")
+System_Boundary(s, "Sento") {
+ Container(app, "Sento web app", "Web interface", "Retry an interrupted action")
+ Container(data, "Resource and plan adapters", "HTTPS and IndexedDB", "Feature data")
+}
+Rel(user, app, "Retry an interrupted action")
+Rel(app, data, "Accesses", "HTTPS and IndexedDB")
+@enduml

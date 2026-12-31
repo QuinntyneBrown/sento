@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Find learning material
+Container_Boundary(s, "Sento web app") {
+ Component(view, "DiscoveryPage", "Presentation", "Find learning material")
+ Component(core, "CatalogIndex", "Application logic", "search(Query)")
+ Component(port, "Data adapter", "JSON and IndexedDB", "Catalog and plan summary")
+}
+Rel(view, core, "search")
+Rel(core, port, "Accesses catalog and plan summary")
+@enduml

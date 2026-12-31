@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Monitor delivery quality
+Person(user, "Operator", "Monitor delivery quality")
+System_Boundary(s, "Sento") {
+ Container(app, "Sento operator tools", "Web interface", "Monitor delivery quality")
+ Container(data, "Aggregate measurements", "Restricted metrics store", "Feature data")
+}
+Rel(user, app, "Monitor delivery quality")
+Rel(app, data, "Accesses", "Restricted metrics store")
+@enduml

@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Personal plan creation
+actor "Learner" as user
+box "Frontend — Sento web app" #E0F2FE
+ participant "PlanEditor" as view
+end box
+box "Frontend — Sento browser" #ECFDF3
+ participant "PlanService" as core
+end box
+box "Frontend — Profile storage" #FFF4E5
+ participant "Exercise list and plans" as data
+end box
+user -> view : Submit draft
+view -> core : Submit goal and IDs
+core -> core : L2-010 — Validate goal and choices
+alt Valid request
+ core -> data : Insert once by draft ID
+ data --> core : Committed plan ID
+else Invalid request or unavailable adapter
+ core -> core : Keep draft untouched
+end
+alt Primary outcome
+ core --> view : PlanResult
+ view --> user : Show saved plan
+else Alternate outcome
+ core --> view : Alternate state
+ view --> user : Focus error before invalid write
+end
+@enduml

@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Failed writes and damaged records
+actor "Learner" as user
+box "Frontend — Sento web app" #E0F2FE
+ participant "RecoveryPanel" as view
+end box
+box "Frontend — Sento browser" #ECFDF3
+ participant "RetryController" as core
+end box
+box "Sento adapters — Browser storage and public host" #FFF4E5
+ participant "Resource and plan adapters" as data
+end box
+user -> view : Retry change
+view -> core : Resubmit desired state
+core -> core : L2-021 — Validate prior state
+alt Valid request
+ core -> data : Commit desired value once
+ data --> core : Transaction outcome
+else Invalid request or unavailable adapter
+ core -> core : Keep prior record
+end
+alt Primary outcome
+ core --> view : Outcome
+ view --> user : Clear error and refresh
+else Alternate outcome
+ core --> view : Alternate state
+ view --> user : Preserve draft on abort
+end
+@enduml

@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Missing and unreachable resources
+actor "Learner" as user
+box "Frontend — Sento web app" #E0F2FE
+ participant "RecoveryPanel" as view
+end box
+box "Frontend — Sento browser" #ECFDF3
+ participant "RetryController" as core
+end box
+box "Sento adapters — Browser storage and public host" #FFF4E5
+ participant "Resource and plan adapters" as data
+end box
+user -> view : Retry resource
+view -> core : Repeat request
+core -> core : L2-020 — Check request generation
+alt Valid request
+ core -> data : Fetch failed resource
+ data --> core : Current resource or failure
+else Invalid request or unavailable adapter
+ core -> core : Ignore obsolete response
+end
+alt Primary outcome
+ core --> view : Outcome
+ view --> user : Restore prior context
+else Alternate outcome
+ core --> view : Alternate state
+ view --> user : Offer alternate route
+end
+@enduml

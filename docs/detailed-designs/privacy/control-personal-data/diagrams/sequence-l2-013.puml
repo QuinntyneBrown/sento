@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Private reflection and storage
+actor "Learner" as user
+box "Frontend — Sento web app" #E0F2FE
+ participant "PrivacyPanel" as view
+end box
+box "Frontend — Sento browser" #ECFDF3
+ participant "ProfileGuard" as core
+end box
+box "Frontend — Profile storage" #FFF4E5
+ participant "Local profile" as data
+end box
+user -> view : Open saved plan
+view -> core : Resolve fragment locally
+core -> core : L2-013 — Validate local shape
+alt Valid request
+ core -> data : Read local key
+ data --> core : Validated record or miss
+else Invalid request or unavailable adapter
+ core -> core : Hide private details
+end
+alt Primary outcome
+ core --> view : RemovalResult
+ view --> user : Display plan locally
+else Alternate outcome
+ core --> view : Alternate state
+ view --> user : Offer list for unknown key
+end
+@enduml

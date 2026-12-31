@@ -1,0 +1,8 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Control personal data
+Person(user, "Learner", "Control personal data")
+System(s, "Sento", "Emotional intelligence education")
+Rel(user, s, "Control personal data")
+@enduml

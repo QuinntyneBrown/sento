@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Follow a guided plan
+Container_Boundary(s, "Sento web app") {
+ Component(view, "OutlinePage", "Presentation", "Follow a guided plan")
+ Component(core, "GuideSession", "Application logic", "resume(Guide)")
+ Component(port, "Data adapter", "JSON and IndexedDB", "Guide and progress")
+}
+Rel(view, core, "resume")
+Rel(core, port, "Accesses guide and progress")
+@enduml

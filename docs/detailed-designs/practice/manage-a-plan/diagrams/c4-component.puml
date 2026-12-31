@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Manage a personal plan
+Container_Boundary(s, "Sento web app") {
+ Component(view, "PlanEditor", "Presentation", "Manage a personal plan")
+ Component(core, "PlanService", "Application logic", "save(PersonalPlan)")
+ Component(port, "Data adapter", "JSON and IndexedDB", "Exercise list and plans")
+}
+Rel(view, core, "save")
+Rel(core, port, "Accesses exercise list and plans")
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Control personal data
+Person(user, "Learner", "Control personal data")
+System_Boundary(s, "Sento") {
+ Container(app, "Sento web app", "Web interface", "Control personal data")
+ Container(data, "Local profile", "IndexedDB", "Feature data")
+}
+Rel(user, app, "Control personal data")
+Rel(app, data, "Accesses", "IndexedDB")
+@enduml

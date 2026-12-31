@@ -1,0 +1,26 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Manage a personal plan
+class PlanEditor {
+ +render(value: PlanResult): void
+}
+class PlanService {
+ +save(input: PersonalPlan): PlanResult
+}
+class PersonalPlan {
+ +id: PlanId
+ +goal: string
+ +items: ExerciseState[]
+}
+PlanEditor --> PlanService : invokes
+PlanService ..> PersonalPlan : accepts
+@enduml

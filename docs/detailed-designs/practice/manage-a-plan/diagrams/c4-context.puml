@@ -1,0 +1,8 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Manage a personal plan
+Person(user, "Learner", "Manage a personal plan")
+System(s, "Sento", "Emotional intelligence education")
+Rel(user, s, "Manage a personal plan")
+@enduml

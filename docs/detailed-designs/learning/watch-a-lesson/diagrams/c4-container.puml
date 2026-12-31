@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Watch a lesson
+Person(user, "Learner", "Watch a lesson")
+System_Boundary(s, "Sento") {
+ Container(app, "Sento web app", "Web interface", "Watch a lesson")
+ Container(data, "Media origin", "HTTPS range and text", "Feature data")
+}
+Rel(user, app, "Watch a lesson")
+Rel(app, data, "Accesses", "HTTPS range and text")
+@enduml

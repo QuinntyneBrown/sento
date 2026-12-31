@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Verify both journeys
+class CoverageReport {
+ +render(value: Coverage): void
+}
+class EvidenceGate {
+ +check(input: CaseResult): Coverage
+}
+class CaseResult {
+ +criterion: string
+ +revision: SHA
+ +path: string
+ +passed: boolean
+}
+CoverageReport --> EvidenceGate : invokes
+EvidenceGate ..> CaseResult : accepts
+@enduml

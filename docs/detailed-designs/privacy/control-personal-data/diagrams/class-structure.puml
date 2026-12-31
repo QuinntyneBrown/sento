@@ -1,0 +1,25 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Control personal data
+class PrivacyPanel {
+ +render(value: RemovalResult): void
+}
+class ProfileGuard {
+ +confirm(input: Removal): RemovalResult
+}
+class Removal {
+ +scope: Scope
+ +key: PlanId?
+}
+PrivacyPanel --> ProfileGuard : invokes
+ProfileGuard ..> Removal : accepts
+@enduml

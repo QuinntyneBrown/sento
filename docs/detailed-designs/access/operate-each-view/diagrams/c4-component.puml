@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Operate each view
+Container_Boundary(s, "Sento web app") {
+ Component(view, "AppShell", "Presentation", "Operate each view")
+ Component(core, "FocusManager", "Application logic", "present(ViewState)")
+ Component(port, "Data adapter", "HTML and CSS", "Shell and theme")
+}
+Rel(view, core, "present")
+Rel(core, port, "Accesses shell and theme")
+@enduml

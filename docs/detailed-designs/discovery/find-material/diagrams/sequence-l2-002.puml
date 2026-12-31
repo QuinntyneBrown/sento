@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Topic catalogue
+actor "Learner" as user
+box "Frontend — Sento web app" #E0F2FE
+ participant "DiscoveryPage" as view
+end box
+box "Frontend — Sento browser" #ECFDF3
+ participant "CatalogIndex" as core
+end box
+box "Sento adapters — Browser storage and public host" #FFF4E5
+ participant "Catalog and plan summary" as data
+end box
+user -> view : Select topic
+view -> core : Apply topic ID
+core -> core : L2-002 — Resolve published cards
+alt Valid request
+ core -> data : Fetch catalogue
+ data --> core : Cards tagged for topic
+else Invalid request or unavailable adapter
+ core -> core : Restore previous selection
+end
+alt Primary outcome
+ core --> view : Card[]
+ view --> user : Show matching links
+else Alternate outcome
+ core --> view : Alternate state
+ view --> user : Restore focus on return
+end
+@enduml

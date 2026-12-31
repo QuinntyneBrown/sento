@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Monitor delivery quality
+Container_Boundary(s, "Sento operator tools") {
+ Component(view, "HealthConsole", "Presentation", "Monitor delivery quality")
+ Component(core, "HealthEvaluator", "Application logic", "evaluate(Sample)")
+ Component(port, "Data adapter", "Restricted metrics store", "Aggregate measurements")
+}
+Rel(view, core, "evaluate")
+Rel(core, port, "Accesses aggregate measurements")
+@enduml

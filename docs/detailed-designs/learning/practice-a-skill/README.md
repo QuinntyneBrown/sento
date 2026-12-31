@@ -1,0 +1,69 @@
+# Practice a skill
+
+## Overview
+
+A lesson connects an everyday situation to a skill. An exercise gives ordered actions and a finish condition that a learner can observe without sharing a response.
+
+## Description
+
+**Components and dependencies.** `LessonPage` presents the interaction. `LessonReader.open` maps `Lesson` to `ReadingView`. The [shared contracts](../../README.md) connect this feature to L2-002, L2-010, L2-016.
+
+The reader resolves `/lesson/:id` against the published index. It accepts typed text blocks for objective, example and practice in that order after the title. A related exercise ID resolves to a named link. The exercise view lists skill, purpose, minutes, numbered actions, finish condition and an optional thought prompt. Continue and Add to plan remain active without input. Return restores discovery through the history key.
+
+The release check assigns a distinct original article and exercise to each area. Reviewers compare a body cue with a named feeling, two events with a shared trigger, another person's viewpoint, a pause before a reply and a reflection prompt. The catalogue also supplies two original videos and two guides at minimum. Missing sections or dangling activity links block release. A stale link at runtime opens recovery.
+
+**Acceptance test design.** Each row names a proposed test in `tests/acceptance/practice-a-skill.spec.mjs`. The [test strategy](../../README.md) defines shared fixtures, objects and evidence.
+
+| Test | Given, when, then | Setup and verification |
+| --- | --- | --- |
+| `L2-004.1` | Given the launch catalogue, when reviewed, then each of five areas has a distinct original article and exercise and at least two distinct original video lessons and two guided plans exist across the catalogue. | Review catalogue manifest against signed originality ledger. Remove each minimum in turn and expect a failed inventory check. |
+| `L2-004.2` | Given the five articles, when reviewed against their topics, then one pairs body cues with emotion names, one compares triggers across two events, one explores another perspective, one demonstrates pausing before responding and one uses a reflection prompt. | Review dated article excerpts against the five-part rubric. Reject an example missing the second event. |
+| `L2-004.3` | Given any article, when opened directly, then its title, learning objective, worked everyday example, practice instructions and a working link to a related exercise appear in reading order. | LessonPage via each direct URL. Check section order and follow the named activity. |
+| `L2-005.1` | Given an exercise, when opened, then it states a skill, purpose, duration in minutes, ordered actions, observable finish condition and optional reflection prompt. | ExercisePage outside a guide. Compare numbered steps and finish line with authored fixture. |
+| `L2-005.2` | Given a learner declining reflection, when they finish the actions, then they can continue without entering personal information and can choose to add the exercise to a personal plan. | ExercisePage skips prompt and invokes Add. Check preselected exercise in PlanEditor. |
+| `L2-005.3` | Given a standalone lesson, when its end is reached, then a named related activity opens in one action and a return route leads back to discovery. | LessonPage at final section of each format. Activate once and return via discovery link. |
+
+## Requirements
+
+| L2 ID | Refines (L1) | Requirement |
+| --- | --- | --- |
+| `L2-004` | `L1-002` | Provide a concrete lesson for each skill area. |
+| `L2-005` | `L1-002` | Make every exercise usable independently of a plan. |
+
+## Diagrams
+
+### C4 context
+
+The learner uses Sento to practice a skill.
+
+![Practice a skill — C4 context](diagrams/c4-context.png)
+
+### C4 container
+
+The Sento web app accesses lesson bundle through JSON.
+
+![Practice a skill — C4 container](diagrams/c4-container.png)
+
+### C4 component
+
+`LessonPage` delegates `Lesson` processing to `LessonReader`.
+
+![Practice a skill — C4 component](diagrams/c4-component.png)
+
+### Class structure
+
+`Lesson` carries the fields that `LessonReader` uses for this operation.
+
+![Practice a skill — Class structure](diagrams/class-structure.png)
+
+### Curriculum and articles
+
+`L2-004` — The reader resolves a published article before showing the practice link. An unavailable ID leads back to discovery.
+
+![Practice a skill — Curriculum and articles](diagrams/sequence-l2-004.png)
+
+### Practical exercises
+
+`L2-005` — The exercise ends with a choice of plan or discovery. Skipping reflection leaves both routes available.
+
+![Practice a skill — Practical exercises](diagrams/sequence-l2-005.png)

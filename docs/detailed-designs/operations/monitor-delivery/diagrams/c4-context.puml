@@ -1,0 +1,8 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Monitor delivery quality
+Person(user, "Operator", "Monitor delivery quality")
+System(s, "Sento", "Emotional intelligence education")
+Rel(user, s, "Monitor delivery quality")
+@enduml

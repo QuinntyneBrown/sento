@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Removal and control
+actor "Learner" as user
+box "Frontend — Sento web app" #E0F2FE
+ participant "PrivacyPanel" as view
+end box
+box "Frontend — Sento browser" #ECFDF3
+ participant "ProfileGuard" as core
+end box
+box "Frontend — Profile storage" #FFF4E5
+ participant "Local profile" as data
+end box
+user -> view : Confirm removal
+view -> core : Confirm key or clear all
+core -> core : L2-014 — Bind selected scope
+alt Valid request
+ core -> data : Delete keys atomically
+ data --> core : Transaction complete
+else Invalid request or unavailable adapter
+ core -> core : Retain selection
+end
+alt Primary outcome
+ core --> view : RemovalResult
+ view --> user : Invalidate cached views
+else Alternate outcome
+ core --> view : Alternate state
+ view --> user : Keep pending on abort
+end
+@enduml

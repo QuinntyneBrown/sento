@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Release approved material
+Container_Boundary(s, "Sento publisher tools") {
+ Component(view, "ReleaseConsole", "Presentation", "Release approved material")
+ Component(core, "ReleaseGate", "Application logic", "review(Asset)")
+ Component(port, "Data adapter", "Restricted build storage", "Candidate and rights ledger")
+}
+Rel(view, core, "review")
+Rel(core, port, "Accesses candidate and rights ledger")
+@enduml

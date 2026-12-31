@@ -1,0 +1,25 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Find learning material
+class DiscoveryPage {
+ +render(value: Card[]): void
+}
+class CatalogIndex {
+ +search(input: Query): Card[]
+}
+class Query {
+ +topic: TopicId?
+ +term: string
+}
+DiscoveryPage --> CatalogIndex : invokes
+CatalogIndex ..> Query : accepts
+@enduml

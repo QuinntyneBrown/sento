@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Practice a skill
+Person(user, "Learner", "Practice a skill")
+System_Boundary(s, "Sento") {
+ Container(app, "Sento web app", "Web interface", "Practice a skill")
+ Container(data, "Lesson bundle", "JSON", "Feature data")
+}
+Rel(user, app, "Practice a skill")
+Rel(app, data, "Accesses", "JSON")
+@enduml

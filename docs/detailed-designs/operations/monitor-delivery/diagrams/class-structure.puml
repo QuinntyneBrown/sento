@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Monitor delivery quality
+class HealthConsole {
+ +render(value: Verdict): void
+}
+class HealthEvaluator {
+ +evaluate(input: Sample): Verdict
+}
+class Sample {
+ +kind: ResourceClass
+ +time: Instant
+ +release: string
+ +ok: boolean
+}
+HealthConsole --> HealthEvaluator : invokes
+HealthEvaluator ..> Sample : accepts
+@enduml

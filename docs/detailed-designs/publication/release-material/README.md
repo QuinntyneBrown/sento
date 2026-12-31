@@ -1,0 +1,59 @@
+# Release approved material
+
+## Overview
+
+A release candidate is an immutable set of public files awaiting approval. A rights ledger connects each file to its creator and permission to distribute it.
+
+## Description
+
+**Components and dependencies.** `ReleaseConsole` presents the interaction. `ReleaseGate.review` maps `Asset` to `Decision`. The [shared contracts](../../README.md) connect this feature to L2-004, L2-007, L2-025.
+
+The build expands lesson references and enumerates shipped files including images, audio, video, captions and transcripts. It joins paths and digests to unique asset IDs. Each entry records creator, source, rights basis, evidence reference, allowed transformations, validity dates, required credit and placement. Original lessons record authorship. Restricted evidence remains outside the public bundle.
+
+The gate compares the actual distribution and edits with the recorded grant at release time. A reviewer verifies visible attribution at the specified location. Missing proof, changed bytes, expiry or misplaced credit returns blocking asset IDs to the console. A corrected candidate repeats reconciliation and review. Only the authenticated release job promotes the reviewed digest after security and acceptance checks.
+
+**Acceptance test design.** Each row names a proposed test in `tests/acceptance/release-material.spec.mjs`. The [test strategy](../../README.md) defines shared fixtures, objects and evidence.
+
+| Test | Given, when, then | Setup and verification |
+| --- | --- | --- |
+| `L2-016.1` | Given a candidate release, when assets are reconciled with the inventory, then each has an identifier, creator, original source, rights basis, evidence reference and required credit and each original lesson has authorship recorded. | Compare build inventory with ledger both ways. Remove one author and check lesson ID in rejection. |
+| `L2-016.2` | Given licensed material, when reviewed, then documented permissions cover distribution and any adaptations and required attribution is visible at the specified location. | Review transformed licensed image against grant. Inspect credit in rendered lesson and reject an unauthorized edit. |
+| `L2-016.3` | Given missing evidence, expired permission or absent required credit, when release checks run, then publication is blocked with the offending asset ID until corrected. | Omit proof, expire a grant and hide credit separately. Check blocking ID then green decision on corrected candidate. |
+
+## Requirements
+
+| L2 ID | Refines (L1) | Requirement |
+| --- | --- | --- |
+| `L2-016` | `L1-007` | Inventory every shipped image, audio track, video, caption file and transcript alongside teaching content. |
+
+## Diagrams
+
+### C4 context
+
+The publisher uses Sento to release approved material.
+
+![Release approved material — C4 context](diagrams/c4-context.png)
+
+### C4 container
+
+The Sento publisher tools accesses candidate and rights ledger through Restricted build storage.
+
+![Release approved material — C4 container](diagrams/c4-container.png)
+
+### C4 component
+
+`ReleaseConsole` delegates `Asset` processing to `ReleaseGate`.
+
+![Release approved material — C4 component](diagrams/c4-component.png)
+
+### Class structure
+
+`Asset` carries the fields that `ReleaseGate` uses for this operation.
+
+![Release approved material — Class structure](diagrams/class-structure.png)
+
+### Rights and provenance
+
+`L2-016` — The gate checks the candidate against permission evidence. It reports asset IDs for correction.
+
+![Release approved material — Rights and provenance](diagrams/sequence-l2-016.png)

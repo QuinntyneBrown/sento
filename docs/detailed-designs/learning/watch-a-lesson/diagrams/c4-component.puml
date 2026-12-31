@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Watch a lesson
+Container_Boundary(s, "Sento web app") {
+ Component(view, "PlayerPanel", "Presentation", "Watch a lesson")
+ Component(core, "PlaybackSession", "Application logic", "load(MediaSet)")
+ Component(port, "Data adapter", "HTTPS range and text", "Media origin")
+}
+Rel(view, core, "load")
+Rel(core, port, "Accesses media origin")
+@enduml

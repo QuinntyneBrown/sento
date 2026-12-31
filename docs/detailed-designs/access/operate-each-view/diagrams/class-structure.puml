@@ -1,0 +1,26 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Operate each view
+class AppShell {
+ +render(value: FocusTarget): void
+}
+class FocusManager {
+ +present(input: ViewState): FocusTarget
+}
+class ViewState {
+ +heading: string
+ +trigger: Element?
+ +message: string
+}
+AppShell --> FocusManager : invokes
+FocusManager ..> ViewState : accepts
+@enduml

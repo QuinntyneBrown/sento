@@ -1,0 +1,8 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Retry an interrupted action
+Person(user, "Learner", "Retry an interrupted action")
+System(s, "Sento", "Emotional intelligence education")
+Rel(user, s, "Retry an interrupted action")
+@enduml

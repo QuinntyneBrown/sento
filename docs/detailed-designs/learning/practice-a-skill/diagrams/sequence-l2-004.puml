@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Curriculum and articles
+actor "Learner" as user
+box "Frontend — Sento web app" #E0F2FE
+ participant "LessonPage" as view
+end box
+box "Frontend — Sento browser" #ECFDF3
+ participant "LessonReader" as core
+end box
+box "Backend — Sento delivery" #FFF4E5
+ participant "Lesson bundle" as data
+end box
+user -> view : Open article
+view -> core : Resolve article ID
+core -> core : L2-004 — Resolve published ID
+alt Valid request
+ core -> data : Read article by ID
+ data --> core : Ordered content and exercise ID
+else Invalid request or unavailable adapter
+ core -> core : Reject missing reference
+end
+alt Primary outcome
+ core --> view : ReadingView
+ view --> user : Show example and exercise
+else Alternate outcome
+ core --> view : Alternate state
+ view --> user : Offer discovery for missing article
+end
+@enduml

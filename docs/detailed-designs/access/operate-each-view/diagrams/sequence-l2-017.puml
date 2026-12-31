@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Responsive layouts
+actor "Learner" as user
+box "Frontend — Sento web app" #E0F2FE
+ participant "AppShell" as view
+end box
+box "Frontend — Sento browser" #ECFDF3
+ participant "FocusManager" as core
+end box
+box "Backend — Sento delivery" #FFF4E5
+ participant "Shell and theme" as data
+end box
+user -> view : Resize draft
+view -> core : Update viewport
+core -> core : L2-017 — Preserve focus and values
+alt Valid request
+ core -> data : Read responsive styles
+ data --> core : Grid and media rules
+else Invalid request or unavailable adapter
+ core -> core : Restore single column
+end
+alt Primary outcome
+ core --> view : FocusTarget
+ view --> user : Reflow controls
+else Alternate outcome
+ core --> view : Alternate state
+ view --> user : Stack narrow content
+end
+@enduml

@@ -1,0 +1,8 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Operate each view
+Person(user, "Learner", "Operate each view")
+System(s, "Sento", "Emotional intelligence education")
+Rel(user, s, "Operate each view")
+@enduml

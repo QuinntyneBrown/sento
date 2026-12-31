@@ -1,0 +1,8 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Watch a lesson
+Person(user, "Learner", "Watch a lesson")
+System(s, "Sento", "Emotional intelligence education")
+Rel(user, s, "Watch a lesson")
+@enduml

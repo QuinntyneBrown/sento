@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Component — Retry an interrupted action
+Container_Boundary(s, "Sento web app") {
+ Component(view, "RecoveryPanel", "Presentation", "Retry an interrupted action")
+ Component(core, "RetryController", "Application logic", "retry(PendingAction)")
+ Component(port, "Data adapter", "HTTPS and IndexedDB", "Resource and plan adapters")
+}
+Rel(view, core, "retry")
+Rel(core, port, "Accesses resource and plan adapters")
+@enduml

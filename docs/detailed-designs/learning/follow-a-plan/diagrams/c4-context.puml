@@ -1,0 +1,8 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Follow a guided plan
+Person(user, "Learner", "Follow a guided plan")
+System(s, "Sento", "Emotional intelligence education")
+Rel(user, s, "Follow a guided plan")
+@enduml

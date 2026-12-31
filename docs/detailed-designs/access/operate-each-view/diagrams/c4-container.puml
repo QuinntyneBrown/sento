@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Operate each view
+Person(user, "Learner", "Operate each view")
+System_Boundary(s, "Sento") {
+ Container(app, "Sento web app", "Web interface", "Operate each view")
+ Container(data, "Shell and theme", "HTML and CSS", "Feature data")
+}
+Rel(user, app, "Operate each view")
+Rel(app, data, "Accesses", "HTML and CSS")
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Verify both journeys
+Person(user, "Maintainer", "Verify both journeys")
+System_Boundary(s, "Sento") {
+ Container(app, "Sento maintainer tools", "Web interface", "Verify both journeys")
+ Container(data, "Candidate and test evidence", "Isolated test environment", "Feature data")
+}
+Rel(user, app, "Verify both journeys")
+Rel(app, data, "Accesses", "Isolated test environment")
+@enduml

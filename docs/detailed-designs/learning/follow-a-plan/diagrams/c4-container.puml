@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Follow a guided plan
+Person(user, "Learner", "Follow a guided plan")
+System_Boundary(s, "Sento") {
+ Container(app, "Sento web app", "Web interface", "Follow a guided plan")
+ Container(data, "Guide and progress", "JSON and IndexedDB", "Feature data")
+}
+Rel(user, app, "Follow a guided plan")
+Rel(app, data, "Accesses", "JSON and IndexedDB")
+@enduml

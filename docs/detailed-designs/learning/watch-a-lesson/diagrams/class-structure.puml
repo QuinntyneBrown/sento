@@ -1,0 +1,26 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Watch a lesson
+class PlayerPanel {
+ +render(value: PlayerState): void
+}
+class PlaybackSession {
+ +load(input: MediaSet): PlayerState
+}
+class MediaSet {
+ +video: URL
+ +captions: URL
+ +transcript: URL
+}
+PlayerPanel --> PlaybackSession : invokes
+PlaybackSession ..> MediaSet : accepts
+@enduml

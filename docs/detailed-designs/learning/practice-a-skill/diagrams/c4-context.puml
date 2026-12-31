@@ -1,0 +1,8 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Context — Practice a skill
+Person(user, "Learner", "Practice a skill")
+System(s, "Sento", "Emotional intelligence education")
+Rel(user, s, "Practice a skill")
+@enduml

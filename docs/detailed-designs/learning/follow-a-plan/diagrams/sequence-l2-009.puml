@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Resume guided learning
+actor "Learner" as user
+box "Frontend — Sento web app" #E0F2FE
+ participant "OutlinePage" as view
+end box
+box "Frontend — Sento browser" #ECFDF3
+ participant "GuideSession" as core
+end box
+box "Sento adapters — Browser storage and public host" #FFF4E5
+ participant "Guide and progress" as data
+end box
+user -> view : Resume guide
+view -> core : Request saved position
+core -> core : L2-009 — Scope lookup to guide
+alt Valid request
+ core -> data : Read scoped checks
+ data --> core : Ordered checks for gap scan
+else Invalid request or unavailable adapter
+ core -> core : Preserve checks
+end
+alt Primary outcome
+ core --> view : StepView
+ view --> user : Open unfinished step
+else Alternate outcome
+ core --> view : Alternate state
+ view --> user : Show review when complete
+end
+@enduml

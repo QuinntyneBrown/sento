@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title First visit
+actor "Learner" as user
+box "Frontend — Sento web app" #E0F2FE
+ participant "DiscoveryPage" as view
+end box
+box "Frontend — Sento browser" #ECFDF3
+ participant "CatalogIndex" as core
+end box
+box "Sento adapters — Browser storage and public host" #FFF4E5
+ participant "Catalog and plan summary" as data
+end box
+user -> view : Open home
+view -> core : Request landing state
+core -> core : L2-001 — Select summary only
+alt Valid request
+ core -> data : Read existence only
+ data --> core : Present or absent
+else Invalid request or unavailable adapter
+ core -> core : Keep resume state unknown
+end
+alt Primary outcome
+ core --> view : Card[]
+ view --> user : Offer entry or resume
+else Alternate outcome
+ core --> view : Alternate state
+ view --> user : Show retry on read error
+end
+@enduml

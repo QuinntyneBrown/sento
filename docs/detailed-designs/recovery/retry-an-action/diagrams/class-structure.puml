@@ -1,0 +1,26 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Retry an interrupted action
+class RecoveryPanel {
+ +render(value: Outcome): void
+}
+class RetryController {
+ +retry(input: PendingAction): Outcome
+}
+class PendingAction {
+ +kind: Operation
+ +target: Key
+ +attempt: number
+}
+RecoveryPanel --> RetryController : invokes
+RetryController ..> PendingAction : accepts
+@enduml

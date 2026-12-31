@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Equivalent media alternatives
+actor "Learner" as user
+box "Frontend — Sento web app" #E0F2FE
+ participant "PlayerPanel" as view
+end box
+box "Frontend — Sento browser" #ECFDF3
+ participant "PlaybackSession" as core
+end box
+box "Backend — Sento delivery" #FFF4E5
+ participant "Media origin" as data
+end box
+user -> view : Choose alternative
+view -> core : Toggle captions or open transcript
+core -> core : L2-007 — Select text track
+alt Valid request
+ core -> data : Fetch cues or transcript
+ data --> core : Cues or readable paragraphs
+else Invalid request or unavailable adapter
+ core -> core : Preserve other tracks
+end
+alt Primary outcome
+ core --> view : PlayerState
+ view --> user : Show equivalent text
+else Alternate outcome
+ core --> view : Alternate state
+ view --> user : Retry affected track
+end
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 8
+skinparam class {
+ BorderColor #344054
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Practice a skill
+class LessonPage {
+ +render(value: ReadingView): void
+}
+class LessonReader {
+ +open(input: Lesson): ReadingView
+}
+class Lesson {
+ +id: ResourceId
+ +sections: Block[]
+ +activity: ExerciseId
+}
+LessonPage --> LessonReader : invokes
+LessonReader ..> Lesson : accepts
+@enduml

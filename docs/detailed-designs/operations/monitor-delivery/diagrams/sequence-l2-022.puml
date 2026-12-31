@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam roundcorner 12
+skinparam rectangle {
+ BorderColor #344054
+ FontColor #101828
+}
+skinparam package {
+ BorderColor #667085
+ FontColor #101828
+ BackgroundColor #F9FAFB
+}
+title Performance and scale
+actor "Operator" as user
+box "Frontend — Sento operator tools" #E0F2FE
+ participant "HealthConsole" as view
+end box
+box "Backend — Sento automation" #ECFDF3
+ participant "HealthEvaluator" as core
+end box
+box "Backend — Sento automation" #FFF4E5
+ participant "Aggregate measurements" as data
+end box
+user -> view : Run benchmark
+view -> core : Select benchmark run
+core -> core : L2-022 — Group by load profile
+alt Valid request
+ core -> data : Read timing samples
+ data --> core : Paint and action samples
+else Invalid request or unavailable adapter
+ core -> core : Reject incomplete run
+end
+alt Primary outcome
+ core --> view : Verdict
+ view --> user : Report percentiles
+else Alternate outcome
+ core --> view : Alternate state
+ view --> user : Block exceeded budget
+end
+@enduml

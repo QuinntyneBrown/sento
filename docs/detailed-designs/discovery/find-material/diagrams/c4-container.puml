@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Container — Find learning material
+Person(user, "Learner", "Find learning material")
+System_Boundary(s, "Sento") {
+ Container(app, "Sento web app", "Web interface", "Find learning material")
+ Container(data, "Catalog and plan summary", "JSON and IndexedDB", "Feature data")
+}
+Rel(user, app, "Find learning material")
+Rel(app, data, "Accesses", "JSON and IndexedDB")
+@enduml
