@@ -44,7 +44,7 @@ The [implementation plan](implementation-plan.md) lists only work to build. Jour
 
 ### [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md)
 
-- [004 — Record authorship before admitting a lesson](004-record-authorship-before-admitting-a-lesson.md) · J23 · 1d
+- [004 — Record authorship before admitting a lesson](004-record-authorship-before-admitting-a-lesson.md) · J23 · 1d · Blocked on signed inventory
 - [005 — Read an example and open its exercise](005-read-an-example-and-open-its-exercise.md) · J07 · 2d
 - [006 — Practice privately without writing an answer](006-practice-privately-without-writing-an-answer.md) · J03 · 1d
 - [007 — Show credits where permission requires them](007-show-credits-where-permission-requires-them.md) · J23 · 1d

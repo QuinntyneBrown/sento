@@ -22,7 +22,7 @@
 | Recover missing content | Retry a search or return to the plan from a missing lesson. | 0% | 1 |
 | Isolate a damaged plan | Keep valid plans usable and confirm before discarding a damaged record. | 0% | 1 |
 | Review access controls | Check secure connections, safe input handling and publishing permissions. | 0% | 3 |
-| Publish approved lessons | Check authorship, permissions and credits, then correct blocked assets before publishing. | 0% | 4 |
+| Publish approved lessons | Reconcile authorship against the [signed inventory](issues/004-record-authorship-before-admitting-a-lesson.md), check permissions and credits, then correct blocked assets before publishing. Fixture checks pass. Editorial review is pending. | 0% | 4 |
 | Verify both learner journeys | Test learning, planning and failure recovery on mobile and desktop. | 0% | 3 |
 | Detect delivery outages | Investigate alerts and confirm recovery without inspecting learner data. | 0% | 3 |
 | Check performance under load | Measure page loads, searches and progress updates under realistic demand. | 0% | 3 |

@@ -1,6 +1,6 @@
 # Sento implementation plan
 
-Execute the 39 paths below in order. J01 through J27 follow the original [journey ranking](../journeys.md). The [65 developer-days](../estimates/README.md) exclude completed preparation. Estimates include acceptance work. All product criteria remain unverified.
+Execute the 39 paths below in order. J01 through J27 follow the original [journey ranking](../journeys.md). The [65 developer-days](../estimates/README.md) exclude completed preparation. Estimates include acceptance work. See each issue for test evidence and outstanding reviews.
 
 The highest-ranked guided experience needs real articles, exercises, accessible clips and safe progress writes. Deliver one credited pair first. Use it to unlock J02–J06 where possible while the media work for J01 matures. Direct links let learners try features before final home navigation. Access, privacy and failure handling start with each view. Later audits exercise the integrated candidate.
 

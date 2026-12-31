@@ -33,7 +33,7 @@ Open the first credited article from a filtered list. Initially its activity lin
 
 ## Slices
 
-- [ ] [004 — Record authorship before admitting a lesson](004-record-authorship-before-admitting-a-lesson.md) — L2-016.1
+- [ ] [004 — Record authorship before admitting a lesson](004-record-authorship-before-admitting-a-lesson.md) — L2-016.1 passes on fixtures. Signed editorial inventory pending.
 - [ ] [005 — Read an example and open its exercise](005-read-an-example-and-open-its-exercise.md) — L2-004.3
 - [ ] [006 — Practice privately without writing an answer](006-practice-privately-without-writing-an-answer.md) — L2-005.1, L2-013.1
 - [ ] [007 — Show credits where permission requires them](007-show-credits-where-permission-requires-them.md) — L2-016.2

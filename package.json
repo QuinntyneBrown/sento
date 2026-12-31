@@ -4,6 +4,7 @@
   },
   "scripts": {
     "test": "playwright test tests/issues.spec.mjs",
-    "issues": "node tools/issues-viewer/server.mjs"
+    "issues": "node tools/issues-viewer/server.mjs",
+    "release:check": "node tools/release-material.mjs"
   }
 }

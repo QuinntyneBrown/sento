@@ -10,6 +10,10 @@ A release candidate is an immutable set of public files awaiting approval. A rig
 
 The build expands lesson references and enumerates shipped files including images, audio, video, captions and transcripts. It joins paths and digests to unique asset IDs. Each entry records creator, source, rights basis, evidence reference, allowed transformations, validity dates, required credit and placement. Original lessons record authorship. Restricted evidence remains outside the public bundle.
 
+For L2-016.1, `npm run release:check -- <directory> <manifest> <ledger> <signature> <public-key>` checks an isolated candidate directory. The build manifest is a JSON array of assets with `id`, `path`, `sha256`, `kind` and `origin` (original or licensed). The ledger repeats these fields and adds `creator`, `source`, `rightsBasis`, `evidenceRef`, `credit` and an `author` for original lessons. The reviewer signs the exact ledger bytes with Ed25519. The release job supplies a trusted PEM public key independently of the candidate.
+
+`ReleaseGate.review` checks the detached binary signature, reconciles both lists with the files on disk and reports blocking IDs or unlisted paths. A zero exit means the inventory matches. Grant review and visible credit checks follow separately.
+
 The gate compares the actual distribution and edits with the recorded grant at release time. A reviewer verifies visible attribution at the specified location. Missing proof, changed bytes, expiry or misplaced credit returns blocking asset IDs to the console. A corrected candidate repeats reconciliation and review. Only the authenticated release job promotes the reviewed digest after security and acceptance checks.
 
 **Acceptance test design.** Each row names a proposed test in `tests/acceptance/release-material.spec.mjs`. The [test strategy](../../README.md) defines shared fixtures, objects and evidence.
