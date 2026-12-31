@@ -1,4 +1,4 @@
-import { catalogue } from './catalogue.mjs';
+import { catalogue, destinations } from './catalogue.mjs';
 import { candidate } from '../../tools/candidate.mjs';
 
 export const bodyScan = {
@@ -11,7 +11,7 @@ export const bodyScan = {
 };
 
 export function practiceServer(discovery = false) {
-  return candidate({ videoFixture: true, discoveryFixture: discovery ? catalogue : undefined });
+  return candidate({ videoFixture: true, discoveryFixture: discovery ? { catalogue, destinations } : undefined });
 }
 
 if (import.meta.main) {

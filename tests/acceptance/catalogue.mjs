@@ -15,3 +15,12 @@ export const catalogue = {
     card('view', 'Another point of view', 'video', 4, 'empathy', 'reflect'),
   ],
 };
+
+// Isolate unfinished video and plan pages from the integrated reader.
+export const destinations = new Map([
+  ['/lesson/focus', 'Feelings in focus'],
+  ['/guides/signals', 'Know your signals'],
+  ['/guides/compare', 'Compare two moments'],
+  ['/lesson/pause', 'A moment to pause'],
+  ['/lesson/view', 'Another point of view'],
+]);

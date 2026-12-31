@@ -17,7 +17,31 @@ function validIndex({ release, topics, cards }) {
       card.topics.every(key => id(key) && Object.hasOwn(topics, key)));
 }
 
-function showLibrary({ topics, cards }) {
+function resourceLink(card, topics, release) {
+  const routes = { article: 'lesson', video: 'lesson', exercise: 'exercise', guide: 'guides' };
+  const link = document.createElement('a');
+  link.className = 'card';
+  link.dataset.topic = card.topics[0];
+  link.href = `/${routes[card.format]}/${card.id}?release=${release}`;
+
+  const tags = document.createElement('span');
+  tags.className = 'tag';
+  tags.textContent = card.topics.map(key => topics[key]).join(' · ');
+  const title = document.createElement('h3');
+  title.textContent = card.title;
+  const footer = document.createElement('span');
+  footer.className = 'row between';
+  const detail = document.createElement('small');
+  detail.textContent = formats[card.format] + ' · ' + card.minutes + ' min';
+  const arrow = document.createElement('span');
+  arrow.setAttribute('aria-hidden', 'true');
+  arrow.textContent = '→';
+  footer.append(detail, arrow);
+  link.append(tags, title, footer);
+  return link;
+}
+
+function showLibrary({ topics, cards, release }) {
   cards.sort((a, b) => a.title.localeCompare(b.title, 'en') || (a.id < b.id ? -1 : 1));
 
   function select(topic) {
@@ -32,9 +56,7 @@ function showLibrary({ topics, cards }) {
     grid.replaceChildren();
     if (!matches.length) grid.textContent = 'No lessons here yet. Choose another topic.';
     for (const card of matches) {
-      const title = document.createElement('h3');
-      title.textContent = card.title;
-      grid.append(title);
+      grid.append(resourceLink(card, topics, release));
     }
   }
 

@@ -5,6 +5,7 @@ import { extname } from 'node:path';
 const assets = new Map([
   ['/explore', 'app/library/index.html'],
   ['/library/browse.js', 'app/library/browse.js'],
+  ['/library/cards.css', 'app/library/cards.css'],
   ['/tokens.css', 'docs/design-system/tokens/tokens.css'],
   ['/lockup.svg', 'docs/assets/sento/lockup.svg'],
   ['/components.css', 'docs/design-system/assets/components.css'],
@@ -20,7 +21,13 @@ export function candidate({ videoFixture = false, discoveryFixture } = {}) {
   return createServer(async (request, response) => {
     const path = request.url.split('?')[0];
     if (discoveryFixture && path === '/catalog.json') {
-      return response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(discoveryFixture));
+      return response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(discoveryFixture.catalogue));
+    }
+    if (discoveryFixture?.destinations.has(path)) {
+      const title = discoveryFixture.destinations.get(path);
+      return response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(
+        `<!doctype html><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/tokens.css">
+        <link rel="stylesheet" href="/components.css"><body class="sento"><main><h1>${title}</h1></main>`);
     }
     if (videoFixture && path === '/video/ended') {
       return response.writeHead(200, { 'Content-Type': 'text/html' }).end(

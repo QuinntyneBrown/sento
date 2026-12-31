@@ -72,6 +72,7 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 Run the commands above against [find-material.spec.mjs](../../tests/acceptance/find-material.spec.mjs). Each runs at 390 × 844 touch and 1440 × 900 desktop in light and dark. The Sento project confirms Topic results, Library and Article. Library long derives from Library. The design uses the shared card, focus ring and topic controls.
 
 - L2-002.1 initially showed “When a pattern repeats” instead of the dual-tag “Know your signals” in Notice patterns on all four mock baselines. All four passed after filtering the published catalogue, including empty topic recovery and rejecting an external path before retry. Repeated on the 005 candidate with its 006 exercise and isolated guide and video entries.
+- L2-002.2 reached the ordered titles but found no Body scan link in all four cases. After adding native links with topic labels, format and minutes, all four passed. Each opened the release-pinned exercise, video, plan and article by touch or Enter and checked the matching heading. The article and exercise use the shared reader. Video and guide destinations use isolated headings.
 
 ## Notes
 
