@@ -62,11 +62,24 @@ html {
   outline-color: var(--color-focus-ring);
 }
 
-/* The preview notice can use the space above the lesson without overlapping it. */
+/* Use the lesson's top inset for the disclosure. A wrapped notice stays in flow. */
+.sento:has(.preview-disclosure + main > .player) {
+  --lesson-entry-inset: clamp(var(--measure-1p5rem), var(--measure-4vw), var(--measure-3p5rem));
+  --video-disclosure-line: var(--measure-1p5rem);
+  --video-disclosure-padding: clamp(0px,
+    (var(--lesson-entry-inset) - var(--video-disclosure-line)) / 2,
+    var(--space-2));
+}
+
+.sento header:has(nav) + .preview-disclosure:has(+ main > .player) {
+  line-height: var(--video-disclosure-line);
+  padding-block: var(--video-disclosure-padding);
+}
+
 .sento .preview-disclosure + main:has(> .player) {
-  padding-block-start: max(0px, calc(
-    clamp(var(--measure-1p5rem), var(--measure-4vw), var(--measure-3p5rem)) - 1lh - 2 * var(--space-2)
-  ));
+  padding-block-start: calc(
+    var(--lesson-entry-inset) - var(--video-disclosure-line) - 2 * var(--video-disclosure-padding)
+  );
 }
 
 /* Keep the live region present without an empty grid row before the transcript. */

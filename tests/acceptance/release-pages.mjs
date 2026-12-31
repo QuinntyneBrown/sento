@@ -35,6 +35,19 @@ export class LessonPage extends AppShell {
   readCredits() { return this.credits.click(); }
   tabFromEntry() { return this.page.keyboard.press('Tab'); }
 
+  async previewVideoInset() {
+    const [header, notice, metadata] = await Promise.all([
+      this.page.getByRole('banner').boundingBox(),
+      this.candidateLabel.boundingBox(),
+      this.main.locator('.lesson-meta').boundingBox(),
+    ]);
+    return {
+      inset: metadata.y - header.y - header.height,
+      disclosureFits: notice.y >= header.y + header.height &&
+        notice.y + notice.height <= metadata.y,
+    };
+  }
+
   async videoMetadataAligned() {
     const back = this.main.getByRole('link', { name: 'Back to explore', exact: true });
     const [tag, link] = await Promise.all([this.topic.boundingBox(), back.boundingBox()]);

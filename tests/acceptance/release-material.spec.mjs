@@ -111,6 +111,9 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           await expect(lesson.title).toHaveText('A moment to pause');
           await expect(lesson.candidateLabel).toBeVisible();
           expect(await lesson.videoMetadataAligned()).toBe(true);
+          const { inset, disclosureFits } = await lesson.previewVideoInset();
+          expect(disclosureFits).toBe(true);
+          expect(inset).toBeCloseTo(Math.min(56, Math.max(24, width * 0.04)), 1);
         } finally {
           await context.close();
           await server[Symbol.asyncDispose]();

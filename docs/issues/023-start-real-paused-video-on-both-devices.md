@@ -119,3 +119,12 @@ skip link. Guided reading and recovery still focus their destination heading.
 The paused-lesson checks cover both videos, both themes, first Tab, and
 transcript spacing on desktop and phone. The secure preview test also
 checks that the pause lesson exposes its disclosure and fits its metadata row.
+
+## Responsive preview disclosure
+
+The preview disclosure now fits inside the responsive space before lesson
+metadata when its text fits on one line. If the text wraps, the notice grows
+in flow so it stays readable. The secure preview regression measures that
+inset and verifies the disclosure fits between the sticky header and lesson
+metadata. Both phone cases previously used a 40.8 px inset where the HTML
+reference uses 24 px.
