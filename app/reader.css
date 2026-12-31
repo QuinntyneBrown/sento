@@ -126,11 +126,6 @@ html {
 .sento .guide-card a.primary { position: relative; }
 .sento .guide-card a:focus-visible { outline-color: var(--swatch-163f36); }
 
-.sento .credits-return {
-  color: var(--on-action);
-  text-decoration: none;
-}
-
 .sento :focus-visible {
   outline-color: var(--color-focus-ring);
 }

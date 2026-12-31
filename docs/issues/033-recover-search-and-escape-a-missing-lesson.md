@@ -101,3 +101,9 @@ matching view.
 
 The L2-020.1 and L2-020.2 layout regressions hold or abort one response, check
 the copy and actions, then recover.
+
+An unknown address returns 404 with the
+[Page not found view](../mocks/pages/service/default.html?chrome=0) and links to
+Explore and Home. Missing data and media keep an empty 404. The error,
+maintenance, offline, restricted and unsupported service pages have no route.
+Their copy still needs design approval.

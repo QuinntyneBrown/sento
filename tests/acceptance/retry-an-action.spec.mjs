@@ -608,4 +608,20 @@ matrix(() => {
     await expect(lesson.title).toBeFocused();
     await expect(lesson.recoveryActions).toHaveText(['Explore']);
   });
+
+  test('L2-020.2 an unknown address explains itself and leads back to lessons', async ({ page, origin }) => {
+    const shell = new LessonPage(page, origin);
+    const library = new DiscoveryPage(page, origin);
+    const response = await shell.open(origin + '/status');
+    expect(response.status()).toBe(404);
+    await expect(shell.title).toHaveText('Page not found');
+    await expect(shell.main).toContainText('The address may have changed. Find a lesson in the library.');
+    await expect(shell.currentSection).toHaveCount(0);
+    expect(await shell.fits()).toBe(true);
+    await shell.leaveMissingPage();
+    await expect(library.title).toHaveText('Find a lesson');
+    // Data and media requests keep their empty failure.
+    const missing = await page.request.get(origin + '/content/v1/missing.json');
+    expect([missing.status(), await missing.text()]).toEqual([404, '']);
+  });
 });

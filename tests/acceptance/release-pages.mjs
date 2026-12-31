@@ -9,6 +9,7 @@ export class LessonPage extends AppShell {
   loading = this.main.getByRole('status');
   loadingShapes = this.loading.locator('[aria-hidden=true]');
   recoveryActions = this.main.locator('.row').getByText(/./);
+  leaveMissingPage() { return this.main.getByRole('link', { name: 'Explore lessons' }).click(); }
   browseTopics() { return this.explore.click(); }
   discoverLessons() { return this.discover.click(); }
   readBodyCues() { return this.bodyCues.click(); }
@@ -70,6 +71,7 @@ export class CreditsPage extends AppShell {
   lessonDetails = this.main.getByText('Lesson details', { exact: true });
   details = this.page.getByRole('definition');
   notice = this.page.getByRole('article');
+  panels = this.main.locator('.panel').getByRole('heading', { level: 2 });
   license = this.main.getByText('MIT license', { exact: true });
   licenseTerms = this.main.getByText(/Permission is hereby granted/);
   openLicense() { return this.license.press('Enter'); }

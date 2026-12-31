@@ -24,7 +24,7 @@ export function checkRendition(grant, { id, channel, edit, sha256 }) {
   return { approved: true, id, match };
 }
 
-export function reviewIllustration(grant, candidate, { imagePath } = {}) {
+export function reviewIllustration(grant, candidate, { imagePath, lesson } = {}) {
   const bytes = Buffer.from(candidate.svg);
   const digest = createHash('sha256').update(bytes).digest('hex');
   const result = checkRendition(grant, { ...candidate, sha256: digest });
@@ -40,9 +40,10 @@ export function reviewIllustration(grant, candidate, { imagePath } = {}) {
       <figcaption>${credit} <a href="/credits">Media credits</a></figcaption>
     </figure>`,
     credits: `<h1>Media credits</h1><article class="panel stack">
+      ${lesson ? `<h2>${escape(lesson)}</h2>` : ''}
       <dl><dt>Illustration</dt><dd>${title} · ${creator}</dd>
       <dt>Permission</dt><dd>${license} · ${escape(match.description)}</dd></dl>
-      <details><summary>${license} license</summary><p>${notice}</p></details>
+      <details><summary>${license} license</summary>${notice.trim().split(/\n{2,}/).map(text => `<p>${text}</p>`).join('\n')}</details>
       <a href="/lesson/body-cues">Back to article</a>
     </article>`
   };

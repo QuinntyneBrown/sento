@@ -130,6 +130,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           await expect(credits.title).toHaveText('Media credits');
           await expect(credits.videoDisclosure).toBeVisible();
           await expect(credits.lessonDetails).toBeVisible();
+          await expect(credits.panels).toHaveText(['What is this feeling?', 'A moment to pause']);
           await expect(credits.nav).toBeVisible();
           await expect(credits.currentSection).toHaveText('Explore');
           await credits.skipToContent();

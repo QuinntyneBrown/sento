@@ -9,15 +9,32 @@ import { grant, resize } from '../tests/candidate/illustration.mjs';
 
 const previewPauseCover = '/assets/pause-cover.svg';
 const previewIllustration = '/preview/landscape.svg';
-const lessonCredits = (id, title) => `<h1>Media credits</h1>
-  <article class="panel stack">
-    <h2>${title}</h2>
-    <p>Original Sento candidate video, preview illustration, captions, and transcript.</p>
-    <p class="notice">Local example data · Not approved for release</p>
-  </article>
-  <a class="primary credits-return" href="/lesson/${id}?release=v1">Back to lesson<svg aria-hidden="true"
-    width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-    stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>`;
+const videos = { focus: 'Feelings in focus', pause: 'A moment to pause' };
+
+// A credit opened from its video repeats the preview disclosure beside the way back.
+const videoCredits = (id, disclosure) => `<div class="panel stack">
+    <h2>${videos[id]}</h2>
+    <p>Landscape illustration and lesson excerpt · Sento design project</p>
+    <p>The player uses an original poster. Audio, description and timed captions will be reviewed together before release.</p>
+    <p>Interface icons · Lucide contributors, ISC license.</p>
+  </div>
+  <div class="row">
+    <a class="primary" href="/lesson/${id}?release=v1">Back to lesson<svg aria-hidden="true"
+      width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    ${disclosure ? '<strong>Local example data · Not approved for release</strong>' : ''}
+  </div>`;
+
+const missing = `<h1>Page not found</h1>
+  <p>The address may have changed. Find a lesson in the library.</p>
+  <a class="primary" href="/explore">Explore lessons</a>
+  <a class="outline" href="/">Return home</a>`;
+
+// Static pages share the learner header without the lesson reader.
+const page = (html, title, content) => html
+  .replace('<title>Loading lesson · Sento</title>', `<title>${title} · Sento</title>`)
+  .replace('<script type="module" src="/reader.js"></script>', '')
+  .replace('</main>', () => content + '</main>');
 
 const assets = new Map([
   ['/', 'app/home.html'],
@@ -71,7 +88,7 @@ function sendClip(request, response, bytes) {
 export function candidate({ secure = false, preview = true, videoFixture = false, discoveryFixture } = {}) {
   const art = preview && reviewIllustration(grant, {
     id: 'LAND-01', channel: 'web', edit: 'resize', svg: resize
-  }, { imagePath: previewIllustration });
+  }, { imagePath: previewIllustration, lesson: 'What is this feeling?' });
   if (preview && !art.approved) throw new Error(art.id + ': ' + art.reason);
   const serve = secure ? handler => secureServer(localTLS(), handler) : createServer;
   return serve(async (request, response) => {
@@ -110,13 +127,9 @@ export function candidate({ secure = false, preview = true, videoFixture = false
         response.setHeader('Cache-Control', 'no-store');
         if (extname(file) === '.mp4') return sendClip(request, response, body);
         if (preview && path === '/credits') {
-          const lesson = new URLSearchParams(request.url.split('?')[1]).get('lesson');
-          const title = { pause: 'A moment to pause', focus: 'Feelings in focus' }[lesson];
-          const credits = title ? lessonCredits(lesson, title) : art.credits;
-          const html = body.toString()
-            .replace('<title>Loading lesson · Sento</title>', '<title>Media credits · Sento</title>')
-            .replace('<script type="module" src="/reader.js"></script>', '')
-            .replace('</main>', () => '<span class="tag">Lesson details</span>' + credits + '</main>');
+          const lesson = new URLSearchParams(request.url.split('?')[1]).get('lesson') ?? '';
+          const html = page(body.toString(), 'Media credits', '<span class="tag">Lesson details</span>' +
+            art.credits + videoCredits(Object.hasOwn(videos, lesson) ? lesson : 'focus', Object.hasOwn(videos, lesson)));
           return response.end(html);
         }
         if (preview && extname(file) === '.html') {
@@ -129,6 +142,12 @@ export function candidate({ secure = false, preview = true, videoFixture = false
       }
     } catch (error) {
       if (error.code !== 'ENOENT') return response.writeHead(500).end();
+    }
+    // People get a way back. Missing data and media stay empty.
+    if (request.method === 'GET' && request.headers.accept?.includes('text/html')) {
+      const html = await readFile(new URL('../app/index.html', import.meta.url), 'utf8');
+      return response.writeHead(404, { 'Content-Type': types['.html'], 'Cache-Control': 'no-store' })
+        .end(page(html, 'Page not found', missing).replace('<main class="narrow"', '<main'));
     }
     response.writeHead(404).end();
   });

@@ -98,3 +98,10 @@ disclosure shown in the credits design. Attribution and permission remain
 visible on entry. The license disclosure check failed at the missing control
 in all four cases before the repair. All twelve targeted checks passed with
 the secure entry, license disclosure and credits-to-practice path together.
+
+## Credits page parity
+
+Media credits shows the illustration permission and the video credit from the
+[approved page](../mocks/pages/credits/default.html?chrome=0). A credit opened
+from a video names that video. It keeps Local example data · Not approved for
+release beside Back to lesson. L2-016.2 checks both panels and the disclosure.
