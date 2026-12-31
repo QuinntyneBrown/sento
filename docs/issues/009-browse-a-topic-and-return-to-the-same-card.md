@@ -1,6 +1,6 @@
 # 009 — Browse a topic and return to the same card
 
-**Status:** Open · **Type:** Slice · **Journey:** J10 · **Effort:** 2 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J10 · **Effort:** 2 days
 
 ## Goal
 
@@ -64,7 +64,7 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 - [x] 4. HTML mocks match the design (UI)
 - [x] 5. Design system updated (UI)
 - [x] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
 
 ## Verification
@@ -73,6 +73,17 @@ Run the commands above against [find-material.spec.mjs](../../tests/acceptance/f
 
 - L2-002.1 initially showed “When a pattern repeats” instead of the dual-tag “Know your signals” in Notice patterns on all four mock baselines. All four passed after filtering the published catalogue, including empty topic recovery and rejecting an external path before retry. Repeated on the 005 candidate with its 006 exercise and isolated guide and video entries.
 - L2-002.2 reached the ordered titles but found no Body scan link in all four cases. After adding native links with topic labels, format and minutes, all four passed. Each opened the release-pinned exercise, video, plan and article by touch or Enter and checked the matching heading. The article and exercise use the shared reader. Video and guide destinations use isolated headings.
+- L2-002.3 initially returned to an inactive “Feelings in focus” link in all four cases. Restoring the topic, page and stable card ID passed all four, including page two, Previous and a removed item. A second set failed after retrying a duplicate ID response and using Forward then Back. Keeping the trigger in the history entry fixed all four. The journey also completes Body scan from the article.
+
+After 010 landed at `53b0e95`, all four filtered Back cases showed four titles instead of the two matching “feeling”. Saving only the matching public IDs with the selected topic restored the exact subset and focused article. All four passed with `npx playwright test tests/acceptance/find-material.spec.mjs -g "Back keeps the topic subset"`. Clear all restored seven results.
+
+After integrating 011 at `30f2e22`, four additional cases opened all ten article and exercise cards and compared ordered titles, metadata, headings and focus on every return. All 20 discovery cases passed. Run `node tools/candidate.mjs` and visit `/explore` for those five pairs. The [five-topic fixture](../../tests/acceptance/catalogue.mjs) adds overlapping tags and isolates unfinished peers.
+
+**Regression evidence.** The first two verified checkpoints on main, `4632eea` and `dfd5735`, passed 76 and 80 tests with `npx playwright test`. Both passed `npm test` (3), mock coverage (148 states), design-system coverage (63 pages) and contrast (192 pairs). The topic view fit 11 widths in both themes. The final gate repeats those commands after integration. No browser exemption applies. The static candidate has no Angular workspace or build script.
+
+Used implementing-issues, implementing-incrementally, engineering-requirements, writing-html-mocks, extracting-design-systems and writing-software-design-documents. The existing mock states cover the topic, long list and article. The card reference now documents link semantics and return focus.
+
+**Outstanding evidence.** J10 remains at 0% of two days until 006 has approved content. The 005 reader and 006 exercise work together on synthetic data. Issue 004 still needs the approved files, manifest, reviewer-signed ledger, detached signature, trusted public key and restricted proofs. Run the [release gate](../detailed-designs/publication/release-material/README.md) on the admitted set and repeat the three commands after 006 clears. Repeat the handoffs with real video and guide pages when available. No editorial approval or deployment is implied.
 
 ## Notes
 

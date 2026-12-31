@@ -49,7 +49,7 @@ The [implementation plan](implementation-plan.md) lists only work to build. Jour
 - [006 — Practice privately without writing an answer](006-practice-privately-without-writing-an-answer.md) · J03 · 1d · Fixture checks pass. Blocked on 005.
 - [007 — Show credits where permission requires them](007-show-credits-where-permission-requires-them.md) · J23 · 1d · Isolated preview verified, awaiting 005 integration
 - [008 — Block releases with incomplete rights](008-block-releases-with-incomplete-rights.md) · J23 · 2d · Blocked on signed 007 integration
-- [009 — Browse a topic and return to the same card](009-browse-a-topic-and-return-to-the-same-card.md) · J10 · 2d
+- [009 — Browse a topic and return to the same card](009-browse-a-topic-and-return-to-the-same-card.md) · J10 · 2d · Candidate passes. Blocked on 006.
 - [010 — Search within a topic and clear zero results](010-search-within-a-topic-and-clear-zero-results.md) · J11 · 2d · Search checks pass. Awaiting 009.
 - [011 — Teach all five skills with worked examples](011-teach-all-five-skills-with-worked-examples.md) · J07 · 1d · Blocked on approved material through 006
 

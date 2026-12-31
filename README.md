@@ -41,6 +41,10 @@ commands from its root.
 
 Run `node tools/candidate.mjs` and open [the first example](http://127.0.0.1:4322/lesson/body-cues).
 Follow **Try Body scan** to open its exercise. Stop the server with Ctrl+C.
+Open [Explore](http://127.0.0.1:4322/explore), choose **Name emotions**,
+open a card and use browser Back to return to it. The local candidate has five article and exercise pairs.
+For the five-topic fixture run `node tests/acceptance/practice-server.mjs`
+and open `/explore` on its printed origin. Video and plan links open test headings.
 The server binds to loopback and serves static files directly. There is no build step.
 The isolated [candidate](tests/candidate/) uses the original
 [article](docs/mocks/pages/article/default.html) and [exercise](docs/mocks/pages/exercise/default.html)

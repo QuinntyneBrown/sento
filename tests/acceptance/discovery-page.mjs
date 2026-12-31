@@ -10,6 +10,10 @@ export class DiscoveryPage extends AppShell {
     this.links = this.main.getByRole('link').filter({ visible: true });
     this.count = this.main.getByRole('status');
   }
+  back() { return this.page.goBack(); }
+  forward() { return this.page.goForward(); }
+  next = this.main.getByRole('button', { name: /^Next / });
+  previous = this.main.getByRole('button', { name: /^Previous / });
   card(title) { return new Card(this, title); }
   open() { return this.page.goto(this.origin + '/explore'); }
   select(name) { return this.topic(name).click(); }

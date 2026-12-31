@@ -1,5 +1,5 @@
 // Acceptance Test — Browse and search by topic
-// Traces to: L2-002.1, L2-002.2, L2-003.1, L2-003.2, L2-003.3
+// Traces to: L2-002.1, L2-002.2, L2-002.3, L2-003.1, L2-003.2, L2-003.3
 // Description: Check keyword filtering, clearing, published sets, resource handoff and return to the selected card.
 import { expect } from '@playwright/test';
 import { matrix, test } from './practice-fixture.mjs';
@@ -72,6 +72,118 @@ matrix(() => {
       await expect(lesson.title).toBeVisible();
     }
   });
+
+  test('L2-002.3 Back restores the second match and later pages', async ({ page, origin }) => {
+    const library = new DiscoveryPage(page, origin);
+    const topic = 'Name emotions';
+    const card = library.card('Feelings in focus');
+    await library.open();
+    await library.select(topic);
+    await expect(library.titles).toHaveText(emotions);
+    const lesson = await card.open();
+    await expect(lesson.title).toHaveText('Feelings in focus');
+    await library.back();
+    await expect(card.link).toBeFocused();
+    await expect(library.title).toHaveText(topic);
+    await expect(library.topic(topic)).toHaveAttribute('aria-pressed', 'true');
+    await expect(library.titles).toHaveText(emotions);
+
+    const firstPage = Array.from({ length: 14 }, (_, i) => 'A cue ' + String(i + 1).padStart(2, '0'));
+    function extend(data) {
+      firstPage.forEach((title, i) => {
+        const id = 'cue-' + i;
+        data.cards.push({ ...data.cards[0], id, title, path: '/content/v1/' + id + '.json' });
+      });
+    }
+    await library.replaceOnce(extend);
+    await library.open();
+    await library.select(topic);
+    await expect(library.titles).toHaveText(firstPage);
+    await library.next.click();
+    await expect(library.titles).toHaveText(emotions);
+    await library.card('What is this feeling?').open();
+    await expect(lesson.title).toHaveText('What is this feeling?');
+    await library.replaceOnce(extend);
+    await library.back();
+    await expect(library.title).toHaveText(topic);
+    await expect(library.count).toHaveText('15–18 of 18 results');
+    await expect(library.titles).toHaveText(emotions);
+    await expect(library.card('What is this feeling?').link).toBeFocused();
+    await library.previous.click();
+    await expect(library.titles).toHaveText(firstPage);
+
+    await library.open();
+    await library.select(topic);
+    await card.open();
+    await expect(lesson.title).toHaveText('Feelings in focus');
+    await library.replaceOnce(data => { data.cards = data.cards.filter(item => item.id !== 'focus'); });
+    await library.back();
+    await expect(library.count).toHaveText('3 results');
+    await expect(library.count).toBeFocused();
+    await expect(library.titles).toHaveText(['Body scan', 'Know your signals', 'What is this feeling?']);
+  });
+
+  test('L2-002.3 return from practice and retry an interrupted Back', async ({ page, origin }) => {
+    const library = new DiscoveryPage(page, origin);
+    await library.open();
+    await library.select('Name emotions');
+    const article = library.card('What is this feeling?');
+    const lesson = await article.open();
+    await expect(lesson.title).toHaveText('What is this feeling?');
+    const exercise = await lesson.follow(page.viewportSize().width === 390);
+    await expect(exercise.title).toHaveText('Body scan');
+    await exercise.complete();
+    await expect(exercise.status).toHaveText('Practice finished.');
+    await library.back();
+    await expect(lesson.title).toHaveText('What is this feeling?');
+    await library.replaceOnce(data => { data.cards.push(data.cards[0]); });
+    await library.back();
+    await expect(library.recovery.retry).toBeFocused();
+    await expect(library.recovery.message).toBeVisible();
+    await library.recovery.restore();
+    await expect(library.title).toHaveText('Name emotions');
+    await expect(library.titles).toHaveText(emotions);
+    await expect(article.link).toBeFocused();
+    await library.forward();
+    await expect(lesson.title).toHaveText('What is this feeling?');
+    await library.back();
+    await expect(article.link).toBeFocused();
+    await expect(library.titles).toHaveText(emotions);
+  });
+});
+
+matrix(() => {
+  test.use({ discovery: false });
+
+  test('L2-002.1 L2-002.2 L2-002.3 browse all five integrated pairs', async ({ page, origin }) => {
+    const library = new DiscoveryPage(page, origin);
+    const pairs = [
+      ['Name emotions', 'What is this feeling?', 'Body scan'],
+      ['Notice patterns', 'When a pattern repeats', 'Compare two moments'],
+      ['Practice empathy', 'Another point of view', 'Switch seats'],
+      ['Self-regulation', 'A pause before replying', 'Take one breath'],
+      ['Reflection', 'Looking back with care', 'One small discovery'],
+    ];
+    await library.open();
+    for (const [topic, article, exercise] of pairs) {
+      const titles = [article, exercise].sort();
+      await library.select(topic);
+      await expect(library.title).toHaveText(topic);
+      await expect(library.titles).toHaveText(titles);
+      for (const title of titles) {
+        const card = library.card(title);
+        await expect(card.topics).toHaveText(topic);
+        await expect(card.details).toHaveText(title === article ? 'Article · 4 min' : 'Exercise · 3 min');
+        const lesson = await card.open();
+        await expect(lesson.title).toHaveText(title);
+        await expect(lesson.title).toBeVisible();
+        await library.back();
+        await expect(library.title).toHaveText(topic);
+        await expect(library.titles).toHaveText(titles);
+        await expect(card.link).toBeFocused();
+      }
+    }
+  });
 });
 
 const matches = ['/exercise/listen?release=v1', '/lesson/a?release=v1', '/lesson/b?release=v1'];
@@ -135,5 +247,25 @@ matrix(() => {
     await expect(library.input).toBeFocused();
     expect(await library.targets()).toEqual(all);
     expect(await library.fits()).toBe(true);
+  });
+});
+
+matrix(() => {
+  test('L2-002.3 Back keeps the topic subset after a search', async ({ page, origin }) => {
+    const library = new DiscoveryPage(page, origin);
+    await library.open();
+    await library.select('Name emotions');
+    await library.search('feeling');
+    const subset = ['Feelings in focus', 'What is this feeling?'];
+    await expect(library.titles).toHaveText(subset);
+    const article = library.card(subset[1]);
+    const lesson = await article.open();
+    await expect(lesson.title).toHaveText(subset[1]);
+    await library.back();
+    await expect(library.title).toHaveText('Name emotions');
+    await expect(library.titles).toHaveText(subset);
+    await expect(article.link).toBeFocused();
+    await library.recovery.clear.click();
+    await expect(library.count).toHaveText('7 results');
   });
 });
