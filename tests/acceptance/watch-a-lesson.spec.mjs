@@ -84,6 +84,7 @@ matrix(() => {
       await expect(lesson.skip).toBeFocused();
       await expect(player.clock).toHaveText('0:00 / 0:20');
       await expect(player.clock).toBeVisible();
+      await expect(player.clock).toHaveCSS('font-variant-numeric', 'normal');
       await expect(player.video).toBeVisible();
       await expect(player.video).toHaveJSProperty('paused', true);
       await expect(player.video).toHaveJSProperty('currentTime', 0);

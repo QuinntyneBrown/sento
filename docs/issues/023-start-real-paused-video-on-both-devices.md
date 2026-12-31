@@ -181,3 +181,8 @@ their HTML states, with every retry intact.
 At 1440 px in light mode the pause page went from 120,197 differing pixels to
 562 and matches the reference height. The remainder is the real twenty-second
 clock and the one-minute label.
+
+The clock now uses the same proportional digits as the mock. Its row keeps the
+other controls against the far edge, so they don't move as the time changes.
+Given the mock's three-minute times, the pause page has 0 differing pixels at
+390, 768 and 1440 px in both themes.

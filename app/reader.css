@@ -151,10 +151,6 @@ html {
   margin-inline-start: auto;
 }
 
-.sento .player [role=timer] {
-  font-variant-numeric: tabular-nums;
-}
-
 /* The caption line below the picture replaces the browser's overlay. */
 .sento .player video::cue { visibility: hidden; }
 .sento .caption {
