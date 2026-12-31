@@ -64,9 +64,15 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 - [ ] 4. HTML mocks match the design (UI)
 - [ ] 5. Design system updated (UI)
 - [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing and `npm test` green
+- [x] 7. Acceptance tests written and failing, then passing and `npm test` green
 - [ ] 8. Requirement statuses, journeys and this issue's status updated and pushed to `main`
 
 ## Notes
 
 Parent — [034 — Operate and review the release safely](034-operate-and-review-the-release-safely.md). J25 in [journeys](../journeys.md) — Detect delivery outages. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Verification
+
+The health view initially returned 404 in all three cases. The isolated operator console now covers failed and malformed reads, third-failure alerts, retry delivery, uninterrupted two-success recovery, refresh retry and private-marker exclusion with histogram checks. Confirm 035 and 023 release prerequisites and independent scheduling, persistent history and notification routing before sign-off.
+
+Run the mapped Playwright cases above across both sizes and themes, then run `npm run readiness` and `npm test` on the same revision. The local cases pass. Keep release and independent design and device review open.

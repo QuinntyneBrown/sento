@@ -70,3 +70,9 @@ The Sento operator tools accesses aggregate measurements through Restricted metr
 `L2-023` — A probe updates one resource class. The evaluator distinguishes an open incident from sustained recovery.
 
 ![Monitor delivery quality — Service health and diagnosis](diagrams/sequence-l2-023.png)
+
+## Local rehearsal
+
+Run the [operator console](../../../../README.md#rehearse-delivery-health-locally) against the isolated example origin. The worker reads the catalogue, the Body cues example heading and the first 32 bytes of the Focus MP4. It rejects redirects, missing schema, invalid ranges and timeouts. The separate HTTPS console reads only process-local state. Each alert carries a stable key for the release, resource, time and transition. Delivery failures retry on the next minute. Retain the first failure, opening and resolution times for the session.
+
+The request observer maps known paths to catalogue, article or video classes. Count responses and failures in four latency bands with boundaries at 100, 500 and 1000 ms. Retain at most 300 diagnostic samples. Keep paths, query strings, headers and bodies out of all sinks. Before operational sign-off, confirm the independent scheduler, durable incident retention, notification delivery and operator access on the approved infrastructure.

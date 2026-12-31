@@ -122,3 +122,17 @@ The tests start their own servers.
 
 Sento is distributed under the [MIT License](LICENSE). The bundled skills
 originated in Tutti and were included through Bozza.
+
+### Rehearse delivery health locally
+
+Set a temporary SENTO_OPERATOR_PASSWORD privately in the job environment and run
+`node tools/health.mjs` with OpenSSL 3 available. Use the printed HTTPS health
+URL with username `operator` and that password. The certificate is self-signed
+for loopback only. A separate HTTP probe target serves local examples. Check
+the first readings after one minute. The dashboard refreshes every minute.
+
+Only the local terminal receives transition notices. Stop with Ctrl+C and
+remove the temporary password from the environment. History, metrics and
+pending notices last for this process only. Run
+`npx playwright test tests/acceptance/monitor-delivery.spec.mjs` to reproduce
+the fault and recovery sequence with a controlled clock.

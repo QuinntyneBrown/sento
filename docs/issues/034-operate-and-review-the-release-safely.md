@@ -35,7 +35,7 @@ Deny promotion by a reader. Initially the denied action changes the release. Ver
 
 - [ ] [035 — Restrict publication and enforce secure delivery](035-restrict-publication-and-enforce-secure-delivery.md) — L2-015.1, L2-015.2, L2-015.4 · Candidate checks only, release pending.
 - [ ] [036 — Render untrusted text safely and reject unsafe builds](036-render-untrusted-text-safely-and-reject-unsafe-builds.md) — L2-015.3, L2-015.5 · Candidate checks only, release pending.
-- [ ] [037 — Alert on sustained outages and record recovery](037-alert-on-sustained-outages-and-record-recovery.md) — L2-023.1, L2-023.2, L2-023.3
+- [ ] [037 — Alert on sustained outages and record recovery](037-alert-on-sustained-outages-and-record-recovery.md) — L2-023.1, L2-023.2, L2-023.3 · Candidate checks only, release pending.
 - [ ] [038 — Meet cold-load and interaction budgets](038-meet-cold-load-and-interaction-budgets.md) — L2-022.1, L2-022.2, L2-022.4
 - [ ] [039 — Sustain concurrent public reads](039-sustain-concurrent-public-reads.md) — L2-022.3
 - [ ] [040 — Operate every view by keyboard and screen reader](040-operate-every-view-by-keyboard-and-screen-reader.md) — L2-018.1, L2-018.2, L2-018.3, L2-018.4

@@ -24,6 +24,6 @@
 | Review access controls | Verify publisher roles, transport, literal text and build reports before production review. | 0% | 3 |
 | Publish approved lessons | Reconcile authorship against the [signed inventory](issues/004-record-authorship-before-admitting-a-lesson.md), inspect [local example credits beside adapted artwork](issues/007-show-credits-where-permission-requires-them.md) and check distribution rights, then correct blocked assets before publishing. The [release gate](issues/008-block-releases-with-incomplete-rights.md) preserves the live digest on denial in isolation. The two gate days await signed editorial and credit review before counting toward completion. | 0% | 4 |
 | Verify both learner journeys | Test learning, planning and failure recovery on mobile and desktop. | 0% | 3 |
-| Detect delivery outages | Investigate alerts and confirm recovery without inspecting learner data. | 0% | 3 |
+| Detect delivery outages | Verify local outage alerts, aggregate metrics and two-probe recovery before operator review. | 0% | 3 |
 | Check performance under load | Measure page loads, searches and progress updates under realistic demand. | 0% | 3 |
 | Audit release evidence | Match each criterion to passing tests and required reviews before release. | 0% | 2 |
