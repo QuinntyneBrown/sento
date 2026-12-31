@@ -1,5 +1,5 @@
 // Acceptance Test — Private reflection and control of saved plans
-// Traces to: L2-013.1, L2-013.2, L2-013.3, L2-013.4, L2-014.1, L2-014.2, L2-014.3, L2-015.1, L2-015.2, L2-015.4
+// Traces to: L2-013.1, L2-013.2, L2-013.3, L2-013.4, L2-014.1, L2-014.2, L2-014.3, L2-015.1, L2-015.2, L2-015.3, L2-015.4, L2-015.5
 // Description: Inspect private prompts, disclosures, local goals, foreign links and deletion among matching goals.
 import { expect } from '@playwright/test';
 import { bodyScan, matrix, test } from './practice-fixture.mjs';
@@ -524,5 +524,91 @@ matrix(() => {
       document.head.append(script);
     }));
     expect(violation).toContain('https://127.0.0.1:1');
+  });
+});
+
+matrix(() => {
+  test.use({ ignoreHTTPSErrors: true });
+  test('L2-015.3 search and saved goals stay literal across restoration and correction', async ({ page, origin }) => {
+    const marker = '<img src="/sentinel" onerror="window.signal()"> & <b>test</b>';
+    let signals = 0;
+    await page.exposeFunction('signal', () => signals++);
+    await page.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== origin || url.pathname === '/sentinel') {
+        signals++;
+        return route.abort();
+      }
+      return route.continue();
+    });
+    const library = new DiscoveryPage(page, origin);
+    await library.open();
+    await library.search(marker);
+    await expect(library.input).toHaveValue(marker);
+    await expect(library.empty).toBeVisible();
+    await library.search('Body scan');
+    await expect(library.titles.first()).toHaveText('Body scan');
+    const editor = new PlanEditor(page, origin);
+    const plans = new ProfilePlans(page, origin);
+    await editor.open();
+    await editor.create(marker);
+    await expect(plans.goals).toHaveText(marker);
+    await plans.reload();
+    await expect(plans.goals).toHaveText(marker);
+    await plans.openPlan(0);
+    await plans.edit(0);
+    await expect(editor.goal).toHaveValue(marker);
+    await editor.enter('Notice a cue');
+    await editor.saveChanges();
+    await expect(plans.goals).toHaveText('Notice a cue');
+    expect(signals).toBe(0);
+    expect(readFileSync('app/plans/chooser.js', 'utf8')).not.toContain('.innerHTML');
+  });
+
+  test('L2-015.5 block unsafe reports and recheck the reviewed build on approval', async ({ page }, info) => {
+    const job = await packet(info);
+    try {
+      job.prepare();
+      const ui = new PublisherPage(page);
+      await ui.authenticate(job.url, job.maintainer);
+      const report = info.outputPath('security.json');
+      const live = job.store + '/live';
+      writeFileSync(live, 'previous');
+      const unsafe = (type, severity) => {
+        const data = JSON.parse(readFileSync(report));
+        data[type].push({ id: 'demo', severity, resolved: false });
+        writeFileSync(report, JSON.stringify(data));
+      };
+      await ui.open(job.url);
+      await expect(ui.approve).toBeEnabled();
+      writeFileSync(report, '{}');
+      await ui.publish();
+      expect(readFileSync(live, "utf8")).toBe("previous");
+      await expect(ui.approve).toBeDisabled();
+      for (const invalidate of [
+        data => delete data.risks.A09,
+        data => data.date = '2020-01-01T00:00:00.000Z',
+        data => data.manifest = 'unrelated'
+      ]) {
+        job.prepare();
+        const data = JSON.parse(readFileSync(report));
+        invalidate(data);
+        writeFileSync(report, JSON.stringify(data));
+        await ui.recovery.restore();
+        await expect(ui.approve).toBeDisabled();
+      }
+      for (const [type, severity] of [['dependencies', 'high'], ['bundle', 'critical']]) {
+        job.prepare();
+        unsafe(type, severity);
+        await ui.recovery.restore();
+        await expect(ui.recovery.message).toContainText(type);
+        await expect(ui.approve).toBeDisabled();
+        expect(readFileSync(live, 'utf8')).toBe('previous');
+      }
+      job.prepare();
+      await ui.recovery.restore();
+      await ui.publish();
+      await expect(ui.status).toContainText('Release approved');
+    } finally { job.server.close(); }
   });
 });

@@ -22,10 +22,19 @@ export function planButton(activity, catalog) {
     dialog.className = 'panel';
     dialog.setAttribute('aria-labelledby', 'question');
     dialog.setAttribute('aria-describedby', 'detail');
-    dialog.innerHTML = '<div class="stack"><h2 id="question">Add to plan</h2><p id="detail"></p>' +
-      '<div class="stack" id="destinations"></div></div>';
-    dialog.querySelector('#detail').textContent = activity.title + ' · ' + activity.minutes + ' min';
-    const destinations = dialog.querySelector('#destinations');
+    const stack = document.createElement('div');
+    stack.className = 'stack';
+    const title = document.createElement('h2');
+    title.id = 'question';
+    title.textContent = 'Add to plan';
+    const detail = document.createElement('p');
+    detail.id = 'detail';
+    detail.textContent = activity.title + ' · ' + activity.minutes + ' min';
+    const destinations = document.createElement('div');
+    destinations.className = 'stack';
+    destinations.id = 'destinations';
+    stack.append(title, detail, destinations);
+    dialog.append(stack);
     const create = button('Create new plan', () => {
       const params = new URLSearchParams({ release: catalog.release, exercise: activity.id, from: 'lesson' });
       location.assign('/plans?' + params);

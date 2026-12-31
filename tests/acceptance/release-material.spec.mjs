@@ -7,6 +7,7 @@ import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
+import { syntheticReport } from './security-report.mjs';
 import { startPublisher } from '../../tools/publisher.mjs';
 import { preview, grant, resize, crop } from './release-preview.mjs';
 import { PublisherPage } from './publisher-page.mjs';
@@ -205,11 +206,12 @@ function candidate(info) {
       creditPlacement: fault === 'misplaced' ? 'footer' : grant.placement, distributionAllowed: true,
       validFrom: '2020-01-01T00:00:00.000Z', expiresAt: '2100-01-01T00:00:00.000Z' });
     writeFileSync(manifest, JSON.stringify(assets));
+    syntheticReport(info.outputPath("security.json"), manifest);
     writeFileSync(ledger, JSON.stringify(records));
     writeFileSync(signature, sign(null, Buffer.from(JSON.stringify(records)), privateKey));
   }
   const inputs = [directory, manifest, ledger, signature, key];
-  return { inputs, proof, store, live, prepare, source, credit,
+  return { inputs, proof, store, security: info.outputPath("security.json"), live, prepare, source, credit,
     check: () => spawnSync(process.execPath, ['tools/release-material.mjs', ...inputs, '--release', proof],
       { encoding: 'utf8' }) };
 }

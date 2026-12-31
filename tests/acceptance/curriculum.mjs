@@ -3,6 +3,7 @@
 // Description: Sign each variation independently so valid signatures alone cannot satisfy coverage.
 import { createHash, generateKeyPairSync, sign } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { syntheticReport } from './security-report.mjs';
 import { startPublisher } from '../../tools/publisher.mjs';
 
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -26,6 +27,7 @@ export async function packet(info) {
       add(card?.id ?? file, prefix + file, card?.format ?? 'media', readFileSync('tests/candidate/' + prefix + file));
     }
     writeFileSync(manifest, JSON.stringify(rows));
+    syntheticReport(info.outputPath("security.json"), manifest);
     const records = rows.map(row => {
       const evidence = 'Synthetic evidence ' + row.id;
       writeFileSync(proof + '/' + digest(evidence), evidence);
@@ -38,6 +40,6 @@ export async function packet(info) {
     writeFileSync(ledger, bytes);
     writeFileSync(signature, sign(null, bytes, privateKey));
   }
-  const publisher = await startPublisher({ inputs: [root, manifest, ledger, signature, key], proof, store });
+  const publisher = await startPublisher({ inputs: [root, manifest, ledger, signature, key], proof, store, security: info.outputPath("security.json") });
   return { ...publisher, store, catalog, prepare };
 }

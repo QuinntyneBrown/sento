@@ -90,3 +90,24 @@ The Sento web app accesses local profile through IndexedDB.
 `L2-015` — The public shell accepts approved script sources. The browser blocks an unapproved origin.
 
 ![Control personal data — Access boundaries and input safety](diagrams/sequence-l2-015.png)
+
+## Local build review, 2026-12-31
+
+The trusted job supplies a restricted JSON file via the publisher's security option or SENTO_SECURITY_REPORT for `--launch`. A rights-only check does not authorize launch. Bind the report to SHA-256 hex digests of the exact manifest and package-lock.json with fields manifest and lock. Use an ISO UTC date including milliseconds. Renew after seven days or any input change. Keep the report outside public files. The tests model this trust boundary with synthetic data.
+
+Record risks A01 through A10 as objects with a control or an exclusion reason. Include dependencies and bundle findings as arrays with id, lowercase severity and Boolean resolved. Review each finding with the scanner owner. Missing evidence, malformed rows, unresolved high or critical findings and detected credential patterns block promotion. Repeat at approval.
+
+| OWASP risk | Candidate control and remaining review |
+|---|---|
+| A01 Access | Check temporary role and origin before promotion. Confirm production provisioning. |
+| A02 Configuration | Restrict script origins, objects and frames. Verify headers on the release host. |
+| A03 Supply chain | Install from lockfile and audit dependencies. Review scanner evidence for the final build. |
+| A04 Cryptography | Use HTTPS and Ed25519 inventory verification. Confirm certificate trust independently. |
+| A05 Injection | Validate catalogue paths and render goals and titles as text nodes. |
+| A06 Design | Separate public reads from the review service. Stage changes before switching live versions. |
+| A07 Authentication | Expire random role tokens after fifteen minutes. Review identity lifecycle before release. |
+| A08 Integrity | Verify the signed inventory and hash each snapshot file. Protect report inputs separately. |
+| A09 Logging | Exclude learner content. Verify the operator sinks in 037. |
+| A10 Exceptional conditions | Deny promotion on missing files, invalid evidence or a changed candidate. |
+
+Local scan results on this date: npm audit reported zero vulnerabilities across three dependencies. L2-015.2 scanned the app and synthetic public files for private-key, bearer and token patterns. No matches were detected. Repeat with an independent reviewer on approved assets. Pattern checks cannot establish the absence of every secret.

@@ -1,3 +1,4 @@
+import { securityFailures } from './publication/security.mjs';
 import { randomUUID } from 'node:crypto';
 import { localTLS, listen } from './loopback.mjs';
 import { mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
@@ -50,7 +51,7 @@ function render(path, { failures, records, version }, approved) {
 }
 
 // The trusted job supplies all paths. The browser can only preview or approve this candidate.
-export async function startPublisher({ inputs, proof, store }) {
+export async function startPublisher({ inputs, proof, store, security }) {
   if (inputs.length !== 5 || !proof || !store) throw new Error('Missing release inputs');
   const path = '/' + randomUUID();
   let preview;
@@ -83,6 +84,7 @@ export async function startPublisher({ inputs, proof, store }) {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     try {
       const review = ReleaseGate.review(...inputs, proof);
+      review.failures.push(...securityFailures(security, review));
       if (approve && !review.failures.length && preview !== review.version) {
         review.failures.push('Candidate changed. Review again');
       }

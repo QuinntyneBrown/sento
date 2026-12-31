@@ -1,3 +1,4 @@
+import { securityFailures } from './publication/security.mjs';
 import { completeCurriculum } from './publication/curriculum.mjs';
 import { checkRendition } from './publication/illustration.mjs';
 import { createHash, createPublicKey, verify } from 'node:crypto';
@@ -110,7 +111,9 @@ if (import.meta.main) {
     if (args.length !== 5 && !(args.length === 7 && ['--release', '--launch'].includes(args[5]) && present(args[6]))) {
       throw new Error('Expected directory manifest ledger signature key [--release|--launch proof-directory]');
     }
-    const { failures } = ReleaseGate.review(...args.slice(0, 5), args[6], args[5] === '--launch');
+    const review = ReleaseGate.review(...args.slice(0, 5), args[6], args[5] === '--launch');
+    const { failures } = review;
+    if (args[5] === '--launch') failures.push(...securityFailures(process.env.SENTO_SECURITY_REPORT, review));
     if (failures.length) throw new Error('Blocked assets: ' + failures.join(', '));
   } catch (error) {
     console.error(error.message);
