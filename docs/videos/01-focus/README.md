@@ -2,7 +2,7 @@
 
 Follow a path with your eyes, notice where you feel tension, then try a name for the feeling. The learner decides which word fits.
 
-[Script](script.md) · [Scene](../assets/scene.html) · [Video](../../../tests/candidate/content/v1/focus.mp4) · [Captions](../../../tests/candidate/content/v1/focus.vtt) · [Build and provenance](../README.md)
+[Script](script.md) · [Scene](../../mocks/pages/video/playing.html) · [Video](../../../tests/candidate/content/v1/focus.mp4) · [Captions](../../../tests/candidate/content/v1/focus.vtt) · [Build and provenance](../README.md)
 
 | Time | Prompt |
 |---|---|

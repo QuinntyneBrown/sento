@@ -2,7 +2,7 @@
 
 Follow a path with your eyes, let one breath finish, then choose the first words of a reply.
 
-[Script](script.md) · [Scene](../assets/scene.html) · [Video](../../../tests/candidate/content/v1/pause.mp4) · [Captions](../../../tests/candidate/content/v1/pause.vtt) · [Build and provenance](../README.md)
+[Script](script.md) · [Scene](../../mocks/pages/video/pause.html) · [Video](../../../tests/candidate/content/v1/pause.mp4) · [Captions](../../../tests/candidate/content/v1/pause.vtt) · [Build and provenance](../README.md)
 
 | Time | Prompt |
 |---|---|

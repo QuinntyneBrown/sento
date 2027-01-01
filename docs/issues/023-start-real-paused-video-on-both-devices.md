@@ -224,6 +224,29 @@ draws. The L2-006.2 colour check compares a decoded frame with the poster. About
 percent of its pixels differ by more than one level. The earlier clips gave 19
 and 31 percent and fail the check.
 
+## Exact picture on desktop
+
+Playing and paused now match their mocks exactly at 1440 px, in both themes. The
+earlier clips left 37,537 pixels different there and 9,355 at 390 px. Now 390 px
+has 7,078.
+
+Eight-bit BT.709 can't store the sky or the light green hill, but the browser
+averages four stored pixels for each one it shows at that size. The build stores
+values that average to the drawn colour. It doubles each pixel so 4:2:0 video keeps
+its colour, and draws the art in place on the mock page so edges are smoothed the
+same way. Encoding shifts a few values by one, so the build picks others until the
+resting picture is right, then checks the finished file.
+
+The match needs a 265 px picture on a screen with one device pixel per CSS pixel.
+It was measured in Chromium drawing without a graphics chip. With default settings,
+Chromium smooths 1,421 edge pixels differently between the cover and the frame.
+At 1199 and 1200 px the mock draws the same art at another fraction of a pixel,
+which changes about 640 edge pixels. Narrower pages show the clip at other sizes.
+The L2-016.2 preview check compares the paused frame with the drawn cover and
+allows no difference.
+
+The clips grew from 4.1 to 6.3 MB. The sound is the same stream, byte for byte.
+
 ## Ending picture
 
 The [ended mock](../mocks/pages/video/ended.html) shows the same art as the ready

@@ -223,6 +223,27 @@ export class PlayerPanel {
       video.currentTime = seconds;
     }), seconds).then(() => undefined);
   }
+  // Count the pixels that differ between two screenshots of the picture.
+  async pictureDifference(first, second) {
+    // The lesson's content policy blocks inline images, so compare them in an empty tab.
+    const blank = await this.page.context().newPage();
+    const count = await blank.evaluate(async images => {
+      const [a, b] = await Promise.all(images.map(async image => {
+        const picture = new Image();
+        picture.src = image;
+        await picture.decode();
+        const context = new OffscreenCanvas(picture.width, picture.height).getContext('2d');
+        context.drawImage(picture, 0, 0);
+        return context.getImageData(0, 0, picture.width, picture.height).data;
+      }));
+      if (a.length !== b.length) return Infinity;
+      let count = 0;
+      for (let i = 0; i < a.length; i += 4) if ([0, 1, 2].some(part => a[i + part] !== b[i + part])) count++;
+      return count;
+    }, [first, second].map(image => 'data:image/png;base64,' + image.toString('base64')));
+    await blank.close();
+    return count;
+  }
   // The share of decoded pixels that differ from the poster by more than one colour level.
   async pictureError() {
     return this.video.evaluate(async video => {

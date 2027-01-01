@@ -80,6 +80,10 @@ test('L2-016.1 — require complete, matching authorship and rights records', ({
   expect(review(ledger).status).toBe(0);
 });
 
+// Draw the page in one piece without a graphics chip, so edge smoothing repeats exactly.
+test.use({ launchOptions: { args: ['--disable-gpu', '--force-color-profile=srgb', '--disable-lcd-text',
+  '--disable-partial-raster', '--default-tile-width=2048', '--default-tile-height=2048'] } });
+
 for (const [width, height] of [[390, 844], [1440, 900]]) {
   for (const colorScheme of ['light', 'dark']) {
     test.describe(`${width} × ${height} ${colorScheme}`, () => {
@@ -126,6 +130,13 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           await player.activate(player.play);
           await player.nextFrame();
           await expect(player.previewCover).toHaveCount(0);
+          if (width === 1440) {
+            await player.activate(player.pause);
+            // The art rests at its drawn size every ten seconds.
+            await player.restAt(90);
+            expect(await player.pictureDifference(await player.video.screenshot(), ready), 'the paused frame matches the drawn picture').toBe(0);
+            await player.activate(player.play);
+          }
           await player.finishPlayback();
           await expect(player.replay).toBeVisible();
           await expect(player.previewCover).toBeVisible();

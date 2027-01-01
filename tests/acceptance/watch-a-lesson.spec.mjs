@@ -260,12 +260,12 @@ const sheets = {
   focus: {
     speech: [...opening, 'Guide: Notice where you feel the tension.', 'Coach: Try naming that feeling. What fits best?'],
     times: [0, 1.05, 4.066, 90.045, 165.026],
-    hash: 'f295d51d6f3dc6a08c2583f9681045fd3700d4150708cc77100bf3ef6f1181df'
+    hash: 'fcf63c3e10a5e24df4048d908356f8bf5db228167fadbe6819113cbd239b61e8'
   },
   pause: {
     speech: [...opening, 'Guide: Let the breath finish before you reply.', 'Coach: Now choose your first words.'],
     times: [0, 1.05, 4.066, 90.061, 165.061],
-    hash: '12ec1d0bd606df5bd4661516861fc1aad2fcc9cc0b3217da6cdd6d29ee8e297f'
+    hash: 'ec809f44becf37a62d8c4e029390b397cb24273f8ae30e9fffb98304b049d868'
   }
 };
 

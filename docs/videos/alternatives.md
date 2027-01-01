@@ -25,8 +25,8 @@ Review the exact scripts, sound, visuals and text together, then listen again wi
 
 | File | SHA-256 |
 |---|---|
-| focus.mp4 | f295d51d6f3dc6a08c2583f9681045fd3700d4150708cc77100bf3ef6f1181df |
-| pause.mp4 | 12ec1d0bd606df5bd4661516861fc1aad2fcc9cc0b3217da6cdd6d29ee8e297f |
+| focus.mp4 | fcf63c3e10a5e24df4048d908356f8bf5db228167fadbe6819113cbd239b61e8 |
+| pause.mp4 | ec809f44becf37a62d8c4e029390b397cb24273f8ae30e9fffb98304b049d868 |
 | focus.vtt | 3a0b30ec219160c93f6dbfd78d0facee472e5e21c8611a1633ed8f1810a820b7 |
 | pause.vtt | 69bff128b69e928a8755a9e5d374889fc7f9af85b54fb5c765e1bf675388cd16 |
 | focus.transcript.json | 9e8e916d79e29f014d14fa2d129de9084baf10ecfb25160b52d55eb761ccb1d3 |

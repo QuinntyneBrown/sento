@@ -79,6 +79,6 @@ Three choices have no requirement to settle them.
 
 | Choice | The candidate now | The other option |
 |---|---|---|
-| Picture in [playing](../mocks/pages/video/playing.html) and [paused](../mocks/pages/video/paused.html) | A decoded H.264 frame of the mocks' artwork. Flat areas are at most one colour level away, and scaling softens the edges. [023](023-start-real-paused-video-on-both-devices.md#closer-colours-while-playing) explains what is left. The layout matches exactly with a lossless clip of the same size | No single clip can match every width, so accept the real frame |
+| Picture in [playing](../mocks/pages/video/playing.html) and [paused](../mocks/pages/video/paused.html) | A decoded H.264 frame of the mocks' artwork. It matches the mocks exactly at 1440 px. Other widths scale it or place it differently, so edges and some flat areas differ. [023](023-start-real-paused-video-on-both-devices.md#exact-picture-on-desktop) explains what is left | No single clip can match every width, so accept the real frame |
 | Narration in the two [example lessons](../videos/README.md) | Three-minute clips that follow the mocks' transcripts, with quiet stretches of about 73 and 85 seconds. Nobody has listened to them yet | Restore the twenty-second pair from `88802c6`, which doesn't match the mocks' times |
 | Magic Patterns as a second reference | The frame's project history tracks only `package.json`, so no revision fixes what was reviewed. The HTML mocks govern | Export the frame at a fixed revision, or state which one is approved |
