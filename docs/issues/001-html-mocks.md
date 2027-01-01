@@ -55,8 +55,21 @@ can't govern phones the same way, because it drops a credit that L2-016.2
 requires.
 
 [Credits](../mocks/pages/credits/default.html) opened from an example video keep
-Local example data · Not approved for release. The preview disclosure is
-required, so this difference stays. Credits opened from an article match the mock.
+Local example data · Not approved for release. Credits opened from an article
+match the mock. Two instructions disagree about that line, so it needs an owner
+decision too:
+
+- [L2-024.5](../specs/L2.md#l2-024-journey-regression-tests), added with
+  [050](050-remove-preview-notice.md) in `281e4ed`, says a local deployment's
+  media credits omit the release-status notice. The mock has no such line.
+- `ee74741` later added the line to these credits. The visual parity task says
+  to keep required preview disclosures, and the L2-016.2 check in
+  `release-material.spec.mjs` expects the line.
+
+The line stays until the owner chooses. Keeping it means amending L2-024.5 to
+exempt credits opened from a video. Removing it means dropping it from
+`tools/candidate.mjs` and changing that check to expect its absence, which would
+leave these credits without a release disclosure.
 
 Three choices have no requirement to settle them.
 

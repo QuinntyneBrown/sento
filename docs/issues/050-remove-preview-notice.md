@@ -44,3 +44,7 @@ All eight cases then passed at 390 and 1440 px in light and dark themes,
 including media attribution, video spacing and the practice handoff.
 Neither the Sento Magic Patterns project nor its HTML mocks contain this notice.
 The deployment test compares the home response with the checkout HTML.
+
+`ee74741` later put the notice back on credits opened from a video. Other local
+pages still omit it. [001](001-html-mocks.md#differences-that-need-the-owner)
+records the choice for the owner.

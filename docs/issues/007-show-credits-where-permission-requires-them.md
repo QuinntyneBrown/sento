@@ -105,6 +105,8 @@ Media credits shows the illustration permission and the video credit from the
 [approved page](../mocks/pages/credits/default.html?chrome=0). A credit opened
 from a video names that video. It keeps Local example data · Not approved for
 release beside Back to lesson. L2-016.2 checks both panels and the disclosure.
+L2-024.5 asks local credits to omit that line, so
+[001](001-html-mocks.md#differences-that-need-the-owner) asks the owner to choose.
 
 Chromium smooths an SVG file apart from artwork in the page, which changed 2,272
 to 4,857 edge pixels against the [article mock](../mocks/pages/article/default.html).
