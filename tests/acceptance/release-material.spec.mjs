@@ -154,7 +154,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           await lesson.readVideoCredits();
           const credits = new CreditsPage(page);
           await expect(credits.title).toHaveText('Media credits');
-          await expect(credits.videoDisclosure).toBeVisible();
+          await expect(credits.videoDisclosure).toHaveCount(0);
           await expect(credits.lessonDetails).toBeVisible();
           await expect(credits.panels).toHaveText(['What is this feeling?', 'A moment to pause']);
           await expect(credits.nav).toBeVisible();

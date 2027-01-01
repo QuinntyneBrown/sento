@@ -11,8 +11,7 @@ const previewPauseCover = '/assets/pause-cover.svg';
 const previewIllustration = '/preview/landscape.svg';
 const videos = { focus: 'Feelings in focus', pause: 'A moment to pause' };
 
-// A credit opened from its video repeats the preview disclosure beside the way back.
-const videoCredits = (id, disclosure) => `<div class="panel stack">
+const videoCredits = id => `<div class="panel stack">
     <h2>${videos[id]}</h2>
     <p>Landscape illustration and lesson excerpt · Sento design project</p>
     <p>The player uses an original poster. Audio, description and timed captions will be reviewed together before release.</p>
@@ -22,7 +21,6 @@ const videoCredits = (id, disclosure) => `<div class="panel stack">
     <a class="primary" href="/lesson/${id}?release=v1">Back to lesson<svg aria-hidden="true"
       width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
       stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-    ${disclosure ? '<strong>Local example data · Not approved for release</strong>' : ''}
   </div>`;
 
 const explore = '<a class="primary" href="/explore">Explore lessons</a>';
@@ -186,7 +184,7 @@ export function candidate({ secure = false, preview = true, videoFixture = false
         if (preview && path === '/credits') {
           const lesson = new URLSearchParams(request.url.split('?')[1]).get('lesson') ?? '';
           const html = staticPage(body.toString(), 'Media credits', '<span class="tag">Lesson details</span>' +
-            art.credits + videoCredits(Object.hasOwn(videos, lesson) ? lesson : 'focus', Object.hasOwn(videos, lesson)));
+            art.credits + videoCredits(Object.hasOwn(videos, lesson) ? lesson : 'focus'));
           return response.end(html);
         }
         if (preview && extname(file) === '.html') {

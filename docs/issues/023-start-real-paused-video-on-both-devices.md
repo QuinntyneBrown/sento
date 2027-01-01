@@ -149,11 +149,11 @@ disclosure and runtime lesson actions.
 
 The standalone local pause lesson places Media credits after its transcript,
 as shown in the ready reference. The credits page identifies the candidate
-media and discloses its release status. The return link keeps the learner on
-release v1. Issue 050 governs the lesson body.
+media. The return link keeps the learner on release v1. Issue 050 governs the
+lesson body and the credits.
 
 The secure preview acceptance check follows the link by keyboard, checks the
-release disclosure and return destination, and verifies that the closed
+absent release notice and return destination, and verifies that the closed
 candidate exposes neither the link nor the credits page.
 
 ## Pause preview vector rendering

@@ -86,7 +86,7 @@ The L2-016.2 regression checks the decoded width, exact approved bytes, credits 
 The local article and pause-video credits now share the learner shell, with
 a skip link, the Explore section highlighted, and the Lesson details label
 from the credits mock. The video return uses the primary action and points
-to the same pinned lesson. The disclosure still appears in the credits.
+to the same pinned lesson.
 L2-024.5 verifies the secure preview on both journey widths and themes.
 
 The secure-preview check first failed in all four width and theme combinations
@@ -103,10 +103,8 @@ the secure entry, license disclosure and credits-to-practice path together.
 
 Media credits shows the illustration permission and the video credit from the
 [approved page](../mocks/pages/credits/default.html?chrome=0). A credit opened
-from a video names that video. It keeps Local example data · Not approved for
-release beside Back to lesson. L2-016.2 checks both panels and the disclosure.
-L2-024.5 asks local credits to omit that line, so
-[001](001-html-mocks.md#differences-that-need-the-owner) asks the owner to choose.
+from a video names that video. L2-016.2 checks both panels. L2-024.5 checks that
+local credits omit the release-status notice.
 
 Chromium smooths an SVG file apart from artwork in the page, which changed 2,272
 to 4,857 edge pixels against the [article mock](../mocks/pages/article/default.html).

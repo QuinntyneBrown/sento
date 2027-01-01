@@ -47,7 +47,7 @@ The tables below explain each conflict.
 | 4. Decoded picture while playing and paused | 36 | Accept the real frame, or [draw the art over it](023-start-real-paused-video-on-both-devices.md#what-would-match-at-every-width) | |
 | 5. Picture credit on the mobile article | 22 | Add it to the mobile mock, or accept | |
 | 6. Caption at 0:00 on the restored video | 22 | Move the mock to 1:30, or accept | |
-| 7. Release notice on credits opened from a video | 6 | Remove it, or amend L2-024.5 | |
+| 7. Credits opened from the pause video name that video | 6 | Accept, or add a credits mock for that lesson | |
 | 8. Which plan mock governs which width | 22 | Confirm the split at 576 px, or name one mock | |
 
 These items also account for every difference at 360, 430, 480, 640, 820, 1024, 1280
@@ -76,22 +76,15 @@ is matched at the widths it describes. [Article, mobile](../mocks/pages/article/
 can't govern phones the same way, because it drops a credit that L2-016.2
 requires.
 
-[Credits](../mocks/pages/credits/default.html) opened from an example video keep
-Local example data · Not approved for release. Credits opened from an article
-match the mock. Two instructions disagree about that line, so it needs an owner
-decision too:
+[Credits](../mocks/pages/credits/default.html) opened from Feelings in focus now
+match the mock. They used to add Local example data · Not approved for release.
+[L2-024.5](../specs/L2.md#l2-024-journey-regression-tests) says a local
+deployment's media credits omit that notice and no requirement asks for it, so
+the line is gone. This applies the written requirement. It isn't an owner's
+choice, and amending L2-024.5 would bring the line back.
 
-- [L2-024.5](../specs/L2.md#l2-024-journey-regression-tests), added with
-  [050](050-remove-preview-notice.md) in `281e4ed`, says a local deployment's
-  media credits omit the release-status notice. The mock has no such line.
-- `ee74741` later added the line to these credits. The visual parity task says
-  to keep required preview disclosures, and the L2-016.2 check in
-  `release-material.spec.mjs` expects the line.
-
-The line stays until the owner chooses. Keeping it means amending L2-024.5 to
-exempt credits opened from a video. Removing it means dropping it from
-`tools/candidate.mjs` and changing that check to expect its absence, which would
-leave these credits without a release disclosure.
+Credits opened from A moment to pause still differ, because the mock only shows
+the Feelings in focus credit. The app names the lesson the learner came from.
 
 Three choices have no requirement to settle them.
 
