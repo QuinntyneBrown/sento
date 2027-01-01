@@ -89,6 +89,29 @@ matrix(() => {
     await expect(plans.kicker).toHaveText('Personal plan · 01');
   });
 
+  test('L2-010.1 an unfinished plan shows its state from 576 px', async ({ page, origin }) => {
+    const editor = new PlanEditor(page, origin);
+    const plans = new PersonalPlanPage(page, origin);
+    const plan = plans.plan('Pause before replying');
+    await editor.open();
+    await editor.enter('Pause before replying');
+    await editor.select();
+    await editor.save();
+    await plan.open();
+    for (const width of [575, 576, 575]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect(plans.stateLabel).toHaveCount(width < 576 ? 1 : 0);
+      await expect(plan.badge).toHaveText('Personal plan · 01 · In progress');
+      if (width < 576) await expect(plans.stateLabel).toHaveCSS('width', '1px');
+    }
+    await plan.mark('Body scan');
+    await expect(plan.notice.message).toHaveText('1 of 1 complete · 100%');
+    await plans.reload();
+    await plan.open();
+    await expect(plans.stateLabel).toHaveCount(0);
+    await expect(plan.badge).toHaveText('Personal plan · 01 · Complete');
+  });
+
   test('L2-010.2 links all errors and retains valid values', async ({ page, origin }) => {
     const editor = new PlanEditor(page, origin);
     const plans = new PersonalPlanPage(page, origin);

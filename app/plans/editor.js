@@ -9,6 +9,9 @@ const planKey = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
 const listLimit = 12;
 const pageSize = 2;
 
+// A phone leaves an unfinished plan's state to its progress line.
+const phone = matchMedia('(max-width: 575px)');
+
 // Only opaque keys may appear in an address.
 export function address(id, query = '') {
   return '/plans' + query + (planKey.test(id) ? '#plan-' + id : '');
@@ -22,6 +25,10 @@ export function showEditor(cards, source, catalog) {
   const { signal } = activeView;
   const changes = new BroadcastChannel('sento-plan-removal');
   signal.addEventListener('abort', () => changes.close());
+  phone.addEventListener('change', () => {
+    const tag = document.querySelector('main [data-state]');
+    if (tag) labelState(tag, tag.dataset.state);
+  }, { signal });
   window.addEventListener('pageshow', event => {
     if (event.persisted) refresh();
   }, { signal });
@@ -617,7 +624,7 @@ function labelState(tag, state, quiet = tag.hasAttribute('data-quiet')) {
   tag.dataset.state = state;
   tag.toggleAttribute('data-quiet', quiet);
   const { name } = tag.dataset;
-  const brief = quiet || tag.hasAttribute('data-brief');
+  const brief = quiet || tag.hasAttribute('data-brief') || phone.matches && state === 'In progress';
   tag.replaceChildren(...brief ? [name, node('span', ' · ' + state, 'visually-hidden')] : [name + ' · ' + state]);
 }
 

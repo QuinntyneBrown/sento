@@ -137,6 +137,8 @@ neither reveals more. The
 [private link tests](../../tests/acceptance/control-personal-data.spec.mjs) cover
 both.
 
-[plan / mobile](../mocks/pages/plan/mobile.html) omits the In progress label that
-[plan / default](../mocks/pages/plan/default.html) shows. The app follows the
-default view. The owner needs to choose one.
+Below 576 px an unfinished plan leaves In progress to its progress line, as in
+[plan / mobile](../mocks/pages/plan/mobile.html). Wider screens show it, as in
+[plan / default](../mocks/pages/plan/default.html). Assistive technology reads the
+state at every width. Complete always shows, as in
+[plan / success](../mocks/pages/plan/success.html).

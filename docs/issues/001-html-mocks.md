@@ -45,7 +45,23 @@ decision yet. The app follows the middle column until one is recorded here.
 | [Library](../mocks/pages/library/default.html) and [editor](../mocks/pages/editor/default.html) keep form actions on one line below 576 px | L2-017.2, a single column | Exempt short form actions from L2-017.2 |
 | Dark [placeholder text](../mocks/pages/library/default.html) measures 2.87:1 | L2-019.1, at least 4.5:1 | Lighten the colour in the mocks |
 | [Article, mobile](../mocks/pages/article/mobile.html) omits the picture credit | [Article, default](../mocks/pages/article/default.html) and L2-016.2 | Add the credit to the mobile mock |
-| [Plan, mobile](../mocks/pages/plan/mobile.html) omits In progress | [Plan, default](../mocks/pages/plan/default.html) | Use one label in both mocks |
 | [Video, paused](../mocks/pages/video/paused.html) drops the speaker from the caption that [playing](../mocks/pages/video/playing.html) shows | L2-007.1, speaker changes in captions | Add Guide to the paused mock |
 | [Video, restored](../mocks/pages/video/restored.html) shows the 1:30 caption at 0:00 | L2-007.1, captions in time with the sound | Move the mock to 1:30 |
-| [Credits](../mocks/pages/credits/default.html) have no release disclosure | The required disclosure when opened from an example video | Add it to the mock |
+
+[Plan, mobile](../mocks/pages/plan/mobile.html) governs below 576 px and
+[plan, default](../mocks/pages/plan/default.html) governs wider screens, so each
+is matched at the widths it describes. [Article, mobile](../mocks/pages/article/mobile.html)
+can't govern phones the same way, because it drops a credit that L2-016.2
+requires.
+
+[Credits](../mocks/pages/credits/default.html) opened from an example video keep
+Local example data · Not approved for release. The preview disclosure is
+required, so this difference stays. Credits opened from an article match the mock.
+
+Three choices have no requirement to settle them.
+
+| Choice | The candidate now | The other option |
+|---|---|---|
+| Picture in [playing](../mocks/pages/video/playing.html), [paused](../mocks/pages/video/paused.html) and [ended](../mocks/pages/video/ended.html) | A decoded H.264 frame of the mocks' artwork. Compression, scaling and colour conversion change its colours and edges slightly. The layout matches exactly with a lossless clip of the same size | No single clip can match every width, so accept the real frame |
+| Narration in the two [example lessons](../videos/README.md) | Three-minute clips that follow the mocks' transcripts, with quiet stretches of about 73 and 85 seconds. Nobody has listened to them yet | Restore the twenty-second pair from `88802c6`, which doesn't match the mocks' times |
+| Magic Patterns as a second reference | The frame's project history tracks only `package.json`, so no revision fixes what was reviewed. The HTML mocks govern | Export the frame at a fixed revision, or state which one is approved |
