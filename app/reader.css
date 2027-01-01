@@ -38,8 +38,9 @@ html {
 
 .sento header nav a[aria-current] { font-weight: 600; }
 
-/* Every link that looks like a button shows the button's pressed ring. */
-.sento :is(header nav a, .lesson-meta a, .lesson-credits, .quiet, a.primary, a.outline):active {
+/* Every link that looks like a button shows the button's pressed ring. The way back
+   from a plan that closed is drawn as a plain link, so it has none. */
+.sento :is(header nav a, .lesson-meta a, .lesson-credits, .quiet, a.primary:not([data-closed]), a.outline):active {
   box-shadow: inset 0 0 0 var(--focus-ring-width) var(--swatch-dd975d);
 }
 

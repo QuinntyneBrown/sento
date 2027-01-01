@@ -98,11 +98,20 @@ differed and now match:
 | Seek slider | Ring around the 44px hit area | Ring around the 24px slot. The hit area is still 44px |
 | Library cards | Title underlined on hover and focus | Only the mocks' edge or ring |
 | Hover sample in the local design reference | Lost its color under a pointer | Keeps it |
+| Seek slider while dragged | Landed on tenths of a second | Moves in whole seconds |
+| Return to my plans, after an open plan is deleted | The button's ring when pressed | None. The [mock](../mocks/pages/plan/error.html) draws a plain link there |
 
-Dragging the slider still lands on tenths of a second, where the mock moves in whole
-seconds. `L2-019.1 pressed links` in
+`L2-019.1 pressed links` in
 [the browser spec](../../tests/acceptance/operate-each-view.spec.mjs) covers the first
-four rows.
+four rows and the dragged slider. `L2-014.2 Private links forget` in
+[the plan spec](../../tests/acceptance/control-personal-data.spec.mjs) covers the last.
+Return to my plans at an address that never held a plan keeps its ring, because
+[that mock](../mocks/pages/plans/error.html) draws a button.
+
+One difference remains. The mocks draw the unfinished steps of an
+[outline](../mocks/pages/outline/default.html) as buttons, so they respond to a pointer
+and take focus. The app draws them as text, because a step can't open before its turn.
+It is item 9 in [001](001-html-mocks.md#differences-that-need-the-owner).
 
 ## Independent review still required
 

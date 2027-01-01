@@ -323,6 +323,9 @@ matrix(() => {
     expect(await access.ring(access.seek)).toBe(0);
     expect((await access.seekSlot.boundingBox()).height).toBe(24);
     expect((await access.seek.boundingBox()).height).toBe(44);
+    const places = await access.dragSeek();
+    expect(new Set(places).size).toBeGreaterThan(1);
+    expect(places.filter(place => !Number.isInteger(place))).toEqual([]);
 
     await access.visit(origin + '/guides');
     await access.guideLink.waitFor();

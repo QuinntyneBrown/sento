@@ -49,10 +49,11 @@ The tables below explain each conflict.
 | 6. Caption at 0:00 on the restored video | 22 | Move the mock to 1:30, or accept | |
 | 7. Credits opened from the pause video name that video | 6 | Accept, or add a credits mock for that lesson | |
 | 8. Which plan mock governs which width | 22 | Confirm the split at 576 px, or name one mock | |
+| 9. Unfinished outline steps are buttons in the mocks and text in the app | 0 | Accept, or let learners open steps out of order | |
 
 These items also account for every difference at 360, 430, 480, 640, 820, 1024, 1280
 and 1920 px, and at two device pixels per CSS pixel at 390 and 1440 px, in both themes.
-Hover, keyboard focus and press add no item to this list.
+Item 9 only shows on hover, keyboard focus and press.
 [042](042-verify-contrast-touch-targets-and-reduced-motion.md#hover-focus-and-press) records what they showed.
 
 The candidate now differs from the mocks only where two sources disagree or a
@@ -66,6 +67,10 @@ decision yet. The app follows the middle column until one is recorded here.
 | Dark [placeholder text](../mocks/pages/library/default.html) measures 2.87:1 | L2-019.1, at least 4.5:1 | Lighten the colour in the mocks |
 | [Article, mobile](../mocks/pages/article/mobile.html) omits the picture credit | [Article, default](../mocks/pages/article/default.html) and L2-016.2 | Add the credit to the mobile mock |
 | [Video, restored](../mocks/pages/video/restored.html) shows the 1:30 caption at 0:00 | L2-007.1, captions in time with the sound | Move the mock to 1:30 |
+
+Item 9 looks the same until someone points at a step or tabs to it. The app follows
+L2-008.4, where a finished step opens the next one in order, and it refuses the address
+of a later step. Buttons that do nothing would mislead learners.
 
 [Video, paused](../mocks/pages/video/paused.html) no longer needs a choice. It
 drops the Guide's name where [playing](../mocks/pages/video/playing.html) keeps

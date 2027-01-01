@@ -8,6 +8,7 @@ import { DiscoveryPage } from './discovery-page.mjs';
 import { ExercisePage } from './exercise-page.mjs';
 import { records } from './lesson-plans.mjs';
 import { PlanEditor, RemovalPage } from './plan-editor.mjs';
+import { AccessView } from './access-views.mjs';
 
 matrix(() => {
   test('L2-013.1 private thought without answer controls', async ({ page, origin }) => {
@@ -140,6 +141,7 @@ matrix(() => {
       expect(guest.page.viewportSize()).toEqual(page.viewportSize());
       await expect.poll(() => guest.recovery.returnLink.isVisible()).toBe(true);
       await expect(guest.recovery.returnLink).toHaveCSS('text-decoration-line', 'none');
+      expect(await new AccessView(guest.page).pressedShadow(guest.recovery.returnLink)).toContain('inset');
       expect(await guest.recovery.message.isVisible()).toBe(true);
       expect(await guest.recovery.message.textContent() === 'Plan unavailable in this browser profile.').toBe(true);
       expect(await guest.rows.count()).toBe(0);
@@ -379,6 +381,8 @@ matrix(() => {
       await expect(current.rows).toHaveCount(0);
       // The plan view's mock underlines this link. An address that never opened a plan leaves it plain.
       await expect(current.recovery.returnLink).toHaveCSS('text-decoration-line', 'underline');
+      // This one is drawn as a plain link, so it has no button ring when pressed.
+      expect(await new AccessView(current.page).pressedShadow(current.recovery.returnLink)).toBe('none');
       await current.reload();
       await expect(current.recovery.message).toBeVisible();
       await current.recovery.returnToPlans();

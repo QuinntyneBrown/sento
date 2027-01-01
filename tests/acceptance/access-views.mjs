@@ -195,6 +195,20 @@ export class AccessView {
     await this.page.mouse.up();
     return shadow;
   }
+  // Drag along the seek slider and read its place at every stop.
+  async dragSeek(stops = 7) {
+    await this.seek.scrollIntoViewIfNeeded();
+    const box = await this.seek.boundingBox();
+    const places = [];
+    await this.page.mouse.move(box.x + 30, box.y + box.height / 2);
+    await this.page.mouse.down();
+    for (let stop = 0; stop < stops; stop++) {
+      await this.page.mouse.move(box.x + 30 + stop * 7, box.y + box.height / 2);
+      places.push(await this.seek.evaluate(input => input.valueAsNumber));
+    }
+    await this.page.mouse.up();
+    return places;
+  }
   // The width of the focus ring an element draws, or 0 when it draws none.
   ring(target) {
     return target.evaluate(el => {
