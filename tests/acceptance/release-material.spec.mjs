@@ -124,7 +124,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           const coverPath = '/assets/pause-cover.svg';
           expect(await player.cover()).toEqual({ url: origin + coverPath, width: 440, height: 330 });
           expect((await page.request.get(closedOrigin + coverPath)).status()).toBe(404);
-          await expect(player.video).toHaveJSProperty('src', origin + '/content/v1/' + (width === 390 ? 'pause-small.mp4' : 'pause.mp4'));
+          await expect(player.video).toHaveJSProperty('src', origin + '/content/v1/' + (width === 390 ? 'pause-130.mp4' : 'pause-265.mp4'));
           await expect(player.previewCover).toBeVisible();
           const ready = await player.previewCover.screenshot();
           await player.activate(player.play);
@@ -168,24 +168,28 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           await expect(lesson.videoCredits).toHaveCount(0);
           await expect(player.previewCover).toHaveCount(0);
           expect((await page.request.get(closedOrigin + '/credits?lesson=pause')).status()).toBe(404);
-          // A dense screen shows more detail than the small clip holds. A tablet shows a larger picture.
-          for (const [clip, options] of [['pause.mp4', { viewport: { width, height }, deviceScaleFactor: 3 }],
-            ['pause.mp4', { viewport: { width: 576, height } }], ['pause-small.mp4', { viewport: { width: 320, height } }]]) {
+          // Only the widths that scale the picture leave softened edges. Its flat areas keep the drawn colours.
+          for (const [clip, limit, options] of [['pause-530.mp4', 0, { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 }],
+            ['pause-530.mp4', 2000, { viewport: { width: 576, height } }], ['pause-130.mp4', 1700, { viewport: { width: 320, height } }],
+            ['pause.mp4', Infinity, { viewport: { width, height } }]]) {
             const other = await browser.newContext({ ignoreHTTPSErrors: true, ...options });
             try {
               const full = new LessonPage(await other.newPage());
               const playback = new PlayerPanel(full);
+              // Safari accepts an RGB clip it can't decode. The ordinary clip takes over without a message.
+              const undecodable = clip === 'pause.mp4';
+              if (undecodable) await playback.corruptExact();
               await full.open(origin + '/lesson/pause?release=v1');
-              await expect(playback.video).toHaveJSProperty('src', origin + '/content/v1/' + clip);
-              if (options.deviceScaleFactor) continue;
               const drawn = await playback.previewCover.screenshot();
               await playback.activate(playback.play);
               await playback.nextFrame();
+              await expect(playback.video).toHaveJSProperty('src', origin + '/content/v1/' + clip);
+              await expect(full.recovery.message).toBeHidden();
+              await expect(playback.state).toHaveText('Playing');
               await playback.activate(playback.pause);
               await playback.restAt(90);
-              // A scaled frame softens edges. One that sits half a pixel away changes far more of them.
-              const moved = await playback.pictureDifference(await playback.stage.screenshot(), drawn, 96);
-              expect(moved, 'the paused frame keeps the drawn place').toBeLessThan(100);
+              const moved = await playback.pictureDifference(await playback.stage.screenshot(), drawn);
+              expect(moved, clip + ' keeps the drawn picture').toBeLessThanOrEqual(limit);
             } finally {
               await other.close();
             }

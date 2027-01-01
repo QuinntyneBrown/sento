@@ -1,59 +1,20 @@
 // Draw the landscape over one slow breath, then loop it under the narration.
 // Pass --keep-sound to redraw the picture and keep the clip's sound, captions and transcript.
-// Pass --small to build the clip for narrow pages. It takes its sound from the finished clip.
-import { chromium } from 'playwright';
-import { closeSync, mkdirSync, openSync, readFileSync, readSync, renameSync, rmSync, writeFileSync, writeSync } from 'node:fs';
+import { closeSync, openSync, readFileSync, readSync, renameSync, writeFileSync, writeSync } from 'node:fs';
 import { execFileSync as run } from 'node:child_process';
-import { basename, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { basename } from 'node:path';
+import { breath, draw, fps, seconds } from './draw.mjs';
 import { misses, pack, settle } from './pack.mjs';
 
-const folder = process.argv[2], small = process.argv.includes('--small');
-const keepSound = small || process.argv.includes('--keep-sound');
-const cache = '.cache/' + basename(folder) + (small ? '-small' : '');
+const folder = process.argv[2], keepSound = process.argv.includes('--keep-sound');
+const cache = '.cache/' + basename(folder);
 const id = basename(folder).slice(3);
-const whole = 'tests/candidate/content/v1/' + id, out = whole + (small ? '-small' : '');
-const fps = 24, breath = 10 * fps, seconds = 180;
-// The player's largest picture is 265 CSS pixels high, and pages up to 500 pixels wide show one 130 high.
-// A clip stores four times its own size.
-const { width, height, viewport } = small
-  ? { width: 236, height: 130, viewport: { width: 390, height: 844 } }
-  : { width: 472, height: 265, viewport: { width: 1440, height: 900 } };
+const out = 'tests/candidate/content/v1/' + id;
+// The player's largest picture is 265 CSS pixels high. The clip stores four times that.
+const width = 472, height = 265;
 const sizes = { drawn: 1, sharp: 2 };
 const frames = cache + '/frames';
-rmSync(frames, { recursive: true, force: true });
-for (const size in sizes) mkdirSync(frames + '/' + size, { recursive: true });
-
-// Edge smoothing depends on where the art sits, so draw it in place on the approved page.
-const browser = await chromium.launch({ args: ['--disable-gpu', '--force-color-profile=srgb', '--disable-lcd-text',
-  '--disable-partial-raster', '--default-tile-width=2048', '--default-tile-height=2048'] });
-const mock = { focus: 'playing', pause: 'pause' }[id];
-async function open(deviceScaleFactor) {
-  const page = await browser.newPage({ viewport, deviceScaleFactor, reducedMotion: 'reduce' });
-  await page.goto(pathToFileURL(resolve(`docs/mocks/pages/video/${mock}.html`)).href + '?chrome=0');
-  const art = page.locator('.player .art');
-  const box = await art.boundingBox();
-  if (box.height !== height) throw Error('The player picture changed size');
-  const clip = { x: Math.round(box.x + (box.width - width) / 2), y: Math.round(box.y), width, height };
-  return { page, art, clip };
-}
-try {
-  await Promise.all(Object.entries(sizes).map(async ([size, scale]) => {
-    const { page, art, clip } = await open(scale);
-    for (let i = 0; i <= breath / 2; i++) {
-      // The picture rests at its drawn size at the start, every ten seconds and at the end.
-      const swell = 1 + 0.04 * Math.sin(Math.PI * i / breath) ** 2;
-      await art.evaluate((art, swell) => art.style.transform = swell === 1 ? '' : `scale(${swell})`, swell);
-      await page.screenshot({ path: `${frames}/${size}/${String(i).padStart(3, '0')}.png`, clip, fullPage: true });
-    }
-  }));
-  if (!small) {
-    const { page, clip } = await open(4);
-    await page.screenshot({ path: out + '.png', clip, fullPage: true });
-  }
-} finally {
-  await browser.close();
-}
+await draw(id, { width, height, viewport: { width: 1440, height: 900 } }, sizes, frames, out + '.png');
 
 const pixels = size => `${frames}/${size}.rgb`;
 for (const size in sizes) run('ffmpeg', ['-y', '-loglevel', 'error', '-i', `${frames}/${size}/%03d.png`,
@@ -94,7 +55,7 @@ encode(packed, cache + '/swell.mp4', '');
 writeFileSync(cache + '/breaths.txt', "file 'rest.mp4'\nfile 'swell.mp4'\n".repeat(seconds * fps / breath));
 
 let sound = ['-i', cache + '/voice.wav', '-map', '0:v', '-map', '1:a', '-c:a', 'aac'];
-if (keepSound) sound = ['-i', whole + '.mp4', '-map', '0:v', '-map', '1:a', '-c:a', 'copy'];
+if (keepSound) sound = ['-i', out + '.mp4', '-map', '0:v', '-map', '1:a', '-c:a', 'copy'];
 else {
   const { seconds: length, cues, paragraphs } = JSON.parse(readFileSync(cache + '/timing.json'));
   if (length !== seconds) throw Error('Unexpected length');

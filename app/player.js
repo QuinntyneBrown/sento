@@ -39,7 +39,7 @@ export function player(title, { id, release, seconds }, activity, session) {
   const source = '/content/' + release + '/' + id;
   video.setAttribute('aria-label', title);
   // Only the example-data preview marks its videos for the approved cover.
-  let cover, small;
+  let cover, exact, small;
   if (video.dataset.pauseCover) {
     cover = landscape(id === 'pause' ? 'regulate' : 'emotions');
     cover.classList.add('pause-preview-cover');
@@ -60,7 +60,7 @@ export function player(title, { id, release, seconds }, activity, session) {
     const scale = Math.min(width / video.videoWidth, height / video.videoHeight);
     const x = left + scrollX, y = top + scrollY;
     const wide = video.videoWidth * scale, tall = video.videoHeight * scale;
-    // The small clip was drawn on a 390 px page, which leaves its art 0.445 px right of centre.
+    // The phone-size clip was drawn on a 390 px page, which leaves its art 0.445 px right of centre.
     const across = whole(x) + (width - wide) / 2 - (small ? wide * 0.445 / 236 : 0), down = (height - tall) / 2;
     Object.assign(video.style, {
       position: 'relative', top: whole(y) - y + 'px', objectFit: 'fill',
@@ -94,10 +94,13 @@ export function player(title, { id, release, seconds }, activity, session) {
     activity.hidden = !video.ended && !reading;
   }
   transcript(panel, details, source, id, release, updateActivity, restored, activity);
-  // Pages up to 500 px wide show the picture at one size, and the preview has a small clip drawn for it.
-  // A dense screen shows more detail than that clip holds, so it keeps the full one.
-  small = cover && matchMedia('(width <= 500px) and (resolution < 1.5dppx)').matches;
-  video.src = source + (small ? '-small' : '') + '.mp4';
+  // The preview also has RGB clips, which keep the drawing's colours at any size. Pages up to 500 px
+  // wide, and from 1020 px, show the picture at one size, so a clip of that height matches it exactly.
+  // Dense screens and the widths between take the clip with the most detail.
+  exact = cover && video.canPlayType('video/mp4; codecs="vp09.01.30.08.03.01.13.00.01"') !== '';
+  const fits = query => matchMedia('(resolution < 1.5dppx) and ' + query).matches;
+  small = exact && fits('(width <= 500px)');
+  video.src = source + (exact ? small ? '-130' : fits('(width >= 1020px)') ? '-265' : '-530' : '') + '.mp4';
 
   // The live status announces every change. Loading also shows over the stage.
   function report(label) {
@@ -141,6 +144,14 @@ export function player(title, { id, release, seconds }, activity, session) {
     transport(video.ended ? 'Replay' : 'Play');
   };
   function failed() {
+    // Safari says it can play an RGB clip, then fails to decode it. Carry on with the ordinary clip.
+    if (exact) {
+      const place = video.currentTime;
+      exact = small = false;
+      video.src = source + '.mp4';
+      video.currentTime = place;
+      return start();
+    }
     restored();
     retrying = false;
     seek.disabled = true;
@@ -150,14 +161,15 @@ export function player(title, { id, release, seconds }, activity, session) {
     error.hidden = false;
     retry.focus();
   }
-  video.onerror = failed;
+  video.onerror = () => { if (video.error) failed(); };
   function start() {
     if (video.ended) video.currentTime = 0;
     updateActivity();
     report(buffering);
     transport('Pause');
+    const clip = video.src;
     video.play().catch(reason => {
-      if (reason.name !== 'AbortError') failed();
+      if (reason.name !== 'AbortError' && video.src === clip) failed();
     });
   }
   play.onclick = () => video.paused ? start() : video.pause();

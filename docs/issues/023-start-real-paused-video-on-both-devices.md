@@ -293,6 +293,36 @@ asks for it only below 1.5 device pixels per CSS pixel, which means narrow deskt
 windows. It is 2.9 MB instead of 6.3. The L2-016.2 preview check covers 320, 390 and
 576 px, and a dense phone.
 
+## Clips that keep every colour
+
+H.264 can't store the sky or the light green hill exactly, so whole areas were one level
+out wherever the picture was scaled. The example-data preview now plays RGB VP9 clips,
+which hold every colour in the drawing. They replace the small clip above.
+
+| Clip height | Used for |
+|---:|---|
+| 130 px | Pages up to 500 px wide, below 1.5 device pixels per CSS pixel |
+| 265 px | Pages from 1020 px wide, below 1.5 device pixels per CSS pixel |
+| 530 px | Dense screens, and pages from 501 to 1019 px wide |
+
+| Playing page | Different pixels before | Now |
+|---|---:|---:|
+| 576 px | 9,084 | 1,755 |
+| 768 px | 15,901 | 2,477 |
+| 992 px | 26,395 | 3,281 |
+| 390 px, two device pixels per CSS pixel | 28,956 | 7,160 |
+| 1440 px, two device pixels per CSS pixel | 135,374 | 0 |
+
+390 and 1440 px stay exact. Other widths up to 500 px and from 1020 px are unchanged.
+Only edges differ now, because a scaled video softens them and the mock draws them again.
+
+Chromium, Chrome and Firefox decode all three clips to the exact drawing. Safari's engine
+says it can play them, then fails, so the player moves to the H.264 clip and carries on.
+The L2-016.2 preview check covers that, and a dense desktop screen. The resting picture is
+lossless. The swell is compressed. The sound is the same stream, byte for byte. Each
+visit downloads one clip of 1.9, 4.1 or 7.7 MB, or the H.264 one of 6.3 MB. A browser
+that falls back has also started the RGB one.
+
 ## Ending picture
 
 The [ended mock](../mocks/pages/video/ended.html) shows the same art as the ready

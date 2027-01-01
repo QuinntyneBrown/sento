@@ -156,6 +156,11 @@ export class PlayerPanel {
     }), { times: 1 });
   }
 
+  // Spoil only the RGB clips, whose names end with a height.
+  corruptExact() {
+    return this.page.route(/-\d+\.mp4$/, route => route.fulfill({ contentType: 'video/mp4', body: 'invalid video' }));
+  }
+
   activate(button) {
     return this.page.viewportSize().width === 390 ? button.tap() : button.click();
   }
