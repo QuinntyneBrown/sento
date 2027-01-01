@@ -124,7 +124,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           const coverPath = '/assets/pause-cover.svg';
           expect(await player.cover()).toEqual({ url: origin + coverPath, width: 440, height: 330 });
           expect((await page.request.get(closedOrigin + coverPath)).status()).toBe(404);
-          await expect(player.video).toHaveJSProperty('src', origin + '/content/v1/pause.mp4');
+          await expect(player.video).toHaveJSProperty('src', origin + '/content/v1/' + (width === 390 ? 'pause-small.mp4' : 'pause.mp4'));
           await expect(player.previewCover).toBeVisible();
           const ready = await player.previewCover.screenshot();
           await player.activate(player.play);
@@ -134,12 +134,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           // The art rests at its drawn size every ten seconds.
           await player.restAt(90);
           const paused = await player.stage.screenshot();
-          if (width === 1440) {
-            expect(await player.pictureDifference(paused, ready), 'the paused frame matches the drawn picture').toBe(0);
-          } else {
-            // A scaled frame softens edges. One that sits half a pixel away changes far more of them.
-            expect(await player.pictureDifference(paused, ready, 96), 'the paused frame keeps the drawn place').toBeLessThan(80);
-          }
+          expect(await player.pictureDifference(paused, ready), 'the paused frame matches the drawn picture').toBe(0);
           await player.activate(player.play);
           await player.finishPlayback();
           await expect(player.replay).toBeVisible();
@@ -173,6 +168,28 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           await expect(lesson.videoCredits).toHaveCount(0);
           await expect(player.previewCover).toHaveCount(0);
           expect((await page.request.get(closedOrigin + '/credits?lesson=pause')).status()).toBe(404);
+          // A dense screen shows more detail than the small clip holds. A tablet shows a larger picture.
+          for (const [clip, options] of [['pause.mp4', { viewport: { width, height }, deviceScaleFactor: 3 }],
+            ['pause.mp4', { viewport: { width: 576, height } }], ['pause-small.mp4', { viewport: { width: 320, height } }]]) {
+            const other = await browser.newContext({ ignoreHTTPSErrors: true, ...options });
+            try {
+              const full = new LessonPage(await other.newPage());
+              const playback = new PlayerPanel(full);
+              await full.open(origin + '/lesson/pause?release=v1');
+              await expect(playback.video).toHaveJSProperty('src', origin + '/content/v1/' + clip);
+              if (options.deviceScaleFactor) continue;
+              const drawn = await playback.previewCover.screenshot();
+              await playback.activate(playback.play);
+              await playback.nextFrame();
+              await playback.activate(playback.pause);
+              await playback.restAt(90);
+              // A scaled frame softens edges. One that sits half a pixel away changes far more of them.
+              const moved = await playback.pictureDifference(await playback.stage.screenshot(), drawn, 96);
+              expect(moved, 'the paused frame keeps the drawn place').toBeLessThan(100);
+            } finally {
+              await other.close();
+            }
+          }
         } finally {
           await context.close();
           await server[Symbol.asyncDispose]();

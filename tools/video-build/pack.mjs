@@ -1,4 +1,4 @@
-// Store a picture so a browser shows its exact colours at the player's desktop size.
+// Store a picture so a browser shows its exact colours at the size the clip is built for.
 //
 // Eight-bit 4:2:0 video can't hold every colour in the drawing, and it halves the
 // colour detail. So the clip stores each sharp pixel as a two by two block, which

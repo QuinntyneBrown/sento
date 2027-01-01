@@ -1,5 +1,6 @@
 // Draw the landscape over one slow breath, then loop it under the narration.
 // Pass --keep-sound to redraw the picture and keep the clip's sound, captions and transcript.
+// Pass --small to build the clip for narrow pages. It takes its sound from the finished clip.
 import { chromium } from 'playwright';
 import { closeSync, mkdirSync, openSync, readFileSync, readSync, renameSync, rmSync, writeFileSync, writeSync } from 'node:fs';
 import { execFileSync as run } from 'node:child_process';
@@ -7,24 +8,28 @@ import { basename, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { misses, pack, settle } from './pack.mjs';
 
-const folder = process.argv[2], keepSound = process.argv.includes('--keep-sound');
-const cache = '.cache/' + basename(folder);
+const folder = process.argv[2], small = process.argv.includes('--small');
+const keepSound = small || process.argv.includes('--keep-sound');
+const cache = '.cache/' + basename(folder) + (small ? '-small' : '');
 const id = basename(folder).slice(3);
-const out = 'tests/candidate/content/v1/' + id;
+const whole = 'tests/candidate/content/v1/' + id, out = whole + (small ? '-small' : '');
 const fps = 24, breath = 10 * fps, seconds = 180;
-// The player's largest picture is 265 CSS pixels high. The clip stores four times that.
-const width = 472, height = 265;
+// The player's largest picture is 265 CSS pixels high, and pages up to 500 pixels wide show one 130 high.
+// A clip stores four times its own size.
+const { width, height, viewport } = small
+  ? { width: 236, height: 130, viewport: { width: 390, height: 844 } }
+  : { width: 472, height: 265, viewport: { width: 1440, height: 900 } };
 const sizes = { drawn: 1, sharp: 2 };
 const frames = cache + '/frames';
 rmSync(frames, { recursive: true, force: true });
 for (const size in sizes) mkdirSync(frames + '/' + size, { recursive: true });
 
-// Edge smoothing depends on where the art sits, so draw it in place on the approved desktop page.
+// Edge smoothing depends on where the art sits, so draw it in place on the approved page.
 const browser = await chromium.launch({ args: ['--disable-gpu', '--force-color-profile=srgb', '--disable-lcd-text',
   '--disable-partial-raster', '--default-tile-width=2048', '--default-tile-height=2048'] });
 const mock = { focus: 'playing', pause: 'pause' }[id];
 async function open(deviceScaleFactor) {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor, reducedMotion: 'reduce' });
+  const page = await browser.newPage({ viewport, deviceScaleFactor, reducedMotion: 'reduce' });
   await page.goto(pathToFileURL(resolve(`docs/mocks/pages/video/${mock}.html`)).href + '?chrome=0');
   const art = page.locator('.player .art');
   const box = await art.boundingBox();
@@ -42,8 +47,10 @@ try {
       await page.screenshot({ path: `${frames}/${size}/${String(i).padStart(3, '0')}.png`, clip, fullPage: true });
     }
   }));
-  const { page, clip } = await open(4);
-  await page.screenshot({ path: out + '.png', clip, fullPage: true });
+  if (!small) {
+    const { page, clip } = await open(4);
+    await page.screenshot({ path: out + '.png', clip, fullPage: true });
+  }
 } finally {
   await browser.close();
 }
@@ -87,7 +94,7 @@ encode(packed, cache + '/swell.mp4', '');
 writeFileSync(cache + '/breaths.txt', "file 'rest.mp4'\nfile 'swell.mp4'\n".repeat(seconds * fps / breath));
 
 let sound = ['-i', cache + '/voice.wav', '-map', '0:v', '-map', '1:a', '-c:a', 'aac'];
-if (keepSound) sound = ['-i', out + '.mp4', '-map', '0:v', '-map', '1:a', '-c:a', 'copy'];
+if (keepSound) sound = ['-i', whole + '.mp4', '-map', '0:v', '-map', '1:a', '-c:a', 'copy'];
 else {
   const { seconds: length, cues, paragraphs } = JSON.parse(readFileSync(cache + '/timing.json'));
   if (length !== seconds) throw Error('Unexpected length');

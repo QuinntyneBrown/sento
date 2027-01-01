@@ -269,6 +269,30 @@ with the browser's own `--force-device-scale-factor`. Most of the pixels that st
 one colour level away. 1440 px stays exact. The L2-016.2 preview check covers
 390 px and fails with the earlier player.
 
+## Small clip for narrow pages
+
+Pages up to 500 px wide show every video picture 130 px high. A second clip stores that
+size the way the full clip stores the desktop size, with the same sound. Playing and
+paused now match their mocks exactly at 390 px too, in both themes.
+
+| Width, one device pixel per CSS pixel | Different pixels before | Now |
+|---:|---:|---:|
+| 320 | 6,986 | 1,524 |
+| 360 | 7,012 | 1,671 |
+| 390 | 6,953 | 0 |
+| 430 | 6,973 | 1,559 |
+| 480 | 6,960 | 1,274 |
+
+The other widths draw the art at another fraction of a pixel, so their edges still
+differ. Between 501 and 1019 px the picture grows with the page, so a fixed clip can
+match only the one width it was built for.
+
+Real phones don't use the small clip. At a true device scale of 3 and 390 px it left
+8,543 pixels more than eight levels away, against 4,439 for the full clip. The player
+asks for it only below 1.5 device pixels per CSS pixel, which means narrow desktop
+windows. It is 2.9 MB instead of 6.3. The L2-016.2 preview check covers 320, 390 and
+576 px, and a dense phone.
+
 ## Ending picture
 
 The [ended mock](../mocks/pages/video/ended.html) shows the same art as the ready

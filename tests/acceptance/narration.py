@@ -14,11 +14,13 @@ def decode(path):
 
 folders = sorted(Path('docs/videos').glob('[0-9][0-9]-*'))
 clips = sorted(Path('tests/candidate/content/v1').glob('*.mp4'))
-assert clips and sorted(folder.name[3:] for folder in folders) == [clip.stem for clip in clips]
+assert clips and sorted(folder.name[3:] for folder in folders) == [clip.stem for clip in clips if not clip.stem.endswith('-small')]
 for folder in folders:
     lesson = folder.name[3:]
     clip = Path('tests/candidate/content/v1') / (lesson + '.mp4')
     actual = decode(clip)
+    # The small clip carries the same sound.
+    assert np.array_equal(actual, decode(clip.with_stem(lesson + '-small'))), lesson
     subprocess.run(['node', 'tools/video-audio/generate-audio.mjs', folder], check=True)
     reference = Path('.cache') / folder.name / 'voice.wav'
     voice = subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries',

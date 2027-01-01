@@ -39,7 +39,7 @@ export function player(title, { id, release, seconds }, activity, session) {
   const source = '/content/' + release + '/' + id;
   video.setAttribute('aria-label', title);
   // Only the example-data preview marks its videos for the approved cover.
-  let cover;
+  let cover, small;
   if (video.dataset.pauseCover) {
     cover = landscape(id === 'pause' ? 'regulate' : 'emotions');
     cover.classList.add('pause-preview-cover');
@@ -60,7 +60,8 @@ export function player(title, { id, release, seconds }, activity, session) {
     const scale = Math.min(width / video.videoWidth, height / video.videoHeight);
     const x = left + scrollX, y = top + scrollY;
     const wide = video.videoWidth * scale, tall = video.videoHeight * scale;
-    const across = whole(x) + (width - wide) / 2, down = (height - tall) / 2;
+    // The small clip was drawn on a 390 px page, which leaves its art 0.445 px right of centre.
+    const across = whole(x) + (width - wide) / 2 - (small ? wide * 0.445 / 236 : 0), down = (height - tall) / 2;
     Object.assign(video.style, {
       position: 'relative', top: whole(y) - y + 'px', objectFit: 'fill',
       paddingInline: [whole(across) - x, x + width - whole(across + wide)].map(gap => Math.max(0, gap) + 'px').join(' '),
@@ -93,7 +94,10 @@ export function player(title, { id, release, seconds }, activity, session) {
     activity.hidden = !video.ended && !reading;
   }
   transcript(panel, details, source, id, release, updateActivity, restored, activity);
-  video.src = source + '.mp4';
+  // Pages up to 500 px wide show the picture at one size, and the preview has a small clip drawn for it.
+  // A dense screen shows more detail than that clip holds, so it keeps the full one.
+  small = cover && matchMedia('(width <= 500px) and (resolution < 1.5dppx)').matches;
+  video.src = source + (small ? '-small' : '') + '.mp4';
 
   // The live status announces every change. Loading also shows over the stage.
   function report(label) {

@@ -41,10 +41,10 @@ The tables below explain each conflict.
 
 | Item | Captures | Choices | Owner's choice and date |
 |---|---:|---|---|
-| 1. Listen with care total, 21 or 20 min | 288 | Correct the mocks, give a step another minute, or accept | |
+| 1. Listen with care total, 21 or 20 min | 288 | Correct the mocks, or accept | |
 | 2. Dark placeholder colour | 120 | Lighten it in the mocks, or accept | |
 | 3. Form actions below 576 px | 96 | Exempt short rows from L2-017.2, or accept | |
-| 4. Decoded picture while playing and paused | 40 | Accept the real frame, or ask for another approach | |
+| 4. Decoded picture while playing and paused | 36 | Accept the real frame, or ask for another approach | |
 | 5. Picture credit on the mobile article | 22 | Add it to the mobile mock, or accept | |
 | 6. Caption at 0:00 on the restored video | 22 | Move the mock to 1:30, or accept | |
 | 7. Release notice on credits opened from a video | 6 | Remove it, or amend L2-024.5 | |
@@ -59,7 +59,7 @@ decision yet. The app follows the middle column until one is recorded here.
 
 | Mock | The app follows | To match the mock instead |
 |---|---|---|
-| [Library](../mocks/pages/library/default.html), [guides](../mocks/pages/guides/default.html) and Listen with care [outlines](../mocks/pages/outline/empathy.html) print 21 min above steps that add up to 20 | L2-008.1, a total equal to its steps | Correct the mocks to 20, or give one step another minute |
+| [Library](../mocks/pages/library/default.html), [guides](../mocks/pages/guides/default.html) and Listen with care [outlines](../mocks/pages/outline/empathy.html) print 21 min above steps that add up to 20 | L2-008.1, a total equal to its steps | Correct the mocks to 20. Giving a step another minute can't match, because the library and outline mocks also print each step's minutes, and those add up to 20 |
 | [Library](../mocks/pages/library/default.html) and [editor](../mocks/pages/editor/default.html) keep form actions on one line below 576 px | L2-017.2, a single column | Exempt short form actions from L2-017.2 |
 | Dark [placeholder text](../mocks/pages/library/default.html) measures 2.87:1 | L2-019.1, at least 4.5:1 | Lighten the colour in the mocks |
 | [Article, mobile](../mocks/pages/article/mobile.html) omits the picture credit | [Article, default](../mocks/pages/article/default.html) and L2-016.2 | Add the credit to the mobile mock |
@@ -97,6 +97,6 @@ Three choices have no requirement to settle them.
 
 | Choice | The candidate now | The other option |
 |---|---|---|
-| Picture in [playing](../mocks/pages/video/playing.html) and [paused](../mocks/pages/video/paused.html) | A decoded H.264 frame of the mocks' artwork. It matches the mocks exactly at 1440 px. Other widths scale it or place it differently, so edges and some flat areas differ. [023](023-start-real-paused-video-on-both-devices.md#exact-picture-on-desktop) explains what is left | No single clip can match every width, so accept the real frame |
+| Picture in [playing](../mocks/pages/video/playing.html) and [paused](../mocks/pages/video/paused.html) | A decoded H.264 frame of the mocks' artwork. It matches the mocks exactly at 390 and 1440 px. Other widths scale it or place it differently, so edges and some flat areas differ. [023](023-start-real-paused-video-on-both-devices.md#exact-picture-on-desktop) explains what is left | No set of clips can match every width, because the picture grows with the page from 501 to 1019 px. Accept the real frame |
 | Narration in the two [example lessons](../videos/README.md) | Three-minute clips that follow the mocks' transcripts, with quiet stretches of about 73 and 85 seconds. Nobody has listened to them yet | Restore the twenty-second pair from `88802c6`, which doesn't match the mocks' times |
 | Magic Patterns as a second reference | The frame's project history tracks only `package.json`, so no revision fixes what was reviewed. The HTML mocks govern | Export the frame at a fixed revision, or state which one is approved |
