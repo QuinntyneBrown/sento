@@ -121,8 +121,21 @@ conditions on the candidate:
 
 The pages style Home as the mocks do and announce no current section.
 
-The [offline mock](../mocks/pages/service/offline.html) has no route. It says
-saved plans can still be reviewed offline, but Sento keeps no offline copy of
-its pages, so My plans can't open without a connection. An offline copy or
-different wording needs the owner's decision. Explore keeps its own offline
-message when a refresh fails.
+## Saved plans without a connection
+
+The [offline mock](../mocks/pages/service/offline.html) says saved plans can
+still be reviewed offline, and now they can. The first save registers
+`app/offline.js`. It keeps the home and plan views, the catalogue and the
+exercises that plans name. It keeps no goals, progress or other learner records.
+
+- With a connection every request still goes to the server. Opening My plans
+  renews the copy.
+- Without one, Home and My plans open from the copy. Other pages show You're
+  offline with a way to My plans.
+- Explore keeps its own message when a refresh fails.
+- Clear all data removes the copy and the worker.
+
+The first L2-020.1 offline run failed in all four cases because nothing
+answered without a connection. The copy only starts after a save, so a browser
+that has never saved a plan shows its own offline page. So does one that can
+reach a network but not Sento.

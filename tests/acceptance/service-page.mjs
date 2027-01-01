@@ -22,6 +22,18 @@ export class ServicePage extends AppShell {
     service.stop = () => { server.closeAllConnections(); server.close(); };
     return service;
   }
+  plans = this.main.getByRole('article');
+  // The browser keeps its copy in the background after a save.
+  copied() { return this.page.evaluate(async () => !!(await navigator.serviceWorker.ready).active); }
+  copies() {
+    return this.page.evaluate(async () => [(await caches.keys()).length, (await navigator.serviceWorker.getRegistrations()).length]);
+  }
+  async copiedPaths() {
+    return this.page.evaluate(async () => {
+      const cache = await caches.open((await caches.keys())[0]);
+      return (await cache.keys()).map(request => request.url.slice(location.origin.length));
+    });
+  }
   withoutDialogs() { return this.page.addInitScript(() => delete window.HTMLDialogElement); }
   follow(name) { return this.main.getByRole('link', { name }).click(); }
 }

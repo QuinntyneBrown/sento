@@ -33,6 +33,7 @@ const views = {
   error: [500, 'Sento couldn’t respond', 'Try again in a moment. Your browser still holds your saved plans.', explore],
   forbidden: [403, 'Access restricted', 'Only maintainers can open this area. Ask the release owner for access.', explore],
   maintenance: [503, 'Lessons are being updated', 'Try again shortly or review a saved plan.', plans],
+  offline: [200, 'You’re offline', 'Reconnect to open lessons. You can still review plans saved in this browser.', plans],
   unsupported: [200, 'This browser needs an update',
     'Open Sento in a current browser to use captions and local plans.', explore],
 };
@@ -74,6 +75,7 @@ const assets = new Map([
   ['/guides.js', 'app/guides.js'],
   ['/plans', 'app/index.html'],
   ['/plans/storage.js', 'app/plans/storage.js'],
+  ['/offline.js', 'app/offline.js'],
   ['/plans/editor.js', 'app/plans/editor.js'],
   ['/plans/disclosure.js', 'app/plans/disclosure.js'],
   ['/explore', 'app/library/index.html'],
@@ -131,6 +133,8 @@ export function candidate({ secure = false, preview = true, videoFixture = false
     // Operator tools keep their own origins, so nothing here can open them.
     if (/^\/(health|review)\/?$/.test(path)) return sendService(request, response, 'forbidden');
     if (path === '/unsupported') return sendService(request, response, 'unsupported');
+    // The offline worker keeps this page and shows it when a page can't be fetched.
+    if (path === '/offline') return sendService(request, response, 'offline');
     // A lesson update leaves home and saved plans open.
     if (maintenance && !extname(path) && /^\/(explore|guides|lesson|exercise)(\/|$)/.test(path)) {
       return sendService(request, response, 'maintenance');

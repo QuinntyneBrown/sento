@@ -68,7 +68,11 @@ function transact(mode, run, name = 'personal') {
         transaction = db.transaction(name, mode);
         transaction.onabort = () => reject(transaction.error);
         const result = run(transaction.objectStore(Array.isArray(name) ? name[0] : name));
-        transaction.oncomplete = () => resolve(result());
+        transaction.oncomplete = () => {
+          // Only Clear all writes to both stores.
+          if (mode === 'readwrite') Array.isArray(name) ? dropOffline() : keepOffline();
+          resolve(result());
+        };
       } catch (error) {
         transaction?.abort();
         reject(error);
@@ -164,6 +168,24 @@ export function hasSavedWork() {
   return transact('readonly', personal => {
     const plans = personal.count();
     const guides = personal.transaction.objectStore('guided').count();
-    return () => plans.result + guides.result > 0;
+    return () => {
+      const saved = plans.result + guides.result > 0;
+      if (saved) keepOffline();
+      return saved;
+    };
   }, ['personal', 'guided']);
+}
+
+// Saved work brings a copy of the plan views for use without a connection. The copy holds no
+// learner records. A browser that refuses it loses nothing else.
+function keepOffline() {
+  navigator.serviceWorker?.register('/offline.js').catch(() => {});
+}
+
+async function dropOffline() {
+  try {
+    const worker = await navigator.serviceWorker?.getRegistration('/');
+    await worker?.unregister();
+    await globalThis.caches?.delete('sento-offline');
+  } catch { /* Private modes can refuse both. */ }
 }

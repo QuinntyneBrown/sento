@@ -461,6 +461,46 @@ matrix(() => {
     await expect(library.topic('Name emotions')).toHaveAttribute('aria-pressed', 'true');
   });
 
+  test('L2-020.1 review saved plans without a connection', async ({ page, origin, context }) => {
+    const service = new ServicePage(page, origin);
+    const editor = new PlanEditor(page, origin);
+    const plans = new RemovalPage(page, origin);
+    await service.open(origin + '/');
+    await expect(service.title).toBeVisible();
+    expect(await service.copies()).toEqual([0, 0]);
+    await editor.open();
+    await editor.enter('Pause offline');
+    await editor.select();
+    await editor.save();
+    await expect(editor.result).toHaveText('Plan saved in this browser.');
+    expect(await service.copied()).toBe(true);
+    expect(JSON.stringify(await service.copiedPaths())).not.toContain('Pause');
+
+    await context.setOffline(true);
+    for (const path of ['/explore', '/lesson/body-cues', '/guides/signals']) {
+      await service.open(origin + path);
+      await expect(service.title).toHaveText('You’re offline');
+      await expect(service.main).toContainText('You can still review plans saved in this browser.');
+      await expect(service.actions).toHaveText(['My plans', 'Return home']);
+      await expect(service.currentSection).toHaveCount(0);
+      expect(await service.fits()).toBe(true);
+    }
+    await service.follow('My plans');
+    await plans.openPlan(0);
+    await expect(plans.goals).toHaveText('Pause offline');
+    await service.open(origin + '/');
+    await expect(service.title).toBeVisible();
+
+    await context.setOffline(false);
+    await service.open(origin + '/explore');
+    await expect(service.title).toHaveText('Find a lesson');
+    await plans.visit();
+    await plans.clearAll();
+    await plans.confirmation.confirmClear();
+    await expect(plans.empty).toBeVisible();
+    await expect.poll(() => service.copies()).toEqual([0, 0]);
+  });
+
   test('L2-020.1 retry filtered discovery in place and on Back', async ({ page, origin }) => {
     const library = new DiscoveryPage(page, origin);
     await library.open();
