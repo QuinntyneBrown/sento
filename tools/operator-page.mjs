@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 const styles = ['docs/design-system/tokens/tokens.css', 'docs/design-system/assets/components.css', 'app/reader.css']
@@ -12,6 +13,15 @@ const styles = ['docs/design-system/tokens/tokens.css', 'docs/design-system/asse
 .sento .operator-counts summary { list-style: none; min-height: 0; padding-block: 10px; margin-block: -10px; }
 .sento .operator-counts ul { margin-block-start: 24px; }
 .sento .operator-counts summary::-webkit-details-marker { display: none; }`;
+// The learner header's full and tightened heights, as one inline script.
+const shared = readFileSync(new URL('../app/header.js', import.meta.url), 'utf8');
+const start = shared.indexOf('// Pinned header.');
+if (start < 0) throw Error('app/header.js no longer marks its pinned header');
+const headerScript = "const header = document.querySelector('header');\n" + shared.slice(start);
+
+// Operator documents run only the scripts named here.
+export const scriptPolicy = (...scripts) => 'script-src ' + [headerScript, ...scripts]
+  .map(script => "'sha256-" + createHash('sha256').update(script).digest('base64') + "'").join(' ');
 const lockup = /<symbol[^>]*>([\s\S]*?)<\/symbol>/.exec(
   readFileSync(new URL('../app/brand.svg', import.meta.url), 'utf8'))[1];
 
@@ -37,11 +47,11 @@ export function operatorPage(title, main, learner) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${title} · Sento</title><style>${styles}</style></head>
     <body class="sento"><a class="skip" href="#main">Skip to content</a>
-    <header class="compact"><nav aria-label="Primary"><a href="${to('/')}" aria-label="Sento home">
+    <header><nav aria-label="Primary"><a href="${to('/')}" aria-label="Sento home">
       <svg aria-hidden="true" viewBox="0 0 190 50" width="152" height="40">${lockup}</svg></a>
       <div class="row"><a class="active" href="${to('/')}">Home</a><a href="${to('/explore')}">Explore</a>
         <a href="${to('/guides')}">Guided plans</a><a href="${to('/plans')}">My plans</a></div></nav></header>
-    <main id="main" tabindex="-1">${main}</main></body></html>`;
+    <main id="main" tabindex="-1">${main}</main><script type="module">${headerScript}</script></body></html>`;
 }
 
 // The same refusal on every operator origin. It names no path, release or credential.

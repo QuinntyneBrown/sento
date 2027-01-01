@@ -23,17 +23,25 @@ export function markSection(path = current) {
 }
 markSection();
 
+// Pinned header. Operator pages carry everything from this line to the end of the file.
 // Enlarged or wrapped navigation can be taller than the minimum top bar. Show it in full at the
 // top, then tighten it once the page has scrolled by the height this saves. A margin keeps the
 // place of that height, so nothing below the header moves.
 let spare = 0;
+let measured = '';
+const size = () => header.offsetWidth + 'x' + header.offsetHeight;
 function pin() {
   // A dialog moves the scroll position from the window to the body.
   const compact = spare > 0 && (scrollY || document.body.scrollTop) >= spare;
+  const changed = header.classList.contains('compact') !== compact;
   header.classList.toggle('compact', compact);
   header.style.marginBlockEnd = compact ? spare + 'px' : '';
+  if (changed) measured = size();
 }
 new ResizeObserver(() => {
+  // Tightening resizes the header too. Measuring again then would show the full header for a
+  // moment, and the browser could answer by moving the page.
+  if (size() === measured) return;
   header.classList.remove('compact');
   const full = header.getBoundingClientRect().height;
   header.classList.add('compact');
@@ -41,5 +49,7 @@ new ResizeObserver(() => {
   // Links within the page always clear the full header.
   document.documentElement.style.setProperty('--header-height', Math.ceil(full) + 'px');
   pin();
+  measured = size();
 }).observe(header, { box: 'border-box' });
-addEventListener('scroll', pin, { passive: true });
+// The body's own scrolling doesn't bubble, so listen on the way down.
+addEventListener('scroll', pin, { capture: true, passive: true });

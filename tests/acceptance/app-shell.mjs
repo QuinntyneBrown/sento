@@ -39,6 +39,29 @@ export class AppShell {
   // Where the content sits in the window, whichever element holds the scroll position.
   contentTop() { return this.main.evaluate(main => main.getBoundingClientRect().top); }
   scrollDown(distance) { return this.page.evaluate(top => window.scrollTo(0, top), distance); }
+  // Jump from the top to each place down the page and list those where the page then moves on its own.
+  movedScrolls() {
+    return this.page.evaluate(async () => {
+      const settle = async () => { for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame); };
+      const moved = [];
+      for (let top = 120; top < document.documentElement.scrollHeight - innerHeight; top += 30) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        await settle();
+        window.scrollTo({ top, behavior: 'instant' });
+        const place = window.scrollY;
+        await settle();
+        if (window.scrollY !== place) moved.push([place, window.scrollY]);
+      }
+      return moved;
+    });
+  }
+  // An open dialog hands the scroll position to the body. Let that settle, then scroll the body alone.
+  returnToTop() {
+    return this.page.evaluate(async () => {
+      await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+      document.body.scrollTop = 0;
+    });
+  }
   async wheel(distance) {
     await this.page.mouse.move(5, 200);
     await this.page.mouse.wheel(0, distance);

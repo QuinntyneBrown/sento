@@ -11,7 +11,7 @@ import { DiscoveryPage } from './discovery-page.mjs';
 import { OutlinePage } from './guides-page.mjs';
 import { PlayerPanel } from './player-panel.mjs';
 import { ServicePage } from './service-page.mjs';
-import { rehearsal } from './health-fixture.mjs';
+import { HealthPage, rehearsal } from './health-fixture.mjs';
 
 async function reach(page, target) {
   const access = new AccessView(page);
@@ -410,9 +410,7 @@ matrix(() => {
 });
 
 matrix(() => {
-  test('L2-017.4 show enlarged navigation in full, then tighten it on the way down', async ({ page, origin }) => {
-    const shell = new AppShell(page, origin);
-    await shell.open(origin + '/explore');
+  async function tightens(shell) {
     await expect(shell.title).toBeVisible();
     await shell.enlargeText();
     // The design gives the brand and each link their enlarged padding.
@@ -430,6 +428,61 @@ matrix(() => {
     await expect.poll(async () => await shell.contentTop() - await shell.headerHeight()).toBeGreaterThanOrEqual(0);
     await shell.scrollDown(0);
     await expect.poll(() => shell.headerHeight()).toBe(full);
+  }
+
+  test('L2-017.4 show enlarged navigation in full, then tighten it on the way down', async ({ page, origin }) => {
+    const shell = new AppShell(page, origin);
+    await shell.open(origin + '/explore');
+    await tightens(shell);
+  });
+
+  test.describe('on operator pages', () => {
+    test.use({ ignoreHTTPSErrors: true });
+    test('L2-017.4 show enlarged navigation in full on operator pages too', async ({ page }) => {
+      const job = await rehearsal(page);
+      try {
+        const health = new HealthPage(page);
+        await job.minute();
+        await health.open(job.url);
+        await tightens(health);
+        // Its refusal needs no scrolling, so its navigation stays whole.
+        await page.unroute(job.url + '**');
+        await health.open(job.url);
+        await expect(health.title).toHaveText('Maintainer access required');
+        await health.enlargeText();
+        await expect(health.navLinks.nth(1)).toHaveCSS('min-height', '88px');
+      } finally { job.close(); }
+    });
+  });
+
+  test('L2-017.4 tighten enlarged navigation without moving the page after a video', async ({ page, origin }) => {
+    const shell = new AppShell(page, origin);
+    const player = new PlayerPanel(shell);
+    await shell.open(origin + '/lesson/focus?release=v1');
+    await player.pauseWithCaptions(90);
+    await expect(player.caption).toBeVisible();
+    await shell.enlargeText();
+    expect(await shell.movedScrolls()).toEqual([]);
+  });
+
+  test('L2-017.4 show enlarged navigation in full behind a dialog at the top of a page', async ({ page, origin }) => {
+    const plans = new RemovalPage(page, origin);
+    const editor = new PlanEditor(page, origin);
+    await editor.open();
+    await editor.enter('Pause before replying');
+    await editor.select();
+    await editor.save();
+    await expect(editor.result).toHaveText('Plan saved in this browser.');
+    await plans.visit();
+    await plans.openPlan(0);
+    await plans.enlargeText();
+    const full = await plans.headerHeight();
+    await plans.scrollDown(400);
+    await expect.poll(() => plans.headerHeight()).toBeLessThan(full - 60);
+    await plans.request();
+    await expect(plans.confirmation.dialog).toBeVisible();
+    await plans.returnToTop();
+    await expect.poll(() => plans.headerHeight()).toBe(full);
   });
 });
 

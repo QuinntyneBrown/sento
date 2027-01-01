@@ -1,6 +1,6 @@
-import { createHash } from 'node:crypto';
+import { scriptPolicy } from './operator-page.mjs';
 
-// The operator documents allow only this static enhancement to their native forms.
+// This static enhancement is all the native forms need.
 const refreshScript = `
 const content = document.querySelector('[data-operator-content]');
 const loading = document.querySelector('[data-operator-loading]');
@@ -14,8 +14,7 @@ addEventListener('pageshow', () => {
 });
 `;
 
-const digest = createHash('sha256').update(refreshScript).digest('base64');
-export const operatorLoadingPolicy = "script-src 'sha256-" + digest + "'";
+export const operatorLoadingPolicy = scriptPolicy(refreshScript);
 
 export function operatorLoading(label, layout, placeholders) {
   return `<div class="stack" role="status" data-operator-loading hidden>${label}

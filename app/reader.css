@@ -70,7 +70,7 @@ html {
   text-decoration: none;
 }
 /* The plan view underlines its way back after an open plan is gone. */
-.sento a.primary[data-closed] { text-decoration: underline; }
+.sento a.primary[data-closed] { text-align: start; text-decoration: underline; }
 .sento a[hidden] { display: none; }
 
 /* Headings and results receive focus for context, never for operation. */

@@ -105,6 +105,7 @@ differed and now match:
 [the browser spec](../../tests/acceptance/operate-each-view.spec.mjs) covers the first
 four rows and the dragged slider. `L2-014.2 Private links forget` in
 [the plan spec](../../tests/acceptance/control-personal-data.spec.mjs) covers the last.
+At 200% text its label wraps from the left, as in the mock. Other wrapped links stay centred.
 Return to my plans at an address that never held a plan keeps its ring, because
 [that mock](../mocks/pages/plans/error.html) draws a button.
 
@@ -120,9 +121,16 @@ These differences remain:
   the page by part of a pixel. That changes the smoothing of some rings and edges.
 - At 320px, pressing the seek slider on a playing or paused video moves the controls up one
   line. The caption follows the new time and is shorter there. The mocks can't change theirs.
+  At 390px the same press on a finished video moves them, once the caption has changed.
 - Some controls have no pair in the mocks. Refresh in the library and in service health, and
   the service health note, look the same at rest but respond when used. While a video loads,
   its player controls are hidden from view but can still be reached.
+
+The same controls were compared at 390 and 1440px with text at 200%, and again on a screen
+with two device pixels per CSS pixel. Only the causes above and the items in 001 remain.
+With enlarged text the app's header tightens once the page scrolls, where the mocks keep it
+full, so it covers less of a tall card. [047](047-keep-the-header-visible.md#navigation-appearance)
+explains why.
 
 ## Independent review still required
 

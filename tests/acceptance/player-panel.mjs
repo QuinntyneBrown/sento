@@ -223,6 +223,13 @@ export class PlayerPanel {
       v.requestVideoFrameCallback((_, frame) => resolve(frame.mediaTime));
     }));
   }
+  // Play, stop part way through and show the words.
+  async pauseWithCaptions(seconds) {
+    await this.play.click();
+    await this.pause.click();
+    await this.restAt(seconds);
+    await this.captions.click();
+  }
   restAt(seconds) {
     return this.video.evaluate((video, seconds) => new Promise(resolve => {
       video.requestVideoFrameCallback(resolve);

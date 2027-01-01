@@ -381,6 +381,8 @@ matrix(() => {
       await expect(current.rows).toHaveCount(0);
       // The plan view's mock underlines this link. An address that never opened a plan leaves it plain.
       await expect(current.recovery.returnLink).toHaveCSS('text-decoration-line', 'underline');
+      // Its enlarged label wraps from the left. Other wrapped actions are centred.
+      await expect(current.recovery.returnLink).toHaveCSS('text-align', 'start');
       // This one is drawn as a plain link, so it has no button ring when pressed.
       expect(await new AccessView(current.page).pressedShadow(current.recovery.returnLink)).toBe('none');
       await current.reload();

@@ -52,7 +52,8 @@ The tables below explain each conflict.
 | 9. Unfinished outline steps are buttons in the mocks and text in the app | 0 | Accept, or let learners open steps out of order | |
 
 These items also account for every difference at 360, 430, 480, 640, 820, 1024, 1280
-and 1920 px, and at two device pixels per CSS pixel at 390 and 1440 px, in both themes.
+and 1920 px, at two device pixels per CSS pixel at 390 and 1440 px, and with text at 200%
+at 390 and 1440 px, in both themes.
 Item 9 only shows on hover, keyboard focus and press.
 [042](042-verify-contrast-touch-targets-and-reduced-motion.md#hover-focus-and-press) records what they showed.
 

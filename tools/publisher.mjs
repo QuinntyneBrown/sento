@@ -7,7 +7,7 @@ import { createServer } from 'node:https';
 import { dirname, join } from 'node:path';
 import { ReleaseGate } from './release-material.mjs';
 import { operatorLoading, operatorLoadingPolicy } from './operator-loading.mjs';
-import { escape, interrupted, operatorPage, outcome, refused } from './operator-page.mjs';
+import { escape, interrupted, operatorPage, outcome, refused, scriptPolicy } from './operator-page.mjs';
 
 const kinds = { image: 'Original art', video: 'Video lesson', article: 'Article', exercise: 'Exercise',
   catalog: 'Catalogue', caption: 'Captions', transcript: 'Transcript', audio: 'Audio' };
@@ -109,6 +109,7 @@ export async function startPublisher({ inputs, proof, store, security, acceptanc
     if (token !== maintainer || Date.now() >= expires) {
       const denied = token === reader && Date.now() < expires;
       if (!denied) res.setHeader('WWW-Authenticate', 'Bearer');
+      res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; " + scriptPolicy());
       return res.writeHead(denied ? 403 : 401, { 'Content-Type': 'text/html; charset=utf-8' })
         .end(refused(learner));
     }

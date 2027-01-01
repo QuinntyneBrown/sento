@@ -58,4 +58,19 @@ returns to compact padding, so wrapped navigation leaves the draft controls
 reachable on short landscape and phone screens. Nothing below the header moves
 when it tightens, and links within the page always clear the full header. The
 L2-017.4 enlarged navigation test first failed in all four cases because the
-header stayed compact at the top. Operator pages keep the compact header.
+header stayed compact at the top.
+
+Service health and publisher pages now do the same. They used to keep the compact
+header, which put every line above its place in the mocks when text was enlarged.
+They carry the same few lines of script inline, and their content policy admits that
+script by its hash. The publisher's refusal page had no content policy, so it gained one.
+
+A header behind an open dialog also returns to its full height at the top of the page.
+The dialog moves scrolling to the body, whose scroll events the header didn't hear.
+The L2-017.4 tests for both cases first failed in all four width and theme cases.
+
+After a video had been used, a page with enlarged text could jump back by 88 to 117px as
+the header tightened. Tightening made the page measure the header again, and the browser
+then moved the page to follow. The header no longer measures its own change. L2-017.4
+repeats the scroll from the top of the page to each place below. It found the jump at the
+same three places in every run before the fix, and finds none now.

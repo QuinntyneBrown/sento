@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { listen, localTLS } from './loopback.mjs';
 import { candidate } from './candidate.mjs';
 import { operatorLoading, operatorLoadingPolicy } from './operator-loading.mjs';
-import { interrupted, operatorPage, outcome, refused } from './operator-page.mjs';
+import { interrupted, operatorPage, outcome, refused, scriptPolicy } from './operator-page.mjs';
 
 const resources = {
   Catalogue: '/catalog.json',
@@ -116,7 +116,7 @@ export async function startHealth(edge, {
   const server = createServer(localTLS(), (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     const policy = "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'";
-    res.setHeader('Content-Security-Policy', policy);
+    res.setHeader('Content-Security-Policy', policy + '; ' + scriptPolicy());
     const isHealth = req.method === 'GET' && req.url.split('?')[0] === '/health';
     if (req.headers.authorization !== authorization) {
       res.writeHead(401, { 'WWW-Authenticate': 'Basic realm="Sento operations"',
