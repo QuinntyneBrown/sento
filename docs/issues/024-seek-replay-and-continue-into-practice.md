@@ -101,3 +101,7 @@ The L2-006.3 ready-seek regression initially found a disabled control in all
 four device and theme cases. It checks the paused clock, confirms media
 metadata remains unloaded before Play, and measures a presented frame after
 playback starts at the selected position.
+
+The Replay icon draws its arc and arrowhead as two strokes, as the
+[ended mock](../mocks/pages/video/ended.html) does. One joined path darkened 13
+pixels where they meet.

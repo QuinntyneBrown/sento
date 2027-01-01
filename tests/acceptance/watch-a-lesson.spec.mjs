@@ -217,6 +217,7 @@ matrix(() => {
       await expect(player.state).toHaveText('End of lesson. Replay or try the exercise.');
       await expect(lesson.activity).toBeVisible();
       await expect(player.replay).toBeVisible();
+      await expect(player.replayStrokes).toHaveCount(2);
       expect(await lesson.fits()).toBe(true);
       await player.activate(player.replay);
       await expect(player.pause).toBeVisible();
