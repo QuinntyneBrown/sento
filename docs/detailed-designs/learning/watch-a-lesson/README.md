@@ -20,7 +20,7 @@ The session toggles an English WebVTT track between showing and disabled. A sepa
 
 Use one named practice link after the transcript, as in the [ready state](../../../mocks/pages/video/pause.html). A standalone lesson always offers it. A plan step leads with Mark complete and shows practice when the complete text is open or playback ends. Closing the text before the end hides it again. A stream failure cannot take away the text route. Neither route records completion.
 
-Keep the caption and transcript controls outside the video element. The browser clocks cues against the media timeline. Load the transcript on demand and render its paragraphs as plain text. Verify the lesson identifier before showing text. Compare the audio without picture against an independent action list and bind the review to the exact media bytes. A changed clip needs fresh review.
+Keep the caption and transcript controls outside the video element. The browser clocks cues against the media timeline. While playback is paused, leave out a speaker's name that repeats the previous speaker. Load the transcript on demand and render its paragraphs as plain text. Verify the lesson identifier before showing text. Compare the audio without picture against an independent action list and bind the review to the exact media bytes. A changed clip needs fresh review.
 
 **Acceptance test design.** Each row names a proposed test in `tests/acceptance/watch-a-lesson.spec.mjs`. The [test strategy](../../README.md) defines shared fixtures, objects and evidence.
 

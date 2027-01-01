@@ -199,13 +199,10 @@ candidates, so the owner can restore the earlier pair from the Git history.
 The pause page has 0 differing pixels from its mock at 390 and 1440 px in both
 themes, with no fixture. The ready, transcript and guided-step views match too.
 
-Three differences remain while a clip is in use.
+Two differences remain while a clip is in use.
 
 - A decoded H.264 frame is not the same pixels as the mock's vector art. With
   a lossless clip of that art the playing and paused views are exact.
-- The [playing mock](../mocks/pages/video/playing.html) shows "Guide:" before
-  the 1:30 caption and the [paused mock](../mocks/pages/video/paused.html) leaves
-  it out. L2-007.1 needs the speaker, so the app keeps it in both.
 - The [restored mock](../mocks/pages/video/restored.html) shows the 1:30 caption
   at 0:00. The app shows the line for the current position, which is the chime.
 

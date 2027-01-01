@@ -45,8 +45,12 @@ decision yet. The app follows the middle column until one is recorded here.
 | [Library](../mocks/pages/library/default.html) and [editor](../mocks/pages/editor/default.html) keep form actions on one line below 576 px | L2-017.2, a single column | Exempt short form actions from L2-017.2 |
 | Dark [placeholder text](../mocks/pages/library/default.html) measures 2.87:1 | L2-019.1, at least 4.5:1 | Lighten the colour in the mocks |
 | [Article, mobile](../mocks/pages/article/mobile.html) omits the picture credit | [Article, default](../mocks/pages/article/default.html) and L2-016.2 | Add the credit to the mobile mock |
-| [Video, paused](../mocks/pages/video/paused.html) drops the speaker from the caption that [playing](../mocks/pages/video/playing.html) shows | L2-007.1, speaker changes in captions | Add Guide to the paused mock |
 | [Video, restored](../mocks/pages/video/restored.html) shows the 1:30 caption at 0:00 | L2-007.1, captions in time with the sound | Move the mock to 1:30 |
+
+[Video, paused](../mocks/pages/video/paused.html) no longer needs a choice. It
+drops the Guide's name where [playing](../mocks/pages/video/playing.html) keeps
+it, and the app now does both. [025](025-offer-synchronized-captions-and-independent-descriptions.md#caption-line-and-loading-layout)
+explains how that fits L2-007.1.
 
 [Plan, mobile](../mocks/pages/plan/mobile.html) governs below 576 px and
 [plan, default](../mocks/pages/plan/default.html) governs wider screens, so each

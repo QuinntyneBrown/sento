@@ -363,10 +363,35 @@ matrix(() => {
     expect(place.below).toBeGreaterThan(0);
     expect(place.above).toBeGreaterThan(0);
     await player.seek.fill('91');
-    await expect(player.caption).toHaveText('Guide: Notice where you feel the tension.');
+    await expect(player.caption).toHaveText('Notice where you feel the tension.');
     await player.activate(player.captions);
     await expect(player.caption).toBeHidden();
     expect(await lesson.fits()).toBe(true);
+  });
+
+  test('L2-007.1 a paused caption names each new speaker', async ({ page, origin }) => {
+    const lesson = new LessonPage(page, origin);
+    const player = new PlayerPanel(lesson);
+    await lesson.open(origin + '/lesson/focus?release=v1');
+    await player.activate(player.captions);
+    const named = 'Guide: Notice where you feel the tension.';
+    for (const [time, text] of [
+      ['2', 'A path curves through green hills.'],
+      ['5', 'Guide: Follow its bend with your eyes.'],
+      ['90', named.replace('Guide: ', '')],
+      ['166', 'Coach: Try naming that feeling. What fits best?']
+    ]) {
+      await player.seek.fill(time);
+      await expect(player.caption).toHaveText(text);
+    }
+    // The name stays while the words are spoken, and in the track itself.
+    await player.seek.fill('90');
+    await player.activate(player.play);
+    await expect(player.state).toHaveText('Playing');
+    await expect(player.caption).toHaveText(named);
+    expect((await player.cues()).map(([, text]) => text)).toContain(named);
+    await player.activate(player.pause);
+    await expect(player.caption).toHaveText(named.replace('Guide: ', ''));
   });
 
   test('L2-006.2 first loading shows only the message until the player is used', async ({ page, origin }) => {

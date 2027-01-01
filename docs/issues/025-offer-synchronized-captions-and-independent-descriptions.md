@@ -96,6 +96,19 @@ the [playing mock](../mocks/pages/video/playing.html?chrome=0), so they cover no
 part of the lesson. The text comes from the same caption track. While the video
 is paused the line shows the caption for the current position.
 
+The playing mock names the Guide at 1:30 and the
+[paused mock](../mocks/pages/video/paused.html?chrome=0) leaves the name out.
+L2-007.1 asks for speaker changes, and the Guide also speaks the line before.
+So a paused line names its speaker only when the speaker has changed. The first
+Guide line and the Coach line keep their names while paused. Playing captions,
+the caption track and the transcript always name the speaker. This is a reading
+of the criterion, not an owner decision. To show every name while paused,
+remove `held` from `app/player.js`.
+
+The L2-007.1 check for the caption line expected the name at 1:31 while paused.
+It now expects the mock's text. A new check covers each speaker, paused and
+playing, and the name in the track.
+
 Opening the transcript shows only its
 [loading message](../mocks/pages/video/transcript-loading.html?chrome=0) until
 the text arrives. The summary stays in place for keyboard users.

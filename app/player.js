@@ -169,7 +169,15 @@ function captions(panel, video, source, restored, activity) {
     const { activeCues, cues } = track.track;
     const now = !video.paused ? activeCues
       : Array.from(cues ?? []).filter(cue => cue.startTime <= video.currentTime && video.currentTime < cue.endTime);
-    caption.textContent = Array.from(now ?? [], cue => cue.text).join('\n') || '\u00a0';
+    caption.textContent = Array.from(now ?? [], cue => video.paused ? held(cue, cues) : cue.text).join('\n') || '\u00a0';
+  }
+
+  // A paused line names its speaker only when the speaker has changed.
+  function held(cue, cues) {
+    const speaker = ({ text }) => /^(?:Guide|Coach): /.exec(text)?.[0];
+    const name = speaker(cue);
+    const last = Array.from(cues).filter(({ startTime }) => startTime < cue.startTime).findLast(speaker);
+    return name && last && speaker(last) === name ? cue.text.slice(name.length) : cue.text;
   }
 
   function reflect() {
