@@ -54,9 +54,9 @@ matrix(() => {
     await expect(player.seek).toBeEnabled({ timeout: 2000 });
     await player.chooseStartingPosition();
     const position = await player.time();
-    expect(position).toBeGreaterThan(9);
-    expect(position).toBeLessThan(11);
-    await expect(player.clock).toHaveText(/^0:(09|10) \/ 0:20$/);
+    expect(position).toBeGreaterThan(85);
+    expect(position).toBeLessThan(95);
+    await expect(player.clock).toHaveText(/^1:(2[5-9]|3[0-5]) \/ 3:00$/);
     await expect(player.state).toHaveText('Paused');
     await expect(player.video).toHaveJSProperty('readyState', 0);
     await player.activate(player.play);
@@ -77,12 +77,12 @@ matrix(() => {
       await expect(player.state).toBeVisible();
       await expect(lesson.title).toHaveText(title);
       await expect(lesson.title).toBeVisible();
-      await expect(lesson.topic).toHaveText('Video lesson · 1 min');
+      await expect(lesson.topic).toHaveText('Video lesson · 3 min');
       expect(await lesson.videoMetadataAligned()).toBe(true);
       expect(await player.transcriptGap()).toBe(page.viewportSize().width === 390 ? 16 : 24);
       await lesson.tabFromEntry();
       await expect(lesson.skip).toBeFocused();
-      await expect(player.clock).toHaveText('0:00 / 0:20');
+      await expect(player.clock).toHaveText('0:00 / 3:00');
       await expect(player.clock).toBeVisible();
       await expect(player.clock).toHaveCSS('font-variant-numeric', 'normal');
       await expect(player.video).toBeVisible();
@@ -120,8 +120,8 @@ matrix(() => {
         expect(sample.delta).toBeGreaterThanOrEqual(2);
         expect(sample.elapsed).toBeLessThanOrEqual(5000);
         await expect(player.video).toBeInViewport();
-        await expect(player.video).toHaveJSProperty('duration', 20);
-        await expect(player.clock).toHaveText(/^0:0[2-9] \/ 0:20$/);
+        await expect(player.video).toHaveJSProperty('duration', 180);
+        await expect(player.clock).toHaveText(/^0:0[2-9] \/ 3:00$/);
         await expect(player.clock).toBeVisible();
         await expect(player.state).toHaveText('Playing');
         await expect(lesson.recovery.message).toBeHidden();
@@ -169,7 +169,7 @@ matrix(() => {
       await lesson.open(origin + '/lesson/' + id);
       await expect(lesson.activity).toBeVisible();
       await player.activate(player.transcript);
-      await expect(player.paragraphs).toHaveCount(5);
+      await expect(player.paragraphs).toHaveCount(3);
       await expect(lesson.activity).toBeVisible();
       await expect(player.video).toHaveJSProperty('currentTime', 0);
       await player.activate(player.transcript);
@@ -206,7 +206,7 @@ matrix(() => {
       await expect.poll(() => player.time()).toBeGreaterThan(before);
       const seek = await player.interruptSeek();
       expect(seek.interrupted).toBe(true);
-      await expect(player.clock).toHaveText('0:10 / 0:20');
+      await expect(player.clock).toHaveText('1:30 / 3:00');
       expect(seek.paused).toBe(true);
       expect(Math.abs(seek.time - midpoint)).toBeLessThan(0.1);
       await player.activate(player.play);
@@ -242,34 +242,26 @@ matrix(() => {
   }
 });
 
-// Storyboard and independently measured audio onsets, separate from the generated tracks.
+// Script and independently measured audio onsets, separate from the generated tracks.
+const opening = ['A path curves through green hills.', 'Guide: Follow its bend with your eyes.'];
 const sheets = {
   focus: {
-    visuals: ['Before a talk', 'Worried?', 'Excited?', 'Which fits?'],
-    speech: ['Guide: Before a talk, your heart beats faster.',
-      'Coach: Is it worry about losing your place?',
-      'Coach: Or excitement about sharing your idea?',
-      'Coach: Try both words. Which one fits right now?'],
-    times: [0.075, 4, 5.047, 10.039, 15.043],
-    hash: '4bf1ba7b00dc0fe608123c9150dc074ffd2df3ac899785d4fe58eaf7d7e9a3f7'
+    speech: [...opening, 'Guide: Notice where you feel the tension.', 'Coach: Try naming that feeling. What fits best?'],
+    times: [0, 1.05, 4.066, 90.045, 165.026],
+    hash: '4ed8491f1e3cf994b9364b960c76114e7801c9e93fd159f61e1126e3e1921f28'
   },
   pause: {
-    visuals: ['Plans change', 'One breath', 'Disappointed', 'A new invitation'],
-    speech: ['Guide: A friend cancels. You start typing, again?',
-      'Coach: Before you send it, take one slow breath.',
-      'Coach: Name the feeling. I feel disappointed.',
-      'Coach: Try a question. Could we meet tomorrow?'],
-    times: [0.021, 4, 5.096, 10.046, 15.043],
-    hash: '8ed6b2d1efb1863d4ae1f8fb11094c14ef79b5d7bac08a60e4c7e6b0701f23ef'
+    speech: [...opening, 'Guide: Let the breath finish before you reply.', 'Coach: Now choose your first words.'],
+    times: [0, 1.05, 4.066, 90.061, 165.061],
+    hash: '9b2dcc926b4823485320bf67cfe0e65a5900640fb8576c57ba0cbf868642dd4f'
   }
 };
 
 matrix(() => {
   for (const [id, sheet] of Object.entries(sheets)) {
-    const sounds = [sheet.speech[0], '[Soft chime]', ...sheet.speech.slice(1)];
-    const script = sheet.visuals.map((title, i) => title + ' · ' + sheet.speech[i]);
-    script.splice(1, 0, '[Soft chime]');
-    const { times } = sheet;
+    const { speech, times } = sheet;
+    const sounds = ['[Soft chime]', ...speech];
+    const script = ['00:00 · ' + sounds.slice(0, 3).join(' '), '01:30 · ' + speech[2], '02:45 · ' + speech[3]];
 
     test('L2-007.1 synchronized captions ' + id, async ({ page, origin }) => {
       const lesson = new LessonPage(page, origin);
@@ -280,10 +272,12 @@ matrix(() => {
       await player.activate(player.captions);
       await expect.poll(() => player.cues()).not.toHaveLength(0);
       const cues = await player.cues();
-      expect(cues.map(([, text]) => text)).toContain(sheet.speech[1]);
+      expect(cues.map(([, text]) => text)).toContain(speech[1]);
       expect(cues.map(([, text]) => text)).toEqual(sounds);
       await expect(player.video).toBeInViewport();
       for (const [i, text] of sounds.entries()) {
+        // Skip the long quiet stretches, then let playback reach the cue.
+        if (times[i] - times[i - 1] > 20) await player.seek.fill(String(Math.floor(times[i]) - 2));
         expect(Math.abs(cues[i][0] - times[i])).toBeLessThanOrEqual(1);
         await expect.poll(async () => (await player.active())?.text,
           { timeout: 6500, intervals: [100] }).toBe(text);
@@ -364,12 +358,12 @@ matrix(() => {
     await lesson.open(origin + '/lesson/focus?release=v1');
     await expect(player.caption).toBeHidden();
     await player.activate(player.captions);
-    await expect(player.caption).toHaveText('Guide: Before a talk, your heart beats faster.');
+    await expect(player.caption).toHaveText('[Soft chime]');
     const place = await player.captionPlace();
     expect(place.below).toBeGreaterThan(0);
     expect(place.above).toBeGreaterThan(0);
-    await player.seek.fill('11');
-    await expect(player.caption).toHaveText('Coach: Or excitement about sharing your idea?');
+    await player.seek.fill('91');
+    await expect(player.caption).toHaveText('Guide: Notice where you feel the tension.');
     await player.activate(player.captions);
     await expect(player.caption).toBeHidden();
     expect(await lesson.fits()).toBe(true);

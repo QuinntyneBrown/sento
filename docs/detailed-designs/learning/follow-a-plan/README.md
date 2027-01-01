@@ -75,8 +75,7 @@ The candidate catalogue embeds two guide definitions alongside the lesson cards.
 Each occurrence has a stable ID independent of its position. The reader resolves
 `/guides/:id/:step` within the pinned release and renders the existing lesson,
 player or practice view. The list and outline use the same validated join.
-The development clips round up to one minute each. Review that difference
-against the pinned frames before release. The plans share Take one breath, which
+The development clips last three minutes each, as in the mocks. The plans share Take one breath, which
 the independent progress check uses. A saved step that a newer catalogue no
 longer lists is ignored, so progress on the remaining steps survives.
 

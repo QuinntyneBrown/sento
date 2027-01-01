@@ -1,5 +1,6 @@
 """Acceptance test for L2-006.4. Compare each decoded cue with Kokoro Heart."""
 from pathlib import Path
+import json
 import subprocess
 
 import numpy as np
@@ -19,13 +20,16 @@ for folder in folders:
     clip = Path('tests/candidate/content/v1') / (lesson + '.mp4')
     actual = decode(clip)
     subprocess.run(['node', 'tools/video-audio/generate-audio.mjs', folder], check=True)
-    reference = Path('.cache') / folder.name / 'voice.mp3'
+    reference = Path('.cache') / folder.name / 'voice.wav'
     voice = subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries',
                                      'format_tags=artist', '-of', 'csv=p=0', reference], text=True)
     assert voice.strip() == 'Kokoro af_heart', (lesson, voice)
     expected = decode(reference)
-    for start in (0, 5, 10, 15):
-        cue = slice(start * 24000, (start + (4 if start == 0 else 5)) * 24000)
+    cues = json.loads((Path('.cache') / folder.name / 'timing.json').read_text())['cues']
+    spoken = [cue for cue in cues if not cue['text'].startswith('[')]
+    assert [cue['start'] for cue in spoken] == [1, 4, 90, 165], (lesson, spoken)
+    for start, end in ((cue['start'], cue['end']) for cue in spoken):
+        cue = slice(start * 24000, end * 24000)
         similarity = np.corrcoef(actual[cue], expected[cue])[0, 1]
         print(lesson, start, similarity)
         assert similarity > .95, (lesson, start, similarity)

@@ -354,7 +354,7 @@ import { OutlinePage } from './guides-page.mjs';
 import { PlayerPanel } from './player-panel.mjs';
 
 matrix(() => {
-  for (const [id, steps, total, phrase] of [['signals', 1, 7, 'Before a talk'], ['empathy', 2, 6, 'A friend cancels']]) {
+  for (const [id, steps, total, phrase] of [['signals', 1, 7, 'Notice where you feel the tension.'], ['empathy', 2, 6, 'Let the breath finish']]) {
     for (const [criterion, extension, label] of [
       ['L2-020.3', 'mp4', 'Video'],
       ['L2-020.4', 'vtt', 'Captions'],

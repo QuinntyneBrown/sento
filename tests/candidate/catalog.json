@@ -48,12 +48,12 @@
     {
       "id": "focus", "format": "video", "title": "Feelings in focus",
       "summary": "Try two words for the flutter before a talk.",
-      "topics": ["emotions"], "minutes": 1, "path": "/content/v1/focus.json"
+      "topics": ["emotions"], "minutes": 3, "path": "/content/v1/focus.json"
     },
     {
       "id": "pause", "format": "video", "title": "A moment to pause",
       "summary": "Make room for a question before replying.",
-      "topics": ["regulate"], "minutes": 1, "path": "/content/v1/pause.json"
+      "topics": ["regulate"], "minutes": 3, "path": "/content/v1/pause.json"
     },
     {
       "id": "reflection", "format": "article", "title": "Looking back with care",

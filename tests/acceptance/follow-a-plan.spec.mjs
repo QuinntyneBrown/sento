@@ -42,7 +42,7 @@ matrix(() => {
       await guide.choose(title);
       await expect(guide.title).toHaveText(title);
       await expect(guide.main).toContainText(objective);
-      const minutes = { a: 4, v: 1, e: 3 };
+      const minutes = { a: 4, v: 3, e: 3 };
       const labels = { a: 'Article', v: 'Video', e: 'Exercise' };
       const total = [...formats].reduce((sum, key) => sum + minutes[key], 0);
       await expect(guide.main).toContainText(titles.length + ' steps · ' + total + ' min');

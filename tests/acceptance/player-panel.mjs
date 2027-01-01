@@ -125,7 +125,7 @@ export class PlayerPanel {
       const digest = await crypto.subtle.digest('SHA-256', bytes);
       const audio = await new OfflineAudioContext(1, 1, 24000).decodeAudioData(bytes);
       const samples = audio.getChannelData(0);
-      const levels = [0, 4, 5, 10, 15].map(start => {
+      const levels = [0, 1, 4, 90, 165].map(start => {
         const segment = samples.slice(start * audio.sampleRate, (start + 0.6) * audio.sampleRate);
         return Math.sqrt(segment.reduce((sum, x) => sum + x * x, 0) / segment.length);
       });
@@ -193,8 +193,10 @@ export class PlayerPanel {
 
   async finishPlayback() {
     await this.video.evaluate(async video => {
-      // Accelerate only the remaining playback. The browser still delivers the end event.
+      // Skip to the closing seconds and accelerate them. The browser still delivers the end event.
+      if (!video.readyState) await new Promise(resolve => video.addEventListener('loadedmetadata', resolve, { once: true }));
       const rate = video.playbackRate;
+      video.currentTime = Math.max(video.currentTime, video.duration - 8);
       video.playbackRate = 4;
       if (!video.ended) await new Promise(resolve => video.addEventListener('ended', resolve, { once: true }));
       video.playbackRate = rate;

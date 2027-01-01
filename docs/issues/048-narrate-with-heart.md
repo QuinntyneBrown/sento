@@ -30,6 +30,10 @@ Compare all eight decoded cues with fresh Heart output using `python tests/accep
 
 The original generator failed the voice check on Focus. After synthesis, all eight decoded speech windows correlated above 0.98 with the new reference. See the [sound sheet](../videos/alternatives.md) for timing and file hashes.
 
+The clips from [023](023-start-real-paused-video-on-both-devices.md#three-minute-clips)
+replaced that pair. Heart also reads their scene description. All eight decoded
+speech windows correlated above 0.99 with fresh output.
+
 ## Definition of done
 
 - [x] 1. L1/L2 requirements added or updated

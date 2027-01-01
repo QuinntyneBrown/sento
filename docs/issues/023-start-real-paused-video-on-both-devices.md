@@ -186,3 +186,25 @@ The clock now uses the same proportional digits as the mock. Its row keeps the
 other controls against the far edge, so they don't move as the time changes.
 Given the mock's three-minute times, the pause page has 0 differing pixels at
 390, 768 and 1440 px in both themes.
+
+## Three-minute clips
+
+Both example lessons now last three minutes and follow the transcript in their
+mocks, with prompts at 0:00, 1:30 and 2:45 and quiet time between them. They
+replace the twenty-second clips, which differed from every mock that shows a
+length, a total, a caption or a transcript. The [video sources](../videos/README.md)
+describe the words, the picture and the build. Both clips are still unsigned
+candidates, so the owner can restore the earlier pair from the Git history.
+
+The pause page has 0 differing pixels from its mock at 390 and 1440 px in both
+themes, with no fixture. The ready, transcript and guided-step views match too.
+
+Three differences remain while a clip is in use.
+
+- A decoded H.264 frame is not the same pixels as the mock's vector art. With
+  a lossless clip of that art the playing, paused and ended views are exact.
+- The [playing mock](../mocks/pages/video/playing.html) shows "Guide:" before
+  the 1:30 caption and the [paused mock](../mocks/pages/video/paused.html) leaves
+  it out. L2-007.1 needs the speaker, so the app keeps it in both.
+- The [restored mock](../mocks/pages/video/restored.html) shows the 1:30 caption
+  at 0:00. The app shows the line for the current position, which is the chime.

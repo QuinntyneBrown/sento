@@ -56,9 +56,9 @@ matrix(() => {
     await player.activate(player.play);
     await expect(lesson.recovery.message).toContainText('This video couldn’t load.');
     await player.activate(player.read);
-    const speech = 'Guide: Before a talk, your heart beats faster.';
+    const speech = 'Guide: Follow its bend with your eyes.';
     await expect(player.paragraphs.first()).toBeVisible();
-    await expect(player.paragraphs.first()).toHaveText('Before a talk · ' + speech);
+    await expect(player.paragraphs.first()).toHaveText('00:00 · [Soft chime] A path curves through green hills. ' + speech);
     await expect(guide.count).toContainText('1 of 7 complete');
     await player.restore('mp4');
     await player.measure(player.retry);

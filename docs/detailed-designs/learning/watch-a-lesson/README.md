@@ -6,7 +6,7 @@ A video lesson combines moving images, speech and described actions. Captions ar
 
 ## Narration
 
-For [L2-006.4](../../../specs/L2.md#l2-006-real-playback), the build retrieves a pinned Kokoro model and Heart voice through the Hugging Face Hub API. Local inference produces mono 24 kHz samples for both script roles. Guide and Coach label the scenario and instruction. A chime separates them at four seconds. Reject empty or overlong speech before encoding, leaving the remaining time silent. The browser receives the finished AAC track with the existing video. Verify the decoded speech against Heart for every beat and renew the unsigned sound sheet whenever the track changes.
+For [L2-006.4](../../../specs/L2.md#l2-006-real-playback), the build retrieves a pinned Kokoro model and Heart voice through the Hugging Face Hub API. Local inference produces mono 24 kHz samples for the scene and both script roles. The script gives each prompt a time in a three-minute lesson. A chime opens it. Reject empty or overlong speech before encoding, leaving the remaining time silent. The browser receives the finished AAC track with the existing video. Verify the decoded speech against Heart for every cue and renew the unsigned sound sheet whenever the track changes.
 
 ## Description
 

@@ -188,8 +188,8 @@ matrix(() => {
   });
 
   const plans = [
-    ['Know your signals', 'signals', 'Name emotions · Notice patterns · Self-regulation', 'find patterns', 7, 22],
-    ['Listen with care', 'empathy', 'Practice empathy · Self-regulation · Reflection', 'reflect on the exchange', 6, 18],
+    ['Know your signals', 'signals', 'Name emotions · Notice patterns · Self-regulation', 'find patterns', 7, 24],
+    ['Listen with care', 'empathy', 'Practice empathy · Self-regulation · Reflection', 'reflect on the exchange', 6, 20],
   ];
 
   test('L2-002.1 reject broken guide references and recover the full index', async ({ page, origin }) => {
@@ -253,7 +253,7 @@ matrix(() => {
         const card = library.card(title);
         const plan = related.find(([name]) => name === title);
         await expect(card.topics).toHaveText(plan ? plan[2] : topic);
-        await expect(card.details).toHaveText(plan ? `Plan · ${plan[5]} min` : title === video ? 'Video · 1 min' :
+        await expect(card.details).toHaveText(plan ? `Plan · ${plan[5]} min` : title === video ? 'Video · 3 min' :
           title === article ? 'Article · 4 min' : 'Exercise · 3 min');
         const lesson = await card.open();
         await expect(lesson.title).toHaveText(title);

@@ -1,17 +1,13 @@
 # 01 · Feelings in focus
 
-## Notice
+## 00:00
 
-Before a talk, your heart beats faster.
+[Soft chime] A path curves through green hills. Guide: Follow its bend with your eyes.
 
-## Compare
+## 01:30
 
-Is it worry about losing your place?
+Guide: Notice where you feel the tension.
 
-## Consider
+## 02:45
 
-Or excitement about sharing your idea?
-
-## Choose
-
-Try both words. Which one fits right now?
+Coach: Try naming that feeling. What fits best?

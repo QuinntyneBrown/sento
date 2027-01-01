@@ -1,7 +1,0 @@
-body { margin:0; color:#163f36; background:#fff4d8; font:600 48px system-ui; }
-body[data-lesson=pause] { background:#d6ddfa; }
-header, section, progress { position:absolute; left:7%; }
-header { top:12%; letter-spacing:4px; text-transform:uppercase; }
-section { top:32%; width:60%; font: bold 124px/1.1 Georgia,serif; }
-progress { top:24%; accent-color:#163f36; width:24%; }
-svg { width:100%; display:block; }

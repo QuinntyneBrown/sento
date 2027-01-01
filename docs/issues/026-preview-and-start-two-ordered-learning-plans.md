@@ -95,8 +95,10 @@ follows the action to a populated Explore result list.
 
 The plan index, outline and step pages follow their HTML mocks. The index uses
 illustrated cards. The outline numbers each step, shows its time and keeps the
-format available to assistive technology. Totals come from the catalogue, so
-they differ from the illustrative 24 and 21 minutes.
+format available to assistive technology. Totals come from the catalogue.
+Know your signals takes 24 minutes, as its mock shows. Listen with care takes
+20. Its mock prints 21 above six steps that add up to 20, and L2-008.1 requires
+the total to equal its steps.
 
 The outline shows Saved in this browser only without the padlock, as its mock
 does. The plan editor keeps the padlock. L2-013.2 needs that notice before the

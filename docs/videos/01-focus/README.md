@@ -1,14 +1,15 @@
 # Feelings in focus
 
-Before speaking, a faster heartbeat can suggest several feelings. Try naming two possibilities and choose the closer one. The learner decides which word fits.
+Follow a path with your eyes, notice where you feel tension, then try a name for the feeling. The learner decides which word fits.
 
-[Script](script.md) · [Slides](slides.html) · [Video](../../../tests/candidate/content/v1/focus.mp4) · [Captions](../../../tests/candidate/content/v1/focus.vtt) · [Build and provenance](../README.md)
+[Script](script.md) · [Scene](../assets/scene.html) · [Video](../../../tests/candidate/content/v1/focus.mp4) · [Captions](../../../tests/candidate/content/v1/focus.vtt) · [Build and provenance](../README.md)
 
-| Seconds | Prompt |
+| Time | Prompt |
 |---|---|
-| 0–5 | Notice the faster heartbeat before a talk. |
-| 5–10 | Could you be worried about losing your place? |
-| 10–15 | Could you be excited to share an idea? |
-| 15–20 | Compare the words. |
+| 0:00 | Hear the chime and the scene, then follow the path. |
+| 1:30 | Notice where you feel the tension. |
+| 2:45 | Try naming that feeling. |
+
+The time between prompts is quiet, for practice at the learner's own pace.
 
 Continue with [Body scan](../../../tests/candidate/content/v1/body-scan.json).

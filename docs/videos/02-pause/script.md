@@ -1,17 +1,13 @@
 # 02 · A moment to pause
 
-## Notice
+## 00:00
 
-A friend cancels. You start typing, again?
+[Soft chime] A path curves through green hills. Guide: Follow its bend with your eyes.
 
-## Pause
+## 01:30
 
-Before you send it, take one slow breath.
+Guide: Let the breath finish before you reply.
 
-## Name
+## 02:45
 
-Name the feeling. I feel disappointed.
-
-## Ask
-
-Try a question. Could we meet tomorrow?
+Coach: Now choose your first words.

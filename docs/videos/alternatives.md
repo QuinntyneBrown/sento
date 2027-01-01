@@ -1,23 +1,23 @@
 # Audio and visual action review
 
-**Candidate v1 · unsigned.** The sound sheet records the audible start in seconds from decoded AAC. Each row pairs the screen prompt with the instruction a learner hears without the picture. See the complete selectable transcripts for [Feelings in focus](../../tests/candidate/content/v1/focus.transcript.json) and [A moment to pause](../../tests/candidate/content/v1/pause.transcript.json).
+**Candidate v1 · unsigned.** The sound sheet records the audible start in seconds from decoded AAC. Each row gives the instruction a learner hears without the picture. See the complete selectable transcripts for [Feelings in focus](../../tests/candidate/content/v1/focus.transcript.json) and [A moment to pause](../../tests/candidate/content/v1/pause.transcript.json).
 
-| Lesson | Onset | Screen | Sound or spoken action |
-|---|---:|---|---|
-| Focus | 0.075 | Before a talk | Guide describes a faster heartbeat before speaking. |
-| Focus | 4.000 | Before a talk | Soft chime introduces the coach. |
-| Focus | 5.047 | Worried? | Coach asks about losing your place. |
-| Focus | 10.039 | Excited? | Compare excitement about sharing an idea. |
-| Focus | 15.043 | Which fits? | Try both words and choose the closer one. |
-| Pause | 0.021 | Plans change | Guide describes typing “again?” after a cancellation. |
-| Pause | 4.000 | Plans change | Soft chime introduces the coach. |
-| Pause | 5.096 | One breath | Coach asks for one slow breath before sending. |
-| Pause | 10.046 | Disappointed | Name the feeling and hear the example. |
-| Pause | 15.043 | A new invitation | Ask to meet tomorrow. |
+| Lesson | Onset | Sound or spoken action |
+|---|---:|---|
+| Focus | 0.000 | Soft chime opens the lesson. |
+| Focus | 1.050 | The scene. A path curves through green hills. |
+| Focus | 4.066 | Guide asks the learner to follow its bend. |
+| Focus | 90.045 | Guide asks where the tension is. |
+| Focus | 165.026 | Coach asks for a name that fits. |
+| Pause | 0.000 | Soft chime opens the lesson. |
+| Pause | 1.050 | The scene. A path curves through green hills. |
+| Pause | 4.066 | Guide asks the learner to follow its bend. |
+| Pause | 90.061 | Guide asks the learner to let the breath finish. |
+| Pause | 165.061 | Coach asks for the first words of the reply. |
 
-FFmpeg decoded each soundtrack to mono at 16 kHz. Silence detection used −40 dB and a 450 ms minimum (10 ms for the initial silence). WebVTT starts at 0, 4, 5, 10 and 15 seconds. The largest measured difference is 96 ms. Review frames at 1, 4.3, 6, 11 and 16 seconds. The sun, hills, progress line and slow zoom carry no required action.
+FFmpeg decoded each soundtrack to mono at 16 kHz. Silence detection used −40 dB and a 10 ms minimum. WebVTT starts at 0, 1, 4, 90 and 165 seconds. The largest measured difference is 66 ms. Review frames at 0, 5, 90 and 179 seconds. The landscape never changes apart from its slow swell, so no action depends on the picture.
 
-Heart narrates both roles. Check phrasing and intelligibility during human review. The spec measures audio energy in each window and pins the reviewed MP4 bytes. Neither a waveform nor automatic speech recognition establishes editorial approval.
+Heart narrates every line. Check phrasing, the long quiet stretches and intelligibility during human review. The spec measures audio energy in each window and pins the reviewed MP4 bytes. Neither a waveform nor automatic speech recognition establishes editorial approval.
 
 ## Sign-off still required
 
@@ -25,9 +25,9 @@ Review the exact scripts, sound, visuals and text together, then listen again wi
 
 | File | SHA-256 |
 |---|---|
-| focus.mp4 | 4bf1ba7b00dc0fe608123c9150dc074ffd2df3ac899785d4fe58eaf7d7e9a3f7 |
-| pause.mp4 | 8ed6b2d1efb1863d4ae1f8fb11094c14ef79b5d7bac08a60e4c7e6b0701f23ef |
-| focus.vtt | c87bf8120457723e3cb499a6a017233d2ca15d7656f472567995c4f557b0600d |
-| pause.vtt | abebdbc98e7c106aaabd0f6e16f798bc46b9cb5483d68d5a454bf9df714c3af7 |
-| focus.transcript.json | 2416164820c99999009a87bc496f8662f6fe42de0eb24d236dac5a611230ce4d |
-| pause.transcript.json | 9b7d3855c5511a7aebd9548d4582e34017b917531f4469b6409c98dd0fe9c4e6 |
+| focus.mp4 | 4ed8491f1e3cf994b9364b960c76114e7801c9e93fd159f61e1126e3e1921f28 |
+| pause.mp4 | 9b2dcc926b4823485320bf67cfe0e65a5900640fb8576c57ba0cbf868642dd4f |
+| focus.vtt | 3a0b30ec219160c93f6dbfd78d0facee472e5e21c8611a1633ed8f1810a820b7 |
+| pause.vtt | 69bff128b69e928a8755a9e5d374889fc7f9af85b54fb5c765e1bf675388cd16 |
+| focus.transcript.json | 9e8e916d79e29f014d14fa2d129de9084baf10ecfb25160b52d55eb761ccb1d3 |
+| pause.transcript.json | 19b24aae6dd1a73f7145f9068089a9c7c4c566603655ce050e771144101d41e7 |
