@@ -93,6 +93,18 @@ matrix(() => {
       expect(await lesson.fits()).toBe(true);
     });
 
+    test('L2-006.2 decoded colours match the drawn art ' + id, async ({ page, origin }) => {
+      const lesson = new LessonPage(page, origin);
+      const player = new PlayerPanel(lesson);
+      await lesson.open(origin + '/lesson/' + id + '?release=v1');
+      await player.activate(player.play);
+      await player.nextFrame();
+      await player.activate(player.pause);
+      // The art rests at its drawn size every ten seconds.
+      await player.restAt(90);
+      expect(await player.pictureError()).toBeLessThan(0.08);
+    });
+
     for (const repair of [false, true]) {
       test('L2-006.2 ' + id + (repair ? ' retry invalid bytes' : ' cold start'), async ({ page, origin }) => {
         const lesson = new LessonPage(page, origin);
@@ -248,12 +260,12 @@ const sheets = {
   focus: {
     speech: [...opening, 'Guide: Notice where you feel the tension.', 'Coach: Try naming that feeling. What fits best?'],
     times: [0, 1.05, 4.066, 90.045, 165.026],
-    hash: '4ed8491f1e3cf994b9364b960c76114e7801c9e93fd159f61e1126e3e1921f28'
+    hash: 'f295d51d6f3dc6a08c2583f9681045fd3700d4150708cc77100bf3ef6f1181df'
   },
   pause: {
     speech: [...opening, 'Guide: Let the breath finish before you reply.', 'Coach: Now choose your first words.'],
     times: [0, 1.05, 4.066, 90.061, 165.061],
-    hash: '9b2dcc926b4823485320bf67cfe0e65a5900640fb8576c57ba0cbf868642dd4f'
+    hash: '12ec1d0bd606df5bd4661516861fc1aad2fcc9cc0b3217da6cdd6d29ee8e297f'
   }
 };
 

@@ -33,7 +33,12 @@ writeFileSync(out + '.vtt', 'WEBVTT\n\n' + cues.map(({ start, end, text }) =>
   stamp(start) + ' --> ' + stamp(end) + '\n' + text + '\n').join('\n'));
 writeFileSync(out + '.transcript.json', JSON.stringify({ id, release: 'v1', paragraphs }, null, 2) + '\n');
 copyFileSync(frames + '/000.png', out + '.png');
+// Full range and zscale's exact rounding keep the flat colours within one level of the drawing.
+// The sun rounds one level off, so lut moves it to the stored value that decodes to #ff7544.
+const picture = 'zscale=matrix=709:range=full:dither=none,format=yuv420p,' +
+  "lutyuv=y='if(eq(val,143),144,val)':u='if(eq(val,88),87,val)':v='if(eq(val,199),201,val)'," +
+  'setparams=range=pc:colorspace=bt709:color_primaries=bt709:color_trc=bt709';
 run('ffmpeg', ['-y', '-loglevel', 'error', '-stream_loop', '-1', '-framerate', String(fps), '-i', frames + '/%03d.png',
-  '-i', cache + '/voice.wav', '-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p',
-  '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', '27', '-g', '240', '-colorspace', 'bt709', '-color_primaries', 'bt709',
-  '-color_trc', 'bt709', '-c:a', 'aac', '-t', String(seconds), '-map_metadata', '-1', '-movflags', '+faststart', out + '.mp4']);
+  '-i', cache + '/voice.wav', '-vf', picture,
+  '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', '27', '-g', '240',
+  '-c:a', 'aac', '-t', String(seconds), '-map_metadata', '-1', '-movflags', '+faststart', out + '.mp4']);

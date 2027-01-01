@@ -206,6 +206,24 @@ Two differences remain while a clip is in use.
 - The [restored mock](../mocks/pages/video/restored.html) shows the 1:30 caption
   at 0:00. The app shows the line for the current position, which is the chime.
 
+## Closer colours while playing
+
+The first three-minute clips shifted whole areas of the art by up to five
+colour levels. FFmpeg's default converter rounded loosely, and limited-range
+colour can't hold several of the drawing's values. The build now converts with
+zscale into full-range BT.709 and says so in the file. The sound is the same
+stream, byte for byte.
+
+The playing and paused pages went from 124,773 differing pixels to 37,537 at
+1440 px and from 30,021 to 9,355 at 390 px, in both themes.
+
+Most of the remaining pixels are the sky and the light green hill, which are
+one level away in one or two channels. Eight-bit BT.709 can't store either
+colour exactly. The rest are curved edges, which a video scales and the mock
+draws. The L2-006.2 colour check compares a decoded frame with the poster. About 5
+percent of its pixels differ by more than one level. The earlier clips gave 19
+and 31 percent and fail the check.
+
 ## Ending picture
 
 The [ended mock](../mocks/pages/video/ended.html) shows the same art as the ready

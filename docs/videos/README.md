@@ -9,13 +9,13 @@ These two original mini-lessons serve learners opening a video for the first tim
 
 The words come from the [Feelings in focus](../mocks/pages/video/transcript.html) and [A moment to pause](../mocks/pages/video/pause.html) mocks. The pause mock names no speakers, so its lines use the same Guide and Coach roles as the other lesson. The [scene](assets/scene.html) is the mocks' own landscape. Both sit under the repository [license](../../LICENSE). Earlier twenty-second clips with slide text, made for issue 023, remain in the Git history.
 
-The Hugging Face Hub API downloads the [pinned Kokoro-82M ONNX model and Heart voice](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231). The scene description, Guide and Coach all use af_heart at 0.97 speed. Scripts stay local. After the first download, set `HF_HUB_OFFLINE=1` to rebuild from the cache. Playback needs no model or API access. A generated 740 Hz tone fades over 400 ms at the start. The build writes each timed moment to a separate transcript JSON file. The MP4 contains the sound and rendered pictures. The poster is the first frame. No font files or speech engine are redistributed.
+The Hugging Face Hub API downloads the [pinned Kokoro-82M ONNX model and Heart voice](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231). The scene description, Guide and Coach all use af_heart at 0.97 speed. Scripts stay local. After the first download, set `HF_HUB_OFFLINE=1` to rebuild from the cache. Playback needs no model or API access. A generated 740 Hz tone fades over 400 ms at the start. The build writes each timed moment to a separate transcript JSON file. The MP4 contains the sound and rendered pictures. It stores full-range BT.709 colour so the flat areas decode within one level of the drawing. The poster is the first frame. No font files or speech engine are redistributed.
 
 These are candidate sources. Before distribution, record the responsible author, creator and evidence for each exported asset in the 004 inventory. Have the reviewer check the script, voice output, rights, captions and required notices against the exact bytes. Never reuse a test signature for admission.
 
 ## Rebuild from the root
 
-Use Node 22 or later with Playwright Chromium, Python 3.12 and FFmpeg with libx264 and AAC. Check the script, generate the narration, then build each clip. The same tool versions produce the same bytes.
+Use Node 22 or later with Playwright Chromium, Python 3.12 and FFmpeg with libx264, zimg and AAC. Check the script, generate the narration, then build each clip. The same tool versions produce the same bytes.
 
 ```sh
 python3.12 -m venv .cache/voice-env

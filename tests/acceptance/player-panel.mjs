@@ -217,6 +217,30 @@ export class PlayerPanel {
       v.requestVideoFrameCallback((_, frame) => resolve(frame.mediaTime));
     }));
   }
+  restAt(seconds) {
+    return this.video.evaluate((video, seconds) => new Promise(resolve => {
+      video.requestVideoFrameCallback(resolve);
+      video.currentTime = seconds;
+    }), seconds).then(() => undefined);
+  }
+  // The share of decoded pixels that differ from the poster by more than one colour level.
+  async pictureError() {
+    return this.video.evaluate(async video => {
+      const poster = new Image();
+      poster.src = video.src.replace('.mp4', '.png');
+      await poster.decode();
+      const [drawn, decoded] = [poster, video].map(source => {
+        const context = new OffscreenCanvas(video.videoWidth, video.videoHeight).getContext('2d');
+        context.drawImage(source, 0, 0);
+        return context.getImageData(0, 0, video.videoWidth, video.videoHeight).data;
+      });
+      let wrong = 0;
+      for (let i = 0; i < drawn.length; i += 4) {
+        if ([0, 1, 2].some(part => Math.abs(drawn[i + part] - decoded[i + part]) > 1)) wrong++;
+      }
+      return wrong / (drawn.length / 4);
+    });
+  }
   async chooseStartingPosition() {
     if (this.page.viewportSize().width === 390) {
       await this.seek.tap();
