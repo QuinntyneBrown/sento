@@ -82,7 +82,13 @@ function articleView(body, topic) {
   panel.querySelector('h2').textContent = body.exampleTitle;
   panel.querySelector('p').textContent = body.example;
   const licensed = document.querySelector('#local-art');
-  panel.append(licensed ? licensed.content.cloneNode(true) : landscape(topic));
+  const art = landscape(topic);
+  if (licensed) {
+    // Browsers smooth an SVG file apart from the page's own. Draw the same artwork over the credited file.
+    const figure = licensed.content.cloneNode(true);
+    figure.querySelector('img').after(art);
+    panel.append(figure);
+  } else panel.append(art);
   return [node('p', body.objective), panel, node('h2', 'Try this'), node('p', body.practice)];
 }
 

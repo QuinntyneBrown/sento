@@ -117,6 +117,11 @@ html {
 /* Keep the live region present without an empty grid row before the transcript. */
 .sento [data-restored]:empty { position: absolute; }
 
+/* The credited file keeps its place and name below the drawn copy. */
+.sento .lesson-art { position: relative; }
+.sento .lesson-art img:has(+ svg) { opacity: 0; }
+.sento .lesson-art img + svg { position: absolute; inset: 0 0 auto; }
+
 .sento .loading-art { block-size: var(--measure-180px); }
 
 .sento :is(.player, .player-stage) { position: relative; }

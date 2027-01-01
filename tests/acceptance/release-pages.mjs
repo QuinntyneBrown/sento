@@ -39,6 +39,12 @@ export class LessonPage extends AppShell {
   }
   image = this.page.getByRole('img', { name: 'Landscape' });
   caption = this.page.locator('figure:has(img[alt="Landscape"]) > figcaption');
+  drawing = this.page.locator('figure:has(img[alt="Landscape"]) > svg');
+  // True when the drawn copy covers the credited file exactly.
+  async drawnInPlace() {
+    const [file, copy] = await Promise.all([this.image.boundingBox(), this.drawing.boundingBox()]);
+    return ['x', 'y', 'width', 'height'].every(side => Math.abs(file[side] - copy[side]) < 0.1);
+  }
   credits = this.caption.getByRole('link', { name: 'Media credits' });
   readCredits() { return this.credits.click(); }
   videoCredits = this.main.getByRole('link', { name: 'Media credits', exact: true });

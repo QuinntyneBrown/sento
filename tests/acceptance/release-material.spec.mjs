@@ -99,6 +99,8 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           await expect(lesson.candidateLabel).toHaveCount(0);
           await expect(lesson.image).toHaveJSProperty('naturalWidth', 220);
           await expect(lesson.caption).toContainText(grant.credit);
+          expect(await lesson.drawnInPlace()).toBe(true);
+          await expect(lesson.drawing).toHaveAttribute('aria-hidden', 'true');
           const image = new URL(await lesson.image.evaluate(element => element.currentSrc));
           expect(image.origin).toBe(origin);
           expect(response.headers()['content-security-policy']).toContain("default-src 'self'");

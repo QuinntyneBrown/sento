@@ -105,3 +105,9 @@ Media credits shows the illustration permission and the video credit from the
 [approved page](../mocks/pages/credits/default.html?chrome=0). A credit opened
 from a video names that video. It keeps Local example data · Not approved for
 release beside Back to lesson. L2-016.2 checks both panels and the disclosure.
+
+Chromium smooths an SVG file apart from artwork in the page, which changed 2,272
+to 4,857 edge pixels against the [article mock](../mocks/pages/article/default.html).
+The article now draws the same MIT artwork over the credited file. The file
+keeps its alternative text, signed digest and caption. L2-016.2 checks that the
+two line up.
