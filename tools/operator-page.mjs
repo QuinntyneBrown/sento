@@ -37,7 +37,7 @@ export function operatorPage(title, main, learner) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${title} · Sento</title><style>${styles}</style></head>
     <body class="sento"><a class="skip" href="#main">Skip to content</a>
-    <header><nav aria-label="Primary"><a href="${to('/')}" aria-label="Sento home">
+    <header class="compact"><nav aria-label="Primary"><a href="${to('/')}" aria-label="Sento home">
       <svg aria-hidden="true" viewBox="0 0 190 50" width="152" height="40">${lockup}</svg></a>
       <div class="row"><a class="active" href="${to('/')}">Home</a><a href="${to('/explore')}">Explore</a>
         <a href="${to('/guides')}">Guided plans</a><a href="${to('/plans')}">My plans</a></div></nav></header>

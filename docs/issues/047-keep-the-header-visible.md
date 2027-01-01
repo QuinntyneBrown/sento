@@ -52,4 +52,10 @@ The [pause video mock](../mocks/pages/video/pause.html?chrome=0) uses the same c
 
 The L2-017.4 regression checks the ordered links, current section, containment and themed surface alongside the existing scroll and skip-navigation assertions.
 
-Navigation text still enlarges at 200%. The header keeps its compact padding so wrapped navigation leaves the draft controls reachable on short landscape and phone screens.
+Navigation text still enlarges at 200%. At the top of a page the header takes the
+full height the mocks show. Once the reader scrolls past the extra height, it
+returns to compact padding, so wrapped navigation leaves the draft controls
+reachable on short landscape and phone screens. Nothing below the header moves
+when it tightens, and links within the page always clear the full header. The
+L2-017.4 enlarged navigation test first failed in all four cases because the
+header stayed compact at the top. Operator pages keep the compact header.

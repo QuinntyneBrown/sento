@@ -355,6 +355,30 @@ matrix(() => {
 });
 
 matrix(() => {
+  test('L2-017.4 show enlarged navigation in full, then tighten it on the way down', async ({ page, origin }) => {
+    const shell = new AppShell(page, origin);
+    await shell.open(origin + '/explore');
+    await expect(shell.title).toBeVisible();
+    await shell.enlargeText();
+    // The design gives the brand and each link their enlarged padding.
+    await expect(shell.navLinks.nth(1)).toHaveCSS('min-height', '88px');
+    await expect(shell.navLinks.nth(1)).toHaveCSS('padding-top', '16px');
+    for (const link of await shell.navLinks.all()) await expect(link).toHaveCSS('text-align', 'center');
+    const full = await shell.headerHeight();
+    const place = await shell.contentPlace();
+    await shell.scrollDown(400);
+    await expect.poll(() => shell.headerHeight()).toBeLessThan(full - 60);
+    expect(await shell.contentPlace()).toBe(place);
+    expect((await shell.header.boundingBox()).y).toBe(0);
+    await shell.skipToContent();
+    await expect(shell.main).toBeFocused();
+    await expect.poll(async () => await shell.contentTop() - await shell.headerHeight()).toBeGreaterThanOrEqual(0);
+    await shell.scrollDown(0);
+    await expect.poll(() => shell.headerHeight()).toBe(full);
+  });
+});
+
+matrix(() => {
   test('L2-017.4 hold the page still behind a dialog and keep its place', async ({ page, origin }) => {
     const plans = new RemovalPage(page, origin);
     const editor = new PlanEditor(page, origin);

@@ -32,6 +32,10 @@ export class AppShell {
     await this.skip.focus();
     await this.skip.click();
   }
+  enlargeText() { return this.page.evaluate(() => { document.documentElement.style.fontSize = '200%'; }); }
+  // Where the content would sit with the page at its top.
+  contentPlace() { return this.main.evaluate(main => Math.round(main.getBoundingClientRect().top + window.scrollY)); }
+  async headerHeight() { return (await this.header.boundingBox()).height; }
   // Where the content sits in the window, whichever element holds the scroll position.
   contentTop() { return this.main.evaluate(main => main.getBoundingClientRect().top); }
   scrollDown(distance) { return this.page.evaluate(top => window.scrollTo(0, top), distance); }

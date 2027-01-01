@@ -23,8 +23,23 @@ export function markSection(path = current) {
 }
 markSection();
 
-// Wrapped navigation can be taller than the minimum top bar.
-new ResizeObserver(([entry]) => {
-  const height = entry.borderBoxSize[0].blockSize;
-  document.documentElement.style.setProperty('--header-height', Math.ceil(height) + 'px');
+// Enlarged or wrapped navigation can be taller than the minimum top bar. Show it in full at the
+// top, then tighten it once the page has scrolled by the height this saves. A margin keeps the
+// place of that height, so nothing below the header moves.
+let spare = 0;
+function pin() {
+  // A dialog moves the scroll position from the window to the body.
+  const compact = spare > 0 && (scrollY || document.body.scrollTop) >= spare;
+  header.classList.toggle('compact', compact);
+  header.style.marginBlockEnd = compact ? spare + 'px' : '';
+}
+new ResizeObserver(() => {
+  header.classList.remove('compact');
+  const full = header.getBoundingClientRect().height;
+  header.classList.add('compact');
+  spare = full - header.getBoundingClientRect().height;
+  // Links within the page always clear the full header.
+  document.documentElement.style.setProperty('--header-height', Math.ceil(full) + 'px');
+  pin();
 }).observe(header, { box: 'border-box' });
+addEventListener('scroll', pin, { passive: true });
