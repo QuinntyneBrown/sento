@@ -139,6 +139,7 @@ matrix(() => {
       await guest.open(route);
       expect(guest.page.viewportSize()).toEqual(page.viewportSize());
       await expect.poll(() => guest.recovery.returnLink.isVisible()).toBe(true);
+      await expect(guest.recovery.returnLink).toHaveCSS('text-decoration-line', 'none');
       expect(await guest.recovery.message.isVisible()).toBe(true);
       expect(await guest.recovery.message.textContent() === 'Plan unavailable in this browser profile.').toBe(true);
       expect(await guest.rows.count()).toBe(0);
@@ -376,6 +377,8 @@ matrix(() => {
     for (const current of [view, peer]) {
       await expect(current.recovery.message).toHaveText('Plan unavailable in this browser profile.');
       await expect(current.rows).toHaveCount(0);
+      // The plan view's mock underlines this link. An address that never opened a plan leaves it plain.
+      await expect(current.recovery.returnLink).toHaveCSS('text-decoration-line', 'underline');
       await current.reload();
       await expect(current.recovery.message).toBeVisible();
       await current.recovery.returnToPlans();

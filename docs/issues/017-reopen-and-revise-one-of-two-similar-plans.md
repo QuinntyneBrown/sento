@@ -129,8 +129,14 @@ drops the visible state from the label, as in the
 [long goal mock](../mocks/pages/plan/edge.html). Its progress line still shows
 the count, and assistive technology still reads the state.
 
-Two pairs of mocks show one state differently. [plan / mobile](../mocks/pages/plan/mobile.html)
-omits the In progress label that [plan / default](../mocks/pages/plan/default.html)
-shows. [plan / error](../mocks/pages/plan/error.html) underlines the button that
-[plans / error](../mocks/pages/plans/error.html) leaves plain. The app follows
-the default view and the plain button. The owner needs to choose one of each.
+An open plan that is deleted elsewhere, and its address afterwards, underline the
+way back, as in [plan / error](../mocks/pages/plan/error.html). An address that
+never opened a plan in this browser keeps the plain button from
+[plans / error](../mocks/pages/plans/error.html). Both show the same message, so
+neither reveals more. The
+[private link tests](../../tests/acceptance/control-personal-data.spec.mjs) cover
+both.
+
+[plan / mobile](../mocks/pages/plan/mobile.html) omits the In progress label that
+[plan / default](../mocks/pages/plan/default.html) shows. The app follows the
+default view. The owner needs to choose one.

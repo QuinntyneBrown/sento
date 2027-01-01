@@ -137,8 +137,11 @@ export function showEditor(cards, source, catalog) {
     heading.tabIndex = -1;
     const warning = banner('warn', 'alert', 'Plan unavailable in this browser profile.');
     warning.setAttribute('role', 'alert');
+    const back = link('Return to my plans', '/plans', 'primary');
+    // A plan that was open here keeps its number in this history entry.
+    back.toggleAttribute('data-closed', Number.isSafeInteger(history.state?.plan));
     main.replaceChildren(node('span', 'Private to this browser', 'tag'), heading, warning,
-      link('Return to my plans', '/plans', 'primary'));
+      back);
     heading.focus();
     window.addEventListener('pageshow', event => {
       if (event.persisted) location.reload();

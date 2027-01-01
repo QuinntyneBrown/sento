@@ -46,7 +46,6 @@ decision yet. The app follows the middle column until one is recorded here.
 | Dark [placeholder text](../mocks/pages/library/default.html) measures 2.87:1 | L2-019.1, at least 4.5:1 | Lighten the colour in the mocks |
 | [Article, mobile](../mocks/pages/article/mobile.html) omits the picture credit | [Article, default](../mocks/pages/article/default.html) and L2-016.2 | Add the credit to the mobile mock |
 | [Plan, mobile](../mocks/pages/plan/mobile.html) omits In progress | [Plan, default](../mocks/pages/plan/default.html) | Use one label in both mocks |
-| [Plan, error](../mocks/pages/plan/error.html) underlines its return link | [Plans, error](../mocks/pages/plans/error.html) | Use one style in both mocks |
 | [Video, paused](../mocks/pages/video/paused.html) drops the speaker from the caption that [playing](../mocks/pages/video/playing.html) shows | L2-007.1, speaker changes in captions | Add Guide to the paused mock |
 | [Video, restored](../mocks/pages/video/restored.html) shows the 1:30 caption at 0:00 | L2-007.1, captions in time with the sound | Move the mock to 1:30 |
 | [Credits](../mocks/pages/credits/default.html) have no release disclosure | The required disclosure when opened from an example video | Add it to the mock |
