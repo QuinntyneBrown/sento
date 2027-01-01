@@ -1,5 +1,6 @@
 import { personalPlans, appendExercise } from './storage.js';
 import { address, validPlan } from './editor.js';
+import { markSection } from '../header.js';
 import { settle } from '../view.js';
 
 function button(label, action) {
@@ -65,11 +66,14 @@ export function planButton(activity, catalog) {
     window.addEventListener('pagehide', hide);
     dialog.onclose = () => {
       changes.close();
+      markSection();
       window.removeEventListener('pagehide', hide);
       dialog.remove();
     };
     main.append(dialog);
     dialog.showModal();
+    // The dialog works on saved plans, so their section leads until it closes.
+    markSection('/plans');
     load();
 
     function failure(message, action) {

@@ -13,11 +13,15 @@ const current = !service && {
   '': '/', explore: '/explore', lesson: '/explore', exercise: '/explore', credits: '/explore',
   guides: '/guides', plans: '/plans',
 }[section];
-for (const link of header.querySelectorAll('nav .row a')) {
-  if (link.pathname === current) {
-    link.setAttribute('aria-current', location.pathname === current ? 'page' : 'location');
+
+// Mark one section of the navigation. Without a path, return to the page's own.
+export function markSection(path = current) {
+  for (const link of header.querySelectorAll('nav .row a')) {
+    if (link.pathname === path) link.setAttribute('aria-current', location.pathname === path ? 'page' : 'location');
+    else link.removeAttribute('aria-current');
   }
 }
+markSection();
 
 // Wrapped navigation can be taller than the minimum top bar.
 new ResizeObserver(([entry]) => {

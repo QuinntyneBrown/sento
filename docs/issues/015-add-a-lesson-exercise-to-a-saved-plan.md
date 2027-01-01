@@ -69,3 +69,10 @@ Run the L2-010.4 command above against the [plan spec](../../tests/acceptance/ma
 ## Notes
 
 Parent — [012 — Build and protect a personal routine](012-build-and-protect-a-personal-routine.md). J02 in [journeys](../journeys.md) — Create a personal plan. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Current section behind the dialog
+
+The [add dialog mocks](../mocks/dialogs/add/default.html) mark My plans as the
+current section, because the dialog works on saved plans. The app now does so
+while the dialog is open and returns to Explore when it closes. L2-010.4
+checks both.

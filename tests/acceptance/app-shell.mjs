@@ -15,6 +15,8 @@ export class AppShell {
     this.recovery = new RecoveryPanel(this.main, retryLabel);
   }
   open(url) { return this.page.goto(url); }
+  // A modal dialog hides the navigation from assistive technology, so include hidden links.
+  section(name) { return this.page.locator('header nav a', { hasText: name }); }
   holdFormNavigation() {
     return this.page.evaluate(() => {
       document.addEventListener('submit', event => event.preventDefault(), { once: true });

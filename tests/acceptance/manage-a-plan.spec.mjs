@@ -237,8 +237,11 @@ matrix(() => {
     await expect(new PlanEditor(page, origin).result).toHaveText('Exercise added once.');
     await exercise.returnToPractice();
     await exercise.addToPlan();
+    await expect(chooser.section('My plans')).toHaveAttribute('aria-current', 'location');
+    await expect(chooser.section('Explore')).not.toHaveAttribute('aria-current');
     await chooser.dismiss();
     await expect(exercise.add).toBeFocused();
+    await expect(chooser.currentSection).toHaveText('Explore');
     await expect(exercise.status).toHaveCount(0);
     expect(await records(page)).toEqual([added, q]);
     await exercise.addToPlan();
