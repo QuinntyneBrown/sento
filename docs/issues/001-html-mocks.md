@@ -35,6 +35,24 @@ The checkout has no separate definition-of-done document. This checklist follows
 
 ## Differences that need the owner
 
+Write the choice and date in the last column. Captures come from the 4,326 in the
+last full sweep, and one capture can have several causes. Nothing is decided yet.
+The tables below explain each conflict.
+
+| Item | Captures | Choices | Owner's choice and date |
+|---|---:|---|---|
+| 1. Listen with care total, 21 or 20 min | 288 | Correct the mocks, give a step another minute, or accept | |
+| 2. Dark placeholder colour | 120 | Lighten it in the mocks, or accept | |
+| 3. Form actions below 576 px | 96 | Exempt short rows from L2-017.2, or accept | |
+| 4. Decoded picture while playing and paused | 40 | Accept the real frame, or ask for another approach | |
+| 5. Picture credit on the mobile article | 22 | Add it to the mobile mock, or accept | |
+| 6. Caption at 0:00 on the restored video | 22 | Move the mock to 1:30, or accept | |
+| 7. Release notice on credits opened from a video | 6 | Remove it, or amend L2-024.5 | |
+| 8. Which plan mock governs which width | 22 | Confirm the split at 576 px, or name one mock | |
+
+These items also account for every difference at 360, 430, 480, 640, 820, 1024, 1280
+and 1920 px, and at two device pixels per CSS pixel at 390 and 1440 px, in both themes.
+
 The candidate now differs from the mocks only where two sources disagree or a
 decoded video frame stands in for vector art. None of these has an owner
 decision yet. The app follows the middle column until one is recorded here.

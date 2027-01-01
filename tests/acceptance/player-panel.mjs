@@ -6,6 +6,7 @@ export class PlayerPanel {
   constructor(lesson) {
     this.page = lesson.page;
     this.video = lesson.main.locator('video');
+    this.stage = lesson.main.locator('.player-stage');
     this.previewCover = lesson.main.locator('.pause-preview-cover');
     this.state = lesson.main.getByRole('status');
     this.transcriptPanel = lesson.main.locator('details');
@@ -223,11 +224,11 @@ export class PlayerPanel {
       video.currentTime = seconds;
     }), seconds).then(() => undefined);
   }
-  // Count the pixels that differ between two screenshots of the picture.
-  async pictureDifference(first, second) {
+  // Count the pixels more than some colour levels apart in two screenshots of the picture.
+  async pictureDifference(first, second, levels = 0) {
     // The lesson's content policy blocks inline images, so compare them in an empty tab.
     const blank = await this.page.context().newPage();
-    const count = await blank.evaluate(async images => {
+    const count = await blank.evaluate(async ({ images, levels }) => {
       const [a, b] = await Promise.all(images.map(async image => {
         const picture = new Image();
         picture.src = image;
@@ -238,9 +239,9 @@ export class PlayerPanel {
       }));
       if (a.length !== b.length) return Infinity;
       let count = 0;
-      for (let i = 0; i < a.length; i += 4) if ([0, 1, 2].some(part => a[i + part] !== b[i + part])) count++;
+      for (let i = 0; i < a.length; i += 4) if ([0, 1, 2].some(part => Math.abs(a[i + part] - b[i + part]) > levels)) count++;
       return count;
-    }, [first, second].map(image => 'data:image/png;base64,' + image.toString('base64')));
+    }, { levels, images: [first, second].map(image => 'data:image/png;base64,' + image.toString('base64')) });
     await blank.close();
     return count;
   }

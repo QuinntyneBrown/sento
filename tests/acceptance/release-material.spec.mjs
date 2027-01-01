@@ -130,13 +130,17 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
           await player.activate(player.play);
           await player.nextFrame();
           await expect(player.previewCover).toHaveCount(0);
+          await player.activate(player.pause);
+          // The art rests at its drawn size every ten seconds.
+          await player.restAt(90);
+          const paused = await player.stage.screenshot();
           if (width === 1440) {
-            await player.activate(player.pause);
-            // The art rests at its drawn size every ten seconds.
-            await player.restAt(90);
-            expect(await player.pictureDifference(await player.video.screenshot(), ready), 'the paused frame matches the drawn picture').toBe(0);
-            await player.activate(player.play);
+            expect(await player.pictureDifference(paused, ready), 'the paused frame matches the drawn picture').toBe(0);
+          } else {
+            // A scaled frame softens edges. One that sits half a pixel away changes far more of them.
+            expect(await player.pictureDifference(paused, ready, 96), 'the paused frame keeps the drawn place').toBeLessThan(80);
           }
+          await player.activate(player.play);
           await player.finishPlayback();
           await expect(player.replay).toBeVisible();
           await expect(player.previewCover).toBeVisible();

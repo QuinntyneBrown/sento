@@ -50,10 +50,29 @@ export function player(title, { id, release, seconds }, activity, session) {
     credits.textContent = 'Media credits';
     panel.append(credits);
   }
+  // A browser draws the cover from a whole screen pixel but widens a video's picture to cover part
+  // pixels, which moves it. Give the picture the cover's place, rounded to whole pixels, so it
+  // doesn't jump sideways when playback begins.
+  function align() {
+    if (!video.videoWidth) return;
+    const { left, top, width, height } = video.parentElement.getBoundingClientRect();
+    const whole = length => Math.round(length * devicePixelRatio) / devicePixelRatio;
+    const scale = Math.min(width / video.videoWidth, height / video.videoHeight);
+    const x = left + scrollX, y = top + scrollY;
+    const wide = video.videoWidth * scale, tall = video.videoHeight * scale;
+    const across = whole(x) + (width - wide) / 2, down = (height - tall) / 2;
+    Object.assign(video.style, {
+      position: 'relative', top: whole(y) - y + 'px', objectFit: 'fill',
+      paddingInline: [whole(across) - x, x + width - whole(across + wide)].map(gap => Math.max(0, gap) + 'px').join(' '),
+      paddingBlock: down + 'px'
+    });
+  }
+  if (cover) new ResizeObserver(align).observe(video.parentElement);
   video.poster = (id === 'pause' && video.dataset.pauseCover) || source + '.png';
   let started = false;
   video.addEventListener('loadeddata', () => {
     started = true;
+    if (cover) align();
     cover?.remove();
   }, { once: true });
   const notice = panel.querySelector('[data-restored]');

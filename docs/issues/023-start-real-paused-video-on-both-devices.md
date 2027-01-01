@@ -247,6 +247,28 @@ allows no difference.
 
 The clips grew from 4.1 to 6.3 MB. The sound is the same stream, byte for byte.
 
+## Picture stays put when playback starts
+
+On phones, tablets and narrow windows the picture moved sideways by up to 0.7 px when the
+video replaced its cover. The browser draws the cover from a whole pixel, but it
+widens a video's picture to cover part pixels. The player now gives the picture
+the cover's place, rounded to whole device pixels, and repeats this when its size
+changes. Ordinary lesson videos have no drawn cover and keep their layout.
+
+| Width, one device pixel per CSS pixel | Moved before | Now | Pixels over 64 levels away, before | Now |
+|---:|---:|---:|---:|---:|
+| 320 | 0.46 | 0.06 | 379 | 176 |
+| 390 | 0.55 | 0.11 | 397 | 191 |
+| 576 | 0.47 | 0.04 | 435 | 237 |
+| 768 | 0.54 | 0.11 | 590 | 379 |
+| 992 | 0.58 | 0.06 | 647 | 131 |
+
+At real device scales of 1.5, 2 and 3 the sideways shift is the same or smaller at
+390, 430, 576, 768, 992 and 1440 px. An emulated scale rounds differently, so measure
+with the browser's own `--force-device-scale-factor`. Most of the pixels that still differ are
+one colour level away. 1440 px stays exact. The L2-016.2 preview check covers
+390 px and fails with the earlier player.
+
 ## Ending picture
 
 The [ended mock](../mocks/pages/video/ended.html) shows the same art as the ready
