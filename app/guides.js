@@ -58,13 +58,13 @@ export function guideProgress(guide, saved) {
   return box;
 }
 
-function session(guide, step, saved) {
+function session(guide, step, saved, leading) {
   const position = guide.steps.indexOf(step) + 1;
   const back = link('Back to outline', url(guide), 'quiet');
   let practice;
   return {
     card: step.card,
-    opening: position === 1,
+    opening: leading && position === 1,
     position: `Step ${position} of ${guide.steps.length}`,
     back(style = 'quiet') {
       back.className = style;
@@ -164,7 +164,7 @@ export async function openGuide(catalog, id, occurrence) {
     const step = steps.find(item => item.id === occurrence);
     if (!step) return { missing: true };
     if (!saved || (step !== current && !saved.includes(step.id))) throw Error('Unavailable step');
-    return session(guide, step, saved);
+    return session(guide, step, saved, guide === guides[0]);
   }
   const list = node('ol', '', 'stack steps');
   list.setAttribute('role', 'list');

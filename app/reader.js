@@ -149,7 +149,7 @@ async function openLesson(retrying = false) {
         // The step number is known before its lesson arrives.
         const step = main.querySelector('.tag');
         if (step) step.textContent = 'Guided learning · ' + session.position.split(' of ')[0];
-        // The mocks keep a plan's opening step in Guided plans and show later steps as library lessons.
+        // The mocks keep the leading plan's opening step in Guided plans and show every other step as a library lesson.
         if (!session.opening) markSection('/explore');
         route = session.card.format === 'exercise' ? 'exercise' : 'lesson';
         id = session.card.id;

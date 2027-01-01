@@ -146,6 +146,7 @@ matrix(() => {
     await guide.choose('Resume · ' + empathy[0]);
     for (const [index, title] of empathy.entries()) {
       await expect(guide.title).toHaveText(title);
+      await expect(guide.currentSection).toHaveText('Explore');
       await expect(guide.count).toContainText(index + ' of 6 complete');
       expect(await guide.fits()).toBe(true);
       await guide.twice(guide.complete);

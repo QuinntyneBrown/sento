@@ -53,7 +53,7 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Verification
 
-On `c91c464` the new 390 light cases in `tests/acceptance/follow-a-plan.spec.mjs` failed because the first lesson had no Mark step complete button. Rerun the criterion commands above across both sizes and themes. The candidate advances once after retry and all seven steps of Listen with care pass in order.
+On `c91c464` the new 390 light cases in `tests/acceptance/follow-a-plan.spec.mjs` failed because the first lesson had no Mark step complete button. Rerun the criterion commands above across both sizes and themes. The candidate advances once after retry and all six steps of Listen with care pass in order.
 
 Before publication run the guided and disclosure cases, `npm run readiness` and `npm test`. The candidate uses existing Sento components and tokens. Step 5 needs no new primitives. Keep steps 3–4 open for review of the shared first article and actual video lengths against the frames. Repeat with admitted content, signed editorial and rights evidence, assistive technology and real devices before closing. No journey credit yet.
 
@@ -70,3 +70,9 @@ place every [later step](../mocks/pages/video/signals-step-2.html) and the
 follows that rule. Back to outline still leads to the plan. Later steps stay at
 their `/guides` addresses, so the owner may prefer Guided plans throughout. That
 would need the later mocks changed.
+
+Listen with care opens on its own lesson now, and its
+[opening step](../mocks/pages/article/listen-step-1.html) is under Explore in
+the mocks. Only the first plan in the index keeps its opening step under Guided
+plans. The L2-008.4 second-sequence test failed on that step without the change.
+At 1440 px the step went from 7,830 differing pixels to 0.
