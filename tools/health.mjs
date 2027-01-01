@@ -157,8 +157,10 @@ function incident(row, now) {
       'First failure ' + moment(row.first, now)]
     : [`${moment(row.opened, now)} UTC`, row.resource, 'Open', 'First failure ' + moment(row.first, now),
       row.resource === 'Video delivery' ? 'Check media origin' : 'Check delivery origin'];
-  return `<div class="line" role="listitem">${parts.join(' · ')}${row.resolved
-    ? `<span class="visually-hidden"> · Opened ${moment(row.opened, now)}</span>` : ''}</div>`;
+  // The visible line stays one run of text. The dated times follow it for screen readers and scripts.
+  const dated = [['Opened', row.opened], ['First failure', row.first], ['Resolved', row.resolved]].filter(([, time]) => time)
+    .map(([label, time]) => ` · ${label} <time datetime="${time}">${time.slice(0, 10)} ${clockTime(time)} UTC</time>`);
+  return `<div class="line" role="listitem">${parts.join(' · ')}<span class="visually-hidden">${dated.join('')}</span></div>`;
 }
 
 function traffic(logs, metrics) {

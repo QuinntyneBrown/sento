@@ -54,6 +54,8 @@ export class HealthPage extends AppShell {
   review = this.main.getByText('Load review');
   counts = this.main.getByRole('group').getByRole('listitem');
   history = this.main.getByRole('list').first().getByRole('listitem');
+  // Every incident time as a date a script can read, in document order.
+  incidentTimes() { return this.history.locator('time').evaluateAll(times => times.map(time => time.dateTime)); }
   refreshButton = this.main.getByRole('button', { name: 'Refresh' });
   refresh() { return this.refreshButton.click(); }
   showCounts() { return this.main.getByText('One probe per minute.').click(); }

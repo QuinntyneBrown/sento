@@ -63,6 +63,8 @@ matrix(() => {
       await ui.open(job.url);
       await expect(ui.alerts).toHaveCount(1);
       await expect(ui.history).toContainText('Open');
+      const [opened, first] = ['2026-01-01T10:03:00.000Z', '2026-01-01T10:01:00.000Z'];
+      expect(await ui.incidentTimes()).toEqual([opened, first]);
       await job.minute();
       await ui.holdFormNavigation();
       await ui.refresh();
@@ -76,6 +78,7 @@ matrix(() => {
       await ui.recovery.restore();
       await expect(ui.alerts).toHaveCount(0);
       for (const label of ['Resolved', '10:01', '10:03', '10:07']) await expect(ui.history).toContainText(label);
+      expect(await ui.incidentTimes()).toEqual([opened, first, '2026-01-01T10:07:00.000Z']);
       await job.minute();
       expect(job.alerts.map(event => event.state)).toEqual(['Open', 'Resolved']);
       expect(await ui.fits()).toBe(true);

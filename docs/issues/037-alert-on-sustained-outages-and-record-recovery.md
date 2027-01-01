@@ -109,3 +109,7 @@ that styling without `aria-current`.
 Each incident is one run of text. Separate time elements shifted a separator
 by less than a pixel from the [health mock](../mocks/pages/health/default.html).
 An older time still names its day.
+
+The opening, first failure and recovery times follow that line as visually hidden
+`time` elements with full dates, so scripts and screen readers can read them.
+The L2-023.2 test checks their `datetime` values.
