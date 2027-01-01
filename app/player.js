@@ -18,7 +18,7 @@ export function player(title, { id, release, seconds }, activity, session) {
   const error = panel.querySelector('[data-video-error]');
   const frame = panel.querySelector('.player');
   const caption = panel.querySelector('.caption');
-  const stage = [panel.querySelector('.player-stage'), seek, panel.querySelector('.player-controls')];
+  const stage = [panel.querySelector('.player-stage'), seek.parentElement, panel.querySelector('.player-controls')];
   const ended = panel.querySelector('[data-ended]');
   const play = panel.querySelector('.transport');
   const retry = error.querySelector('button');

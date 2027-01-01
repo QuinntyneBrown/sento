@@ -38,7 +38,8 @@ html {
 
 .sento header nav a[aria-current] { font-weight: 600; }
 
-.sento header nav a:active {
+/* Every link that looks like a button shows the button's pressed ring. */
+.sento :is(header nav a, .lesson-meta a, .lesson-credits, .quiet, a.primary, a.outline):active {
   box-shadow: inset 0 0 0 var(--focus-ring-width) var(--swatch-dd975d);
 }
 
@@ -113,6 +114,20 @@ html {
 }
 .sento .guide-card a.primary { position: relative; }
 .sento .guide-card a:focus-visible { outline-color: var(--swatch-163f36); }
+.sento .guide-card a.row:active { background: none; }
+
+/* The link covers its whole card, so the card draws the focus ring for it. */
+.sento .guide-card a.row:focus-visible {
+  outline-width: 0;
+  box-shadow: none;
+}
+.sento .guide-card:has(a.row:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--measure-4px);
+}
+.sento .guide-card:has(a.row:focus-visible):not(:hover) {
+  box-shadow: 0 0 0 var(--measure-4px) var(--surface);
+}
 
 .sento :focus-visible {
   outline-color: var(--color-focus-ring);
@@ -174,7 +189,8 @@ body.sento:has(> main > dialog[open]) {
 
 /* Until the first frame, show only the art and its message. Controls return
    whenever a pointer or the keyboard is in the player. */
-.sento .player[data-buffering]:not(:hover, :focus-within) > :is(input, .caption, .player-controls),
+.sento .player[data-buffering]:not(:hover, :focus-within) > :is(.seek, .caption, .player-controls),
+.sento .player[data-buffering]:not(:hover, :focus-within) .seek > input,
 .sento details[data-loading]:not(:has(summary:focus-visible)) > summary {
   position: absolute;
   inline-size: 1px;
@@ -260,10 +276,21 @@ body.sento:has(> main > dialog[open]) {
   color: var(--on-action);
 }
 
-/* Keep the seek hit area while using the design's 24px track slot. */
-.sento .player input[type=range] {
+/* The design gives the seek track a 24px slot. Its hit area is taller, so the slot draws the focus ring. */
+.sento .seek:not([hidden]) {
+  display: flex;
+  align-items: center;
+  block-size: var(--measure-24px);
+  margin: var(--measure-2px);
+}
+.sento .player .seek input {
   min-block-size: var(--target-comfortable);
-  margin-block: calc(var(--measure-2px) - (var(--target-comfortable) - var(--measure-24px)) / 2);
+  margin: 0;
+}
+.sento .player .seek input:focus-visible { outline-width: 0; }
+.sento .seek:has(:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--white);
+  outline-offset: var(--measure-4px);
 }
 
 .sento input[type=checkbox]:focus-visible {

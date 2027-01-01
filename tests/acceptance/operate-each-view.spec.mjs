@@ -305,6 +305,39 @@ matrix(() => {
     });
   });
 
+  test('L2-019.1 pressed links, focused cards and the seek slider show the approved states', async ({ page, origin }) => {
+    const access = new AccessView(page);
+    for (const [path, count] of [['/', 3], ['/lesson/focus', 3], ['/exercise/body-scan', 1]]) {
+      await access.visit(origin + path);
+      await access.linkButtons.nth(count - 1).waitFor();
+      for (const control of await access.linkButtons.all()) {
+        expect.soft(await access.pressedShadow(control), path).toBe('rgb(221, 151, 93) 0px 0px 0px 3px inset');
+      }
+    }
+
+    await access.visit(origin + '/lesson/focus');
+    await access.seek.waitFor();
+    await access.press('Tab');
+    await access.focusControl(access.seek);
+    expect(await access.ring(access.seekSlot)).toBe(3);
+    expect(await access.ring(access.seek)).toBe(0);
+    expect((await access.seekSlot.boundingBox()).height).toBe(24);
+    expect((await access.seek.boundingBox()).height).toBe(44);
+
+    await access.visit(origin + '/guides');
+    await access.guideLink.waitFor();
+    expect(await access.ring(access.guideCard)).toBe(0);
+    await access.press('Tab');
+    await access.focusControl(access.guideLink);
+    expect(await access.ring(access.guideCard)).toBe(3);
+    expect(await access.ring(access.guideLink)).toBe(0);
+
+    await access.visit(origin + '/explore');
+    await access.lessonCard.waitFor();
+    await access.hoverControl(access.lessonCard);
+    await expect(access.lessonCardTitle).toHaveCSS('text-decoration-line', 'none');
+  });
+
   test('L2-019.2 finish both plans and seek by tap or click', async ({ page, origin, hasTouch }) => {
     const access = new AccessView(page);
     await journeys(page, origin, async (target, action) => {

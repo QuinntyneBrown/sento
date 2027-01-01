@@ -159,6 +159,13 @@ export class AccessView {
     this.badge = page.locator('[data-state]');
     this.controls = page.locator('dialog[open] button:enabled, body:not(:has(dialog[open])) :is(button:enabled,a[href],textarea,input:enabled,summary):not(.skip)');
     this.video = page.locator('video');
+    this.seek = page.getByRole('slider', { name: 'Seek' });
+    this.seekSlot = this.seek.locator('..');
+    this.linkButtons = page.getByRole('main').locator('a:is(.primary, .outline, .quiet, .lesson-credits):visible');
+    this.guideCard = page.locator('.guide-card').first();
+    this.guideLink = this.guideCard.getByRole('link', { name: /^View outline/ });
+    this.lessonCard = page.locator('.grid a.card').first();
+    this.lessonCardTitle = this.lessonCard.getByRole('heading');
   }
   // Read the painted edge of a native box against the surface beside it.
   async edgeContrast(target) {
@@ -178,6 +185,23 @@ export class AccessView {
   }
   focusControl(target) { return target.focus(); }
   hoverControl(target) { return target.hover(); }
+  // Hold the pointer down, read the painted shadow, then let go elsewhere so nothing opens.
+  async pressedShadow(target) {
+    await target.scrollIntoViewIfNeeded();
+    await target.hover();
+    await this.page.mouse.down();
+    const shadow = await target.evaluate(el => getComputedStyle(el).boxShadow);
+    await target.evaluate(() => addEventListener('click', event => event.preventDefault(), { once: true, capture: true }));
+    await this.page.mouse.up();
+    return shadow;
+  }
+  // The width of the focus ring an element draws, or 0 when it draws none.
+  ring(target) {
+    return target.evaluate(el => {
+      const { outlineStyle, outlineWidth } = getComputedStyle(el);
+      return outlineStyle === 'none' ? 0 : parseFloat(outlineWidth);
+    });
+  }
   async activate(target, action, touch) {
     if (touch) await target.tap();
     else await target.click();

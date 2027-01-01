@@ -11,11 +11,6 @@
 .sento .card[data-topic="regulate"] { background: var(--swatch-c0e3d8); }
 .sento .card[data-topic="reflect"] { background: var(--swatch-f5d1db); }
 
-.sento .card:is(:hover, :focus) h3 {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
 .sento form[role="search"] {
   align-items: end;
   gap: var(--space-3);

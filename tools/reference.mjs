@@ -23,7 +23,7 @@ export const referenceStyles = [
     ['emotions', 'ffcfaa', '163f36'], ['patterns', 'd6ddfa', '163f36'], ['empathy', 'e3eab8', '163f36'],
     ['regulate', 'c0e3d8', '163f36'], ['reflect', 'f5d1db', '163f36'], ['hover', '285d52', 'ffffff'],
   ].map(([name, background, text]) =>
-    `.sento [data-sample=${name}] { background: var(--swatch-${background}); color: var(--swatch-${text}); }`),
+    `.sento [data-sample=${name}][data-sample] { background: var(--swatch-${background}); color: var(--swatch-${text}); }`),
   '.sento span[data-sample] { border-radius: var(--measure-14px); padding: var(--measure-12px); }',
   '.sento [data-sample=pressed] { box-shadow: inset 0 0 0 var(--measure-3px) var(--swatch-dd975d); }',
   '.sento [data-sample=third] { width: 33.33333333333333%; }',

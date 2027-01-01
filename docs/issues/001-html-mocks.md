@@ -35,8 +35,8 @@ The checkout has no separate definition-of-done document. This checklist follows
 
 ## Differences that need the owner
 
-Write the choice and date in the last column. Captures come from the 4,326 in the
-last full sweep, and one capture can have several causes. Nothing is decided yet.
+Write the choice and date in the last column. Captures come from the 4,348
+recorded so far, and one capture can have several causes. Nothing is decided yet.
 The tables below explain each conflict.
 
 | Item | Captures | Choices | Owner's choice and date |
@@ -52,6 +52,8 @@ The tables below explain each conflict.
 
 These items also account for every difference at 360, 430, 480, 640, 820, 1024, 1280
 and 1920 px, and at two device pixels per CSS pixel at 390 and 1440 px, in both themes.
+Hover, keyboard focus and press add no item to this list.
+[042](042-verify-contrast-touch-targets-and-reduced-motion.md#hover-focus-and-press) records what they showed.
 
 The candidate now differs from the mocks only where two sources disagree or a
 decoded video frame stands in for vector art. None of these has an owner

@@ -85,6 +85,25 @@ Run the mapped tests after `npm ci`, followed by `npm run readiness` and `npm te
 
 The candidate suite exercises both plans, measures rendered target boxes and contrast, samples hover and focus, and uses axe-core A and AA rules on the states in `tests/acceptance/access-views.mjs`. Each scan attaches unresolved automated checks as `manual-review`. Browser coverage uses synthetic content in Chromium at 390 × 844 with touch emulation and 1440 × 900, both light and dark. The manifest sweep covers mock layout separately.
 
+## Hover, focus and press
+
+The resting views were compared with the mocks long before their controls were. Each
+control was hovered, focused from the keyboard and pressed beside its mock. These
+differed and now match:
+
+| Control | Before | Now |
+|---|---|---|
+| Links drawn as buttons | No change when pressed | The mocks' 3px inset ring |
+| Guided plan cards | Ring around the words View outline, and a block behind them when pressed | Ring around the whole card, which is what opens |
+| Seek slider | Ring around the 44px hit area | Ring around the 24px slot. The hit area is still 44px |
+| Library cards | Title underlined on hover and focus | Only the mocks' edge or ring |
+| Hover sample in the local design reference | Lost its color under a pointer | Keeps it |
+
+Dragging the slider still lands on tenths of a second, where the mock moves in whole
+seconds. `L2-019.1 pressed links` in
+[the browser spec](../../tests/acceptance/operate-each-view.spec.mjs) covers the first
+four rows.
+
 ## Independent review still required
 
 Record the exact revision, device, OS, browser, assistive technology and version, theme, state, criterion, result and reviewer for each row. Include evidence for any not-applicable decisions and rerun affected states after fixes. Keep release held through 040 and 041, content approval, device checks and the complete WCAG 2.2 A and AA review.
