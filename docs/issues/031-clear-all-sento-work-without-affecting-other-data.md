@@ -62,3 +62,12 @@ After integration with 030, the same test checks Resume on Home before clearing,
 ## Notes
 
 Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J18 in [journeys](../journeys.md) — Remove personal data. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Failed dialog text
+
+A dialog that showed a failure grew in place and moved. Chromium kept its
+description from the earlier layout, so the text sat one pixel higher than in
+the [failed mock](../mocks/dialogs/clear/failed.html). The delete, clear,
+discard and add dialogs now lay their text out again when their content changes. Focus
+still returns to the same control. L2-014.3 compares the failed dialog with a
+fresh layout.

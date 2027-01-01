@@ -1,5 +1,5 @@
 import { savedGuides } from '../guides.js';
-import { banner, icon, landscape, link, loading, node, problem, progressBar, row, setProgress } from '../view.js';
+import { banner, icon, landscape, link, loading, node, problem, progressBar, row, setProgress, settle } from '../view.js';
 import { personalPlans, savePlan, discardRecord, clearWork } from './storage.js';
 import { disclosure } from './disclosure.js';
 
@@ -684,6 +684,7 @@ function confirmation({ question, selection, detail, action, busy, retry = actio
     confirm.setAttribute('aria-busy', 'true');
     // Stack the actions while the write is pending.
     actions.after(cancel, confirm);
+    settle(dialog);
     cancel.focus();
     try {
       records = await run(pending.signal);
@@ -698,6 +699,7 @@ function confirmation({ question, selection, detail, action, busy, retry = actio
       confirm.className = 'danger';
       confirm.removeAttribute('aria-busy');
       actions.append(cancel, confirm);
+      settle(dialog);
       cancel.focus();
     }
     if (!records) {

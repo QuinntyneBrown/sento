@@ -30,6 +30,17 @@ export class AppShell {
     await this.skip.focus();
     await this.skip.click();
   }
+  // True when an open dialog looks the same after the browser lays the whole page out again.
+  async settled(dialog) {
+    const before = await dialog.screenshot({ animations: 'disabled' });
+    await this.page.evaluate(async () => {
+      for (const zoom of ['1.5', '']) {
+        document.documentElement.style.zoom = zoom;
+        await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+      }
+    });
+    return before.equals(await dialog.screenshot({ animations: 'disabled' }));
+  }
   myPlans() { return this.page.getByRole('banner').getByRole('link', { name: 'My plans' }).click(); }
   fits() { return this.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth); }
 }

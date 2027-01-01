@@ -112,3 +112,12 @@ export function setProgress(bar, done, label) {
   bar.setAttribute('aria-label', label);
   bar.firstElementChild.style.width = 100 * done / bar.getAttribute('aria-valuemax') + '%';
 }
+
+// Lay a dialog's text out afresh after its content changes. A new height moves
+// the dialog, and lines the browser keeps can sit a pixel off.
+export function settle(dialog) {
+  const stack = dialog.firstElementChild;
+  const focused = document.activeElement;
+  stack.replaceChildren(...stack.childNodes);
+  if (stack.contains(focused)) focused.focus({ preventScroll: true });
+}

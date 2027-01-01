@@ -277,6 +277,7 @@ matrix(() => {
       if (fault !== 'concurrent add') {
         await expect(chooser.recovery.message).toContainText('Nothing changed');
         await expect(chooser.recovery.retry).toBeFocused();
+        expect(await chooser.settled(chooser.dialog)).toBe(true);
         await expect(exercise.status).toHaveCount(0);
         expect(await records(page)).toEqual([p, q]);
         await chooser.recovery.restore();

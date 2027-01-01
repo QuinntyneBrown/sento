@@ -439,6 +439,7 @@ matrix(() => {
     await editor.denyTransaction();
     await plans.confirmation.confirmClear();
     await expect(plans.recovery.message).toContainText('Your records are intact');
+    expect(await plans.settled(plans.confirmation.dialog)).toBe(true);
     await editor.abortOnce('clear');
     await plans.confirmation.confirmClear();
     await expect(plans.confirmation.clear).toBeEnabled();

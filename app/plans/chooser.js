@@ -1,5 +1,6 @@
 import { personalPlans, appendExercise } from './storage.js';
 import { address, validPlan } from './editor.js';
+import { settle } from '../view.js';
 
 function button(label, action) {
   const control = document.createElement('button');
@@ -56,6 +57,7 @@ export function planButton(activity, catalog) {
       create.hidden = active;
       busy.hidden = !active;
       cancel.className = active ? 'outline' : '';
+      settle(dialog);
     }
     const changes = new BroadcastChannel('sento-plan-removal');
     changes.onmessage = () => cancel.click();
@@ -81,6 +83,7 @@ export function planButton(activity, catalog) {
         action();
       });
       destinations.replaceChildren(alert, retry);
+      settle(dialog);
       retry.focus();
     }
 
@@ -99,6 +102,7 @@ export function planButton(activity, catalog) {
           option.disabled = duplicate;
           return option;
         }));
+        settle(dialog);
       } catch {
         failure('Couldn’t load plans. Allow storage and try again.', load);
       }
