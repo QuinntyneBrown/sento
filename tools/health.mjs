@@ -138,7 +138,7 @@ const clockTime = time => time.slice(11, 16);
 // Name the day only when it isn't today, so an old incident can't look current.
 function moment(time, now) {
   const today = time.slice(0, 10) === new Date(now).toISOString().slice(0, 10);
-  return `<time datetime="${time}">${today ? '' : time.slice(0, 10) + ' '}${clockTime(time)}</time>`;
+  return (today ? '' : time.slice(0, 10) + ' ') + clockTime(time);
 }
 
 function condition({ active, bad, good }, recovered) {

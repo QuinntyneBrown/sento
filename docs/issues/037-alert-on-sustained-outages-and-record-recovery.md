@@ -105,3 +105,7 @@ Two controls have no place in the mocks, so they stay out of the resting layout:
 An older incident names its day so it can't be read as current. The mocks mark
 Home as active although Health belongs to no learner section. The page repeats
 that styling without `aria-current`.
+
+Each incident is one run of text. Separate time elements shifted a separator
+by less than a pixel from the [health mock](../mocks/pages/health/default.html).
+An older time still names its day.
