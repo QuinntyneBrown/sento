@@ -122,3 +122,15 @@ editor always shows it.
 
 Progress bars use the design system's track, and checkboxes use the browser's
 border. The L2-019.1 check reads that border from the painted pixels.
+
+Reloading an open plan keeps its number, as in the
+[loading mock](../mocks/pages/plan/loading.html). A goal over 100 characters
+drops the visible state from the label, as in the
+[long goal mock](../mocks/pages/plan/edge.html). Its progress line still shows
+the count, and assistive technology still reads the state.
+
+Two pairs of mocks show one state differently. [plan / mobile](../mocks/pages/plan/mobile.html)
+omits the In progress label that [plan / default](../mocks/pages/plan/default.html)
+shows. [plan / error](../mocks/pages/plan/error.html) underlines the button that
+[plans / error](../mocks/pages/plans/error.html) leaves plain. The app follows
+the default view and the plain button. The owner needs to choose one of each.

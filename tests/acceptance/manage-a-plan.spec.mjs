@@ -75,6 +75,20 @@ matrix(() => {
     });
   }
 
+  test('L2-010.1 number a reloading plan and keep a long goal unlabelled', async ({ page, origin }) => {
+    const editor = new PlanEditor(page, origin);
+    const plans = new PersonalPlanPage(page, origin);
+    await editor.open();
+    await editor.enter('Notice one breath before I answer. '.repeat(4));
+    await editor.select();
+    await editor.save();
+    await expect(plans.badge).toHaveAttribute('data-state', 'In progress');
+    await expect(plans.stateLabel).toHaveCSS('width', '1px');
+    await plans.reloadHeld();
+    await expect(plans.loading).toContainText('Loading personal progress…');
+    await expect(plans.kicker).toHaveText('Personal plan · 01');
+  });
+
   test('L2-010.2 links all errors and retains valid values', async ({ page, origin }) => {
     const editor = new PlanEditor(page, origin);
     const plans = new PersonalPlanPage(page, origin);

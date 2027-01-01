@@ -84,6 +84,11 @@ export function loadingLesson() {
   return status;
 }
 
+// Number a plan once its place in the list is known.
+export function planLabel(number) {
+  return 'Personal plan' + (Number.isSafeInteger(number) ? ' · ' + String(number).padStart(2, '0') : '');
+}
+
 const skies = {
   emotions: '--swatch-d6ddfa', regulate: '--swatch-f5d1db', empathy: '--swatch-c0e3d8',
   patterns: '--swatch-e3eab8', reflect: '--swatch-ffcfaa',

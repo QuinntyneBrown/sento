@@ -1,5 +1,5 @@
 import { savedGuides } from '../guides.js';
-import { banner, icon, landscape, link, loading, node, problem, progressBar, row, setProgress, settle } from '../view.js';
+import { banner, icon, landscape, link, loading, node, planLabel, problem, progressBar, row, setProgress, settle } from '../view.js';
 import { personalPlans, savePlan, discardRecord, clearWork } from './storage.js';
 import { disclosure } from './disclosure.js';
 
@@ -102,7 +102,7 @@ export function showEditor(cards, source, catalog) {
     const editor = view.name === 'editor';
     // A plan page brings its own heading.
     kicker.hidden = title.hidden = view.name === 'plan' && !!records;
-    kicker.textContent = editor ? 'Personal practice' : view.name === 'plan' ? 'Personal plan' : 'Private to this browser';
+    kicker.textContent = editor ? 'Personal practice' : view.name === 'plan' ? planLabel(history.state?.plan) : 'Private to this browser';
     title.textContent = !editor ? view.name === 'plan' ? 'Personal plan' : 'My plans'
       : editing ? 'Edit your plan' : 'Build your plan';
     form.hidden = !editor;
@@ -313,6 +313,8 @@ export function showEditor(cards, source, catalog) {
     const plans = records.filter(record => validPlan(record));
     const index = plans.findIndex(record => record.id === view.id);
     if (!validPlan(plans[index], titles)) return view.id === linked ? unavailable() : showList();
+    // Number the loading view too when this address reloads.
+    if (location.hash.startsWith('#plan-')) history.replaceState({ ...history.state, plan: index + 1 }, '');
     const open = planPage(plans[index], index + 1);
     saved.replaceChildren(open);
     open.querySelector('h1').after(result);
@@ -477,7 +479,9 @@ export function showEditor(cards, source, catalog) {
   function planPage(record, number) {
     const page = node('article', '', 'plan');
     const tag = node('span', '', 'tag');
-    tag.dataset.name = 'Personal plan · ' + String(number).padStart(2, '0');
+    tag.dataset.name = planLabel(number);
+    // A goal that fills the page leaves no room for the state. Its progress line shows the same.
+    tag.toggleAttribute('data-brief', record.goal.length > 100);
     const heading = node('h1', record.goal);
     heading.id = 'plan-' + record.id;
     heading.tabIndex = -1;
@@ -610,7 +614,8 @@ function labelState(tag, state, quiet = tag.hasAttribute('data-quiet')) {
   tag.dataset.state = state;
   tag.toggleAttribute('data-quiet', quiet);
   const { name } = tag.dataset;
-  tag.replaceChildren(...quiet ? [name, node('span', ' · ' + state, 'visually-hidden')] : [name + ' · ' + state]);
+  const brief = quiet || tag.hasAttribute('data-brief');
+  tag.replaceChildren(...brief ? [name, node('span', ' · ' + state, 'visually-hidden')] : [name + ' · ' + state]);
 }
 
 function progressOf(record) {

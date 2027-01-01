@@ -1,5 +1,5 @@
 import { validExercise, showPractice } from './exercise/practice.js';
-import { interruption, landscape, link, loading, loadingLesson, node, row } from './view.js';
+import { interruption, landscape, link, loading, loadingLesson, node, planLabel, row } from './view.js';
 
 const main = document.querySelector('main');
 const hasText = value => typeof value === 'string' && value.trim().length > 0;
@@ -98,7 +98,7 @@ async function openLesson(retrying = false) {
   if (route === 'plans') {
     const plan = location.hash.startsWith('#plan-');
     const draft = location.hash === '#goal' || new URLSearchParams(location.search).has('exercise');
-    const [kicker, title, label] = plan ? ['Personal plan', 'Personal plan', 'Loading personal progress…']
+    const [kicker, title, label] = plan ? [planLabel(history.state?.plan), 'Personal plan', 'Loading personal progress…']
       : draft ? ['Personal practice', 'Build your plan', 'Loading exercises…']
         : ['Private to this browser', 'My plans', 'Loading my plans…'];
     main.classList.toggle('narrow', plan || draft);

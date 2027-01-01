@@ -113,6 +113,15 @@ export class PersonalPlanPage extends AppShell {
     this.progress = this.rows.getByRole('progressbar');
     this.empty = this.main.getByRole('heading', { name: 'Start with one small step.' });
     this.create = this.main.getByRole('link', { name: 'Create personal plan' });
+    this.badge = this.rows.locator('[data-state]');
+    this.stateLabel = this.badge.locator('span');
+    this.kicker = this.main.locator('.tag').first();
+    this.loading = this.main.getByRole('status');
+  }
+  // Reload while the catalogue never answers.
+  async reloadHeld() {
+    await this.page.route('**/catalog.json', () => {});
+    await this.page.reload({ waitUntil: 'commit' });
   }
   // Return to the list from an open or unavailable plan.
   async list() {
