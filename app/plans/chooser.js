@@ -1,7 +1,7 @@
 import { personalPlans, appendExercise } from './storage.js';
 import { address, validPlan } from './editor.js';
 import { markSection } from '../header.js';
-import { settle } from '../view.js';
+import { openDialog, settle } from '../view.js';
 
 function button(label, action) {
   const control = document.createElement('button');
@@ -71,7 +71,7 @@ export function planButton(activity, catalog) {
       dialog.remove();
     };
     main.append(dialog);
-    dialog.showModal();
+    openDialog(dialog);
     // The dialog works on saved plans, so their section leads until it closes.
     markSection('/plans');
     load();

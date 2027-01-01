@@ -1,5 +1,5 @@
 import { savedGuides } from '../guides.js';
-import { banner, icon, landscape, link, loading, node, planLabel, problem, progressBar, row, setProgress, settle } from '../view.js';
+import { banner, icon, landscape, link, loading, node, openDialog, planLabel, problem, progressBar, row, setProgress, settle } from '../view.js';
 import { personalPlans, savePlan, discardRecord, clearWork } from './storage.js';
 import { disclosure } from './disclosure.js';
 
@@ -715,6 +715,6 @@ function confirmation({ question, selection, detail, action, busy, retry = actio
     dialog.close();
   };
   document.querySelector('main').append(dialog);
-  dialog.showModal();
+  openDialog(dialog);
   return { cancel: cancel.onclick };
 }

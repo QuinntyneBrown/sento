@@ -122,6 +122,13 @@ html {
 .sento .lesson-art img:has(+ svg) { opacity: 0; }
 .sento .lesson-art img + svg { position: absolute; inset: 0 0 auto; }
 
+/* The page holds still behind a dialog. Here the body carries the design's wrapper class. */
+html:has(body.sento > main > dialog[open]) { overflow: hidden; }
+body.sento:has(> main > dialog[open]) {
+  height: var(--measure-100vh);
+  overflow: hidden;
+}
+
 .sento .loading-art { block-size: var(--measure-180px); }
 
 .sento :is(.player, .player-stage) { position: relative; }

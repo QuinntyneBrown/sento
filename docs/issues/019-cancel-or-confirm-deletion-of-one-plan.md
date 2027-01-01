@@ -84,3 +84,10 @@ Delete, discard, clear and add dialogs match their default, busy and failed
 HTML states. Focus stays on Cancel while a removal is pending and after it
 fails, so a repeated Enter never retries a deletion. The failure explains that
 nothing was removed and keeps the retry beside Cancel.
+
+The page behind a dialog no longer scrolls. The design system cuts the page to
+the window while a dialog is open, but its rule expects a wrapper inside the
+body and the app puts that class on the body itself. Closing the dialog returns
+the page to the same place. This also removed the last faint differences behind
+the add and clear dialogs. The L2-017.4 dialog test first failed in all four
+cases because the page behind still scrolled.

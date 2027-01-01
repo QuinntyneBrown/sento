@@ -32,14 +32,25 @@ export class AppShell {
     await this.skip.focus();
     await this.skip.click();
   }
+  // Where the content sits in the window, whichever element holds the scroll position.
+  contentTop() { return this.main.evaluate(main => main.getBoundingClientRect().top); }
+  scrollDown(distance) { return this.page.evaluate(top => window.scrollTo(0, top), distance); }
+  async wheel(distance) {
+    await this.page.mouse.move(5, 200);
+    await this.page.mouse.wheel(0, distance);
+    await this.page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+  }
   // True when an open dialog looks the same after the browser lays the whole page out again.
   async settled(dialog) {
     const before = await dialog.screenshot({ animations: 'disabled' });
     await this.page.evaluate(async () => {
+      // The page shows through the dialog's corners, and zooming can move it.
+      const place = document.body.scrollTop;
       for (const zoom of ['1.5', '']) {
         document.documentElement.style.zoom = zoom;
         await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
       }
+      document.body.scrollTop = place;
     });
     return before.equals(await dialog.screenshot({ animations: 'disabled' }));
   }

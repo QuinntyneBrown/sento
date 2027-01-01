@@ -126,3 +126,28 @@ export function settle(dialog) {
   stack.replaceChildren(...stack.childNodes);
   if (stack.contains(focused)) focused.focus({ preventScroll: true });
 }
+
+// Hold the page still behind a dialog, as the design does, and keep the reader's place.
+// The page is cut to the window while the dialog is open, which drops its scroll position.
+export function openDialog(dialog) {
+  const { scrollX: left, scrollY: top } = window;
+  const close = dialog.close;
+  let held = true;
+  const release = () => {
+    if (!held) return;
+    held = false;
+    scrollTo({ left, top, behavior: 'instant' });
+  };
+  dialog.close = value => {
+    close.call(dialog, value);
+    release();
+  };
+  // Escape closes the dialog a moment before its close event, which would show the page's top.
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    dialog.close();
+  });
+  dialog.addEventListener('close', release, { once: true });
+  dialog.showModal();
+  document.body.scrollTop = top;
+}

@@ -355,6 +355,40 @@ matrix(() => {
 });
 
 matrix(() => {
+  test('L2-017.4 hold the page still behind a dialog and keep its place', async ({ page, origin }) => {
+    const plans = new RemovalPage(page, origin);
+    const editor = new PlanEditor(page, origin);
+    await editor.open();
+    await editor.enter('Pause before replying');
+    await editor.select();
+    await editor.save();
+    await expect(editor.result).toHaveText('Plan saved in this browser.');
+    await page.setViewportSize({ width: page.viewportSize().width, height: 420 });
+    await plans.visit();
+    await plans.openPlan(0);
+    await plans.scrollDown(150);
+    for (const dismiss of ['Cancel', 'Escape']) {
+      await plans.remove.scrollIntoViewIfNeeded();
+      const held = await plans.contentTop();
+      expect(held).toBeLessThan(0);
+      await plans.request();
+      await expect(plans.confirmation.dialog).toBeVisible();
+      expect(await plans.contentTop()).toBe(held);
+      await plans.wheel(200);
+      expect(await plans.contentTop()).toBe(held);
+      expect(await page.evaluate(() => document.documentElement.scrollHeight === innerHeight)).toBe(true);
+      expect((await plans.header.boundingBox()).y).toBe(0);
+      if (dismiss === 'Cancel') await plans.confirmation.cancel();
+      else await plans.confirmation.escape();
+      await expect(plans.confirmation.dialog).toHaveCount(0);
+      expect(await plans.contentTop()).toBe(held);
+      await plans.wheel(-40);
+      expect(await plans.contentTop()).toBeGreaterThan(held);
+    }
+  });
+});
+
+matrix(() => {
   test('L2-019.1 an unchecked box keeps a visible boundary', async ({ page, origin }) => {
     const access = new AccessView(page);
     const editor = new PlanEditor(page, origin);
