@@ -419,7 +419,7 @@ matrix(() => {
     await guide.visit();
     await guide.startPlan();
     await guide.markComplete();
-    await expect(guide.count).toHaveText('1 of 7 complete');
+    await expect(guide.count).toContainText('1 of 7 complete');
     await editor.open();
     await editor.create('Notice a signal');
     await plans.openPlan(0);
@@ -444,7 +444,7 @@ matrix(() => {
     await expect(plans.confirmation.clear).toBeEnabled();
     await expect(plans.confirmation.cancelButton).toBeFocused();
     await guide.visit();
-    await expect(guide.count).toHaveText('1 of 7 complete');
+    await expect(guide.count).toContainText('1 of 7 complete');
     expect((await editor.plans())[0].items[0].done).toBe(true);
     await expect(home.resume).toBeVisible();
     await plans.confirmation.clearTwice();
@@ -455,7 +455,7 @@ matrix(() => {
     await expect(home.main).toHaveAttribute('aria-busy', 'false');
     await expect(home.resume).toBeHidden();
     await expect(guide.start).toBeVisible();
-    await expect(guide.count).toHaveText('0 of 7 complete');
+    await expect(guide.count).toContainText('0 of 7 complete');
     await page.reload();
     await expect(plans.empty).toBeVisible();
     expect(await editor.plans()).toEqual([]);

@@ -51,10 +51,8 @@ function progressText(guide, saved) {
 
 export function guideProgress(guide, saved) {
   const total = guide.steps.length, done = saved?.length ?? 0;
-  const label = node('strong');
-  const count = node('span', progressText(guide, saved));
-  count.dataset.count = '';
-  label.append(count, ' · ' + Math.round(100 * done / total) + '%');
+  const label = node('strong', progressText(guide, saved) + ' · ' + Math.round(100 * done / total) + '%');
+  label.dataset.count = '';
   const box = node('div', '', 'stack');
   box.append(label, progressBar(done, total, 'Completed steps'));
   return box;
@@ -169,7 +167,7 @@ export async function openGuide(catalog, id, occurrence) {
   }
   const list = node('ol', '', 'stack steps');
   list.setAttribute('role', 'list');
-  for (const { id, card } of steps) {
+  for (const [index, { id, card }] of steps.entries()) {
     const done = saved?.includes(id);
     const item = node('li', '', 'line row between');
     const name = done ? link(card.title, url(guide, { id }), 'quiet') : node('span', '', 'quiet');
@@ -177,7 +175,7 @@ export async function openGuide(catalog, id, occurrence) {
       name.setAttribute('aria-label', 'Review · ' + card.title);
       name.prepend(icon('check'));
       item.append(node('span', '✓ ', 'visually-hidden'));
-    } else name.append(node('span', card.title, 'ordinal'));
+    } else name.textContent = `${index + 1} ${card.title}`;
     // The format stays available to assistive technology beside the visible time.
     const time = node('span');
     time.append(node('span', ` · ${formats[card.format]} · `, 'visually-hidden'), card.minutes + ' min');

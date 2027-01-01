@@ -40,7 +40,7 @@ async function journeys(page, origin, activate) {
   await guide.visit();
   await activate(guide.start);
   for (let step = 1; step <= 7; step++) {
-    await expect(guide.count).toHaveText((step - 1) + ' of 7 complete');
+    await expect(guide.count).toContainText((step - 1) + ' of 7 complete');
     if (step === 2) {
       const player = new PlayerPanel(guide);
       await activate(player.play);
@@ -54,7 +54,7 @@ async function journeys(page, origin, activate) {
       await expect(player.paragraphs.first()).toBeVisible();
     }
     await activate(guide.complete);
-    await expect(guide.count).toHaveText(step + ' of 7 complete');
+    await expect(guide.count).toContainText(step + ' of 7 complete');
     await activate(step < 7 ? guide.next : guide.completedLink);
   }
   await expect(guide.completedTitle).toBeVisible();
@@ -156,7 +156,7 @@ matrix(() => {
         .observe(el, { childList: true });
     });
     await guide.markComplete();
-    await expect(guide.count).toHaveText('1 of 7 complete');
+    await expect(guide.count).toContainText('1 of 7 complete');
     expect(await count.evaluate(el => el.isConnected && el.getAttribute('aria-live'))).toBe('polite');
     expect(await page.evaluate(() => window.updates)).toEqual(['1 of 7 complete']);
   });
@@ -270,7 +270,7 @@ matrix(() => {
     await views(page, origin, info, async state => {
       expect.soft(await page.evaluate(measure), state).toEqual({ small: [], contrast: [] });
       if (state === 'invalid') await expect(access.alert).toContainText('Enter a goal');
-      if (state === 'complete') await expect(access.badge).toHaveText('Complete');
+      if (state === 'complete') await expect(access.badge).toHaveText(/^Personal plan · \d\d · Complete$/);
       const controls = access.controls;
       const seen = new Set();
       for (const control of await controls.all()) {

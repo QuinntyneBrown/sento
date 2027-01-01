@@ -372,7 +372,7 @@ matrix(() => {
           await guide.advance();
         }
         const count = steps + ' of 7 complete';
-        await expect(guide.count).toHaveText(count);
+        await expect(guide.count).toContainText(count);
         const url = page.url();
         await player.activate(player.play);
         if (label !== 'Video') {
@@ -406,9 +406,9 @@ matrix(() => {
         expect(requests.length).toBeGreaterThan(0);
         expect(requests.every(path => path.endsWith('.' + extension))).toBe(true);
         await expect(page).toHaveURL(url);
-        await expect(guide.count).toHaveText(count);
+        await expect(guide.count).toContainText(count);
         await guide.showOutline();
-        await expect(guide.count).toHaveText(count);
+        await expect(guide.count).toContainText(count);
       });
     }
   }
@@ -509,7 +509,7 @@ matrix(() => {
     await lesson.recovery.restore();
     await expect(lesson.title).toHaveText('Feelings in focus');
     await expect(lesson.title).toBeFocused();
-    await expect(guide.count).toHaveText('1 of 7 complete');
+    await expect(guide.count).toContainText('1 of 7 complete');
   });
 
   test('L2-020.2 missing guide lesson offers discovery and the unchanged outline', async ({ page, origin }) => {
@@ -519,7 +519,7 @@ matrix(() => {
     await guide.visit();
     await guide.startPlan();
     await guide.markComplete();
-    await expect(guide.count).toHaveText('1 of 7 complete');
+    await expect(guide.count).toContainText('1 of 7 complete');
     for (const explore of [false, true]) {
       await guide.visit('signals/missing-step?release=v1');
       await expect(lesson.recovery.message).toContainText('Lesson unavailable');
@@ -532,7 +532,7 @@ matrix(() => {
         await guide.browse();
         await guide.choose('View outline · Know your signals');
       } else await guide.showOutline();
-      await expect(guide.count).toHaveText('1 of 7 complete');
+      await expect(guide.count).toContainText('1 of 7 complete');
       await expect(guide.rows.filter({ hasText: '✓' })).toHaveCount(1);
     }
   });
@@ -715,17 +715,17 @@ matrix(() => {
     await expect(guide.recovery.message).toHaveText('Progress wasn’t saved. Allow storage in this browser and retry.');
     await guide.showOutline();
     await expect(guide.recovery.message).toHaveText('Progress wasn’t saved. Allow storage in this browser and retry.');
-    await expect(guide.count).toHaveText('1 of 7 complete');
+    await expect(guide.count).toContainText('1 of 7 complete');
     await expect(guide.resume).toBeVisible();
     await guide.deny();
     await guide.retryStep();
     await expect(guide.recovery.retry).toBeFocused();
-    await expect(guide.count).toHaveText('1 of 7 complete');
+    await expect(guide.count).toContainText('1 of 7 complete');
     await guide.retryStep();
-    await expect(guide.count).toHaveText('2 of 7 complete');
+    await expect(guide.count).toContainText('2 of 7 complete');
     await expect(guide.recovery.message).toHaveCount(0);
     await page.reload();
-    await expect(guide.count).toHaveText('2 of 7 complete');
+    await expect(guide.count).toContainText('2 of 7 complete');
     expect(await guide.fits()).toBe(true);
     await guide.visit('empathy');
     await expect(guide.start).toBeVisible();

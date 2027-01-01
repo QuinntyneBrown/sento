@@ -42,11 +42,11 @@ matrix(() => {
     await home.home();
     await home.choose('Follow a guided plan');
     await guide.choose('View outline · Know your signals');
-    await expect(guide.count).toHaveText('0 of 7 complete');
+    await expect(guide.count).toContainText('0 of 7 complete');
     await guide.startPlan();
     await expect(guide.title).toHaveText(steps[0]);
     await guide.markComplete();
-    await expect(guide.count).toHaveText('1 of 7 complete');
+    await expect(guide.count).toContainText('1 of 7 complete');
 
     const player = new PlayerPanel(lesson);
     await player.block('mp4');
@@ -59,7 +59,7 @@ matrix(() => {
     const speech = 'Guide: Before a talk, your heart beats faster.';
     await expect(player.paragraphs.first()).toBeVisible();
     await expect(player.paragraphs.first()).toHaveText('Before a talk · ' + speech);
-    await expect(guide.count).toHaveText('1 of 7 complete');
+    await expect(guide.count).toContainText('1 of 7 complete');
     await player.restore('mp4');
     await player.measure(player.retry);
     await expect(player.state).toHaveText('Playing');
@@ -68,10 +68,10 @@ matrix(() => {
     await expect.poll(async () => (await player.sample())?.delta).toBeGreaterThanOrEqual(2);
     await expect(lesson.recovery.message).toBeHidden();
     await expect(player.paragraphs.first()).toBeVisible();
-    await expect(guide.count).toHaveText('1 of 7 complete');
+    await expect(guide.count).toContainText('1 of 7 complete');
     await expect(player.restored).toHaveText('Video restored. Your progress is unchanged.');
     await page.reload();
-    await expect(guide.count).toHaveText('1 of 7 complete');
+    await expect(guide.count).toContainText('1 of 7 complete');
 
     const fresh = await restart();
     const returning = new HomePage(fresh, origin);
@@ -82,19 +82,19 @@ matrix(() => {
     await resumed.choose('Resume learning · Know your signals');
     for (let i = 1; i < steps.length; i++) {
       await expect(resumed.title).toHaveText(steps[i]);
-      await expect(resumed.count).toHaveText(i + ' of 7 complete');
+      await expect(resumed.count).toContainText(i + ' of 7 complete');
       if ([2, 4, 6].includes(i)) {
         await expect(exercise.steps.first()).toBeVisible();
         await expect(exercise.finish).toHaveCount(0);
       }
       await resumed.markComplete();
-      await expect(resumed.count).toHaveText((i + 1) + ' of 7 complete');
+      await expect(resumed.count).toContainText((i + 1) + ' of 7 complete');
       if (i < 6) await resumed.choose('Next · ' + steps[i + 1]);
     }
     await resumed.choose('View completed plan');
     await expect(resumed.title).toHaveText('Know your signals');
     await expect(resumed.main).toContainText('Plan complete');
-    await expect(resumed.count).toHaveText('7 of 7 complete');
+    await expect(resumed.count).toContainText('7 of 7 complete');
     await expect(resumed.reviews).toHaveText(steps);
   });
 });
@@ -187,7 +187,7 @@ matrix(() => {
     await expect(plan.box('Switch seats')).not.toBeChecked();
     await saved.toggle(0, 'Switch seats');
     await expect(plan.notice.message).toHaveText('2 of 2 complete · 100%');
-    await expect(plan.badge).toHaveText('Complete');
+    await expect(plan.badge).toHaveText(/^Personal plan · \d\d · Complete$/);
     await expect(plan.review).toBeVisible();
     await saved.request();
     await expect(saved.confirmation.dialog).toHaveAccessibleName('Delete “' + revision + '”?');

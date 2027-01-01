@@ -85,16 +85,12 @@ html {
   white-space: nowrap;
 }
 
-/* Plan steps carry their number inside the step name. */
 .sento .steps {
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: step;
 }
-.sento .steps > li { counter-increment: step; }
 .sento :is(.steps, .plan) .quiet { gap: var(--space-2); }
-.sento .steps .ordinal::before { content: counter(step) " "; }
 
 .sento .guide-card {
   position: relative;

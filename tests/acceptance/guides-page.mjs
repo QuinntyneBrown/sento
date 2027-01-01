@@ -35,6 +35,7 @@ export class OutlinePage extends GuidesPage {
   retryStep() { return this.recovery.retry.click(); }
   explanation = this.main.getByText('Saved in this browser only');
   rows = this.main.getByRole('listitem');
+  stepNames = this.rows.locator('.quiet');
   uncheck = this.main.getByRole('button', { name: 'Uncheck this step' });
   reviews = this.main.getByRole('link', { name: /^Review ·/ });
   resume = this.main.getByRole('link', { name: /^Resume ·/ });

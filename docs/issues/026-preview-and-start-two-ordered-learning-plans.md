@@ -105,3 +105,9 @@ first save, and the [Listen with care mock](../mocks/pages/outline/empathy.html)
 omits it. That mock also has six steps. The candidate catalogue and the
 L2-008.1 test have seven, starting with What is this feeling. Both conflicts
 need the owner's decision.
+
+Each step's number and title are now one run of text. A list counter drew them
+apart, which shifted some letters from the [outline mock](../mocks/pages/outline/default.html)
+by less than a pixel. The steps keep their list semantics. The plan label in
+[017](017-reopen-and-revise-one-of-two-similar-plans.md) and the exercise's
+Optional label follow the same rule.

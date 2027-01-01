@@ -16,7 +16,7 @@ matrix(() => {
     await exercise.open();
     await expect(exercise.title).toHaveText(bodyScan.title);
     await expect(exercise.text(bodyScan.finish)).toBeVisible();
-    for (const value of [bodyScan.skill, bodyScan.purpose, 'Practice · 3 min', 'Optional', bodyScan.prompt]) {
+    for (const value of [bodyScan.skill, bodyScan.purpose, 'Practice · 3 min', 'Optional · Only for you', bodyScan.prompt]) {
       await expect(exercise.text(value)).toBeVisible();
     }
     await expect(exercise.steps).toHaveText(bodyScan.actions);
@@ -196,7 +196,7 @@ matrix(() => {
       await exercise.recovery.restore();
       await expect(exercise.title).toBeFocused();
       await expect(exercise.title).toHaveText(name);
-      for (const text of [topic, activity.purpose, 'Practice · 3 min', activity.finish, 'Optional', activity.prompt,
+      for (const text of [topic, activity.purpose, 'Practice · 3 min', activity.finish, 'Optional · Only for you', activity.prompt,
         'Keep the answer in your thoughts. Nothing is recorded.']) {
         await expect(exercise.text(text)).toBeVisible();
       }

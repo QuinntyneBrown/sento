@@ -93,7 +93,8 @@ export function showEditor(cards, source, catalog) {
 
   // One message at a time. The plan's state stays available to assistive technology.
   function quietState(quiet) {
-    saved.querySelector('[data-state]')?.parentElement.classList.toggle('visually-hidden', quiet);
+    const tag = saved.querySelector('[data-state]');
+    if (tag) labelState(tag, tag.dataset.state, quiet);
   }
 
   function show(next) {
@@ -475,12 +476,8 @@ export function showEditor(cards, source, catalog) {
 
   function planPage(record, number) {
     const page = node('article', '', 'plan');
-    const tag = node('span', 'Personal plan · ' + String(number).padStart(2, '0'), 'tag');
-    const state = node('span');
-    state.dataset.state = '';
-    const suffix = node('span', ' · ');
-    suffix.append(state);
-    tag.append(suffix);
+    const tag = node('span', '', 'tag');
+    tag.dataset.name = 'Personal plan · ' + String(number).padStart(2, '0');
     const heading = node('h1', record.goal);
     heading.id = 'plan-' + record.id;
     heading.tabIndex = -1;
@@ -530,7 +527,7 @@ export function showEditor(cards, source, catalog) {
 
     function update() {
       const done = record.items.every(item => item.done);
-      state.textContent = done ? 'Complete' : 'In progress';
+      labelState(tag, done ? 'Complete' : 'In progress');
       complete.hidden = another.hidden = !done;
       subtitle.textContent = done ? 'Review exercises' : 'Your exercises';
       progress.update(record);
@@ -606,6 +603,14 @@ export function validPlan(record, titles) {
     record.items.every(item => typeof item?.id === 'string' && item.id.length > 0 &&
       Object.keys(item).length === 2 && typeof item.done === 'boolean' && (!titles || titles.has(item.id))) &&
     new Set(record.items.map(item => item.id)).size === record.items.length;
+}
+
+// Draw the visible label as one run of text, so its letters space evenly.
+function labelState(tag, state, quiet = tag.hasAttribute('data-quiet')) {
+  tag.dataset.state = state;
+  tag.toggleAttribute('data-quiet', quiet);
+  const { name } = tag.dataset;
+  tag.replaceChildren(...quiet ? [name, node('span', ' · ' + state, 'visually-hidden')] : [name + ' · ' + state]);
 }
 
 function progressOf(record) {
