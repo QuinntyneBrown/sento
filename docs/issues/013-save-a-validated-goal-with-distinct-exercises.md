@@ -106,3 +106,12 @@ Below 576 px the form's stacked rows also stacked the save failure, which put
 its icon above the message. The alert now keeps them side by side, as the
 [editor error mock](../mocks/pages/editor/error.html) does. The L2-021.1 and
 L2-021.2 cases check it at each size. The actions still stack for L2-017.2.
+
+## Long exercise names on a narrow phone
+
+At 320 px Compare two moments moves below its checkbox on one line, as the
+[editor mock](../mocks/pages/editor/default.html) draws it. It wrapped beside the
+checkbox before, which made the list 13 px shorter. The stacked actions hid
+this, because the page differed anyway. Each capture of the library and editor
+now has a check that undoes the recorded decisions, so nothing else can hide
+behind them.

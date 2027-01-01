@@ -211,6 +211,24 @@ matrix(() => {
     }
   });
 
+  test('L2-017.1 narrow forms and empty results keep the approved spacing', async ({ page, origin }) => {
+    const editor = new PlanEditor(page, origin);
+    const library = new DiscoveryPage(page, origin);
+    await page.setViewportSize({ width: 320, height: 640 });
+    await editor.open();
+    // A name too long to sit beside its checkbox moves below it on one line.
+    const long = await editor.labelOffset(/Compare two moments/);
+    expect(long.below).toBeGreaterThanOrEqual(0);
+    expect(long.lines).toBe(1);
+    expect((await editor.labelOffset(/Switch seats/)).below).toBeLessThan(0);
+    expect(await editor.fits()).toBe(true);
+    await library.open();
+    await library.search('zz404');
+    await expect(library.empty).toBeVisible();
+    expect(await library.spaceAfterEmpty()).toBe(16);
+    expect(await library.fits()).toBe(true);
+  });
+
   test('L2-017.3 wrapped actions stay centred at 200%', async ({ page, origin }) => {
     const access = new AccessView(page);
     await page.setViewportSize({ width: 320, height: 640 });

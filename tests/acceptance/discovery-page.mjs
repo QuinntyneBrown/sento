@@ -14,11 +14,20 @@ export class DiscoveryPage extends AppShell {
   pressRefresh() { return this.refresh.press('Enter'); }
   refreshResults() { return this.refresh.click(); }
   formItems = this.main.locator('form > *');
+  // Space between the empty result and the end of the page's content.
+  async spaceAfterEmpty() {
+    return this.emptyPanel.evaluate(panel => {
+      const main = panel.closest('main');
+      return main.getBoundingClientRect().bottom - parseFloat(getComputedStyle(main).paddingBottom)
+        - panel.getBoundingClientRect().bottom;
+    });
+  }
   constructor(page, origin) {
     super(page, origin);
     this.titles = this.main.getByRole('heading', { level: 3 });
     this.input = this.main.getByRole('searchbox', { name: 'Search by title or topic' });
     this.empty = this.main.getByRole('heading', { name: 'No lessons found' });
+    this.emptyPanel = this.main.locator('#empty');
     this.links = this.main.getByRole('link').filter({ visible: true });
     this.count = this.main.getByRole('status');
   }

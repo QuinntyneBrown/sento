@@ -240,11 +240,6 @@ body.sento:has(> main > dialog[open]) {
     grid-template-columns: minmax(0, 1fr);
     align-items: stretch;
   }
-
-  .sento fieldset label.line {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-  }
 }
 
 /* The browser's placeholder reads clearly on the light field only. */

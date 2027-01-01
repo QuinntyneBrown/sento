@@ -102,8 +102,9 @@ the total to equal its steps.
 
 The outline shows Saved in this browser only without the padlock, as its mock
 does. The plan editor keeps the padlock. L2-013.2 needs that notice before the
-first save, and the [Listen with care mock](../mocks/pages/outline/empathy.html)
-omits it. That conflict needs the owner's decision.
+first save. The [Listen with care mock](../mocks/pages/outline/empathy.html) shows
+a learner who has already started Know your signals, so it has no notice. The
+app follows both. It drops the notice once this browser holds saved work.
 
 Listen with care has the mock's six steps. The candidate had an extra opening
 lesson, What is this feeling, that no criterion asks for. Know your signals

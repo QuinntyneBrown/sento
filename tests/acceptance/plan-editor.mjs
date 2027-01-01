@@ -36,6 +36,16 @@ export class PlanEditor extends AppShell {
     await this.begin();
     await this.goal.fill(value);
   }
+  // The text's start relative to its checkbox.
+  labelOffset(name) {
+    return this.choice(name).evaluate(box => {
+      const text = document.createRange();
+      text.selectNodeContents(box.labels[0]);
+      text.setStartAfter(box);
+      const [line] = text.getClientRects(), mark = box.getBoundingClientRect();
+      return { below: line.top - mark.bottom, lines: text.getClientRects().length };
+    });
+  }
   choice(name) { return this.form.getByRole('checkbox', { name }); }
   remove(name) { return this.choice(name).uncheck(); }
   add(name) { return this.choice(name).check(); }

@@ -47,6 +47,9 @@
   display: none;
 }
 
+/* A search without matches keeps the space of its empty list, as the design does. */
+.sento #empty:not([hidden]) ~ .grid:empty { display: grid; }
+
 .sento main:has(#failure:not([hidden])) > .between { position: absolute; }
 
 /* Refresh waits beside Clear all until a pointer or the keyboard reaches it. */
