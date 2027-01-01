@@ -132,9 +132,11 @@ export function guidedPlan(guide, intent) {
         }
         if (saved !== undefined && (!Array.isArray(saved) ||
             new Set(saved).size !== saved.length ||
-            !Array.from(saved).every(id => guide.steps.some(step => step.id === id)))) {
+            !Array.from(saved).every(id => typeof id === 'string'))) {
           throw Error('Invalid progress');
         }
+        // A newer edition can drop a step. Keep the progress on the steps that remain.
+        saved = saved?.filter(id => guide.steps.some(step => step.id === id));
         if (intent?.step && intent.done !== saved.includes(intent.step)) {
           if (!intent.done) {
             saved = saved.filter(id => id !== intent.step);

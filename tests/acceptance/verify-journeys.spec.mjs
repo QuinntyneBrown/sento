@@ -28,7 +28,7 @@ matrix(() => {
     await home.choose('Explore topics');
     await library.select('Name emotions');
     await expect(library.title).toHaveText('Name emotions');
-    await expect(library.count).toHaveText('5 results');
+    await expect(library.count).toHaveText('4 results');
     await library.search('zz404');
     await expect(library.count).toHaveText('0 results');
     await expect(library.empty).toBeVisible();

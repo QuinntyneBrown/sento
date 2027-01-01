@@ -180,7 +180,7 @@ matrix(() => {
       const video = { 'body-cues': 'Feelings in focus', 'pause-before-replying': 'A moment to pause' };
       const signals = 'Know your signals', care = 'Listen with care';
       const plans = {
-        'body-cues': [signals, care], patterns: [signals], empathy: [care],
+        'body-cues': [signals], patterns: [signals], empathy: [care],
         'pause-before-replying': [signals, care], reflection: [care],
       };
       await expect(library.titles).toHaveText([title, name, video[id], ...plans[id]].filter(Boolean).sort((a, b) => a.localeCompare(b, 'en')));

@@ -188,8 +188,8 @@ matrix(() => {
   });
 
   const plans = [
-    ['Know your signals', 'signals', 'Name emotions · Notice patterns · Self-regulation', 'find patterns'],
-    ['Listen with care', 'empathy', 'Name emotions · Practice empathy · Self-regulation · Reflection', 'reflect on the exchange'],
+    ['Know your signals', 'signals', 'Name emotions · Notice patterns · Self-regulation', 'find patterns', 7, 22],
+    ['Listen with care', 'empathy', 'Practice empathy · Self-regulation · Reflection', 'reflect on the exchange', 6, 18],
   ];
 
   test('L2-002.1 reject broken guide references and recover the full index', async ({ page, origin }) => {
@@ -206,23 +206,24 @@ matrix(() => {
     const library = new DiscoveryPage(page, origin);
     const guide = new OutlinePage(page, origin);
     await library.open();
-    for (const [title, id, , objective] of plans) {
+    for (const [title, id, topics, objective, steps, minutes] of plans) {
+      const [topic] = topics.split(' · ');
       await library.select('All topics');
       await library.search(title);
       await expect(library.titles).toHaveText([title]);
-      await library.select('Name emotions');
+      await library.select(topic);
       await library.search('  ' + title.toUpperCase() + '  ');
       await expect(library.titles).toHaveText([title]);
       const card = library.card(title);
       await card.open();
       await expect(page).toHaveURL(origin + '/guides/' + id + '?release=v1');
       await expect(guide.title).toHaveText(title);
-      await expect(guide.main).toContainText('7 steps · 22 min');
-      await expect(guide.rows).toHaveCount(7);
+      await expect(guide.main).toContainText(steps + ' steps · ' + minutes + ' min');
+      await expect(guide.rows).toHaveCount(steps);
       await expect(guide.start).toBeVisible();
       await library.back();
       await expect(card.link).toBeFocused();
-      await expect(library.title).toHaveText('Name emotions');
+      await expect(library.title).toHaveText(topic);
       await expect(library.titles).toHaveText([title]);
       await library.search(objective);
       await expect(library.titles).toHaveText([title]);
@@ -252,7 +253,7 @@ matrix(() => {
         const card = library.card(title);
         const plan = related.find(([name]) => name === title);
         await expect(card.topics).toHaveText(plan ? plan[2] : topic);
-        await expect(card.details).toHaveText(plan ? 'Plan · 22 min' : title === video ? 'Video · 1 min' :
+        await expect(card.details).toHaveText(plan ? `Plan · ${plan[5]} min` : title === video ? 'Video · 1 min' :
           title === article ? 'Article · 4 min' : 'Exercise · 3 min');
         const lesson = await card.open();
         await expect(lesson.title).toHaveText(title);
@@ -380,10 +381,10 @@ matrix(() => {
       }
       if (label === 'Build a personal plan') await expect(new PlanEditor(page, origin).goal).toBeFocused();
       if (label === 'Follow a guided plan') {
-        for (const name of ['Know your signals', 'Listen with care']) {
+        for (const [name, steps] of [['Know your signals', 7], ['Listen with care', 6]]) {
           await guide.choose(name);
           await expect(guide.title).toHaveText(name);
-          await expect(guide.rows).toHaveCount(7);
+          await expect(guide.rows).toHaveCount(steps);
           await expect(guide.start).toBeVisible();
           await page.goBack();
         }

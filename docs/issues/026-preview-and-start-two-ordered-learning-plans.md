@@ -96,15 +96,20 @@ follows the action to a populated Explore result list.
 The plan index, outline and step pages follow their HTML mocks. The index uses
 illustrated cards. The outline numbers each step, shows its time and keeps the
 format available to assistive technology. Totals come from the catalogue, so
-they differ from the illustrative 24 and 21 minutes. Listen with care keeps
-its shared first step.
+they differ from the illustrative 24 and 21 minutes.
 
 The outline shows Saved in this browser only without the padlock, as its mock
 does. The plan editor keeps the padlock. L2-013.2 needs that notice before the
 first save, and the [Listen with care mock](../mocks/pages/outline/empathy.html)
-omits it. That mock also has six steps. The candidate catalogue and the
-L2-008.1 test have seven, starting with What is this feeling. Both conflicts
-need the owner's decision.
+omits it. That conflict needs the owner's decision.
+
+Listen with care has the mock's six steps. The candidate had an extra opening
+lesson, What is this feeling, that no criterion asks for. Know your signals
+still teaches it. L2-008.2 still finds a lesson and an exercise for all five
+skills. Progress saved against the longer plan keeps its remaining steps. The
+L2-009.1 test for that fails without the change, because the saved record was
+refused. The two plans share Take one breath, so the check that progress stays
+within one plan now finishes that exercise in Know your signals.
 
 Each step's number and title are now one run of text. A list counter drew them
 apart, which shifted some letters from the [outline mock](../mocks/pages/outline/default.html)

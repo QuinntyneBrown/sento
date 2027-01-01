@@ -69,6 +69,23 @@ export class OutlinePage extends GuidesPage {
       };
     });
   }
+  // Swap one saved step ID for another in every started plan.
+  rename(from, to) {
+    return this.page.evaluate(([from, to]) => new Promise((resolve, reject) => {
+      const open = indexedDB.open('sento');
+      open.onerror = () => reject(open.error);
+      open.onsuccess = () => {
+        const tx = open.result.transaction('guided', 'readwrite');
+        tx.objectStore('guided').openCursor().onsuccess = ({ target: { result } }) => {
+          if (!result) return;
+          result.update(result.value.map(id => id === from ? to : id));
+          result.continue();
+        };
+        tx.oncomplete = () => resolve(open.result.close());
+        tx.onabort = () => reject(tx.error);
+      };
+    }), [from, to]);
+  }
   interrupt() {
     return this.page.evaluate(() => {
       const put = IDBObjectStore.prototype.put;

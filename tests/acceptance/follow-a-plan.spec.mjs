@@ -12,7 +12,7 @@ import { DiscoveryPage } from './discovery-page.mjs';
 const first = 'What is this feeling?';
 const signals = [first, 'Feelings in focus', 'Body scan', 'When a pattern repeats',
   'Compare two moments', 'A pause before replying', 'Take one breath'];
-const empathy = [first, 'Another point of view', 'Switch seats', 'A moment to pause',
+const empathy = ['Another point of view', 'Switch seats', 'A moment to pause',
   'Take one breath', 'Looking back with care', 'One small discovery'];
 
 matrix(() => {
@@ -35,7 +35,7 @@ matrix(() => {
     const guide = new OutlinePage(page, origin);
     for (const [title, objective, titles, formats] of [
       ['Know your signals', 'Connect body cues', signals, 'aveaeae'],
-      ['Listen with care', 'Practice perspective', empathy, 'aaeveae']
+      ['Listen with care', 'Practice perspective', empathy, 'aeveae']
     ]) {
       await guide.browse();
       await expect(guide.title).toHaveText('Learn at your pace');
@@ -45,7 +45,7 @@ matrix(() => {
       const minutes = { a: 4, v: 1, e: 3 };
       const labels = { a: 'Article', v: 'Video', e: 'Exercise' };
       const total = [...formats].reduce((sum, key) => sum + minutes[key], 0);
-      await expect(guide.main).toContainText('7 steps · ' + total + ' min');
+      await expect(guide.main).toContainText(titles.length + ' steps · ' + total + ' min');
       await expect(guide.rows).toHaveText(titles.map((name, i) =>
         (i + 1) + ' ' + name + ' · ' + labels[formats[i]] + ' · ' + minutes[formats[i]] + ' min'));
       expect(await guide.fits()).toBe(true);
@@ -139,21 +139,40 @@ matrix(() => {
     const guide = new OutlinePage(page, origin);
     await guide.visit('empathy');
     await guide.startPlan();
-    await expect(guide.title).toHaveText(first);
+    await expect(guide.title).toHaveText(empathy[0]);
     await guide.visit('empathy/try-pause');
     await expect(guide.recovery.message).toContainText('Plan unavailable');
     await guide.showOutline();
-    await guide.choose('Resume · ' + first);
+    await guide.choose('Resume · ' + empathy[0]);
     for (const [index, title] of empathy.entries()) {
       await expect(guide.title).toHaveText(title);
-      await expect(guide.count).toContainText(index + ' of 7 complete');
+      await expect(guide.count).toContainText(index + ' of 6 complete');
       expect(await guide.fits()).toBe(true);
       await guide.twice(guide.complete);
-      await expect(guide.count).toContainText((index + 1) + ' of 7 complete');
-      if (index < 6) await guide.choose('Next · ' + empathy[index + 1]);
+      await expect(guide.count).toContainText((index + 1) + ' of 6 complete');
+      if (index < 5) await guide.choose('Next · ' + empathy[index + 1]);
     }
     await guide.choose('View completed plan');
-    await expect(guide.count).toContainText('7 of 7 complete');
+    await expect(guide.count).toContainText('6 of 6 complete');
+  });
+
+  test('L2-009.1 progress survives a step leaving its plan', async ({ page, origin }) => {
+    const guide = new OutlinePage(page, origin);
+    await guide.visit('empathy');
+    await guide.startPlan();
+    await guide.markComplete();
+    await expect(guide.count).toContainText('1 of 6 complete');
+    // Save progress against a longer edition of the plan.
+    await guide.rename('try-empathy', 'try-retired');
+    await guide.browse();
+    await expect(guide.resume).toHaveCount(1);
+    await guide.choose('Resume · Listen with care');
+    await expect(guide.title).toHaveText(empathy[0]);
+    await expect(guide.count).toContainText('0 of 6 complete');
+    await guide.markComplete();
+    await expect(guide.count).toContainText('1 of 6 complete');
+    await guide.visit('empathy');
+    await expect(guide.count).toContainText('1 of 6 complete');
   });
 
   persistent('L2-009.1 repeated shared step survives browser restart only in G', async ({ restart, origin }) => {
@@ -161,7 +180,7 @@ matrix(() => {
     const guide = new OutlinePage(page, origin);
     await guide.visit('empathy');
     await guide.startPlan();
-    await expect(guide.title).toHaveText(first);
+    await expect(guide.title).toHaveText(empathy[0]);
     await guide.visit();
     await guide.startPlan();
     await expect(guide.title).toHaveText(first);
@@ -180,8 +199,20 @@ matrix(() => {
     await expect(fresh.count).toContainText('1 of 7 complete');
     await fresh.browse();
     await fresh.choose('Resume · Listen with care');
-    await expect(fresh.title).toHaveText(first);
-    await expect(fresh.count).toContainText('0 of 7 complete');
+    await expect(fresh.title).toHaveText(empathy[0]);
+    await expect(fresh.count).toContainText('0 of 6 complete');
+    // Both plans include Take one breath. Finishing it in one leaves the other unchanged.
+    await fresh.browse();
+    await fresh.choose('Resume · Know your signals');
+    for (const title of signals.slice(2)) {
+      await fresh.markComplete();
+      await fresh.choose('Next · ' + title);
+    }
+    await fresh.markComplete();
+    await expect(fresh.count).toContainText('7 of 7 complete');
+    await fresh.visit('empathy');
+    await expect(fresh.count).toContainText('0 of 6 complete');
+    await expect(fresh.reviews).toHaveCount(0);
   });
 
   test('L2-009.2 review every step and start a personal plan', async ({ page, origin }) => {

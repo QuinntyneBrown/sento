@@ -354,7 +354,7 @@ import { OutlinePage } from './guides-page.mjs';
 import { PlayerPanel } from './player-panel.mjs';
 
 matrix(() => {
-  for (const [id, steps, phrase] of [['signals', 1, 'Before a talk'], ['empathy', 3, 'A friend cancels']]) {
+  for (const [id, steps, total, phrase] of [['signals', 1, 7, 'Before a talk'], ['empathy', 2, 6, 'A friend cancels']]) {
     for (const [criterion, extension, label] of [
       ['L2-020.3', 'mp4', 'Video'],
       ['L2-020.4', 'vtt', 'Captions'],
@@ -371,7 +371,7 @@ matrix(() => {
           await guide.markComplete();
           await guide.advance();
         }
-        const count = steps + ' of 7 complete';
+        const count = steps + ' of ' + total + ' complete';
         await expect(guide.count).toContainText(count);
         const url = page.url();
         await player.activate(player.play);
