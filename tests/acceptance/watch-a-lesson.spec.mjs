@@ -417,6 +417,14 @@ matrix(() => {
       expect(await player.clipped(player.seek)).toBe('none');
       await player.idle();
       expect(await player.clipped(player.seek)).not.toBe('none');
+      // The message uses the player's whole width, so enlarged words wrap where the design wraps them.
+      const size = page.viewportSize();
+      await page.setViewportSize({ width: 320, height: 568 });
+      await lesson.enlargeText();
+      await player.idle();
+      expect(await player.stateFillsPanel()).toBe(true);
+      await lesson.enlargeText(100);
+      await page.setViewportSize(size);
       await player.enter();
       expect(await player.clipped(player.seek)).toBe('none');
       await expect(player.pause).toBeFocused();

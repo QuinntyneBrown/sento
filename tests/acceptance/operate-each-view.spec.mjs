@@ -248,6 +248,45 @@ matrix(() => {
     expect(await page.evaluate(bounds)).toEqual([]);
   });
 
+  test('L2-017.3 reach Refresh results inside the page with enlarged text', async ({ page, origin }) => {
+    const library = new DiscoveryPage(page, origin);
+    await library.open();
+    // Opening the list moves focus to its heading.
+    await expect(library.title).toBeFocused();
+    for (const width of [320, 390, 768]) {
+      await page.setViewportSize({ width, height: 844 });
+      for (const size of [100, 150, 175, 200]) {
+        await library.enlargeText(size);
+        await library.tabToRefresh();
+        await expect(library.refresh).toBeFocused();
+        const at = await library.refreshPlace();
+        expect(at, `${width}px at ${size}%`).toMatchObject({ inside: true, clear: true, covered: false });
+        // Beside Clear all where the line has room for both, otherwise on the line above.
+        expect(at.beside || at.wrapped, `${width}px at ${size}%`).toBe(true);
+        expect(await library.refreshOpacity()).toBe('1');
+      }
+      await library.replaceOnce(data => { data.cards[0].title = 'Fresh at ' + width; });
+      await library.refreshResults();
+      await expect(library.titles.filter({ hasText: 'Fresh at ' + width })).toHaveCount(1);
+      await library.pressRefresh();
+      await expect(library.titles.filter({ hasText: 'Fresh at ' + width })).toHaveCount(0);
+      await expect(library.count).toHaveText('14 results');
+      await expect(library.title).toBeFocused();
+      expect(await library.fits()).toBe(true);
+    }
+    // A count that fills its line leaves Clear all where it was.
+    await page.setViewportSize({ width: 320, height: 844 });
+    await library.replaceOnce(data => data.cards.push(...Array.from({ length: 900 }, (_, i) =>
+      ({ ...data.cards[0], id: 'extra-' + i, path: '/content/v1/extra-' + i + '.json' }))));
+    await library.open();
+    await library.enlargeText();
+    await expect(library.count).toContainText(' of 9');
+    await expect(library.title).toBeFocused();
+    expect(await library.clearOffset()).toBe(0);
+    await library.tabToRefresh();
+    expect(await library.refreshPlace()).toMatchObject({ inside: true, clear: true, covered: false });
+  });
+
   test('L2-017.3 rotate a long draft at 200% and cancel or save', async ({ page, origin }) => {
     const editor = new PlanEditor(page, origin);
     const goal = 'Pause '.repeat(33).trim();

@@ -32,7 +32,7 @@ export class AppShell {
     await this.skip.focus();
     await this.skip.click();
   }
-  enlargeText() { return this.page.evaluate(() => { document.documentElement.style.fontSize = '200%'; }); }
+  enlargeText(percent = 200) { return this.page.evaluate(size => { document.documentElement.style.fontSize = size + '%'; }, percent); }
   // Where the content would sit with the page at its top.
   contentPlace() { return this.main.evaluate(main => Math.round(main.getBoundingClientRect().top + window.scrollY)); }
   async headerHeight() { return (await this.header.boundingBox()).height; }

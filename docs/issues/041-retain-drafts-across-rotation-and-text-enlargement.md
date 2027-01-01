@@ -80,7 +80,20 @@ Run the mapped cases, `npx playwright test tests/mocks.spec.mjs -g L2-017`, `npm
 ## Wrapped actions
 
 At 200% text a long action link wraps on a phone. Its lines now stay centred, as
-they do on the buttons in the mocks. An L2-017.3 case measures each wrapped line
-at 320 px. The sticky header stays compact at that size and the mock header
-grows, so enlarged pages still start at different heights. That needs the
-owner's decision.
+they do on the buttons in the mocks. An L2-017.3 case measures each wrapped line at 320 px. The header now takes its full enlarged
+height too, as issue 047 records.
+
+## Refresh results with enlarged text
+
+Refresh waits beside Clear all in the library until a pointer or the keyboard reaches it.
+On a phone with enlarged text Clear all wraps to the start of its line. Refresh was placed
+to its left, so it took focus outside the page: 74 px past the edge at 320 px and 200% text,
+where it could not be clicked. The same happened from 150% at 320 px and from 175% at 390 px.
+
+Refresh now stays at the end of the line above when Clear all wraps. Elsewhere it keeps its
+place beside Clear all. It takes no space of its own, so the count and Clear all stay where
+the mocks put them. A count long enough to fill two enlarged lines at 320 px, such as
+"1–14 of 914 results", can touch the button while it is shown.
+
+An L2-017.3 case reaches it from the keyboard at 320, 390 and 768 px and at four text sizes,
+then uses it by pointer and keyboard. It first failed at 320 px and 150% in all four cases.

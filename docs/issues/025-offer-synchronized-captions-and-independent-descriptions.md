@@ -116,4 +116,7 @@ the text arrives. The summary stays in place for keyboard users.
 Until the first frame arrives, an idle player shows the artwork and the
 [buffering message](../mocks/pages/video/loading.html?chrome=0). Pause, seek
 and captions stay in the focus order and return as soon as a pointer or the
-keyboard is in the player.
+keyboard is in the player. With
+text at 200% on a 320 px page the message kept the narrower limit it has over the
+picture, so it took three lines where the mock takes two. It now uses the whole
+width. The L2-006.2 loading check covers it and first failed in all four cases.

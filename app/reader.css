@@ -203,6 +203,7 @@ body.sento:has(> main > dialog[open]) {
 }
 .sento .player[data-buffering]:not(:hover, :focus-within) .playback-status {
   position: static;
+  max-inline-size: none;
   padding: 0;
   border-radius: 0;
 }

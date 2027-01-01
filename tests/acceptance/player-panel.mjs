@@ -75,6 +75,15 @@ export class PlayerPanel {
     return { below: caption.y - video.y - video.height, above: seek.y + seek.height / 2 - caption.y - caption.height };
   }
 
+  // True when the status line has the full width inside the player's padding.
+  stateFillsPanel() {
+    return this.state.evaluate(state => {
+      const panel = state.closest('.player'), style = getComputedStyle(panel);
+      const room = panel.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      return Math.abs(state.getBoundingClientRect().width - room) < 1;
+    });
+  }
+
   toggleMute() { return this.mute.press('Enter'); }
 
   async muteInset() {

@@ -11,6 +11,26 @@ export class DiscoveryPage extends AppShell {
     await this.main.getByRole('button', { name: 'Reflection', exact: true }).focus();
     await this.page.keyboard.press('Tab');
   }
+  // Where Refresh sits against the page, Clear all and whatever is drawn over it.
+  refreshPlace() {
+    return this.refresh.evaluate(button => {
+      const at = button.getBoundingClientRect();
+      const clear = document.querySelector('#clear').getBoundingClientRect();
+      const top = document.elementFromPoint(at.left + at.width / 2, at.top + at.height / 2);
+      return {
+        inside: at.left >= 0 && at.right <= innerWidth,
+        clear: at.right <= clear.left || at.left >= clear.right || at.bottom <= clear.top || at.top >= clear.bottom,
+        covered: !button.contains(top),
+        beside: Math.abs(at.top - clear.top) < 1 && Math.abs(clear.left - at.right - parseFloat(getComputedStyle(document.documentElement).fontSize) / 2) < 1,
+        wrapped: at.top < clear.top - 1,
+      };
+    });
+  }
+  // How far Clear all starts from the left of its line.
+  clearOffset() {
+    return this.page.locator('.results').evaluate(line =>
+      Math.round(line.querySelector('#clear').getBoundingClientRect().left - line.getBoundingClientRect().left));
+  }
   pressRefresh() { return this.refresh.press('Enter'); }
   refreshResults() { return this.refresh.click(); }
   formItems = this.main.locator('form > *');
