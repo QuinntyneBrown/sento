@@ -108,10 +108,21 @@ four rows and the dragged slider. `L2-014.2 Private links forget` in
 Return to my plans at an address that never held a plan keeps its ring, because
 [that mock](../mocks/pages/plans/error.html) draws a button.
 
-One difference remains. The mocks draw the unfinished steps of an
-[outline](../mocks/pages/outline/default.html) as buttons, so they respond to a pointer
-and take focus. The app draws them as text, because a step can't open before its turn.
-It is item 9 in [001](001-html-mocks.md#differences-that-need-the-owner).
+Every view was then compared at each breakpoint width from 320 to 1440px in both themes.
+These differences remain:
+
+- The mocks draw the unfinished steps of an [outline](../mocks/pages/outline/default.html)
+  as buttons, so they respond to a pointer and take focus. The app draws them as text,
+  because a step can't open before its turn. It is item 9 in
+  [001](001-html-mocks.md#differences-that-need-the-owner).
+- Near the [mobile article](../mocks/pages/article/mobile.html) credit and the
+  [restored video](../mocks/pages/video/restored.html) caption, items 5 and 6 in 001 move
+  the page by part of a pixel. That changes the smoothing of some rings and edges.
+- At 320px, pressing the seek slider on a playing or paused video moves the controls up one
+  line. The caption follows the new time and is shorter there. The mocks can't change theirs.
+- Some controls have no pair in the mocks. Refresh in the library and in service health, and
+  the service health note, look the same at rest but respond when used. While a video loads,
+  its player controls are hidden from view but can still be reached.
 
 ## Independent review still required
 
