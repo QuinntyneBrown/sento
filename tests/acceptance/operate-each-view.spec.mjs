@@ -265,6 +265,8 @@ matrix(() => {
         expect(at.beside || at.wrapped, `${width}px at ${size}%`).toBe(true);
         expect(await library.refreshOpacity()).toBe('1');
       }
+      // Refresh is painted after Clear all. Painted before it, showing Refresh shifted the smoothing of that button's edge.
+      await expect(library.refresh).toHaveCSS('position', 'relative');
       await library.replaceOnce(data => { data.cards[0].title = 'Fresh at ' + width; });
       await library.refreshResults();
       await expect(library.titles.filter({ hasText: 'Fresh at ' + width })).toHaveCount(1);

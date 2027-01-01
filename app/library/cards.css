@@ -53,6 +53,7 @@
 .sento .results > .row { display: contents; }
 .sento .results > h2 { max-inline-size: 100%; margin-inline-end: auto; }
 .sento #refresh {
+  position: relative;
   flex: none;
   align-self: start;
   margin-inline-start: calc(-24px - 2 * var(--space-3) - var(--space-2));

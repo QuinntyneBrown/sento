@@ -97,3 +97,6 @@ the mocks put them. A count long enough to fill two enlarged lines at 320 px, su
 
 An L2-017.3 case reaches it from the keyboard at 320, 390 and 768 px and at four text sizes,
 then uses it by pointer and keyboard. It first failed at 320 px and 150% in all four cases.
+
+Refresh is still painted after Clear all. Without that, showing it while the pointer was on
+Clear all shifted the smoothing of that button's edge by 2 of 255 levels at 320 px.
