@@ -32,3 +32,14 @@ Apply [L2-017 through L2-019 and L2-025](../specs/L2.md) to the examples. Export
 ## Notes
 
 No Angular project or separate definition-of-done file exists here. Follow this template for the documentation slice. Derived states and dark colors still need design sign-off.
+
+## Local design reference
+
+The candidate preview now serves the three [reference mocks](../mocks/pages/reference/default.html)
+at `/reference`, `/reference/foundations` and `/reference/components`. They come
+from `tools/reference.mjs` and reuse the brand, landscape and component styles
+the app ships. No learner page links to them, and a server without the preview
+option returns 404.
+
+In dark mode the sample search field keeps the readable placeholder that
+L2-019.1 requires. The mock's colour measures 2.87:1.

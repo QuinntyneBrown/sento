@@ -10,6 +10,7 @@ import { PlanEditor, RemovalPage } from './plan-editor.mjs';
 import { DiscoveryPage } from './discovery-page.mjs';
 import { OutlinePage } from './guides-page.mjs';
 import { PlayerPanel } from './player-panel.mjs';
+import { ServicePage } from './service-page.mjs';
 import { rehearsal } from './health-fixture.mjs';
 
 async function reach(page, target) {
@@ -419,5 +420,28 @@ matrix(() => {
     await editor.open();
     await expect(editor.exercise).not.toBeChecked();
     expect(await access.edgeContrast(editor.exercise)).toBeGreaterThanOrEqual(3);
+  });
+});
+
+matrix(() => {
+  test('L2-017.1 L2-019.4 the local design reference reflows and stays out of the learner site', async ({ page, origin }) => {
+    const reference = await ServicePage.start(page, 'reference');
+    try {
+      for (const [path, title, next] of [['', 'Space to notice', 'Design system'],
+        ['/foundations', 'Design system', 'Component states'], ['/components', 'Interaction states']]) {
+        const response = await reference.open(reference.origin + '/reference' + path);
+        expect(response.status()).toBe(200);
+        await expect(reference.title).toHaveText(title);
+        await expect(reference.currentSection).toHaveCount(0);
+        await expect(reference.actions).toHaveText(next ? [next] : []);
+        for (const width of [320, 575, 576, 850, page.viewportSize().width]) {
+          await page.setViewportSize({ width, height: 640 });
+          expect(await page.evaluate(bounds), path + width).toEqual([]);
+        }
+        expect((await scan(page)).violations).toEqual([]);
+        if (next) await reference.follow(next);
+      }
+    } finally { reference.stop(); }
+    expect((await page.request.get(origin + '/reference')).status()).toBe(404);
   });
 });

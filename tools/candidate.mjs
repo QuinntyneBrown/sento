@@ -44,6 +44,10 @@ const staticPage = (html, title, content) => html
   .replace('<script type="module" src="/reader.js"></script>', '')
   .replace('</main>', () => content + '</main>');
 
+// These pages belong to no section. The approved views show Home as active, so none is announced as current.
+const unplaced = html => html.replace('<main class="narrow"', '<main')
+  .replace('<a href="/">Home</a>', '<a class="active" href="/">Home</a>');
+
 // People get a way back. Missing data and media stay empty.
 async function sendService(request, response, name) {
   const [status, title, message, action] = views[name];
@@ -58,10 +62,7 @@ async function sendService(request, response, name) {
   ${action}
   <a class="outline" href="/">Return home</a>`;
   return response.writeHead(status, { 'Content-Type': types['.html'], 'Cache-Control': 'no-store' })
-    .end(staticPage(shell, title, content)
-      .replace('<main class="narrow"', '<main')
-      // The approved pages show Home as active. They belong to no section, so none is announced as current.
-      .replace('<a href="/">Home</a>', '<a class="active" href="/">Home</a>'));
+    .end(unplaced(staticPage(shell, title, content)));
 }
 
 const assets = new Map([
@@ -141,6 +142,22 @@ export function candidate({ secure = false, preview = true, videoFixture = false
     }
     if (preview && path === previewIllustration) {
       return response.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'no-store' }).end(resize);
+    }
+    // The design reference is for local review. It ships with no learner release, and the app starts without it.
+    if (preview && /^\/reference(?:\.css|\/|$)/.test(path)) {
+      const reference = await import('./reference.mjs').catch(() => null);
+      const shell = await readFile(new URL('../app/index.html', import.meta.url), 'utf8').catch(() => null);
+      if (!reference || !shell) return sendService(request, response, 'error');
+      const { references, referenceStyles } = reference;
+      if (path === '/reference.css') {
+        return response.writeHead(200, { 'Content-Type': types['.css'], 'Cache-Control': 'no-store' }).end(referenceStyles);
+      }
+      if (Object.hasOwn(references, path)) {
+        const [title, content] = references[path];
+        return response.writeHead(200, { 'Content-Type': types['.html'], 'Cache-Control': 'no-store' })
+          .end(unplaced(staticPage(shell, title, content))
+            .replace('</head>', '  <link rel="stylesheet" href="/reference.css">\n</head>'));
+      }
     }
     if (discoveryFixture && path === '/catalog.json') {
       return response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(discoveryFixture.catalogue));
