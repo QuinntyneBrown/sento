@@ -83,6 +83,9 @@ export function player(title, { id, release, seconds }, activity, session) {
     // Before the first frame the art and its message can stand alone.
     frame.toggleAttribute('data-buffering', label === buffering && !started);
     ended.hidden = !video.ended || label === buffering;
+    // The approved cover returns at the end. Replay or a seek uncovers the video.
+    if (video.ended && cover) video.after(cover);
+    else if (started) cover?.remove();
   }
 
   function update() {

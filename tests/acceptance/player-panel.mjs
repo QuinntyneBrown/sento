@@ -39,6 +39,13 @@ export class PlayerPanel {
     });
   }
 
+  // True when the drawn cover hides the whole picture and lets its pointer events through.
+  async coverFillsPicture() {
+    const [cover, picture] = await Promise.all([this.previewCover.boundingBox(), this.video.boundingBox()]);
+    const edges = ['x', 'y', 'width', 'height'].every(edge => Math.abs(cover[edge] - picture[edge]) < 1);
+    return edges && await this.previewCover.evaluate(art => getComputedStyle(art).pointerEvents === 'none');
+  }
+
   // Hold the clip so the player stays in its first loading state.
   async holdVideo() {
     const pending = Promise.withResolvers();

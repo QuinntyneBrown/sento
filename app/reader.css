@@ -144,6 +144,8 @@ body.sento:has(> main > dialog[open]) {
   background: var(--media-bg);
   pointer-events: none;
 }
+/* A decoded frame behind the cover would blur its edges. Assistive technology still finds the video. */
+.sento .player-stage video:has(+ .pause-preview-cover) { clip-path: inset(50%); }
 
 .sento .player-stage video {
   object-fit: contain;

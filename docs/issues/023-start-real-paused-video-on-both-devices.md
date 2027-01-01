@@ -202,9 +202,24 @@ themes, with no fixture. The ready, transcript and guided-step views match too.
 Three differences remain while a clip is in use.
 
 - A decoded H.264 frame is not the same pixels as the mock's vector art. With
-  a lossless clip of that art the playing, paused and ended views are exact.
+  a lossless clip of that art the playing and paused views are exact.
 - The [playing mock](../mocks/pages/video/playing.html) shows "Guide:" before
   the 1:30 caption and the [paused mock](../mocks/pages/video/paused.html) leaves
   it out. L2-007.1 needs the speaker, so the app keeps it in both.
 - The [restored mock](../mocks/pages/video/restored.html) shows the 1:30 caption
   at 0:00. The app shows the line for the current position, which is the chime.
+
+## Ending picture
+
+The [ended mock](../mocks/pages/video/ended.html) shows the same art as the ready
+view. Both example videos now bring their approved cover back when playback ends.
+Replay, or a seek away from the end, uncovers the video again. Pausing partway
+still shows the real frame. Lessons outside the example-data preview keep their
+last frame.
+
+The cover hides the video from view while it is up, because a decoded frame
+behind it softened the curves. The secure preview check compares the ready and
+ending pictures pixel for pixel, then replays and seeks.
+
+The ended page went from 124,704 differing pixels to 0 at 1440 px and from
+30,009 to 0 at 390 px, in both themes.
