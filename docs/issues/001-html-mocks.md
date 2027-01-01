@@ -44,7 +44,7 @@ The tables below explain each conflict.
 | 1. Listen with care total, 21 or 20 min | 288 | Correct the mocks, or accept | |
 | 2. Dark placeholder colour | 120 | Lighten it in the mocks, or accept | |
 | 3. Form actions below 576 px | 96 | Exempt short rows from L2-017.2, or accept | |
-| 4. Decoded picture while playing and paused | 36 | Accept the real frame, or ask for another approach | |
+| 4. Decoded picture while playing and paused | 36 | Accept the real frame, or [draw the art over it](023-start-real-paused-video-on-both-devices.md#what-would-match-at-every-width) | |
 | 5. Picture credit on the mobile article | 22 | Add it to the mobile mock, or accept | |
 | 6. Caption at 0:00 on the restored video | 22 | Move the mock to 1:30, or accept | |
 | 7. Release notice on credits opened from a video | 6 | Remove it, or amend L2-024.5 | |
@@ -97,6 +97,6 @@ Three choices have no requirement to settle them.
 
 | Choice | The candidate now | The other option |
 |---|---|---|
-| Picture in [playing](../mocks/pages/video/playing.html) and [paused](../mocks/pages/video/paused.html) | A decoded frame of the mocks' artwork. It matches the mocks exactly at 390 and 1440 px, and at 1440 px on a screen with two device pixels per CSS pixel. Other widths scale it or place it differently, so its edges differ. [023](023-start-real-paused-video-on-both-devices.md#clips-that-keep-every-colour) explains what is left | No set of clips can match every width, because the picture grows with the page from 501 to 1019 px. Accept the real frame |
+| Picture in [playing](../mocks/pages/video/playing.html) and [paused](../mocks/pages/video/paused.html) | A decoded frame of the mocks' artwork. It matches the mocks exactly at 390 and 1440 px, and at 1440 px on a screen with two device pixels per CSS pixel. Other widths scale it or place it differently, so its edges differ. [023](023-start-real-paused-video-on-both-devices.md#clips-that-keep-every-colour) explains what is left | Draw the art over the frame. It matches at nearly every size tried, but learners would no longer see the video itself. More clips can't match every width. [023](023-start-real-paused-video-on-both-devices.md#what-would-match-at-every-width) has the measurements |
 | Narration in the two [example lessons](../videos/README.md) | Three-minute clips that follow the mocks' transcripts, with quiet stretches of about 73 and 85 seconds. Nobody has listened to them yet | Restore the twenty-second pair from `88802c6`, which doesn't match the mocks' times |
 | Magic Patterns as a second reference | The frame's project history tracks only `package.json`, so no revision fixes what was reviewed. The HTML mocks govern | Export the frame at a fixed revision, or state which one is approved |

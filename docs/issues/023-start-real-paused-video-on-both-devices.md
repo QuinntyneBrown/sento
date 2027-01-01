@@ -323,6 +323,27 @@ lossless. The swell is compressed. The sound is the same stream, byte for byte. 
 visit downloads one clip of 1.9, 4.1 or 7.7 MB, or the H.264 one of 6.3 MB. A browser
 that falls back has also started the RGB one.
 
+## What would match at every width
+
+36 captures of playing and paused still differ, all in the picture's edges. Three ways to
+close them were measured on `db31e29`. None has shipped.
+
+- **More clips.** The mock smooths its edges differently at almost every width, even where
+  the picture keeps one size. Pages from 320 to 500 px need 151 different drawings, and
+  pages from 1020 to 1300 px need 89. Between 501 and 1019 px the size changes too.
+- **Placing the picture on part pixels.** At real device scales this helps some widths and
+  harms others. Summed colour distance fell from 60,249 to 35,339 at 640 px, and rose from
+  44,797 to 53,632 at 576 px and from 66,479 to 72,987 at 768 px, even at the best offset tried.
+- **Drawing the art over the video.** In a prototype the cover stayed up over the paused
+  frame at 1:30. The picture had no differing pixels at 320, 576, 767, 768, 991, 992, 1199
+  and 1200 px in both themes, and one at 575 px. The app would also have to redraw the
+  slow swell in time with the clip. That part wasn't built.
+
+The last one is the only route found to a match. The sound, clock, captions and controls
+would stay real, but learners would see a drawing in place of the decoded frame that
+L2-006.2 asks for. A broken picture could also go unnoticed. The owner needs to choose it
+in [001](001-html-mocks.md#differences-that-need-the-owner) first.
+
 ## Ending picture
 
 The [ended mock](../mocks/pages/video/ended.html) shows the same art as the ready
