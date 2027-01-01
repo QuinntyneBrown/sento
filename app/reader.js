@@ -1,3 +1,4 @@
+import { markSection } from './header.js';
 import { validExercise, showPractice } from './exercise/practice.js';
 import { interruption, landscape, link, loading, loadingLesson, node, planLabel, row } from './view.js';
 
@@ -141,10 +142,15 @@ async function openLesson(retrying = false) {
       if (session) {
         guidedLesson = true;
         missing = !!session.missing;
-        if (missing) throw Error('Unknown lesson');
+        if (missing) {
+          markSection('/explore');
+          throw Error('Unknown lesson');
+        }
         // The step number is known before its lesson arrives.
         const step = main.querySelector('.tag');
         if (step) step.textContent = 'Guided learning · ' + session.position.split(' of ')[0];
+        // The mocks keep a plan's opening step in Guided plans and show later steps as library lessons.
+        if (!session.opening) markSection('/explore');
         route = session.card.format === 'exercise' ? 'exercise' : 'lesson';
         id = session.card.id;
       } else {

@@ -64,6 +64,7 @@ function session(guide, step, saved) {
   let practice;
   return {
     card: step.card,
+    opening: position === 1,
     position: `Step ${position} of ${guide.steps.length}`,
     back(style = 'quiet') {
       back.className = style;

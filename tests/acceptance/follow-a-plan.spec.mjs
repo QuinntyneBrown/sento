@@ -121,7 +121,10 @@ matrix(() => {
     await guide.recovery.retryTwice();
     await expect(guide.next).toHaveText('Next · Feelings in focus');
     await expect(guide.count).toContainText('1 of 7 complete');
+    await expect(guide.currentSection).toHaveText('Guided plans');
     await guide.advance();
+    await expect(guide.currentSection).toHaveText('Explore');
+    await expect(guide.currentSection).toHaveAttribute('aria-current', 'location');
     await expect(player.play).toBeVisible();
     await expect(lesson.title).toHaveText(signals[1]);
     await expect(lesson.main).toContainText('Step 2 of 7');

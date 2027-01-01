@@ -60,3 +60,13 @@ Before publication run the guided and disclosure cases, `npm run readiness` and 
 ## Notes
 
 Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J01 in [journeys](../journeys.md) — Follow a guided plan. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+
+## Current section on a guided step
+
+The HTML mocks place a plan's [opening step](../mocks/pages/article/guided.html)
+and its [review](../mocks/pages/article/review.html) under Guided plans. They
+place every [later step](../mocks/pages/video/signals-step-2.html) and the
+[missing lesson](../mocks/pages/article/error.html) under Explore. The app now
+follows that rule. Back to outline still leads to the plan. Later steps stay at
+their `/guides` addresses, so the owner may prefer Guided plans throughout. That
+would need the later mocks changed.
