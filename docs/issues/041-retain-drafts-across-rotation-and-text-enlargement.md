@@ -104,10 +104,14 @@ then and the resting page is unchanged. Clear all never moves.
 
 Measured at 132 widths from 320 to 1440 px, five text sizes, counts of 14, 100 and 914, and by
 pointer and keyboard, the button and its focus ring touched something in 740 of 3,960 cases
-before this change and in none after it.
+before this change and in none after it. The first version read where Clear all stood, which
+differs while Refresh shows. Widening the page then, from 360 to 376 px at 125% text for example,
+left Clear all about 65 px out of place. Widths alone now decide it, and the same cases pass with the
+page growing or shrinking and with Refresh showing throughout.
 
 One L2-017.3 case reaches it from the keyboard at 320, 390 and 768 px, then uses it by pointer
-and keyboard. Two more check it against counts of 14 and 914 at seven widths and five text sizes.
+and keyboard. Two more check it against counts of 14 and 914 at seven widths and five text sizes, and one
+widens the page while it shows.
 
 Refresh is still painted after Clear all. Without that, showing it while the pointer was on
 Clear all shifted the smoothing of that button's edge by 2 of 255 levels at 320 px.

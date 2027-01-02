@@ -302,6 +302,21 @@ matrix(() => {
     }
   });
 
+  test('L2-017.3 Clear all stays in place when the page widens while Refresh results shows', async ({ page, origin }) => {
+    const library = new DiscoveryPage(page, origin);
+    await library.open();
+    await expect(library.title).toBeFocused();
+    await library.enlargeText(125);
+    await page.setViewportSize({ width: 360, height: 844 });
+    await library.tabToRefresh();
+    await expect.poll(async () => (await library.refreshPlace()).overCount).toBe(false);
+    await page.setViewportSize({ width: 376, height: 844 });
+    await expect.poll(async () => (await library.refreshPlace()).beside).toBe(true);
+    const shown = await library.clearPlace();
+    await library.leaveResults();
+    expect(await library.clearPlace()).toEqual(shown);
+  });
+
   test('L2-017.3 the lock notice keeps its words together', async ({ page, origin }) => {
     const editor = new PlanEditor(page, origin);
     await editor.open();

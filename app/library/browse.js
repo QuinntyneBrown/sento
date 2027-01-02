@@ -195,13 +195,15 @@ function lock(disabled) {
 }
 
 // Refresh has no space of its own beside Clear all, so note when the count leaves too little.
+// Widths alone decide it. Places would differ while Refresh shows.
 const results = document.querySelector('.results');
 const room = new ResizeObserver(() => {
   const [line, words, refresh, clear] = [results, count.parentElement, ...results.querySelectorAll('button')]
-    .map(element => element.getBoundingClientRect());
+    .map(element => element.getBoundingClientRect().width);
   const gap = parseFloat(getComputedStyle(document.documentElement).fontSize) / 2;
-  const end = clear.left > words.right ? clear.left : line.right;
-  results.toggleAttribute('data-tight', words.right + refresh.width + 2 * gap > end);
+  const beside = line - words - clear;
+  const free = beside < parseFloat(getComputedStyle(results).columnGap) ? line - words : beside;
+  results.toggleAttribute('data-tight', free < refresh + 2 * gap);
 });
 for (const element of [results, count.parentElement, results.querySelector('#clear')]) room.observe(element);
 

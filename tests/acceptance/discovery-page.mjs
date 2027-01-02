@@ -25,6 +25,7 @@ export class DiscoveryPage extends AppShell {
         covered: !button.contains(top),
         overCount: [...words.getClientRects()].some(line =>
           line.left < at.right && line.right > at.left && line.top < at.bottom && line.bottom > at.top),
+        beside: Math.abs(at.top - clear.top) < 1 && at.right < clear.left,
         overCards: at.bottom > document.querySelector('.grid a').getBoundingClientRect().top,
       };
     });
