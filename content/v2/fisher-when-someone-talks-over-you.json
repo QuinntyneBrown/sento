@@ -11,15 +11,33 @@
   "objective": "Speak up after an interruption without raising the tension.",
   "ideas": [
     {
-      "heading": "Respond without escalating",
-      "text": "Fisher covers the common mistakes people make when they are talked over. The aim is to stay grounded and still speak up."
+      "at": 118,
+      "heading": "Skip the clever jab",
+      "text": "Fisher says a sarcastic line about being interrupted does not work. It can look as if you are grasping for control."
     },
     {
-      "heading": "Use their name",
-      "text": "Fisher explains that saying the person’s name can shift the whole tone of the moment."
+      "at": 167,
+      "heading": "Keep talking as you were",
+      "text": "Keep the same volume and pace for a moment. Your steadiness stands out next to their push for attention."
+    },
+    {
+      "at": 237,
+      "heading": "Do not turn it up",
+      "text": "Trying to out-talk someone usually makes them talk more. That is how shouting matches start."
+    },
+    {
+      "at": 328,
+      "heading": "Say their name",
+      "text": "If they keep going, say their name clearly, and again if you need to. It opens a small window for you to speak."
+    },
+    {
+      "at": 413,
+      "heading": "Name what is happening",
+      "text": "Use that window to say, I can’t hear you when you talk over me. Some people do not realize they are doing it."
     }
   ],
-  "practice": "The next time you are interrupted, say the person’s name calmly, then return to your point.",
+  "practice": "Practice one line out loud: the person’s name, then, I can’t hear you when you talk over me.",
+  "quote": "It’s not helpful when you talk over me.",
   "exerciseId": "say-it-in-one-line",
   "sources": [
     {

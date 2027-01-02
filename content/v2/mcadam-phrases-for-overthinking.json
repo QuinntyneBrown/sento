@@ -11,27 +11,33 @@
   "objective": "Notice a worried thought, name it and return to what you were doing.",
   "ideas": [
     {
+      "at": 50,
       "heading": "Fighting a thought feeds it",
-      "text": "McAdam says that pushing a thought away, believing it, arguing with it or hiding from it can all make it louder. What we pay attention to, we get more of."
+      "text": "McAdam says that pushing a thought away, believing it, arguing with it or hiding from it can all make it louder."
     },
     {
+      "at": 191,
       "heading": "Make some space",
-      "text": "Acceptance and Commitment Therapy calls this skill cognitive defusion. You let the thought be there without agreeing, disagreeing or pushing it down."
+      "text": "Acceptance and Commitment Therapy calls this cognitive defusion. You let the thought be there without agreeing, disagreeing or pushing it down."
     },
     {
+      "at": 336,
       "heading": "Try maybe, maybe not",
-      "text": "Arguing with a worry can go on forever, because you can rarely be certain. A line such as maybe, maybe not, we’ll see lets you leave the argument."
+      "text": "You can rarely be certain, so arguing with a worry can go on without end. Maybe, maybe not lets you step out of the argument."
     },
     {
+      "at": 420,
       "heading": "Name the story",
-      "text": "Give a repeating worry a title, like the failure story. Then ask whether the story is helping you."
+      "text": "Give a repeating worry a title, like the hopeless story. Then ask whether the story is helping you."
     },
     {
+      "at": 506,
       "heading": "Go back to what matters",
-      "text": "The thought may return, and that is normal. Notice it, then turn your attention back to what you were doing or what you care about."
+      "text": "It is normal for these thoughts to come back. Notice them, then turn your attention to what you were doing or what you care about."
     }
   ],
   "practice": "Give your most common worry a name. When it shows up, say, there is that story again, and go back to what you were doing.",
+  "quote": "What we pay attention to, we get more of.",
   "exerciseId": "catch-the-thought",
   "sources": [
     {

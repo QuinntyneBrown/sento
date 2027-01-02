@@ -5,25 +5,39 @@
   "youtube": "r3Dckcm887M",
   "seconds": 3337,
   "speaker": "Henry Cloud & Jefferson Fisher",
-  "credentials": "Clinical psychologist, PhD · Co-author of Boundaries",
+  "credentials": "Clinical psychologist, PhD · Co-author of Boundaries · Trial lawyer and communication teacher",
   "channel": "Jefferson Fisher",
   "published": "2026-07-03",
   "objective": "Rewrite a boundary so it says what you will do, not what they must do.",
   "ideas": [
     {
-      "heading": "It is your line to keep",
-      "text": "Many people think a boundary tells someone else what they can or cannot do. The episode describes it as deciding what you will do when the line is crossed."
+      "at": 338,
+      "heading": "Write it out and rehearse",
+      "text": "Before a hard talk, Cloud suggests writing a few lines and role-playing them with a friend. Plan to see someone supportive before and after."
     },
     {
-      "heading": "Hope is not wishful thinking",
-      "text": "Cloud and Fisher talk about the difference between hope and wishful thinking, and about signs that someone is truly willing to change."
+      "at": 433,
+      "heading": "Know what you want",
+      "text": "It is easier to spot what does not belong in your life when you know what you do want there."
     },
     {
-      "heading": "Another chance or an ending",
-      "text": "They also discuss how to tell when a relationship deserves another chance, and when an ending is necessary."
+      "at": 701,
+      "heading": "Put the boundary on yourself",
+      "text": "You cannot control another person. You can say what you will not take part in, and then step away if it continues."
+    },
+    {
+      "at": 1060,
+      "heading": "Hope needs a reason",
+      "text": "A wish is wanting things to be different. Cloud says hope rests on a real reason to expect that they will be."
+    },
+    {
+      "at": 1137,
+      "heading": "Look for ownership and a plan",
+      "text": "Ask whether the person owns what they did and understands how it affected you. Then look for something new they are doing to change, beyond a promise."
     }
   ],
-  "practice": "Take one boundary you have set or want to set. Rewrite it so it starts with I will.",
+  "practice": "Take one boundary you have set or want to set. Rewrite it so it starts with I will or I don’t.",
+  "quote": "You put boundaries on yourself.",
   "exerciseId": "set-a-boundary",
   "sources": [
     {

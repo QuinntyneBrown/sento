@@ -11,23 +11,33 @@
   "objective": "Name one daily habit and one safe person that help you come back to balance.",
   "ideas": [
     {
+      "at": 1319,
       "heading": "Buffering brings you back",
-      "text": "Burke Harris uses the word buffering for what you do on purpose to bring yourself back into balance. A safe, steady person can be a buffer too."
+      "text": "Burke Harris uses the word buffering for what you do on purpose to return to balance. A safe, caring person can be a buffer too."
     },
     {
+      "at": 2816,
       "heading": "Start with the basics",
-      "text": "She lists seven supports for the stress response: sleep, exercise, nutrition, mindfulness, mental health care, healthy relationships and time in nature."
+      "text": "She lists sleep, exercise, nutrition, mindfulness, mental health, healthy relationships and time in nature. A daily walk is a simple first step."
     },
     {
+      "at": 2899,
       "heading": "One safe person counts",
-      "text": "Think of who can listen without overreacting. She says one person is enough, and that a therapist or a doctor can be part of your support."
+      "text": "Think of who can listen without overreacting. One person is enough to begin, and a therapist or doctor can be part of your support."
     },
     {
-      "heading": "Notice without shame",
-      "text": "Shame adds stress and cuts you off from people. Seeing a reaction as your stress response can be a cue to look for support."
+      "at": 3106,
+      "heading": "Notice how you reacted",
+      "text": "Being able to see that you felt overwhelmed, and did not like how you responded, is part of showing up for yourself."
+    },
+    {
+      "at": 4067,
+      "heading": "Build support ahead of time",
+      "text": "Set up your habits and your circle before things get hard. That way the support is already there."
     }
   ],
-  "practice": "Pick one small way to show up for yourself today, such as a 20-minute walk or a few minutes outside. Then name one person you feel safe talking to.",
+  "practice": "Pick one small way to show up for yourself today, such as a 20-minute walk. Then name one person you feel safe talking to.",
+  "quote": "One person is enough.",
   "exerciseId": "body-scan",
   "sources": [
     {

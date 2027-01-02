@@ -1046,7 +1046,7 @@
       "id": "burke-harris-everyday-stress-buffers",
       "format": "video",
       "title": "Build your everyday stress buffers",
-      "summary": "Learn what helps your body settle after stress, starting with small daily habits.",
+      "summary": "Learn what helps you settle after stress, starting with small daily habits.",
       "topics": [
         "regulate",
         "patterns"
@@ -1568,6 +1568,22 @@
       "published": "2026-03-17"
     },
     {
+      "id": "fisher-stay-out-of-the-storm",
+      "format": "video",
+      "title": "Care without absorbing the chaos",
+      "summary": "Learn to stay kind to someone in turmoil without taking on their problems.",
+      "topics": [
+        "empathy",
+        "communicate"
+      ],
+      "minutes": 35,
+      "path": "/content/v2/fisher-stay-out-of-the-storm.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "coeRMPMd9ac",
+      "published": "2026-09-29"
+    },
+    {
       "id": "fisher-steady-under-pressure",
       "format": "video",
       "title": "Stay steady when you are put on the spot",
@@ -1694,6 +1710,22 @@
       "channel": "Jefferson Fisher",
       "youtube": "j-6PiyyZGQs",
       "published": "2025-09-09"
+    },
+    {
+      "id": "fisher-when-someone-gets-defensive",
+      "format": "video",
+      "title": "What to ask when someone shuts down",
+      "summary": "Learn words that invite a defensive person back into the conversation.",
+      "topics": [
+        "communicate",
+        "empathy"
+      ],
+      "minutes": 24,
+      "path": "/content/v2/fisher-when-someone-gets-defensive.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "K0XbnGBc0dY",
+      "published": "2026-12-11"
     },
     {
       "id": "fisher-when-someone-insults-you",
@@ -2230,6 +2262,22 @@
       "channel": "Andrew Huberman",
       "youtube": "qi4VwpEs3LE",
       "published": "2025-01-13"
+    },
+    {
+      "id": "kennedy-skills-for-big-feelings",
+      "format": "video",
+      "title": "Skills for big feelings at any age",
+      "summary": "Learn simple ways to handle strong feelings, for you and for children.",
+      "topics": [
+        "regulate",
+        "emotions"
+      ],
+      "minutes": 42,
+      "path": "/content/v2/kennedy-skills-for-big-feelings.json",
+      "speaker": "Becky Kennedy",
+      "channel": "Big Think Clips",
+      "youtube": "P67QcUyQ6lU",
+      "published": "2025-12-30"
     },
     {
       "id": "kross-harness-your-inner-voice",
@@ -3021,6 +3069,37 @@
       "channel": "Dalai Lama Center for Peace and Education",
       "youtube": "ZcDLzppD4Jc",
       "published": "2014-12-08"
+    },
+    {
+      "id": "smith-ten-minute-calming-practice",
+      "format": "video",
+      "title": "A ten-minute calming practice",
+      "summary": "Follow a guided practice for a stressed or anxious moment.",
+      "topics": [
+        "regulate"
+      ],
+      "minutes": 11,
+      "path": "/content/v2/smith-ten-minute-calming-practice.json",
+      "speaker": "Julie Smith",
+      "channel": "Dr Julie",
+      "youtube": "V8bDf59x6Is",
+      "published": "2026-09-17"
+    },
+    {
+      "id": "smith-turn-toward-hard-feelings",
+      "format": "video",
+      "title": "Turn toward a hard feeling",
+      "summary": "Learn three steps for when avoiding a feeling keeps you stuck.",
+      "topics": [
+        "regulate",
+        "emotions"
+      ],
+      "minutes": 7,
+      "path": "/content/v2/smith-turn-toward-hard-feelings.json",
+      "speaker": "Julie Smith",
+      "channel": "Dr Julie",
+      "youtube": "OByTzP9YWWc",
+      "published": "2026-10-21"
     },
     {
       "id": "taitz-stress-resets",

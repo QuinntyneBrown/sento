@@ -1,0 +1,51 @@
+{
+  "id": "smith-ten-minute-calming-practice",
+  "format": "video",
+  "release": "v2",
+  "youtube": "V8bDf59x6Is",
+  "seconds": 651,
+  "speaker": "Julie Smith",
+  "credentials": "Clinical psychologist, DClinPsy · Author of Why Has Nobody Told Me This Before?",
+  "channel": "Dr Julie",
+  "published": "2026-09-17",
+  "objective": "Use your attention, a long out-breath and gentle movement to settle.",
+  "ideas": [
+    {
+      "at": 77,
+      "heading": "Let thoughts drift by",
+      "text": "It is normal for your mind to wander. Picture each thought as a passing cloud, and come back to your breathing."
+    },
+    {
+      "at": 147,
+      "heading": "Look at the feeling",
+      "text": "Notice where the feeling is in your body without calling it good or bad. Pushing against it can make it stronger."
+    },
+    {
+      "at": 206,
+      "heading": "Name it and let it move",
+      "text": "Say to yourself, this is what I’m feeling right now. Then picture it rising and falling like a wave."
+    },
+    {
+      "at": 305,
+      "heading": "Make the out-breath longer",
+      "text": "Breathe in slowly, take in a little more air, then let it out slowly through your mouth. There is no need to force it."
+    },
+    {
+      "at": 386,
+      "heading": "Soften from head to feet",
+      "text": "Move your attention down your body and loosen your face, jaw, shoulders and legs. You can tense a muscle first, then let it go."
+    }
+  ],
+  "practice": "Set aside ten minutes, get comfortable and follow along. If closing your eyes does not feel right, keep them open.",
+  "quote": "Even intense feelings can change when we give them the space",
+  "exerciseId": "cyclic-sigh",
+  "sources": [
+    {
+      "title": "If you feel stressed and anxious, do this for 10 minutes",
+      "by": "Julie Smith",
+      "role": "Dr Julie on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=V8bDf59x6Is"
+    }
+  ]
+}

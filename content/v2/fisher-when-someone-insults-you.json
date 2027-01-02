@@ -11,19 +11,32 @@
   "objective": "Respond to a hurtful comment with a question instead of a comeback.",
   "ideas": [
     {
+      "at": 1,
       "heading": "You do not need a comeback",
-      "text": "Fisher says the best communicators are not the fastest. They know which question to ask."
+      "text": "Fisher says the best communicators ask the best questions. Anyone can toss out an answer, but a good question takes skill."
     },
     {
-      "heading": "Ask to slow things down",
-      "text": "A clarifying question slows the conversation. A question about intent puts the focus back where it belongs."
+      "at": 312,
+      "heading": "Choose what or how over why",
+      "text": "Why can sound like a demand to justify yourself. What do you mean by that? is easier to answer."
     },
     {
+      "at": 423,
       "heading": "Give them less to fight",
-      "text": "Questions can stop you from handing the other person something to push against. A no-oriented question can make a request meet less resistance."
+      "text": "A reply gives the other person something to push against. A question asks them to stop and think."
+    },
+    {
+      "at": 673,
+      "heading": "Ask what they meant",
+      "text": "Turn the sting into a question, such as, did you mean for that to sound harsh? People who care about you will often apologize."
+    },
+    {
+      "at": 961,
+      "heading": "Make a request easy to accept",
+      "text": "Fisher likes questions that can be answered with no. Try, would it be unreasonable for us to take it down a notch?"
     }
   ],
-  "practice": "Plan one calm clarifying question you could ask the next time a comment stings. Practice saying it out loud once.",
+  "practice": "Plan one calm question for the next time a comment stings, such as, what do you mean by that? Say it out loud once.",
   "exerciseId": "pause-and-ask",
   "sources": [
     {

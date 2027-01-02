@@ -1,0 +1,51 @@
+{
+  "id": "smith-turn-toward-hard-feelings",
+  "format": "video",
+  "release": "v2",
+  "youtube": "OByTzP9YWWc",
+  "seconds": 389,
+  "speaker": "Julie Smith",
+  "credentials": "Clinical psychologist, DClinPsy · Author of Why Has Nobody Told Me This Before?",
+  "channel": "Dr Julie",
+  "published": "2026-10-21",
+  "objective": "Notice a feeling, ask what it needs and choose one small action.",
+  "ideas": [
+    {
+      "at": 51,
+      "heading": "Avoiding works, for a moment",
+      "text": "Putting off a call or staying in bed brings quick relief. Your brain learns to do it again, and your choices can start to shrink."
+    },
+    {
+      "at": 144,
+      "heading": "Breaks are still fine",
+      "text": "Everyone needs distraction and rest at times. What matters is whether you are choosing it."
+    },
+    {
+      "at": 209,
+      "heading": "Step 1: get curious",
+      "text": "Notice where the feeling sits in your body, then name it with some distance. Try, I’m noticing anxiety, instead of I’m anxious."
+    },
+    {
+      "at": 266,
+      "heading": "Step 2: ask what you need",
+      "text": "A feeling can carry information. Low mood might mean you are tired or lonely, and anxiety might mean that something matters to you."
+    },
+    {
+      "at": 299,
+      "heading": "Step 3: try the opposite",
+      "text": "Gently do the opposite of what the urge says. Make the call, put your feet on the floor, or pause and ask for help."
+    }
+  ],
+  "practice": "Pick one small thing you have been avoiding. Say, I’m noticing, and name the feeling, then take the smallest first step.",
+  "quote": "they become information rather than the enemy",
+  "exerciseId": "name-the-feeling",
+  "sources": [
+    {
+      "title": "Psychologist Explains: Stop Painful Feelings With These 3 Steps",
+      "by": "Julie Smith",
+      "role": "Dr Julie on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=OByTzP9YWWc"
+    }
+  ]
+}

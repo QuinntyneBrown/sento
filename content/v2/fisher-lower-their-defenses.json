@@ -3,7 +3,7 @@
   "format": "video",
   "release": "v2",
   "youtube": "d1_LIMbYiTk",
-  "seconds": 1439,
+  "seconds": 1438,
   "speaker": "Jefferson Fisher",
   "credentials": "Trial lawyer and communication teacher",
   "channel": "Jefferson Fisher",
@@ -11,20 +11,29 @@
   "objective": "Rewrite one complaint so it is easier for the other person to hear.",
   "ideas": [
     {
-      "heading": "Drop always and never",
-      "text": "Words like always and never put people on guard right away."
+      "at": 117,
+      "heading": "Come in at a gentle angle",
+      "text": "Fisher compares a hard talk to landing a plane. The sharper you come in, the more likely the other person is to get defensive."
     },
     {
-      "heading": "Try when you, I feel",
-      "text": "Fisher suggests using a when you, I feel sentence in place of those words."
+      "at": 326,
+      "heading": "Leave out always and never",
+      "text": "Lines like you never or you don’t care tell people what they think and feel. Almost nobody agrees with that kind of statement."
     },
     {
-      "heading": "Find something to agree on",
-      "text": "Finding a point you can agree on changes the tone of the conversation."
+      "at": 420,
+      "heading": "Say when you, I feel",
+      "text": "Describe what happened, then how it felt to you. It points to one moment instead of a permanent flaw."
     },
     {
-      "heading": "Turn commands into we questions",
-      "text": "Changing a command into a question with we in it helps you stay on the same team."
+      "at": 696,
+      "heading": "Agree that it matters",
+      "text": "You can say, I agree this is worth talking about, without agreeing with their view. It helps people feel heard."
+    },
+    {
+      "at": 875,
+      "heading": "Ask a question with we",
+      "text": "Swap you need to lower your voice for can we lower our voices. A shared question feels less like control."
     }
   ],
   "practice": "Take one complaint you have been holding. Remove always and never, then rewrite it as when you, I feel.",
