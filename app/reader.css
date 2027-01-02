@@ -103,7 +103,7 @@ html {
 .sento .panel:has(.line.between) { container: lines / inline-size; }
 @container lines (min-width: 17rem) {
   .sento .line.between { flex-wrap: nowrap; }
-  .sento .panel .line.between > :first-child { text-align: start; }
+  .sento .panel .line.between > .quiet { text-align: start; }
   .sento .line.between > :last-child { flex: none; }
 }
 /* A long exercise name wraps beside its checkbox, not below it. */

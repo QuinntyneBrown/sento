@@ -45,10 +45,12 @@ export class ExpertPage extends AppShell {
   // Each step or saved exercise: whether its last part sits beside the name, and where the name starts.
   lines() {
     return this.main.locator('.line.between').evaluateAll(lines => lines.map(line => {
-      const [name, end] = [line.firstElementChild, line.lastElementChild].map(part => part.getBoundingClientRect());
+      // A finished step starts with a hidden tick.
+      const title = line.querySelector('label, .quiet');
+      const [name, end] = [title, line.lastElementChild].map(part => part.getBoundingClientRect());
       const row = line.getBoundingClientRect();
       return { name: line.textContent, beside: end.left >= name.right && end.top < name.bottom && end.bottom > name.top,
-        atEnd: Math.abs(end.right - row.right) < 1, inside: name.left >= row.left, align: getComputedStyle(line.firstElementChild).textAlign };
+        atEnd: Math.abs(end.right - row.right) < 1, inside: name.left >= row.left, align: getComputedStyle(title).textAlign };
     }));
   }
   // Exercises in the plan editor whose name falls below its checkbox.

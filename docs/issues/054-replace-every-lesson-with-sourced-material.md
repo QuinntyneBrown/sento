@@ -53,7 +53,8 @@ checks all three cards against the catalogue at 390 and 1440 px in each theme. I
 
 Real names are longer than the ones in the mocks, which broke three layouts on phones and wide screens:
 
-- A long step or exercise name pushed its minutes or Review link onto a line below. It now wraps beside them.
+- A long step or exercise name pushed its minutes or Review link onto a line below. It now wraps beside them,
+  from the start of the line. A finished step's name was still centred at first, because a hidden tick comes before it.
 - A long exercise name in the plan editor fell below its checkbox. It now wraps beside it.
 - Guided plans that share a row had different heights when one title took two lines. They now line up.
 

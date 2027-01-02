@@ -217,6 +217,7 @@ for (const [width, colorScheme] of [[390, 'light'], [390, 'dark'], [1440, 'light
         await expectLines();
       }
       // A finished step is a link, beside a check mark.
+      await view.openGuides(catalog.guides[0].id);
       await view.startPlan();
       await expectLines();
       const longest = catalog.cards.filter(card => card.format === 'exercise')
