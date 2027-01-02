@@ -50,6 +50,7 @@ The tables below explain each conflict.
 | 7. Credits opened from the pause video name that video | 6 | Accept, or add a credits mock for that lesson | |
 | 8. Which plan mock governs which width | 22 | Confirm the split at 576 px, or name one mock | |
 | 9. Unfinished outline steps are buttons in the mocks and text in the app | 0 | Accept, or let learners open steps out of order | |
+| 10. The five expert video mocks lack some of the app's styles | 150, counted apart | Repair the mocks, as below | |
 
 These items also account for every difference at 360, 430, 480, 640, 820, 1024, 1280
 and 1920 px, at two device pixels per CSS pixel at 390 and 1440 px, with text at 200%
@@ -94,6 +95,14 @@ choice, and amending L2-024.5 would bring the line back.
 
 Credits opened from A moment to pause still differ, because the mock only shows
 the Feelings in focus credit. The app names the lesson the learner came from.
+
+The [expert video](../mocks/pages/watch/default.html) and [expert library](../mocks/pages/watch/library.html)
+mocks were added with the sourced edition. They differ from the app in all 150 captures: five states at 320, 390, 576,
+768 and 1440 px and at 100, 150 and 200% text, in both themes. They load the shared styles but not
+`reader.css` or `cards.css`, and they draw links as buttons. So the words "Watch" and the extra topics,
+meant for screen readers only, show on the page, and most library cards lose their colour. Matching
+that would harm the app. With those styles, links and the chosen expert put back in the mocks, all 50 captures
+at 100% text are exact. That leaves out the pictures and the player, which come from YouTube. The mocks need that repair.
 
 Three choices have no requirement to settle them.
 
