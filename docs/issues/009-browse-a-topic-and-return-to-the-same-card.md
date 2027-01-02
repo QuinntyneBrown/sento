@@ -117,6 +117,11 @@ leaves no room it comes after Clear all, as [041](041-retain-drafts-across-rotat
 again for the same words also requests the latest catalogue, which covers touch.
 An edition without lessons shows its own message and Refresh.
 
+A title that is shorter than its neighbour's sits in the middle of its card, as the mock
+shows. The expert library pinned every title to the top for a while, which moved up to four
+titles at 576 and 851 px. That rule now applies only to cards that name an expert. An L2-017.1
+case covers it and first failed in all four cases.
+
 The light search field uses the browser's placeholder color, as the mock does.
 In dark mode that color measures 2.87:1, so the design system's muted color
 stays.

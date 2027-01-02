@@ -249,6 +249,15 @@ matrix(() => {
     expect(await page.evaluate(bounds)).toEqual([]);
   });
 
+  test('L2-017.1 a short title stays in the middle of a card beside a taller one', async ({ page, origin }) => {
+    const library = new DiscoveryPage(page, origin);
+    await page.setViewportSize({ width: 576, height: 844 });
+    await library.open();
+    const [above, below] = await library.titleSpace('One small discovery');
+    expect(above).toBeGreaterThan(20);
+    expect(Math.abs(above - below)).toBeLessThan(1);
+  });
+
   test('L2-017.3 reach Refresh results inside the page with enlarged text', async ({ page, origin }) => {
     const library = new DiscoveryPage(page, origin);
     await library.open();

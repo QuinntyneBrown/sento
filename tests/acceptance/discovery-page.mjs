@@ -30,6 +30,13 @@ export class DiscoveryPage extends AppShell {
       };
     });
   }
+  // The space above and below a card's title, between its topic and its footer.
+  titleSpace(name) {
+    return this.page.locator('.grid .card').filter({ hasText: name }).evaluate(card => {
+      const [tag, title, footer] = ['.tag', 'h3', '.row'].map(part => card.querySelector(part).getBoundingClientRect());
+      return [title.top - tag.bottom, footer.top - title.bottom];
+    });
+  }
   // Where Clear all sits on the page.
   clearPlace() {
     return this.page.locator('#clear').evaluate(button => {

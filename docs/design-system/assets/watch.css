@@ -74,7 +74,8 @@
 .sento .card[data-topic="communicate"] { background: var(--swatch-dcc573); }
 .sento .card .watch-thumb { border-radius: var(--radius-md); }
 .sento .card .byline { font-weight: 400; }
-.sento .card > h3 { margin-block-end: auto; }
+/* An expert's name sits by the footer. Other cards keep the title in the middle. */
+.sento .card:has(> .byline) > h3 { margin-block-end: auto; }
 .sento .refine { align-items: end; }
 .sento .refine label { display: grid; flex: 0 1 var(--measure-215px); }
 .sento section.featured > .grid { align-items: stretch; }
