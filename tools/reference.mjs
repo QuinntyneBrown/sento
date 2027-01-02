@@ -7,7 +7,7 @@ const lockup = /<symbol[^>]*>([\s\S]*?)<\/symbol>/.exec(read('app/brand.svg'))[1
 const symbol = lockup.slice(0, lockup.indexOf('<g '));
 const letters = /<g [^>]*>([\s\S]*?)<\/g>/.exec(lockup)[1];
 const landscape = /<template id="art">([\s\S]*?)<\/template>/.exec(read('app/index.html'))[1]
-  .replaceAll('var(--sky)', 'var(--swatch-d6ddfa)');
+  .replaceAll('var(--sky)', 'var(--swatch-f1e8c7)');
 const mark = (shape, width, box) =>
   `<svg role="img" aria-label="Sento" viewBox="0 0 ${box} 50" width="${width}">${shape}</svg>`;
 const onward = (path, label) => `<a class="primary" href="/reference/${path}">${label}<svg aria-hidden="true"
@@ -18,14 +18,14 @@ const color = (style, name, value, tag = 'h3') =>
 
 // The specimens need colors and states that no product view combines.
 export const referenceStyles = [
-  ...[['pine', '163f36', 'ffffff'], ['paper', 'faf8f1', '163f36'], ['clay', 'a1361d', 'ffffff'],
-    ['iris', '3045ba', 'ffffff'], ['mist', 'e5efe4', '163f36'], ['sage', '71857c', '000000'],
-    ['emotions', 'ffcfaa', '163f36'], ['patterns', 'd6ddfa', '163f36'], ['empathy', 'e3eab8', '163f36'],
-    ['regulate', 'c0e3d8', '163f36'], ['reflect', 'f5d1db', '163f36'], ['hover', '285d52', 'ffffff'],
+  ...[['black', '000000', 'ffffff'], ['white', 'ffffff', '000000'], ['coral', 'ea7671', '000000'],
+    ['gold', 'dcc573', '000000'], ['mist', 'ebf2ea', '000000'], ['green', '5c8f57', '000000'],
+    ['emotions', 'f5bbb8', '000000'], ['patterns', 'f1e8c7', '000000'], ['empathy', 'bed2bc', '000000'],
+    ['regulate', 'dee9dd', '000000'], ['reflect', 'fbe4e3', '000000'], ['hover', '7da579', '000000'],
   ].map(([name, background, text]) =>
     `.sento [data-sample=${name}][data-sample] { background: var(--swatch-${background}); color: var(--swatch-${text}); }`),
   '.sento span[data-sample] { border-radius: var(--measure-14px); padding: var(--measure-12px); }',
-  '.sento [data-sample=pressed] { box-shadow: inset 0 0 0 var(--measure-3px) var(--swatch-dd975d); }',
+  '.sento [data-sample=pressed] { box-shadow: inset 0 0 0 var(--measure-3px) var(--swatch-dcc573); }',
   '.sento [data-sample=third] { width: 33.33333333333333%; }',
 ].join('\n');
 
@@ -40,14 +40,14 @@ export const references = {
     <div class="grid">
       <div class="panel stack">${mark(symbol, 48, 48)}<h3>Symbol</h3><p>24 px minimum. Keep one dot of space on each side.</p></div>
       <div class="notice stack">${mark(lockup, 152, 190)}<h3>Horizontal lockup</h3><p>Use at 120 px or wider. Keep proportions fixed.</p></div>
-      <div class="panel stack">${mark(letters, 160, 134)}<h3>Wordmark</h3><p>Use on warm paper or white, at least 88 px wide.</p></div></div>
+      <div class="panel stack">${mark(letters, 160, 134)}<h3>Wordmark</h3><p>Use on white or a pale tint, at least 88 px wide.</p></div></div>
     ${onward('foundations', 'Design system')}`],
   '/reference/foundations': ['Design system', `<span class="tag">Sento · Foundations / 02</span>
     <h1>Design system</h1>
-    <div class="grid">${color('pine', 'Pine · ink and action', '#163F36', 'h2')}
-      ${color('paper', 'Paper · page', '#FAF8F1')}${color('clay', 'Clay · danger', '#A1361D')}
-      ${color('iris', 'Iris · focus', '#3045BA')}${color('mist', 'Mist · success', '#E5EFE4')}
-      ${color('sage', 'Sage · control edge', '#71857C')}</div>
+    <div class="grid">${color('black', 'Black · ink and focus', '#000000', 'h2')}
+      ${color('white', 'White · page', '#FFFFFF')}${color('coral', 'Coral · danger', '#EA7671')}
+      ${color('gold', 'Gold · pressed and dark focus', '#DCC573')}${color('mist', 'Mist · success', '#EBF2EA')}
+      ${color('green', 'Green · action and control edge', '#5C8F57')}</div>
     <div class="split">
       <div class="stack panel"><h2>A moment to pause</h2>
         <p>Georgia regular · 36–74 px display, 27–42 px section. System sans · 17 px body, 1.55 leading, 60 characters per line.</p>
@@ -55,9 +55,9 @@ export const references = {
       <div class="stack panel"><h3>Spacing and shape</h3>
         <p>4 / 8 / 12 / 16 / 24 / 32 / 56 px. Fields 14 px radius, panels 24 px, pills 32 px. Borders without elevation.</p>
         <p>1140 px canvas · 740 px reader · three columns to two at 850 px, one below 576 px.</p></div></div>
-    <div class="row">${[['emotions', 'Name emotions · #ffcfaa'], ['patterns', 'Notice patterns · #d6ddfa'],
-    ['empathy', 'Practice empathy · #e3eab8'], ['regulate', 'Self-regulation · #c0e3d8'],
-    ['reflect', 'Reflection · #f5d1db']].map(([name, label]) => `<span data-sample="${name}">${label}</span>`).join('')}</div>
+    <div class="row">${[['emotions', 'Name emotions · #f5bbb8'], ['patterns', 'Notice patterns · #f1e8c7'],
+    ['empathy', 'Practice empathy · #bed2bc'], ['regulate', 'Self-regulation · #dee9dd'],
+    ['reflect', 'Reflection · #fbe4e3']].map(([name, label]) => `<span data-sample="${name}">${label}</span>`).join('')}</div>
     ${onward('components', 'Component states')}`],
   '/reference/components': ['Component states', `<span class="tag">Sento · Components / 03</span>
     <h1>Interaction states</h1>

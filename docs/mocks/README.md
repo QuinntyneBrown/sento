@@ -1,6 +1,6 @@
 # Sento HTML mocks
 
-For [047](../issues/047-keep-the-header-visible.md), scroll the [library focus state](pages/library/focus.html?chrome=0) on phone and desktop in both themes. Keep the paper header visible above the results. The focused skip link sits above navigation.
+For [047](../issues/047-keep-the-header-visible.md), scroll the [library focus state](pages/library/focus.html?chrome=0) on phone and desktop in both themes. Keep the white header visible above the results. The focused skip link sits above navigation.
 
 ## Cast and catalog
 

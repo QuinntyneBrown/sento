@@ -37,7 +37,7 @@ its temporary issues afterwards.
 
 ## Ranked delivery
 
-The [implementation plan](implementation-plan.md) lists only work to build. Journey IDs count data rows in [journeys](../journeys.md) from J01. Epic effort rolls up its children. The viewer also counts two completed preparation days outside the original 65-day estimate and one day each for 047, 048, 049 and 050.
+The [implementation plan](implementation-plan.md) lists only work to build. Journey IDs count data rows in [journeys](../journeys.md) from J01. Epic effort rolls up its children. The viewer also counts two completed preparation days outside the original 65-day estimate and one day each for 047, 048, 049, 050 and 051.
 
 - [001 — Review every Sento interface from disk](001-html-mocks.md)
 - [002 — Browse Sento’s design system](002-design-system.md)
@@ -92,6 +92,7 @@ The [implementation plan](implementation-plan.md) lists only work to build. Jour
 - [040 — Operate every view by keyboard and screen reader](040-operate-every-view-by-keyboard-and-screen-reader.md) · J14 · 3d
 - [041 — Retain drafts across rotation and text enlargement](041-retain-drafts-across-rotation-and-text-enlargement.md) · J15 · 2d
 - [042 — Verify contrast, touch targets and reduced motion](042-verify-contrast-touch-targets-and-reduced-motion.md) · J16 · 2d
+- [051 — Apply the gold, coral and green palette](051-apply-the-gold-coral-and-green-palette.md) · J16 · 1d · Completed
 - [047 — Keep the header visible](047-keep-the-header-visible.md) · J15 · 1d · Completed
 
 ### [043 — Prove both journeys before release](043-prove-both-journeys-before-release.md)

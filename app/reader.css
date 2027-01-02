@@ -41,7 +41,7 @@ html {
 /* Every link that looks like a button shows the button's pressed ring. The way back
    from a plan that closed is drawn as a plain link, so it has none. */
 .sento :is(header nav a, .lesson-meta a, .lesson-credits, .quiet, a.primary:not([data-closed]), a.outline):active {
-  box-shadow: inset 0 0 0 var(--focus-ring-width) var(--swatch-dd975d);
+  box-shadow: inset 0 0 0 var(--focus-ring-width) var(--swatch-dcc573);
 }
 
 .sento header svg {
@@ -100,12 +100,12 @@ html {
 
 .sento .guide-card {
   position: relative;
-  color: var(--swatch-163f36);
-  background: var(--swatch-e3eab8);
+  color: var(--swatch-000000);
+  background: var(--swatch-bed2bc);
   font-weight: 600;
   line-height: 1.3;
 }
-.sento .guide-card[data-topic="patterns"] { background: var(--swatch-d6ddfa); }
+.sento .guide-card[data-topic="patterns"] { background: var(--swatch-f1e8c7); }
 .sento .guide-card a.row { text-decoration: none; }
 .sento .guide-card a.row::after {
   content: "";
@@ -114,7 +114,7 @@ html {
   border-radius: var(--radius-lg);
 }
 .sento .guide-card a.primary { position: relative; }
-.sento .guide-card a:focus-visible { outline-color: var(--swatch-163f36); }
+.sento .guide-card a:focus-visible { outline-color: var(--swatch-000000); }
 .sento .guide-card a.row:active { background: none; }
 
 /* The link covers its whole card, so the card draws the focus ring for it. */
@@ -224,14 +224,14 @@ body.sento:has(> main > dialog[open]) {
 }
 
 .sento .hero ~ .grid .card {
-  color: var(--swatch-163f36);
-  background: var(--swatch-d6ddfa);
+  color: var(--swatch-000000);
+  background: var(--swatch-f1e8c7);
   font-weight: 600;
   line-height: 1.3;
   text-decoration: none;
 }
-.sento .hero ~ .grid .card[data-card="learn"] { background: var(--swatch-e3eab8); }
-.sento .hero ~ .grid .card[data-card="practice"] { background: var(--swatch-c0e3d8); }
+.sento .hero ~ .grid .card[data-card="learn"] { background: var(--swatch-bed2bc); }
+.sento .hero ~ .grid .card[data-card="practice"] { background: var(--swatch-dee9dd); }
 
 .sento header:has(nav) + .notice {
   max-width: none;

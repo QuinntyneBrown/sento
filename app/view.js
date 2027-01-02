@@ -90,8 +90,8 @@ export function planLabel(number) {
 }
 
 const skies = {
-  emotions: '--swatch-d6ddfa', regulate: '--swatch-f5d1db', empathy: '--swatch-c0e3d8',
-  patterns: '--swatch-e3eab8', reflect: '--swatch-ffcfaa',
+  emotions: '--swatch-f1e8c7', regulate: '--swatch-fbe4e3', empathy: '--swatch-dee9dd',
+  patterns: '--swatch-bed2bc', reflect: '--swatch-f5bbb8',
 };
 
 export function landscape(topic) {

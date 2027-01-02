@@ -6,7 +6,7 @@ Open [the field guide](index.html) locally. Extracted on 30 December 2026 from [
 
 | Page | Purpose |
 |---|---|
-| [Color](foundations/color.html) | Warm paper holds the page. Pine ink carries text and primary actions. Reserve rust for irreversible choices. |
+| [Color](foundations/color.html) | White holds the page and black carries text. Green marks primary actions, gold highlights and coral is reserved for irreversible choices and errors. |
 | [Typography](foundations/typography.html) | Georgia introduces a lesson. System sans carries instructions, controls and reading text. |
 | [Spacing](foundations/spacing.html) | Use a four-pixel rhythm to distinguish a field group from the next decision. |
 | [Layout](foundations/layout.html) | A centered 1140px shell frames a narrower reading column. |
@@ -96,6 +96,8 @@ Load [tokens.css](tokens/tokens.css) and then [components.css](assets/components
 The guide runs from disk. Open a component’s States section to expand each variant. The examples are review fixtures. Use [Forms](patterns/forms.html) for validation and recovery, [Dialogs](patterns/dialogs.html) for native focus behavior and [Tables](patterns/tables.html) for keyboard sorting. Use fictional text. Only the guide theme persists. The shared sidebar links every page. When adding a page, update all copies of the navigation, the index cards and the tables here.
 
 ## Drift and changelog
+
+1 January 2027 · [051](../issues/051-apply-the-gold-coral-and-green-palette.md) rebuilt every color from gold `#DCC573`, coral `#EA7671`, green `#5C8F57`, white and black. Swatch names follow their new values. `--action` is new and fills primary controls, and the blue ramp is gone, so information colors use neutrals. Earlier entries below describe the palette this replaced.
 
 30 December 2026 · Preserved the starter token names and merged the Sento palette and source measurements. The mock asset entry points now import the shared files. The previous local palette and contrast list have moved into this system.
 

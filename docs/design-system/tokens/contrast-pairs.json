@@ -194,7 +194,7 @@
       "note": "destructive button label (hover)"
     },
     {
-      "fg": "--color-danger-solid",
+      "fg": "--alert-edge",
       "bg": "--color-bg-surface",
       "min": 3,
       "note": "destructive button edge"
@@ -266,7 +266,7 @@
       "note": "field error text on page"
     },
     {
-      "fg": "--color-danger-solid",
+      "fg": "--alert-edge",
       "bg": "--color-bg-surface",
       "min": 3,
       "note": "invalid input border"
@@ -388,7 +388,7 @@
     },
     {
       "fg": "--on-action",
-      "bg": "--ink",
+      "bg": "--action",
       "min": 4.5
     },
     {
@@ -408,47 +408,47 @@
     },
     {
       "fg": "--white",
-      "bg": "--swatch-173e37",
+      "bg": "--swatch-21331f",
       "min": 4.5
     },
     {
       "fg": "--white",
-      "bg": "--swatch-0d2520",
+      "bg": "--swatch-101a0f",
       "min": 4.5
     },
     {
       "fg": "--white",
-      "bg": "--swatch-346459",
+      "bg": "--swatch-3f623c",
       "min": 4.5
     },
     {
-      "fg": "--swatch-525853",
-      "bg": "--swatch-e0e1de",
+      "fg": "--swatch-595959",
+      "bg": "--swatch-e6e6e6",
       "min": 4.5
     },
     {
-      "fg": "--swatch-163f36",
-      "bg": "--swatch-ffcfaa",
+      "fg": "--swatch-000000",
+      "bg": "--swatch-f5bbb8",
       "min": 4.5
     },
     {
-      "fg": "--swatch-163f36",
-      "bg": "--swatch-e3eab8",
+      "fg": "--swatch-000000",
+      "bg": "--swatch-bed2bc",
       "min": 4.5
     },
     {
-      "fg": "--swatch-163f36",
-      "bg": "--swatch-d6ddfa",
+      "fg": "--swatch-000000",
+      "bg": "--swatch-f1e8c7",
       "min": 4.5
     },
     {
-      "fg": "--swatch-163f36",
-      "bg": "--swatch-f5d1db",
+      "fg": "--swatch-000000",
+      "bg": "--swatch-fbe4e3",
       "min": 4.5
     },
     {
-      "fg": "--swatch-163f36",
-      "bg": "--swatch-c0e3d8",
+      "fg": "--swatch-000000",
+      "bg": "--swatch-dee9dd",
       "min": 4.5
     },
     {
@@ -472,7 +472,7 @@
       "min": 3
     },
     {
-      "fg": "--ink",
+      "fg": "--action",
       "bg": "--track",
       "min": 3
     },
@@ -512,12 +512,12 @@
       "min": 4.5
     },
     {
-      "fg": "--rust",
+      "fg": "--alert-edge",
       "bg": "--paper",
       "min": 4.5
     },
     {
-      "fg": "--rust",
+      "fg": "--alert-edge",
       "bg": "--surface",
       "min": 4.5
     },
@@ -552,17 +552,17 @@
       "min": 4.5
     },
     {
-      "fg": "--hover",
+      "fg": "--color-fg-link-hover",
       "bg": "--paper",
       "min": 4.5
     },
     {
-      "fg": "--hover",
+      "fg": "--color-fg-link-hover",
       "bg": "--surface",
       "min": 4.5
     },
     {
-      "fg": "--hover",
+      "fg": "--color-fg-link-hover",
       "bg": "--color-bg-surface-raised",
       "min": 4.5
     },

@@ -1,5 +1,5 @@
 // Acceptance Test — Operate each view
-// Traces to: L2-017.1, L2-017.2, L2-017.3, L2-017.4, L2-018.1, L2-018.2, L2-018.3, L2-018.4, L2-019.1, L2-019.2, L2-019.3, L2-019.4
+// Traces to: L2-017.1, L2-017.2, L2-017.3, L2-017.4, L2-018.1, L2-018.2, L2-018.3, L2-018.4, L2-019.1, L2-019.2, L2-019.3, L2-019.4, L2-019.5
 // Description: Exercise real candidate routes, focus order and live changes with synthetic plans.
 import { AppShell } from './app-shell.mjs';
 import { measure, scan } from './visual-audit.mjs';
@@ -394,13 +394,35 @@ matrix(() => {
     });
   });
 
+  test('L2-019.5 the palette fills actions, danger, the page and artwork', async ({ page, origin, colorScheme }) => {
+    const access = new AccessView(page);
+    const light = colorScheme === 'light';
+    await access.visit(origin + '/');
+    await access.linkButtons.first().waitFor();
+    expect(await access.paint('.sento')).toEqual(light
+      ? { background: 'rgb(255, 255, 255)', color: 'rgb(0, 0, 0)' } : { background: 'rgb(16, 24, 15)', color: 'rgb(255, 255, 255)' });
+    expect(await access.paint('main .primary')).toEqual({ background: 'rgb(92, 143, 87)', color: 'rgb(0, 0, 0)' });
+    expect(await access.artFills()).toEqual(expect.arrayContaining(
+      ['rgb(220, 197, 115)', 'rgb(234, 118, 113)', 'rgb(92, 143, 87)', 'rgb(255, 255, 255)', 'rgb(0, 0, 0)']));
+    const plans = new RemovalPage(page, origin);
+    const editor = new PlanEditor(page, origin);
+    await editor.open();
+    await editor.enter('Pause before replying');
+    await editor.select();
+    await editor.save();
+    await expect(editor.result).toHaveText('Plan saved in this browser.');
+    await plans.visit();
+    await plans.clearAll();
+    expect(await access.paint('dialog .danger')).toEqual({ background: 'rgb(234, 118, 113)', color: 'rgb(0, 0, 0)' });
+  });
+
   test('L2-019.1 pressed links, focused cards and the seek slider show the approved states', async ({ page, origin }) => {
     const access = new AccessView(page);
     for (const [path, count] of [['/', 3], ['/lesson/focus', 3], ['/exercise/body-scan', 1]]) {
       await access.visit(origin + path);
       await access.linkButtons.nth(count - 1).waitFor();
       for (const control of await access.linkButtons.all()) {
-        expect.soft(await access.pressedShadow(control), path).toBe('rgb(221, 151, 93) 0px 0px 0px 3px inset');
+        expect.soft(await access.pressedShadow(control), path).toBe('rgb(220, 197, 115) 0px 0px 0px 3px inset');
       }
     }
 

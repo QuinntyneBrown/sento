@@ -19,6 +19,6 @@ test('Export includes Sento colors and a dark override for ink', () => {
   const tokens = JSON.parse(read('design-system/tokens/tokens.json'));
   expect(tokens.ink.$type).toBe('color');
   const meta = tokens.ink.$extensions['com.agent-toolkit'];
-  expect(meta.resolved ?? tokens.ink.$value).toBe('#163f36');
-  expect(meta.themes.dark.resolved ?? meta.themes.dark.$value).toBe('#e6f6e9');
+  expect(meta.resolved ?? tokens.ink.$value).toBe('#000000');
+  expect(meta.themes.dark.resolved ?? meta.themes.dark.$value).toBe('#ffffff');
 });

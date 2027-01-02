@@ -15,7 +15,7 @@
 | Keep personal work private | Know where plans are stored and keep goals in this browser. | 100% | 2 |
 | Navigate with assistive technology | Complete every task using a keyboard or screen reader. | 100% | 3 |
 | Switch screen sizes | Rotate, resize or enlarge text without losing work or navigation. | 100% | 3 |
-| Use visual and touch controls | Read clear contrast, tap comfortable targets and reduce motion. | 100% | 2 |
+| Use visual and touch controls | Read clear contrast, tap comfortable targets and reduce motion. | 100% | 3 |
 | Recover an unsaved change | Retry a failed save once without losing or duplicating work. | 100% | 2 |
 | Remove personal data | Delete one plan or clear all saved work after confirming. | 100% | 2 |
 | Recover missing content | Retry a failed catalogue or find another way past missing lessons. | 100% | 1 |

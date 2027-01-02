@@ -186,6 +186,17 @@ export class AccessView {
   focusControl(target) { return target.focus(); }
   hoverControl(target) { return target.hover(); }
   // Hold the pointer down, read the painted shadow, then let go elsewhere so nothing opens.
+  // Read the resting colors of the first match.
+  async paint(selector) {
+    return this.page.locator(selector).first().evaluate(el => {
+      const { backgroundColor: background, color } = getComputedStyle(el);
+      return { background, color };
+    });
+  }
+  async artFills() {
+    return this.page.locator('main .art').first().evaluate(art =>
+      [...new Set([...art.querySelectorAll('[fill]')].map(el => getComputedStyle(el).fill))]);
+  }
   async pressedShadow(target) {
     await target.scrollIntoViewIfNeeded();
     await target.hover();

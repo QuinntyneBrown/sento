@@ -10,7 +10,7 @@ The [project brief](project-brief.md) is the source for the [brief on the design
 
 [Brand sheet](https://www.magicpatterns.com/os/dC7ErYgr5cuaNXbDczt2vP?file=ogHSPzG89T7tY4eWXAu5xj) · [Wordmark](assets/sento/wordmark.svg) · [Logo symbol](assets/sento/symbol.svg) · [Horizontal lockup](assets/sento/lockup.svg)
 
-Two facing arcs frame a single dot. Use the symbol at 24 px or larger, the custom lettering at 88 px or larger and the combined mark at 120 px or larger. Keep a dot’s width clear on every side. Use warm paper or white behind the mark.
+Two facing arcs frame a single dot. Use the symbol at 24 px or larger, the custom lettering at 88 px or larger and the combined mark at 120 px or larger. Keep a dot’s width clear on every side. Use white or a pale tint behind the mark.
 
 The three SVGs are original Sento artwork drawn for this project. Their paths are the source, with no embedded font, remote image or external credit required. Leave the Bozza contributor tooling assets separate.
 
@@ -26,7 +26,7 @@ The screens illustrate the [learner journeys](journeys.md). The player simulates
 
 [Design system](https://www.magicpatterns.com/os/dC7ErYgr5cuaNXbDczt2vP?file=gLSSA7H3e11fokX6cDfwWf) · [Default, hover, pressed, focus, disabled and danger](https://www.magicpatterns.com/os/dC7ErYgr5cuaNXbDczt2vP?file=fibpqVusNesJax9QkeqRgo) · [Focus on search](https://www.magicpatterns.com/os/dC7ErYgr5cuaNXbDczt2vP?file=drMJXfB7hcm9c7niuP2eFF)
 
-Use pine ink on warm paper, Georgia for headings and system sans for controls and text. Reserve clay for destructive actions. Give every topic a name alongside its color. Keep the reading column within 740 px, with paragraphs up to 60 characters wide. Stack cards below 576 px. The landscape and lesson excerpts are original design samples. The interface uses [Lucide icons](https://lucide.dev/license).
+Use black ink on white, Georgia for headings and system sans for controls and text. The palette is gold `#DCC573`, coral `#EA7671`, green `#5C8F57`, white `#FFFFFF` and black `#000000`. Fill primary actions with green and destructive ones with coral, both with black labels. Gold marks pressed controls and focus in the dark theme. Other tones are tints and shades of these five. Give every topic a name alongside its color. Keep the reading column within 740 px, with paragraphs up to 60 characters wide. Stack cards below 576 px. The landscape and lesson excerpts are original design samples. The interface uses [Lucide icons](https://lucide.dev/license).
 
 ## Screen and state inventory
 

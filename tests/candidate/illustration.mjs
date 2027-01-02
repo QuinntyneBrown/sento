@@ -15,6 +15,6 @@ export const grant = {
   renditions: [{
     channel: 'web', edit: 'resize', description: 'Resized for the article',
     credit: 'Landscape · Quinntyne Brown · MIT · Resized.',
-    sha256: 'a8aa33a0b25ec5c2e27e086daa33eb131ca9ec332e2e0c7751f1229f916c4ea3'
+    sha256: '10712adb480ae1eb8eed48663e8f3332fea68d2f50358c2edc5af9c5ce3158c3'
   }]
 };

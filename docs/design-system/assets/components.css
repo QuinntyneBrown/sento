@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 body{margin:0}
-.sento{--button-bg:var(--ink);--field-border:var(--line);background:var(--paper);color:var(--ink);font:var(--font-size-md)/1.55 var(--font-family-sans);min-height:var(--measure-100vh);overflow-wrap:anywhere}
+.sento{--button-bg:var(--action);--field-border:var(--line);background:var(--paper);color:var(--ink);font:var(--font-size-md)/1.55 var(--font-family-sans);min-height:var(--measure-100vh);overflow-wrap:anywhere}
 .sento :is(h1,h2,h3,p){margin:0}
 .sento h1,.sento h2{font:normal clamp(var(--measure-2p25rem),var(--measure-5vw),var(--measure-4p6rem))/1.04 var(--font-family-display);letter-spacing:var(--measure-negp045em);text-wrap:balance}
 .sento h2{font-size:clamp(var(--measure-1p7rem),var(--measure-3vw),var(--measure-2p6rem))}
@@ -11,14 +11,14 @@ body{margin:0}
 .sento button,.sento :where(a.primary){border:0;background:transparent;font-weight:600;padding:var(--space-2) var(--space-3);min-height:var(--target-comfortable);border-radius:var(--radius-full);display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);line-height:1.3}
 .sento button:is(:hover,[data-state="hover"]),.sento .active{background:var(--active)}
 .sento .primary,.sento .danger,.sento .outline{padding:var(--space-3) var(--space-6);background:var(--button-bg);color:var(--on-action)}
-.sento .danger{background:var(--rust)}
+.sento .danger{background:var(--rust);box-shadow:inset 0 0 0 var(--measure-1px) var(--alert-edge)}
 .sento .outline{background:var(--surface);color:var(--ink);border:var(--measure-1px) solid}
 .sento :is(.primary,.danger,.outline):is(:hover,[data-state="hover"]){background:var(--hover);color:var(--on-action)}
-.sento button:is(:active,[data-state="active"]){box-shadow:inset 0 0 0 var(--focus-ring-width) var(--swatch-dd975d)}
-.sento button:disabled{background:var(--swatch-e0e1de);color:var(--swatch-525853);cursor:default}
+.sento button:is(:active,[data-state="active"]){box-shadow:inset 0 0 0 var(--focus-ring-width) var(--swatch-dcc573)}
+.sento button:disabled{background:var(--swatch-e6e6e6);color:var(--swatch-595959);cursor:default}
 .sento :is(:focus-visible,[data-state="focus"]),.sento .ring{outline:var(--focus-ring-width) solid var(--focus);outline-offset:var(--measure-4px);box-shadow:0 0 0 var(--measure-4px) var(--surface)}
 .sento :is(input:not([type=checkbox],[type=range],[type=radio]),textarea,select){border:var(--measure-1p5px) solid var(--field-border);background:var(--surface);padding:var(--space-3) var(--measure-1rem);border-radius:var(--radius-md);width:100%}
-.sento input{accent-color:var(--ink)}
+.sento input{accent-color:var(--action)}
 .sento input[type=checkbox]{width:var(--measure-24px);height:var(--measure-24px);flex:none}
 .sento input[type=range]{width:100%}
 .sento > header{position:sticky;top:0;z-index:var(--z-sticky);background:var(--paper)}
@@ -47,11 +47,11 @@ body{margin:0}
 .sento svg{flex-shrink:0;max-width:100%}
 .sento .between{justify-content:space-between;width:100%}
 .sento .track{border-radius:var(--radius-full);height:var(--measure-10px);background:var(--track);width:100%;overflow:hidden}
-.sento .track div{background:var(--ink);height:100%}
+.sento .track div{background:var(--action);height:100%}
 .sento .skip{position:fixed;left:var(--measure-neg999px)}
 .sento .skip:focus{left:var(--measure-12px);top:var(--measure-10px);z-index:calc(var(--z-sticky) + 1);background:var(--surface);padding:var(--measure-12px);color:inherit}
 .sento dialog{max-height:var(--measure-90vh);overflow:auto;width:min(92%,var(--dialog-width));color:inherit;margin:auto}
-.sento dialog::backdrop{background:var(--swatch-102f2bb3)}
+.sento dialog::backdrop{background:var(--swatch-000000b3)}
 .sento .player{background:var(--media-bg);color:var(--white);padding:var(--measure-1rem);border-radius:var(--radius-lg);width:100%}
 .sento .player button:is(:hover,[data-state="hover"]){background:var(--media-hover)}
 .sento .player .art{height:clamp(var(--measure-130px),var(--measure-26vw),var(--measure-265px))}
@@ -86,7 +86,7 @@ body:has(dialog[open]) .sento {height:var(--measure-100vh);overflow:hidden}
 .sento .grid .skeleton {height:var(--measure-180px)}
 .sento .stack .skeleton {width:100%}
 
-.sento :is(input,select,textarea)[aria-invalid="true"]{--field-border:var(--rust)}
+.sento :is(input,select,textarea)[aria-invalid="true"]{--field-border:var(--alert-edge)}
 .sento :is(button[aria-pressed="true"],button[aria-selected="true"]){box-shadow:inset 0 0 0 var(--measure-2px) currentColor}
 .sento :is(button,input,select,textarea)[aria-busy="true"]{cursor:progress}
 .sento :is(input,select,textarea,summary,a):is(:hover,[data-state="hover"]){--field-border:var(--ink);text-decoration:underline}
@@ -105,7 +105,7 @@ body:has(dialog[open]) .sento {height:var(--measure-100vh);overflow:hidden}
 .sento input[role=switch]{appearance:none;width:var(--target-comfortable);background:var(--surface);border:var(--measure-2px) solid var(--ink);border-radius:var(--radius-full);vertical-align:middle}
 .sento input[role=switch]::before{content:"";display:block;width:var(--space-5);height:var(--space-5);border-radius:50%;background:var(--ink)}
 .sento input[role=switch]:checked::before{margin-inline-start:auto;background:var(--on-action)}
-.sento input[role=switch]:checked{background:var(--ink)}
+.sento input[role=switch]:checked{background:var(--action)}
 .sento .auto-grow{field-sizing:content}
 .sento .tabs [role=tablist]{display:flex;overflow:auto;padding:var(--space-2);gap:var(--space-2)}
 .sento .tabs [role=tab]{flex:none}
@@ -124,7 +124,7 @@ body:has(dialog[open]) .sento {height:var(--measure-100vh);overflow:hidden}
 .sento :is(.avatar,.spinner)[data-size=sm]{width:var(--control-height-sm);height:var(--control-height-sm)}
 .sento :is(.avatar,.spinner)[data-size=lg]{width:var(--control-height-lg);height:var(--control-height-lg)}
 .sento .badge:is(.warning,.danger){background:var(--alert);color:var(--warning)}
-.sento .badge.solid{background:var(--ink);color:var(--on-action)}
+.sento .badge.solid{background:var(--action);color:var(--on-action)}
 .sento .spinner{border:var(--focus-ring-width) solid var(--ink);border-right-color:transparent;vertical-align:middle;background:none;animation:turn var(--duration-deliberate) linear infinite}
 @keyframes turn{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.sento .spinner{animation:none}}
@@ -132,7 +132,7 @@ body:has(dialog[open]) .sento {height:var(--measure-100vh);overflow:hidden}
 .sento .skeleton.text{height:var(--space-4)}
 .sento .skeleton.title{height:var(--space-8)}
 .sento .skeleton.circle{width:var(--space-12);height:var(--space-12);border-radius:50%}
-.sento progress{accent-color:var(--ink);display:block;width:100%;max-width:100%}
+.sento progress{accent-color:var(--action);display:block;width:100%;max-width:100%}
 .sento [data-state=leaving]{border-inline-end:var(--space-2) solid currentColor}
 .sento .preview-dialog[data-size=sm]{max-width:var(--measure-380px)}
 .sento .preview-dialog[data-size=md]{max-width:var(--dialog-width)}
