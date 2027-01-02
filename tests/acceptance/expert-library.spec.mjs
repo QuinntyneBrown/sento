@@ -84,6 +84,23 @@ for (const [width, colorScheme] of [[390, 'light'], [390, 'dark'], [1440, 'light
       expect(await view.ring()).toBe('solid');
     });
 
+    test('L2-026.3 ring the player in Safari and Firefox too', async ({ page, origin }) => {
+      const view = new ExpertPage(page, origin);
+      await view.stub();
+      const card = readLibrary().catalog.cards.find(card => card.format === 'video');
+      await view.openLesson(card.id);
+      await view.playByKeyboard();
+      await expect(view.frame).toBeFocused();
+      expect(await view.ringWithoutFocusWithin()).toBe('solid');
+      await view.leavePlayer();
+      await expect(view.youtube).toBeFocused();
+      expect(await view.ring()).toBe('none');
+      await view.openLesson(card.id);
+      await view.play();
+      await expect(view.frame).toBeFocused();
+      expect(await view.ringWithoutFocusWithin()).toBe('none');
+    });
+
     test('L2-026.4 find videos by format, expert and search', async ({ page, origin }) => {
       const view = new ExpertPage(page, origin);
       await view.stub();

@@ -48,3 +48,10 @@ Starting a video with a pointer left a focus ring around the player while it pla
 starts the video or focus comes back to it. Chromium draws no ring of ours when someone tabs into the
 player, and YouTube's own controls show theirs. An L2-026.3 case checks it, and failed in all four
 width and theme cases before the change.
+
+Safari and Firefox showed no ring at all when the keyboard started a video, because their
+`:focus-within` doesn't match around a focused frame. [L2-018.1](../specs/L2.md#l2-018-keyboard-and-assistive-technology)
+asks for visible focus. The player now notes how it was started and draws the ring from that until
+focus leaves it. All three engines then gave the same result when started by pointer, by keyboard
+and from a key idea. The suite only runs Chromium, so a second L2-026.3 case leaves out the
+`:focus-within` rules to stand in for the others. It failed in all four cases before the change.

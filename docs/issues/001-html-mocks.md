@@ -103,7 +103,8 @@ mocks were added with the sourced edition. They differ from the app in all 150 c
 meant for screen readers only, show on the page, and most library cards lose their colour. Matching
 that would harm the app. With those styles, links and the chosen expert put back in the mocks, all 900 captures
 at 18 widths from 320 to 1440 px and at 100, 125, 150, 175 and 200% text are exact. That leaves out the
-pictures and the player, which come from YouTube. The mocks need that repair.
+pictures and the player, which come from YouTube. Hovering, focusing and pressing each control in the
+default, offline and library states at 390 and 1440 px also matches, in all 624 states. The mocks need that repair.
 
 Three choices have no requirement to settle them.
 

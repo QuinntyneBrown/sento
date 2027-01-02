@@ -55,6 +55,19 @@ export class ExpertPage extends AppShell {
   }
   // The ring around the player while focus is in it.
   ring() { return this.stage.evaluate(element => getComputedStyle(element).outlineStyle); }
+  // The ring Safari and Firefox draw. Their :focus-within doesn't match around a focused frame, so leave those rules out.
+  ringWithoutFocusWithin() {
+    return this.stage.evaluate(element => {
+      for (const sheet of document.styleSheets) {
+        for (let index = sheet.cssRules.length - 1; index >= 0; index--) {
+          if (sheet.cssRules[index].selectorText?.includes('.watch-stage') &&
+            sheet.cssRules[index].selectorText.includes(':focus-within')) sheet.deleteRule(index);
+        }
+      }
+      return getComputedStyle(element).outlineStyle;
+    });
+  }
+  leavePlayer() { return this.youtube.focus(); }
   // Hold each catalogue request until the returned function fails it.
   async holdCatalog() {
     let fail;
