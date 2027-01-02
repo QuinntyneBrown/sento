@@ -9,6 +9,7 @@ import { matrix, test } from './practice-fixture.mjs';
 import { PlanEditor, RemovalPage } from './plan-editor.mjs';
 import { DiscoveryPage } from './discovery-page.mjs';
 import { OutlinePage } from './guides-page.mjs';
+import { LessonPage } from './release-pages.mjs';
 import { PlayerPanel } from './player-panel.mjs';
 import { ServicePage } from './service-page.mjs';
 import { HealthPage, rehearsal } from './health-fixture.mjs';
@@ -255,16 +256,7 @@ matrix(() => {
     await expect(library.title).toBeFocused();
     for (const width of [320, 390, 768]) {
       await page.setViewportSize({ width, height: 844 });
-      for (const size of [100, 150, 175, 200]) {
-        await library.enlargeText(size);
-        await library.tabToRefresh();
-        await expect(library.refresh).toBeFocused();
-        const at = await library.refreshPlace();
-        expect(at, `${width}px at ${size}%`).toMatchObject({ inside: true, clear: true, covered: false });
-        // Beside Clear all where the line has room for both, otherwise on the line above.
-        expect(at.beside || at.wrapped, `${width}px at ${size}%`).toBe(true);
-        expect(await library.refreshOpacity()).toBe('1');
-      }
+      await library.tabToRefresh();
       // Refresh is painted after Clear all. Painted before it, showing Refresh shifted the smoothing of that button's edge.
       await expect(library.refresh).toHaveCSS('position', 'relative');
       await library.replaceOnce(data => { data.cards[0].title = 'Fresh at ' + width; });
@@ -276,17 +268,58 @@ matrix(() => {
       await expect(library.title).toBeFocused();
       expect(await library.fits()).toBe(true);
     }
-    // A count that fills its line leaves Clear all where it was.
-    await page.setViewportSize({ width: 320, height: 844 });
-    await library.replaceOnce(data => data.cards.push(...Array.from({ length: 900 }, (_, i) =>
-      ({ ...data.cards[0], id: 'extra-' + i, path: '/content/v1/extra-' + i + '.json' }))));
+  });
+
+  for (const total of [14, 914]) test(`L2-017.3 keep Refresh results clear of a count of ${total} at every text size`, async ({ page, origin }) => {
+    const library = new DiscoveryPage(page, origin);
+    if (total > 14) {
+      await library.replaceOnce(data => data.cards.push(...Array.from({ length: total - data.cards.length - data.guides.length }, (_, i) =>
+        ({ ...data.cards[0], id: 'extra-' + i, path: '/content/v1/extra-' + i + '.json' }))));
+    }
     await library.open();
-    await library.enlargeText();
-    await expect(library.count).toContainText(' of 9');
+    await expect(library.count).toHaveText(total > 14 ? '1–14 of 914 results' : '14 results');
     await expect(library.title).toBeFocused();
-    expect(await library.clearOffset()).toBe(0);
-    await library.tabToRefresh();
-    expect(await library.refreshPlace()).toMatchObject({ inside: true, clear: true, covered: false, overCount: false });
+    for (const width of [320, 360, 390, 430, 480, 576, 768]) {
+      await page.setViewportSize({ width, height: 844 });
+      for (const size of [100, 125, 150, 175, 200]) {
+        const view = `${width}px at ${size}%`;
+        await library.enlargeText(size);
+        await library.leaveResults();
+        const rest = await library.clearPlace();
+        const clear = { inside: true, clear: true, covered: false, overCount: false, overCards: false };
+        await library.tabToRefresh();
+        await expect(library.refresh).toBeFocused();
+        await expect.poll(() => library.refreshPlace(), view).toMatchObject(clear);
+        expect(await library.refreshOpacity()).toBe('1');
+        expect(await library.clearPlace(), view).toEqual(rest);
+        // A pointer on Clear all also shows Refresh, and the button stays under that pointer.
+        await library.pointAtClear();
+        await expect.poll(() => library.refreshPlace(), view).toMatchObject(clear);
+        expect(await library.refreshOpacity()).toBe('1');
+        expect(await library.clearPlace(), view).toEqual(rest);
+        expect(await library.fits(), view).toBe(true);
+      }
+    }
+  });
+
+  test('L2-017.3 the lock notice keeps its words together', async ({ page, origin }) => {
+    const editor = new PlanEditor(page, origin);
+    await editor.open();
+    // Kept apart from its words, the space beside the lock gave them another part of a pixel.
+    expect(await editor.noticeTexts()).toEqual([' Saved in this browser only']);
+  });
+
+  test('L2-017.3 the seek track stays on whole pixels at every text size', async ({ page, origin }) => {
+    const lesson = new LessonPage(page, origin);
+    const player = new PlayerPanel(lesson);
+    await lesson.open(origin + '/lesson/pause?release=v1');
+    await expect(player.seek).toBeEnabled();
+    for (const size of [100, 125, 150, 175, 200]) {
+      await lesson.enlargeText(size);
+      const track = await player.seekTrack();
+      expect(Math.abs(track.offset % 1), size + '%').toBe(0);
+      expect(track.height, size + '%').toBeGreaterThanOrEqual(44 * size / 100);
+    }
   });
 
   test('L2-017.3 rotate a long draft at 200% and cancel or save', async ({ page, origin }) => {

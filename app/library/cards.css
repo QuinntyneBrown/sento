@@ -56,10 +56,8 @@
   position: relative;
   flex: none;
   align-self: start;
-  /* Enlarged padding is held back on a phone, so the button clears a count that fills two lines. */
-  --refresh-padding: min(var(--space-3), 5vw);
-  padding-inline: var(--refresh-padding);
-  margin-inline-start: calc(-24px - 2 * var(--refresh-padding) - var(--space-2));
+  padding-inline: var(--space-3);
+  margin-inline-start: calc(-24px - 2 * var(--space-3) - var(--space-2));
   margin-block-end: -100%;
   opacity: 0;
 }
@@ -68,6 +66,17 @@
 @media (min-width: 576px) {
   /* Rows leave a wider gap here. Refresh stays as close to Clear all. */
   .sento #refresh { margin-inline-end: calc(var(--space-2) - var(--space-3)); }
+}
+/* Without room between the count and Clear all, Refresh comes after them. It takes space only
+   while it shows, and nothing before it moves. */
+.sento .results[data-tight] #refresh {
+  order: 1;
+  margin: 0 0 0 auto;
+}
+.sento .results[data-tight]:not(:hover) #refresh:not(:focus-visible),
+.sento .results[data-tight] #refresh:disabled {
+  position: absolute;
+  pointer-events: none;
 }
 
 @media (max-width: 575px) {

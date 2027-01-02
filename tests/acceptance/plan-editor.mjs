@@ -2,6 +2,10 @@ import { ConfirmDialog } from './deletion-peer.mjs';
 import { AppShell } from './app-shell.mjs';
 
 export class PlanEditor extends AppShell {
+  noticeTexts() {
+    return this.notice.locator('strong').evaluate(title =>
+      [...title.childNodes].filter(part => part.nodeType === Node.TEXT_NODE).map(part => part.data));
+  }
   followError() { return this.goalError.click(); }
   constructor(page, origin, guided = false) {
     super(page, origin, /^(?:Retry save|Try again)$/);

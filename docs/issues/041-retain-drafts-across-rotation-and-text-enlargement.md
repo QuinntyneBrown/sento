@@ -90,14 +90,37 @@ On a phone with enlarged text Clear all wraps to the start of its line. Refresh 
 to its left, so it took focus outside the page: 74 px past the edge at 320 px and 200% text,
 where it could not be clicked. The same happened from 150% at 320 px and from 175% at 390 px.
 
-Refresh now stays at the end of the line above when Clear all wraps. Elsewhere it keeps its
-place beside Clear all. It takes no space of its own, so the count and Clear all stay where
-the mocks put them. A count that filled two lines at 320 px and 200% text, such as
-"1–14 of 914 results", ran 13 px under the button while it was shown. The enlarged padding of
-the button is now limited on phones, so that count stays clear of it.
+Refresh now stays at the end of the line above when Clear all wraps, if the count leaves room.
+Elsewhere it keeps its place beside Clear all. It takes no space of its own, so the count and
+Clear all stay where the mocks put them.
 
-An L2-017.3 case reaches it from the keyboard at 320, 390 and 768 px and at four text sizes,
-then uses it by pointer and keyboard. It first failed at 320 px and 150% in all four cases.
+It was still drawn over the count wherever the two nearly filled a line. With 14 results that
+began at 320 px and 125% text. With "1–14 of 914 results" it happened at normal text size from
+352 to 400 px. An earlier note here said that a long count stayed clear of it, which only held
+at 320 px and 200%. The page now measures the space beside the count. Where there is too little,
+Refresh comes after Clear all, on the same line if it fits there and otherwise on a line of its
+own. It takes that space only while a pointer or the keyboard holds it, so the lessons move down
+then and the resting page is unchanged. Clear all never moves.
+
+Measured at 132 widths from 320 to 1440 px, five text sizes, counts of 14, 100 and 914, and by
+pointer and keyboard, the button and its focus ring touched something in 740 of 3,960 cases
+before this change and in none after it.
+
+One L2-017.3 case reaches it from the keyboard at 320, 390 and 768 px, then uses it by pointer
+and keyboard. Two more check it against counts of 14 and 914 at seven widths and five text sizes.
 
 Refresh is still painted after Clear all. Without that, showing it while the pointer was on
 Clear all shifted the smoothing of that button's edge by 2 of 255 levels at 320 px.
+
+## Text between 100% and 200%
+
+Full pages had only been compared with the mocks at 100% and 200% text. Every view was then
+compared at 125, 150 and 175%, which found two more differences.
+
+- The seek track of every player sat half a pixel off its mock at 125 and 175%. Its hit area is
+  55 and 77 px tall there, and it is centred on a slot of 24 px. Its height now rounds up to an even number.
+- The words "Saved in this browser only" in the plan editor sat a part of a pixel off the mock at
+  some widths, 98 or 172 px in all. The space after the lock was separate from the words, so the
+  browser placed each on its own. They are now one piece of text, as in the mock.
+
+L2-017.3 cases check both. Each first failed in all four cases.

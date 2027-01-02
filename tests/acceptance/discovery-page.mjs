@@ -25,15 +25,24 @@ export class DiscoveryPage extends AppShell {
         covered: !button.contains(top),
         overCount: [...words.getClientRects()].some(line =>
           line.left < at.right && line.right > at.left && line.top < at.bottom && line.bottom > at.top),
-        beside: Math.abs(at.top - clear.top) < 1 && Math.abs(clear.left - at.right - parseFloat(getComputedStyle(document.documentElement).fontSize) / 2) < 1,
-        wrapped: at.top < clear.top - 1,
+        overCards: at.bottom > document.querySelector('.grid a').getBoundingClientRect().top,
       };
     });
   }
-  // How far Clear all starts from the left of its line.
-  clearOffset() {
-    return this.page.locator('.results').evaluate(line =>
-      Math.round(line.querySelector('#clear').getBoundingClientRect().left - line.getBoundingClientRect().left));
+  // Where Clear all sits on the page.
+  clearPlace() {
+    return this.page.locator('#clear').evaluate(button => {
+      const at = button.getBoundingClientRect();
+      return [at.left + scrollX, at.top + scrollY].map(Math.round);
+    });
+  }
+  async leaveResults() {
+    await this.title.focus();
+    await this.page.mouse.move(0, 0);
+  }
+  async pointAtClear() {
+    await this.title.focus();
+    await this.clear.hover();
   }
   pressRefresh() { return this.refresh.press('Enter'); }
   refreshResults() { return this.refresh.click(); }
@@ -55,6 +64,7 @@ export class DiscoveryPage extends AppShell {
     this.links = this.main.getByRole('link').filter({ visible: true });
     this.count = this.main.getByRole('status');
   }
+  clear = this.main.getByRole('button', { name: 'Clear all', exact: true });
   refresh = this.main.getByRole("button", { name: "Refresh results" });
   interrupt() { return this.page.route("**/catalog.json", route => route.abort(), { times: 1 }); }
   placeholders = this.main.locator('.library-loading .skeleton');

@@ -112,7 +112,8 @@ in the card's accessible text. Large counts use a thousands separator, and Next
 names how many lessons follow.
 
 The mocks show no refresh control. Refresh results stays beside Clear all and
-appears when a pointer enters the row or the keyboard reaches it. Searching
+appears when a pointer enters the row or the keyboard reaches it. Where the count
+leaves no room it comes after Clear all, as [041](041-retain-drafts-across-rotation-and-text-enlargement.md) records. Searching
 again for the same words also requests the latest catalogue, which covers touch.
 An edition without lessons shows its own message and Refresh.
 

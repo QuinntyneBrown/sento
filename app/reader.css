@@ -285,8 +285,9 @@ body.sento:has(> main > dialog[open]) {
   block-size: var(--measure-24px);
   margin: var(--measure-2px);
 }
+/* An odd height would centre the track on half a pixel. */
 .sento .player .seek input {
-  min-block-size: var(--target-comfortable);
+  min-block-size: round(up, var(--target-comfortable), 2px);
   margin: 0;
 }
 .sento .player .seek input:focus-visible { outline-width: 0; }

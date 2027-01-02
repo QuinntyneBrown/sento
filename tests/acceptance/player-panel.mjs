@@ -102,6 +102,14 @@ export class PlayerPanel {
     };
   }
 
+  // The slider's hit area against the slot it is centred on.
+  seekTrack() {
+    return this.seek.evaluate(input => {
+      const at = input.getBoundingClientRect();
+      return { height: at.height, offset: at.top - input.parentElement.getBoundingClientRect().top };
+    });
+  }
+
   async transcriptGap() {
     const [player, transcript] = await Promise.all([this.panel.boundingBox(), this.transcriptPanel.boundingBox()]);
     return transcript.y - player.y - player.height;

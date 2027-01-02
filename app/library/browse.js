@@ -194,6 +194,17 @@ function lock(disabled) {
   for (const id of ['refresh', 'clear']) document.getElementById(id).disabled = disabled;
 }
 
+// Refresh has no space of its own beside Clear all, so note when the count leaves too little.
+const results = document.querySelector('.results');
+const room = new ResizeObserver(() => {
+  const [line, words, refresh, clear] = [results, count.parentElement, ...results.querySelectorAll('button')]
+    .map(element => element.getBoundingClientRect());
+  const gap = parseFloat(getComputedStyle(document.documentElement).fontSize) / 2;
+  const end = clear.left > words.right ? clear.left : line.right;
+  results.toggleAttribute('data-tight', words.right + refresh.width + 2 * gap > end);
+});
+for (const element of [results, count.parentElement, results.querySelector('#clear')]) room.observe(element);
+
 // Hold topic and search choices made before the catalogue arrives.
 function hold(appliedQuery) {
   const pending = { query: appliedQuery };
