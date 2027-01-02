@@ -18,32 +18,32 @@ const test = base.extend({
   },
 });
 
-test('L2-026.1 every lesson, video and exercise names a real source', () => {
-  const library = readLibrary();
-  expect(auditLibrary(library)).toEqual([]);
-  const [first] = library.catalog.cards.filter(card => card.format === 'article');
-  const unsourced = structuredClone(library);
-  unsourced.bodies[first.id].sources = [];
-  expect(auditLibrary(unsourced)).toEqual([first.id + ': no source']);
-});
-
-test('L2-026.2 the library is broad and features the requested experts', () => {
-  const { catalog } = readLibrary();
-  const videos = catalog.cards.filter(card => card.format === 'video');
-  const by = name => videos.filter(card => card.speaker.includes(name)).length;
-  expect(videos.length).toBeGreaterThanOrEqual(80);
-  expect(new Set(videos.map(card => card.speaker)).size).toBeGreaterThanOrEqual(20);
-  expect(by('Jefferson Fisher')).toBeGreaterThanOrEqual(15);
-  expect(by('Marc Brackett')).toBeGreaterThanOrEqual(8);
-  expect(videos.filter(card => card.channel === 'Andrew Huberman').length).toBeGreaterThanOrEqual(6);
-  const recent = videos.filter(card => card.published >= '2025-01-01');
-  expect(recent.length).toBeGreaterThan(videos.length / 2);
-  expect(catalog.guides.length).toBeGreaterThanOrEqual(6);
-});
-
 for (const [width, colorScheme] of [[390, 'light'], [390, 'dark'], [1440, 'light'], [1440, 'dark']]) {
   test.describe(`${width} ${colorScheme}`, () => {
     test.use({ viewport: { width, height: 844 }, colorScheme });
+
+    test('L2-026.1 every lesson, video and exercise names a real source', () => {
+      const library = readLibrary();
+      expect(auditLibrary(library)).toEqual([]);
+      const [first] = library.catalog.cards.filter(card => card.format === 'article');
+      const unsourced = structuredClone(library);
+      unsourced.bodies[first.id].sources = [];
+      expect(auditLibrary(unsourced)).toEqual([first.id + ': no source']);
+    });
+
+    test('L2-026.2 the library is broad and features the requested experts', () => {
+      const { catalog } = readLibrary();
+      const videos = catalog.cards.filter(card => card.format === 'video');
+      const by = name => videos.filter(card => card.speaker.includes(name)).length;
+      expect(videos.length).toBeGreaterThanOrEqual(80);
+      expect(new Set(videos.map(card => card.speaker)).size).toBeGreaterThanOrEqual(20);
+      expect(by('Jefferson Fisher')).toBeGreaterThanOrEqual(15);
+      expect(by('Marc Brackett')).toBeGreaterThanOrEqual(8);
+      expect(videos.filter(card => card.channel === 'Andrew Huberman').length).toBeGreaterThanOrEqual(6);
+      const recent = videos.filter(card => card.published >= '2025-01-01');
+      expect(recent.length).toBeGreaterThan(videos.length / 2);
+      expect(catalog.guides.length).toBeGreaterThanOrEqual(6);
+    });
 
     test('L2-026.3 watch in Sento and jump to a key moment', async ({ page, origin }) => {
       const view = new ExpertPage(page, origin);
