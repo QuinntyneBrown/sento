@@ -8,7 +8,7 @@ The personal edition teaches from public videos, talks and writing by named expe
 
 **Content.** `content/catalog.json` lists release `v2`. Each card points to `content/v2/<id>.json`. Video cards add `youtube`, `speaker`, `channel` and, where known, `published`. Every body carries `sources`, each with a title, an author, a role and an HTTPS link. A video is always its own first source. Synthetic lessons under `tests/candidate` stay as test fixtures.
 
-**Serving.** `candidate({ library: true })` serves `content/` in place of the fixtures. `npm run deploy:local` and the local service use it. Home adds six featured videos and real totals.
+**Serving.** `candidate({ library: true })` serves `content/` in place of the fixtures. `npm run deploy:local` and the local service use it. Home adds six featured videos and gives each starting card its real minutes. The Learn card uses the first plan’s.
 
 **Check.** `npm run library:check` reports a missing source, a broken reference, a duplicate video, a moment past the end of its video or an invalid guided plan.
 

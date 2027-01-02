@@ -224,12 +224,17 @@ export function candidate({ secure = false, library = false, preview = !library,
         }
         if (library && path === '/') {
           const catalog = await read(new URL('../content/catalog.json', import.meta.url)).then(JSON.parse, () => null);
-          if (catalog) return response.end(body.toString()
-            .replace('</head>', '  <link rel="stylesheet" href="/library/watch.css">\n</head>')
-            .replace('Read · 4 min', `Read · ${catalog.cards.find(card => card.id === 'body-cues')?.minutes ?? 4} min`)
-            .replace('Learn · 24 min', `Learn · ${catalog.guides.length} plans`)
-            .replace('Practice · 3 min', `Practice · ${catalog.cards.find(card => card.id === 'body-scan')?.minutes ?? 3} min`)
-            .replace('</main>', () => featured(catalog) + '</main>'));
+          if (catalog) {
+            const minutes = id => catalog.cards.find(card => card.id === id)?.minutes;
+            // The first guided plan gives the Learn card its time, as on the design.
+            const plan = catalog.guides[0]?.steps.reduce((sum, step) => sum + (minutes(step.resource) ?? 0), 0);
+            return response.end(body.toString()
+              .replace('</head>', '  <link rel="stylesheet" href="/library/watch.css">\n</head>')
+              .replace('Read · 4 min', `Read · ${minutes('body-cues') ?? 4} min`)
+              .replace('Learn · 24 min', `Learn · ${plan || 24} min`)
+              .replace('Practice · 3 min', `Practice · ${minutes('body-scan') ?? 3} min`)
+              .replace('</main>', () => featured(catalog) + '</main>'));
+          }
         }
         return response.end(body);
       }

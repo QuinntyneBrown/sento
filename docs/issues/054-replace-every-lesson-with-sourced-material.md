@@ -46,3 +46,17 @@ Every lesson, exercise and guided plan in the personal edition comes from public
 ## Verification
 
 `npm run library:check` audits every source and reference. The tests first failed because no library existed. Synthetic lessons remain under `tests/candidate` as test fixtures only.
+
+The Learn card on home read "10 plans" where the [home mock](../mocks/pages/home/default.html) gives
+each starting card its minutes. It now shows the first plan's time, as the mock does. An L2-026.5 case
+checks all three cards against the catalogue at 390 and 1440 px in each theme. It failed in all four before the change.
+
+Real names are longer than the ones in the mocks, which broke three layouts on phones and wide screens:
+
+- A long step or exercise name pushed its minutes or Review link onto a line below. It now wraps beside them.
+- A long exercise name in the plan editor fell below its checkbox. It now wraps beside it.
+- Guided plans that share a row had different heights when one title took two lines. They now line up.
+
+Two L2-026.5 cases check every plan, a finished step, the longest saved exercise and the editor. They failed before
+the change. Where a page is too narrow for both, the line still wraps as the mocks do, so the preview edition
+looks the same as before.

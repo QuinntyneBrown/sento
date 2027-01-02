@@ -187,6 +187,63 @@ for (const [width, colorScheme] of [[390, 'light'], [390, 'dark'], [1440, 'light
       expect(await view.fits()).toBe(true);
     });
 
+    test('L2-026.5 give each starting card its format and minutes', async ({ page, origin }) => {
+      const view = new ExpertPage(page, origin);
+      await view.stub();
+      const { catalog } = readLibrary();
+      const minutes = id => catalog.cards.find(card => card.id === id).minutes;
+      const plan = catalog.guides[0].steps.reduce((sum, step) => sum + minutes(step.resource), 0);
+      await view.openHome();
+      await expect(view.startingLabels).toHaveText([
+        `Read · ${minutes('body-cues')} min`, `Learn · ${plan} min`, `Practice · ${minutes('body-scan')} min`]);
+      // Each card still says how long its destination takes.
+      await view.openLearnCard();
+      await expect(view.firstGuide).toContainText(`${plan} min`);
+    });
+
+    test('L2-026.5 keep each step and saved exercise on one line with its end', async ({ page, origin }) => {
+      const view = new ExpertPage(page, origin);
+      await view.stub();
+      const { catalog } = readLibrary();
+      const expectLines = async () => {
+        for (const { name, ...line } of await view.lines()) {
+          expect(line, name).toEqual({ beside: true, atEnd: true, inside: true, align: 'start' });
+        }
+        expect(await view.fits()).toBe(true);
+      };
+      for (const guide of catalog.guides) {
+        await view.openGuides(guide.id);
+        await expect(view.steps).toHaveCount(guide.steps.length);
+        await expectLines();
+      }
+      // A finished step is a link, beside a check mark.
+      await view.startPlan();
+      await expectLines();
+      const longest = catalog.cards.filter(card => card.format === 'exercise')
+        .sort((a, b) => b.title.length - a.title.length)[0];
+      await view.savePlan(longest.id, catalog.release);
+      expect(await view.lines()).toHaveLength(1);
+      await expectLines();
+      await view.openEditor();
+      await expect(view.choices).toHaveCount(catalog.cards.filter(card => card.format === 'exercise').length);
+      expect(await view.droppedChoices()).toEqual([]);
+      expect(await view.fits()).toBe(true);
+    });
+
+    test('L2-026.5 line up guided plans that share a row', async ({ page, origin }) => {
+      const view = new ExpertPage(page, origin);
+      await view.openGuides();
+      await expect(view.outlines).toHaveCount(readLibrary().catalog.guides.length);
+      const places = await view.cardPlaces();
+      const columns = width > 850 ? 2 : 1;
+      for (let index = 0; index + columns <= places.length; index += columns) {
+        const [first, second = first] = places.slice(index, index + columns);
+        expect(Math.abs(first.top - second.top)).toBeLessThan(0.1);
+        expect(Math.abs(first.bottom - second.bottom)).toBeLessThan(0.1);
+        expect(Math.abs(first.link - second.link)).toBeLessThan(0.1);
+      }
+    });
+
     test('L2-026.6 keep the key ideas when YouTube is unreachable', async ({ page, origin, context }) => {
       const view = new ExpertPage(page, origin);
       await view.stub();

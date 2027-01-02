@@ -35,24 +35,26 @@ The checkout has no separate definition-of-done document. This checklist follows
 
 ## Differences that need the owner
 
-Write the choice and date in the last column. Captures come from the 4,348
-recorded so far, and one capture can have several causes. Nothing is decided yet.
-The tables below explain each conflict.
+Write the choice and date in the last column. Nothing is decided yet. The tables below
+explain each conflict. Counts cover the preview edition (`npm run preview`) at `1fdeb90`: 13,070 captures,
+of which 11,414 match and 1,656 differ. One capture can have several causes, so items 1 to 8 add up to more.
+Of the 1,656, 230 have two or three causes from items 1 to 3. The rest have one.
 
 | Item | Captures | Choices | Owner's choice and date |
 |---|---:|---|---|
-| 1. Listen with care total, 21 or 20 min | 288 | Correct the mocks, or accept | |
-| 2. Dark placeholder colour | 120 | Lighten it in the mocks, or accept | |
-| 3. Form actions below 576 px | 96 | Exempt short rows from L2-017.2, or accept | |
-| 4. Decoded picture while playing and paused | 36 | Accept the real frame, or [draw the art over it](023-start-real-paused-video-on-both-devices.md#what-would-match-at-every-width) | |
-| 5. Picture credit on the mobile article | 22 | Add it to the mobile mock, or accept | |
-| 6. Caption at 0:00 on the restored video | 22 | Move the mock to 1:30, or accept | |
-| 7. Credits opened from the pause video name that video | 6 | Accept, or add a credits mock for that lesson | |
-| 8. Which plan mock governs which width | 22 | Confirm the split at 576 px, or name one mock | |
+| 1. Listen with care total, 21 or 20 min | 864 | Correct the mocks, or accept | |
+| 2. Dark placeholder colour | 358 | Lighten it in the mocks, or accept | |
+| 3. Form actions below 576 px | 334 | Exempt short rows from L2-017.2, or accept | |
+| 4. Decoded picture while playing and paused | 124 | Accept the real frame, or [draw the art over it](023-start-real-paused-video-on-both-devices.md#what-would-match-at-every-width) | |
+| 5. Picture credit on the mobile article | 68 | Add it to the mobile mock, or accept | |
+| 6. Caption at 0:00 on the restored video | 68 | Move the mock to 1:30, or accept | |
+| 7. Credits opened from the pause video name that video | 30 | Accept, or add a credits mock for that lesson | |
+| 8. Which plan mock governs which width | 68 | Confirm the split at 576 px, or name one mock | |
 | 9. Unfinished outline steps are buttons in the mocks and text in the app | 0 | Accept, or let learners open steps out of order | |
 | 10. The five expert video mocks lack some of the app's styles | 150, counted apart | Repair the mocks, as below | |
+| 11. Which edition the 100% goal covers | [Counted apart](#the-edition-on-the-live-site) | The preview edition, the personal library at https://sento.local, or both. Then whether `/lesson/pause` must open there, and whether home needs a mock with its expert section | |
 
-These items also account for every difference at 360, 430, 480, 640, 820, 1024, 1280
+Items 1 to 9 also account for every difference at 360, 430, 480, 640, 820, 1024, 1280
 and 1920 px, at two device pixels per CSS pixel at 390 and 1440 px, with text at 200%
 at every recorded width from 320 to 1440 px, and with text at 125, 150 and 175% at 320, 390,
 768 and 1440 px, in both themes.
@@ -113,3 +115,18 @@ Three choices have no requirement to settle them.
 | Picture in [playing](../mocks/pages/video/playing.html) and [paused](../mocks/pages/video/paused.html) | A decoded frame of the mocks' artwork. It matches the mocks exactly at 390 and 1440 px, and at 1440 px on a screen with two device pixels per CSS pixel. Other widths scale it or place it differently, so its edges differ. [023](023-start-real-paused-video-on-both-devices.md#clips-that-keep-every-colour) explains what is left | Draw the art over the frame. It matches at nearly every size tried, but learners would no longer see the video itself. More clips can't match every width. [023](023-start-real-paused-video-on-both-devices.md#what-would-match-at-every-width) has the measurements |
 | Narration in the two [example lessons](../videos/README.md) | Three-minute clips that follow the mocks' transcripts, with quiet stretches of about 73 and 85 seconds. Nobody has listened to them yet | Restore the twenty-second pair from `88802c6`, which doesn't match the mocks' times |
 | Magic Patterns as a second reference | The frame's project history tracks only `package.json`, so no revision fixes what was reviewed. The HTML mocks govern | Export the frame at a fixed revision, or state which one is approved |
+
+### The edition on the live site
+
+https://sento.local serves the personal library that `npm run deploy:local` starts. The counts for items 1 to 9
+come from the preview edition, which holds the lessons the mocks show. The two differ in ways only the owner can settle.
+
+- **The first page of the parity task doesn't open there.** https://sento.local/lesson/pause?release=v1 says
+  "Lesson unavailable. This lesson has moved." So does `/lesson/focus`. [054](054-replace-every-lesson-with-sourced-material.md)
+  replaced both lessons with sourced ones. `/credits` and `/reference` are 404, because only the preview has them.
+- **Home is longer than its mocks.** It adds "Watch an expert" with six videos under the three starting cards.
+  At 1440 px it is 1,710 px tall against 936, and at 390 px 3,395 against 1,273. No mock shows that section.
+  The part above it matches apart from the minutes, which come from the real lessons.
+- **Other pages show sourced lessons, plans and exercises**, so their words, lengths and counts can't match the mocks.
+
+If the goal covers the live site, the mocks need the sourced content, or the live site needs the two lessons back.

@@ -98,6 +98,23 @@ html {
 }
 .sento :is(.steps, .plan) .quiet { gap: var(--space-2); }
 
+/* A long name wraps beside its minutes or its Review link, which stay at the end of the line.
+   Without room for both, as with very large text on a phone, the line wraps as the design shows. */
+.sento .panel:has(.line.between) { container: lines / inline-size; }
+@container lines (min-width: 17rem) {
+  .sento .line.between { flex-wrap: nowrap; }
+  .sento .panel .line.between > :first-child { text-align: start; }
+  .sento .line.between > :last-child { flex: none; }
+}
+/* A long exercise name wraps beside its checkbox, not below it. */
+.sento form:has(.line) { container: choices / inline-size; }
+@container lines (min-width: 15rem) {
+  .sento .line.between > label { flex-wrap: nowrap; }
+}
+@container choices (min-width: 20rem) {
+  .sento label.line { flex-wrap: nowrap; }
+}
+
 .sento .guide-card {
   position: relative;
   color: var(--swatch-000000);
@@ -107,6 +124,9 @@ html {
 }
 .sento .guide-card[data-topic="patterns"] { background: var(--swatch-f1e8c7); }
 .sento .guide-card a.row { text-decoration: none; }
+/* Cards on more than one row share each row's height, with their links level. */
+.sento .split:has(> .guide-card:nth-child(3)) { align-items: stretch; }
+.sento .split:has(> .guide-card:nth-child(3)) > .guide-card > h2 { margin-block-end: auto; }
 .sento .guide-card a.row::after {
   content: "";
   position: absolute;

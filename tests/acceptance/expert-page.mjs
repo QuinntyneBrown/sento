@@ -21,6 +21,10 @@ export class ExpertPage extends AppShell {
     this.steps = this.main.locator('.steps > li');
     this.sourceLinks = this.sources.getByRole('link');
     this.firstCard = this.cards.first();
+    this.startingCards = this.main.locator(':scope > .grid > a');
+    this.choices = this.main.getByRole('checkbox');
+    this.startingLabels = this.startingCards.locator('.tag');
+    this.firstGuide = this.main.locator('.guide-card').first();
     this.heading = this.main.getByRole('heading', { level: 1 });
     this.refresh = this.main.getByRole('button', { name: 'Refresh results' });
     this.stage = this.main.locator('.watch-stage');
@@ -35,7 +39,48 @@ export class ExpertPage extends AppShell {
       body: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"><path d="M0 0h16v9H0z"/></svg>' }));
   }
   openLesson(id) { return this.open(this.origin + '/lesson/' + id); }
+  openLearnCard() { return this.startingCards.nth(1).click(); }
+  openHome() { return this.open(this.origin + '/'); }
   openLibrary(search = '') { return this.open(this.origin + '/explore' + search); }
+  // Each step or saved exercise: whether its last part sits beside the name, and where the name starts.
+  lines() {
+    return this.main.locator('.line.between').evaluateAll(lines => lines.map(line => {
+      const [name, end] = [line.firstElementChild, line.lastElementChild].map(part => part.getBoundingClientRect());
+      const row = line.getBoundingClientRect();
+      return { name: line.textContent, beside: end.left >= name.right && end.top < name.bottom && end.bottom > name.top,
+        atEnd: Math.abs(end.right - row.right) < 1, inside: name.left >= row.left, align: getComputedStyle(line.firstElementChild).textAlign };
+    }));
+  }
+  // Exercises in the plan editor whose name falls below its checkbox.
+  droppedChoices() {
+    return this.main.locator('label.line').evaluateAll(labels => labels.filter(label => {
+      const name = document.createRange();
+      name.selectNodeContents(label);
+      name.setStartAfter(label.querySelector('input'));
+      return name.getBoundingClientRect().left < label.querySelector('input').getBoundingClientRect().right;
+    }).map(label => label.textContent));
+  }
+  openEditor() { return this.open(this.origin + '/plans#goal'); }
+  cardPlaces() {
+    return this.main.locator('.guide-card').evaluateAll(cards => cards.map(card => {
+      const { top, bottom } = card.getBoundingClientRect();
+      return { top, bottom, link: card.querySelector('a').getBoundingClientRect().top };
+    }));
+  }
+  async savePlan(exercise, release) {
+    await this.open(this.origin + `/plans?release=${release}&exercise=${exercise}`);
+    await this.main.getByRole('textbox').fill('Answer calmly');
+    await this.main.getByRole('button', { name: 'Save plan' }).click();
+    await this.main.getByText('Plan saved in this browser.').waitFor();
+    if (!await this.main.locator('.line.between').count()) await this.main.getByRole('button', { name: 'Open plan 1' }).click();
+    await this.main.getByRole('link', { name: /^Review / }).waitFor();
+  }
+  async startPlan() {
+    await this.main.getByRole('button', { name: /^Start/ }).click();
+    await this.main.getByRole('button', { name: 'Mark complete' }).click();
+    await this.main.getByRole('link', { name: 'Back to outline' }).click();
+    await this.steps.first().waitFor();
+  }
   sourceLink(index) { return this.sourceLinks.nth(index); }
   firstTitle() { return this.firstCard.getByRole('heading').textContent(); }
   openFirst() { return this.firstCard.click(); }

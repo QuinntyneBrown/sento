@@ -1,7 +1,7 @@
 {
   "tests/acceptance/control-personal-data.spec.mjs": 173,
   "tests/acceptance/deploy-locally.spec.mjs": 7,
-  "tests/acceptance/expert-library.spec.mjs": 72,
+  "tests/acceptance/expert-library.spec.mjs": 85,
   "tests/acceptance/find-material.spec.mjs": 149,
   "tests/acceptance/follow-a-plan.spec.mjs": 72,
   "tests/acceptance/manage-a-plan.spec.mjs": 198,
