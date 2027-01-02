@@ -46,53 +46,53 @@ The [implementation plan](implementation-plan.md) lists only work to build. Jour
 
 ### [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md)
 
-- [004 — Record authorship before admitting a lesson](004-record-authorship-before-admitting-a-lesson.md) · J23 · 1d · Blocked on signed inventory
-- [005 — Read an example and open its exercise](005-read-an-example-and-open-its-exercise.md) · J07 · 2d · Blocked on approved content from 004
-- [006 — Practice privately without writing an answer](006-practice-privately-without-writing-an-answer.md) · J03 · 1d · Linked practice passes locally. Approved pair pending.
-- [007 — Show credits where permission requires them](007-show-credits-where-permission-requires-them.md) · J23 · 1d · Local reader and credits integrated. Signed review pending.
-- [008 — Block releases with incomplete rights](008-block-releases-with-incomplete-rights.md) · J23 · 2d · Blocked on signed 007 integration
-- [009 — Browse a topic and return to the same card](009-browse-a-topic-and-return-to-the-same-card.md) · J10 · 2d · Candidate passes. Blocked on 006.
-- [010 — Search within a topic and clear zero results](010-search-within-a-topic-and-clear-zero-results.md) · J11 · 2d · Filtered return through practice passes. Awaiting 009 sign-off.
-- [011 — Teach all five skills with worked examples](011-teach-all-five-skills-with-worked-examples.md) · J07 · 1d · Blocked on approved material through 006
+- [004 — Record authorship before admitting a lesson](004-record-authorship-before-admitting-a-lesson.md) · J22 · 1d · Blocked on signed inventory
+- [005 — Read an example and open its exercise](005-read-an-example-and-open-its-exercise.md) · J03 · 2d · Blocked on approved content from 004
+- [006 — Practice privately without writing an answer](006-practice-privately-without-writing-an-answer.md) · J02 · 1d · Linked practice passes locally. Approved pair pending.
+- [007 — Show credits where permission requires them](007-show-credits-where-permission-requires-them.md) · J22 · 1d · Local reader and credits integrated. Signed review pending.
+- [008 — Block releases with incomplete rights](008-block-releases-with-incomplete-rights.md) · J22 · 2d · Blocked on signed 007 integration
+- [009 — Browse a topic and return to the same card](009-browse-a-topic-and-return-to-the-same-card.md) · J09 · 2d · Candidate passes. Blocked on 006.
+- [010 — Search within a topic and clear zero results](010-search-within-a-topic-and-clear-zero-results.md) · J10 · 2d · Filtered return through practice passes. Awaiting 009 sign-off.
+- [011 — Teach all five skills with worked examples](011-teach-all-five-skills-with-worked-examples.md) · J03 · 1d · Blocked on approved material through 006
 
 ### [012 — Build and protect a personal routine](012-build-and-protect-a-personal-routine.md)
 
-- [013 — Save a validated goal with distinct exercises](013-save-a-validated-goal-with-distinct-exercises.md) · J02 · 2d · Candidate passes. Blocked through 006 on approved exercises.
-- [014 — Skip reflection and carry practice into a draft](014-skip-reflection-and-carry-practice-into-a-draft.md) · J03 · 1d · Candidate passes. Blocked through 013 on approved exercises.
-- [015 — Add a lesson exercise to a saved plan](015-add-a-lesson-exercise-to-a-saved-plan.md) · J02 · 1d · Candidate passes. Blocked through 014 on approved exercises.
-- [016 — Count, reverse and finish personal practice](016-count-reverse-and-finish-personal-practice.md) · J04 · 2d · Candidate passes. Blocked through 013 on approved exercises.
-- [017 — Reopen and revise one of two similar plans](017-reopen-and-revise-one-of-two-similar-plans.md) · J06 · 2d · Verified with 016 controls. Awaiting approved exercises.
+- [013 — Save a validated goal with distinct exercises](013-save-a-validated-goal-with-distinct-exercises.md) · J05 · 2d · Candidate passes. Blocked through 006 on approved exercises.
+- [014 — Skip reflection and carry practice into a draft](014-skip-reflection-and-carry-practice-into-a-draft.md) · J02 · 1d · Candidate passes. Blocked through 013 on approved exercises.
+- [015 — Add a lesson exercise to a saved plan](015-add-a-lesson-exercise-to-a-saved-plan.md) · J05 · 1d · Candidate passes. Blocked through 014 on approved exercises.
+- [016 — Count, reverse and finish personal practice](016-count-reverse-and-finish-personal-practice.md) · J06 · 2d · Candidate passes. Blocked through 013 on approved exercises.
+- [017 — Reopen and revise one of two similar plans](017-reopen-and-revise-one-of-two-similar-plans.md) · J12 · 2d · Verified with 016 controls. Awaiting approved exercises.
 - [018 — Keep goals within the original browser profile](018-keep-goals-within-the-original-browser-profile.md) · J13 · 2d · Candidate privacy checks pass. Awaiting 017 and 010 sign-off.
 - [019 — Cancel or confirm deletion of one plan](019-cancel-or-confirm-deletion-of-one-plan.md) · J18 · 1d · Candidate verified. Blocked through 017 on approved content.
-- [020 — Retry aborted plan changes exactly once](020-retry-aborted-plan-changes-exactly-once.md) · J14 · 2d · Verified with the 019 dialog. Awaiting approved exercises.
+- [020 — Retry aborted plan changes exactly once](020-retry-aborted-plan-changes-exactly-once.md) · J17 · 2d · Verified with the 019 dialog. Awaiting approved exercises.
 - [021 — Quarantine and discard only a damaged record](021-quarantine-and-discard-only-a-damaged-record.md) · J21 · 1d · Discard and cross-tab recovery pass with 020. Awaiting approved exercises.
 
 ### [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md)
 
-- [023 — Start real paused video on both devices](023-start-real-paused-video-on-both-devices.md) · J08 · 2d · Candidate playback verified. Awaiting 007 and 009.
-- [024 — Seek, replay and continue into practice](024-seek-replay-and-continue-into-practice.md) · J08 · 2d · Candidate handoff verified. Awaiting 023 and 011 approval.
-- [048 — Narrate every video with Kokoro Heart](048-narrate-with-heart.md) · J08 · 1d · Completed
-- [025 — Offer synchronized captions and independent descriptions](025-offer-synchronized-captions-and-independent-descriptions.md) · J09 · 3d · Both candidate transcripts lead to practice without playback. Awaiting 023 approval and signed review.
+- [023 — Start real paused video on both devices](023-start-real-paused-video-on-both-devices.md) · J04 · 2d · Candidate playback verified. Awaiting 007 and 009.
+- [024 — Seek, replay and continue into practice](024-seek-replay-and-continue-into-practice.md) · J04 · 2d · Candidate handoff verified. Awaiting 023 and 011 approval.
+- [048 — Narrate every video with Kokoro Heart](048-narrate-with-heart.md) · J04 · 1d · Completed
+- [025 — Offer synchronized captions and independent descriptions](025-offer-synchronized-captions-and-independent-descriptions.md) · J11 · 3d · Both candidate transcripts lead to practice without playback. Awaiting 023 approval and signed review.
 - [026 — Preview and start two ordered learning plans](026-preview-and-start-two-ordered-learning-plans.md) · J01 · 2d
 - [027 — Advance one guided step at a time](027-advance-one-guided-step-at-a-time.md) · J01 · 1d
-- [028 — Resume, review and reopen completed steps](028-resume-review-and-reopen-completed-steps.md) · J05 · 2d
-- [029 — Enforce the complete launch curriculum](029-enforce-the-complete-launch-curriculum.md) · J07 · 1d
-- [030 — Choose a starting point or resume from home](030-choose-a-starting-point-or-resume-from-home.md) · J12 · 1d
+- [028 — Resume, review and reopen completed steps](028-resume-review-and-reopen-completed-steps.md) · J07 · 2d
+- [029 — Enforce the complete launch curriculum](029-enforce-the-complete-launch-curriculum.md) · J03 · 1d
+- [030 — Choose a starting point or resume from home](030-choose-a-starting-point-or-resume-from-home.md) · J08 · 1d
 - [031 — Clear all Sento work without affecting other data](031-clear-all-sento-work-without-affecting-other-data.md) · J18 · 1d
-- [032 — Restore playback and text tracks independently](032-restore-playback-and-text-tracks-independently.md) · J19 · 2d
-- [033 — Recover search and escape a missing lesson](033-recover-search-and-escape-a-missing-lesson.md) · J20 · 1d
+- [032 — Restore playback and text tracks independently](032-restore-playback-and-text-tracks-independently.md) · J20 · 2d
+- [033 — Recover search and escape a missing lesson](033-recover-search-and-escape-a-missing-lesson.md) · J19 · 1d
 
 ### [034 — Operate and review the release safely](034-operate-and-review-the-release-safely.md)
 
-- [035 — Restrict publication and enforce secure delivery](035-restrict-publication-and-enforce-secure-delivery.md) · J22 · 2d
-- [036 — Render untrusted text safely and reject unsafe builds](036-render-untrusted-text-safely-and-reject-unsafe-builds.md) · J22 · 1d
+- [035 — Restrict publication and enforce secure delivery](035-restrict-publication-and-enforce-secure-delivery.md) · J23 · 2d
+- [036 — Render untrusted text safely and reject unsafe builds](036-render-untrusted-text-safely-and-reject-unsafe-builds.md) · J23 · 1d
 - [037 — Alert on sustained outages and record recovery](037-alert-on-sustained-outages-and-record-recovery.md) · J25 · 3d
 - [038 — Meet cold-load and interaction budgets](038-meet-cold-load-and-interaction-budgets.md) · J26 · 2d
 - [039 — Sustain concurrent public reads](039-sustain-concurrent-public-reads.md) · J26 · 1d
-- [040 — Operate every view by keyboard and screen reader](040-operate-every-view-by-keyboard-and-screen-reader.md) · J15 · 3d
-- [041 — Retain drafts across rotation and text enlargement](041-retain-drafts-across-rotation-and-text-enlargement.md) · J16 · 2d
-- [042 — Verify contrast, touch targets and reduced motion](042-verify-contrast-touch-targets-and-reduced-motion.md) · J17 · 2d
-- [047 — Keep the header visible](047-keep-the-header-visible.md) · J16 · 1d · Completed
+- [040 — Operate every view by keyboard and screen reader](040-operate-every-view-by-keyboard-and-screen-reader.md) · J14 · 3d
+- [041 — Retain drafts across rotation and text enlargement](041-retain-drafts-across-rotation-and-text-enlargement.md) · J15 · 2d
+- [042 — Verify contrast, touch targets and reduced motion](042-verify-contrast-touch-targets-and-reduced-motion.md) · J16 · 2d
+- [047 — Keep the header visible](047-keep-the-header-visible.md) · J15 · 1d · Completed
 
 ### [043 — Prove both journeys before release](043-prove-both-journeys-before-release.md)
 

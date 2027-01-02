@@ -1,6 +1,6 @@
 # 010 — Search within a topic and clear zero results
 
-**Status:** Blocked · **Type:** Slice · **Journey:** J11 · **Effort:** 2 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J10 · **Effort:** 2 days
 
 ## Goal
 
@@ -89,7 +89,7 @@ After integrating 011 at `30f2e22`, `npm test` passed 3 viewer checks, `npx play
 
 ## Notes
 
-Parent — [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md). J11 in [journeys](../journeys.md) — Search the catalogue. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md). J10 in [journeys](../journeys.md) — Search the catalogue. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
 
 ## Integrated development check after edf77a3
 

@@ -1,6 +1,6 @@
 # 029 — Enforce the complete launch curriculum
 
-**Status:** Open · **Type:** Slice · **Journey:** J07 · **Effort:** 1 day
+**Status:** Open · **Type:** Slice · **Journey:** J03 · **Effort:** 1 day
 
 ## Goal
 
@@ -59,4 +59,4 @@ Run the practice, guided and release specs, then npm run readiness and npm test.
 
 ## Notes
 
-Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J07 in [journeys](../journeys.md) — Learn from everyday examples. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J03 in [journeys](../journeys.md) — Learn from everyday examples. Block completion on missing prerequisite evidence or an unresolved acceptance failure.

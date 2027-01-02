@@ -1,6 +1,6 @@
 # 036 — Render untrusted text safely and reject unsafe builds
 
-**Status:** Open · **Type:** Slice · **Journey:** J22 · **Effort:** 1 day
+**Status:** Open · **Type:** Slice · **Journey:** J23 · **Effort:** 1 day
 
 ## Goal
 
@@ -61,7 +61,7 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Notes
 
-Parent — [034 — Operate and review the release safely](034-operate-and-review-the-release-safely.md). J22 in [journeys](../journeys.md) — Review access controls. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [034 — Operate and review the release safely](034-operate-and-review-the-release-safely.md). J23 in [journeys](../journeys.md) — Review access controls. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
 
 ## Verification
 

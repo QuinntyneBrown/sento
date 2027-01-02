@@ -1,6 +1,6 @@
 # 015 — Add a lesson exercise to a saved plan
 
-**Status:** Blocked · **Type:** Slice · **Journey:** J02 · **Effort:** 1 day
+**Status:** Blocked · **Type:** Slice · **Journey:** J05 · **Effort:** 1 day
 
 ## Goal
 
@@ -64,11 +64,11 @@ Run the L2-010.4 command above against the [plan spec](../../tests/acceptance/ma
 - **Regression.** The first integrated acceptance run exposed a direct practice regression. Cancel returned to a pinned exercise and opened the lesson chooser on the next attempt. Preserving the entry path restored all 20 cases in `npx playwright test tests/acceptance/practice-a-skill.spec.mjs -g 'L2-005.2'`. The lesson test now also cancels a draft and reopens the chooser. Mock coverage (148), design-system coverage (63) and contrast (192) passed. Run `npm test` and `npx playwright test` for viewer and full regression coverage.
 - **Skills.** Used implementing-issues, implementing-incrementally, engineering-requirements, writing-html-mocks, extracting-design-systems and writing-software-design-documents. The candidate serves native JavaScript directly. No Angular, build, type-check or lint script applies. No browser exemptions.
 
-**Blocked through 014.** J02 remains at 0% of three days until prerequisite sign-off. The candidate includes 013 and 014, but 004 lacks approved content, a manifest, signed rights inventory, detached signature and independently trusted reviewer key. Run the [release checks](../detailed-designs/publication/release-material/README.md) with approved inputs, verify 005, 006, 013 and 014, then repeat L2-010.4 on the admitted exercises before closing. Editorial and assistive technology review remain separate. No deployment.
+**Blocked through 014.** The candidate includes 013 and 014, but 004 lacks approved content, a manifest, signed rights inventory, detached signature and independently trusted reviewer key. Run the [release checks](../detailed-designs/publication/release-material/README.md) with approved inputs, verify 005, 006, 013 and 014, then repeat L2-010.4 on the admitted exercises before closing. Editorial and assistive technology review remain separate. No deployment.
 
 ## Notes
 
-Parent — [012 — Build and protect a personal routine](012-build-and-protect-a-personal-routine.md). J02 in [journeys](../journeys.md) — Create a personal plan. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [012 — Build and protect a personal routine](012-build-and-protect-a-personal-routine.md). J05 in [journeys](../journeys.md) — Create a personal plan. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
 
 ## Current section behind the dialog
 

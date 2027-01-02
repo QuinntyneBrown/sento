@@ -1,6 +1,6 @@
 # 008 — Block releases with incomplete rights
 
-**Status:** Blocked · **Type:** Slice · **Journey:** J23 · **Effort:** 2 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J22 · **Effort:** 2 days
 
 ## Goal
 
@@ -67,7 +67,7 @@ The work followed implementing-issues, implementing-incrementally, engineering-r
 
 ## Notes
 
-Parent — [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md). J23 in [journeys](../journeys.md) — Publish approved lessons. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md). J22 in [journeys](../journeys.md) — Publish approved lessons. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
 
 ## Local integration after 6f21adf
 

@@ -1,6 +1,6 @@
 # 025 — Offer synchronized captions and independent descriptions
 
-**Status:** Blocked · **Type:** Slice · **Journey:** J09 · **Effort:** 3 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J11 · **Effort:** 3 days
 
 ## Goal
 
@@ -83,11 +83,11 @@ Confirmed the Sento playing, transcript, captions unavailable, transcript loadin
 
 **Regression.** `npm test` passed all three viewer cases. `npx playwright test --output=../sento-025-results --workers=4 --fully-parallel` passed all 462 tests before the 024 handoff arrived, including 40 for this issue. The live player fit both viewports and themes at all five sampled positions. Repeat the same checks with the 024 seek controls and practice handoff integrated. Keep transient Chromium profiles outside the checkout for the privacy audit.
 
-**Outstanding.** 023 still awaits 007 and 009 through 004. Obtain approved sources, rights evidence, signed visual-action transcripts and the independently verified ledger for these exact files. Repeat on admitted media and attach human editorial and assistive technology reviews. J09 earns no completed days before sign-off.
+**Outstanding.** 023 still awaits 007 and 009 through 004. Obtain approved sources, rights evidence, signed visual-action transcripts and the independently verified ledger for these exact files. Repeat on admitted media and attach human editorial and assistive technology reviews.
 
 ## Notes
 
-Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J09 in [journeys](../journeys.md) — Choose a video alternative. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J11 in [journeys](../journeys.md) — Choose a video alternative. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
 
 ## Caption line and loading layout
 

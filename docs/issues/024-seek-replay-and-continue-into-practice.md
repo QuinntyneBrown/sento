@@ -1,6 +1,6 @@
 # 024 — Seek, replay and continue into practice
 
-**Status:** Blocked · **Type:** Slice · **Journey:** J08 · **Effort:** 2 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J04 · **Effort:** 2 days
 
 ## Goal
 
@@ -82,11 +82,11 @@ The tests accelerate only the remaining playback to 4× and wait for the browser
 
 **Transcript handoff.** The [025 integration cases](025-offer-synchronized-captions-and-independent-descriptions.md#verification) also exercise the same named link from the open transcript without requiring a playback event.
 
-**Prerequisites.** Keep J08 at 0% of four days pending 023 and 011. Both have candidate implementations. Admission through 004 still needs approved files, manifest, signed inventory, detached signature, independent reviewer key and rights proofs. Run the [release check](../detailed-designs/publication/release-material/README.md), recheck 011 and 023 and repeat both commands above on admitted resources. Editorial, design and assistive technology sign-off remain separate.
+**Prerequisites.** Issues 023 and 011 have candidate implementations. Admission through 004 still needs approved files, manifest, signed inventory, detached signature, independent reviewer key and rights proofs. Run the [release check](../detailed-designs/publication/release-material/README.md), recheck 011 and 023 and repeat both commands above on admitted resources. Editorial, design and assistive technology sign-off remain separate.
 
 ## Notes
 
-Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J08 in [journeys](../journeys.md) — Watch a video lesson. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J04 in [journeys](../journeys.md) — Watch a video lesson. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
 
 ## Seek from the ready player
 

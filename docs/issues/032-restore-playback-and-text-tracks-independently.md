@@ -1,6 +1,6 @@
 # 032 — Restore playback and text tracks independently
 
-**Status:** Open · **Type:** Slice · **Journey:** J19 · **Effort:** 2 days
+**Status:** Open · **Type:** Slice · **Journey:** J20 · **Effort:** 2 days
 
 ## Goal
 
@@ -67,4 +67,4 @@ Regression commands are `npm run readiness` (including the full implemented acce
 
 ## Notes
 
-Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J19 in [journeys](../journeys.md) — Recover interrupted media. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J20 in [journeys](../journeys.md) — Recover interrupted media. Block completion on missing prerequisite evidence or an unresolved acceptance failure.

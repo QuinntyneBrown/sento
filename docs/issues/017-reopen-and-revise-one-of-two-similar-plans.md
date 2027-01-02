@@ -1,6 +1,6 @@
 # 017 — Reopen and revise one of two similar plans
 
-**Status:** Blocked · **Type:** Slice · **Journey:** J06 · **Effort:** 2 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J12 · **Effort:** 2 days
 
 ## Goal
 
@@ -83,11 +83,11 @@ The implementing-issues and implementing-incrementally skills guided this flow. 
 
 Before integration with 015, regression checks passed with `npm test` (3 viewer tests) and `npx playwright test` (204 tests including all implemented acceptance cases). The integrated suite also runs the lesson chooser and exercises its shared transaction helper.
 
-**Remaining checks.** The dependency chain through 013 and 006 also awaits approved exercises. Follow 004 to verify the approved files, manifest, signed inventory and reviewer key before repeating on admitted content. J06 remains at 0% of two days pending prerequisite evidence. Human design and accessibility review remain separate.
+**Remaining checks.** The dependency chain through 013 and 006 also awaits approved exercises. Follow 004 to verify the approved files, manifest, signed inventory and reviewer key before repeating on admitted content. Human design and accessibility review remain separate.
 
 ## Notes
 
-Parent — [012 — Build and protect a personal routine](012-build-and-protect-a-personal-routine.md). J06 in [journeys](../journeys.md) — Revise a saved plan. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [012 — Build and protect a personal routine](012-build-and-protect-a-personal-routine.md). J12 in [journeys](../journeys.md) — Revise a saved plan. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
 
 ## My plans layout parity
 

@@ -1,6 +1,6 @@
 # 011 — Teach all five skills with worked examples
 
-**Status:** Blocked · **Type:** Slice · **Journey:** J07 · **Effort:** 1 day
+**Status:** Blocked · **Type:** Slice · **Journey:** J03 · **Effort:** 1 day
 
 ## Goal
 
@@ -81,7 +81,7 @@ The implementation used implementing-issues, implementing-incrementally, enginee
 
 ## Notes
 
-Parent — [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md). J07 in [journeys](../journeys.md) — Learn from everyday examples. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md). J03 in [journeys](../journeys.md) — Learn from everyday examples. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
 
 ## Integrated development check after edf77a3
 

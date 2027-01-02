@@ -1,6 +1,6 @@
 # 006 — Practice privately without writing an answer
 
-**Status:** Blocked · **Type:** Slice · **Journey:** J03 · **Effort:** 1 day
+**Status:** Blocked · **Type:** Slice · **Journey:** J02 · **Effort:** 1 day
 
 ## Goal
 
@@ -70,11 +70,11 @@ Run the two commands above from the repository root. To inspect the isolated can
 
 Both Playwright specs ran at 390 × 844 touch and 1440 × 900 desktop in light and dark themes. Keyboard completion also passed at both widths. Regression checks passed with `npm test` (3), `npx playwright test` (38 including nine acceptance cases), mock coverage (148 states), design-system coverage (63 pages) and contrast (192 pairs). No browser exemptions.
 
-**Integration pending.** Issue 005 has no verified shell or authored pair on this revision. Issue 004 still needs a signed inventory. Keep J03 at 0% until the first of its two days is integrated. Reuse the 005 shell, recovery and page objects, resolve the approved exercise ID and rerun both commands against the linked lesson. Repeat the follow-up with real playback when 024 lands. Plan selection belongs to 014. No release or editorial approval is implied.
+**Integration pending.** Issue 005 has no verified shell or authored pair on this revision. Issue 004 still needs a signed inventory. Reuse the 005 shell, recovery and page objects, resolve the approved exercise ID and rerun both commands against the linked lesson. Repeat the follow-up with real playback when 024 lands. Plan selection belongs to 014. No release or editorial approval is implied.
 
 ## Notes
 
-Parent — [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md). J03 in [journeys](../journeys.md) — Practice an emotional skill. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md). J02 in [journeys](../journeys.md) — Practice an emotional skill. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
 
 ## Local integration after 6f21adf
 

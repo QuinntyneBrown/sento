@@ -65,7 +65,7 @@ A stale retry used to overwrite a row with an extra undefined field. The write n
 
 **Regression command.** Run `npx playwright test --output=../sento-021-results` from the workspace checkout. The default output location exposed a race when the privacy audit scanned a disappearing Chromium cache entry during L2-013.3. Keeping transient browser profiles outside the checkout preserves all worktree assertions.
 
-**Pending integration.** The 020 candidate supplies the confirmation object and write fault adapter. Its deletion cases now use the 019 dialog. Repeat the recovery suite after approved exercises clear 004 and 006. J21 remains at 0% of one day until prerequisite sign-off. Human design and assistive technology reviews remain separate.
+**Pending integration.** The 020 candidate supplies the confirmation object and write fault adapter. Its deletion cases now use the 019 dialog. Repeat the recovery suite after approved exercises clear 004 and 006. Human design and assistive technology reviews remain separate.
 
 ## Notes
 

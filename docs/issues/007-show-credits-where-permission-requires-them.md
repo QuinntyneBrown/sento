@@ -1,6 +1,6 @@
 # 007 — Show credits where permission requires them
 
-**Status:** Open · **Type:** Slice · **Journey:** J23 · **Effort:** 1 day
+**Status:** Open · **Type:** Slice · **Journey:** J22 · **Effort:** 1 day
 
 ## Goal
 
@@ -53,7 +53,7 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Notes
 
-Parent — [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md). J23 in [journeys](../journeys.md) — Publish approved lessons. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md). J22 in [journeys](../journeys.md) — Publish approved lessons. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
 
 ## Isolated review evidence
 

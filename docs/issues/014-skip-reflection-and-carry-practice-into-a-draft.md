@@ -1,6 +1,6 @@
 # 014 — Skip reflection and carry practice into a draft
 
-**Status:** Blocked · **Type:** Slice · **Journey:** J03 · **Effort:** 1 day
+**Status:** Blocked · **Type:** Slice · **Journey:** J02 · **Effort:** 1 day
 
 ## Goal
 
@@ -64,8 +64,8 @@ L1-002 → L2-005.2. Run the command above against the loopback candidate. The [
 
 **Integration with 013.** At `7c64015` the shared editor replaced the temporary peer. The first integrated run with `--max-failures=1` showed Body scan unchecked. Passing the validated activity to the editor fixed all 20 cases. The tests also check a missing action during the handoff, retry, successful reload with no preselection and the unchanged earlier plans after each write fault. The isolated suite passed 148 tests before integration. The integrated regression commands are `npm test` and `npx playwright test`.
 
-**Blocked through 013 and 006.** J03 remains at 0% of two days pending approved content. Issue 004 requires the approved files, manifest, restricted inventory, detached signature and trusted reviewer key. Run the [release checks](../detailed-designs/publication/release-material/README.md) on those inputs, verify 005, 006 and 013, then repeat the command above against the admitted exercises before closing. No deployment or editorial approval is implied.
+**Blocked through 013 and 006.** Issue 004 requires the approved files, manifest, restricted inventory, detached signature and trusted reviewer key. Run the [release checks](../detailed-designs/publication/release-material/README.md) on those inputs, verify 005, 006 and 013, then repeat the command above against the admitted exercises before closing. No deployment or editorial approval is implied.
 
 ## Notes
 
-Parent — [012 — Build and protect a personal routine](012-build-and-protect-a-personal-routine.md). J03 in [journeys](../journeys.md) — Practice an emotional skill. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [012 — Build and protect a personal routine](012-build-and-protect-a-personal-routine.md). J02 in [journeys](../journeys.md) — Practice an emotional skill. Block completion on missing prerequisite evidence or an unresolved acceptance failure.

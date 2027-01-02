@@ -1,6 +1,6 @@
 # 013 — Save a validated goal with distinct exercises
 
-**Status:** Blocked · **Type:** Slice · **Journey:** J02 · **Effort:** 2 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J05 · **Effort:** 2 days
 
 ## Goal
 
@@ -98,7 +98,7 @@ Regression checks passed with `npm test` (3 viewer tests) and `npx playwright te
 
 ## Notes
 
-Parent — [012 — Build and protect a personal routine](012-build-and-protect-a-personal-routine.md). J02 in [journeys](../journeys.md) — Create a personal plan. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [012 — Build and protect a personal routine](012-build-and-protect-a-personal-routine.md). J05 in [journeys](../journeys.md) — Create a personal plan. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
 
 ## Save failure on a phone
 

@@ -1,6 +1,6 @@
 # 041 — Retain drafts across rotation and text enlargement
 
-**Status:** Open · **Type:** Slice · **Journey:** J16 · **Effort:** 2 days
+**Status:** Open · **Type:** Slice · **Journey:** J15 · **Effort:** 2 days
 
 ## Goal
 
@@ -69,7 +69,7 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Notes
 
-Parent — [034 — Operate and review the release safely](034-operate-and-review-the-release-safely.md). J16 in [journeys](../journeys.md) — Switch screen sizes. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [034 — Operate and review the release safely](034-operate-and-review-the-release-safely.md). J15 in [journeys](../journeys.md) — Switch screen sizes. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
 
 ## Verification
 

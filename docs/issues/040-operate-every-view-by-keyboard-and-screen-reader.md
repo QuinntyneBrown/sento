@@ -1,6 +1,6 @@
 # 040 — Operate every view by keyboard and screen reader
 
-**Status:** Open · **Type:** Slice · **Journey:** J15 · **Effort:** 3 days
+**Status:** Open · **Type:** Slice · **Journey:** J14 · **Effort:** 3 days
 
 ## Goal
 
@@ -77,7 +77,7 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 ## Notes
 
-Parent — [034 — Operate and review the release safely](034-operate-and-review-the-release-safely.md). J15 in [journeys](../journeys.md) — Navigate with assistive technology. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [034 — Operate and review the release safely](034-operate-and-review-the-release-safely.md). J14 in [journeys](../journeys.md) — Navigate with assistive technology. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
 
 ## Verification
 

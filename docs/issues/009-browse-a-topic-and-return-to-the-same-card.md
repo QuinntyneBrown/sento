@@ -1,6 +1,6 @@
 # 009 — Browse a topic and return to the same card
 
-**Status:** Blocked · **Type:** Slice · **Journey:** J10 · **Effort:** 2 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J09 · **Effort:** 2 days
 
 ## Goal
 
@@ -83,11 +83,11 @@ After integrating 011 at `30f2e22`, four additional cases opened all ten article
 
 Used implementing-issues, implementing-incrementally, engineering-requirements, writing-html-mocks, extracting-design-systems and writing-software-design-documents. The existing mock states cover the topic, long list and article. The card reference now documents link semantics and return focus.
 
-**Outstanding evidence.** J10 remains at 0% of two days until 006 has approved content. The 005 reader and 006 exercise work together on synthetic data. Issue 004 still needs the approved files, manifest, reviewer-signed ledger, detached signature, trusted public key and restricted proofs. Run the [release gate](../detailed-designs/publication/release-material/README.md) on the admitted set and repeat the three commands after 006 clears. Repeat the handoffs with real video and guide pages when available. No editorial approval or deployment is implied.
+**Outstanding evidence.** The 005 reader and 006 exercise work together on synthetic data. Issue 004 still needs the approved files, manifest, reviewer-signed ledger, detached signature, trusted public key and restricted proofs. Run the [release gate](../detailed-designs/publication/release-material/README.md) on the admitted set and repeat the three commands after 006 clears. Repeat the handoffs with real video and guide pages when available. No editorial approval or deployment is implied.
 
 ## Notes
 
-Parent — [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md). J10 in [journeys](../journeys.md) — Browse by topic. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md). J09 in [journeys](../journeys.md) — Browse by topic. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
 
 ## Integrated development check after edf77a3
 

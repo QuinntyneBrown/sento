@@ -1,6 +1,6 @@
 # 023 — Start real paused video on both devices
 
-**Status:** Blocked · **Type:** Slice · **Journey:** J08 · **Effort:** 2 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J04 · **Effort:** 2 days
 
 ## Goal
 
@@ -73,11 +73,11 @@ Write each named case first. Confirm red on the missing outcome, fix setup error
 
 **Integration with 024 and 025.** The [combined checks](025-offer-synchronized-captions-and-independent-descriptions.md#verification) reuse both original MP4s. FFprobe confirmed 480 frames and 20 seconds per clip. Both slide checks passed after generating the local timing files with the [offline audio step](../videos/README.md#rebuild-from-the-root).
 
-**Blocked on prerequisites.** Issue 007 has isolated credit evidence and 009 has candidate discovery evidence. Both still depend on admission through 004. Obtain the approved files and manifest, rights proofs, signed ledger, detached signature and independently trusted reviewer key. Include the new media and authorship records, run the [release check](../detailed-designs/publication/release-material/README.md) and repeat 007, 009 and both commands above against admitted content. Attach editorial, design and assistive technology reviews before sign-off. J08 earns no completed days yet. Issue 024 owns seek and the ended practice handoff. Issue 025 owns the independent transcript and synchronization review.
+**Blocked on prerequisites.** Issue 007 has isolated credit evidence and 009 has candidate discovery evidence. Both still depend on admission through 004. Obtain the approved files and manifest, rights proofs, signed ledger, detached signature and independently trusted reviewer key. Include the new media and authorship records, run the [release check](../detailed-designs/publication/release-material/README.md) and repeat 007, 009 and both commands above against admitted content. Attach editorial, design and assistive technology reviews before sign-off. Issue 024 owns seek and the ended practice handoff. Issue 025 owns the independent transcript and synchronization review.
 
 ## Notes
 
-Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J08 in [journeys](../journeys.md) — Watch a video lesson. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J04 in [journeys](../journeys.md) — Watch a video lesson. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
 
 
 ## Playback control alignment

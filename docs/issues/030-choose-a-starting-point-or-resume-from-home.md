@@ -1,6 +1,6 @@
 # 030 — Choose a starting point or resume from home
 
-**Status:** Open · **Type:** Slice · **Journey:** J12 · **Effort:** 1 day
+**Status:** Open · **Type:** Slice · **Journey:** J08 · **Effort:** 1 day
 
 ## Goal
 
@@ -75,7 +75,7 @@ Run find-material and release-material, then npm run readiness and npm test. The
 
 ## Notes
 
-Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J12 in [journeys](../journeys.md) — Choose where to start. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J08 in [journeys](../journeys.md) — Choose where to start. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
 
 ## Home layout parity
 

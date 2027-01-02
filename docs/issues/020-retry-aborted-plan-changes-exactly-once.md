@@ -1,6 +1,6 @@
 # 020 — Retry aborted plan changes exactly once
 
-**Status:** Blocked · **Type:** Slice · **Journey:** J14 · **Effort:** 2 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J17 · **Effort:** 2 days
 
 ## Goal
 
@@ -76,8 +76,8 @@ Run the two commands above against [retry-an-action.spec.mjs](../../tests/accept
 
 **Regression.** A simultaneous Playwright invocation removed a temporary restart profile. Running the suites sequentially restored all four L2-012.1 cases. Before integration with 018, `npm test` passed all 3 viewer cases and `npx playwright test` passed all 340 tests.
 
-**Prerequisites.** J14 remains at 0% of two days until its prerequisites clear. Issues 015 and 017 still depend on approved exercises through 004 and 006. Verify the approved files, manifest, signed inventory, detached signature and independent reviewer key under 004. Repeat the prerequisite checks and both commands above on admitted content. Extend the fault matrix when guided writes and clear-all arrive. Human design and accessibility review remain separate. No deployment.
+**Prerequisites.** Issues 015 and 017 still depend on approved exercises through 004 and 006. Verify the approved files, manifest, signed inventory, detached signature and independent reviewer key under 004. Repeat the prerequisite checks and both commands above on admitted content. Extend the fault matrix when guided writes and clear-all arrive. Human design and accessibility review remain separate. No deployment.
 
 ## Notes
 
-Parent — [012 — Build and protect a personal routine](012-build-and-protect-a-personal-routine.md). J14 in [journeys](../journeys.md) — Recover an unsaved change. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [012 — Build and protect a personal routine](012-build-and-protect-a-personal-routine.md). J17 in [journeys](../journeys.md) — Recover an unsaved change. Block completion on missing prerequisite evidence or an unresolved acceptance failure.

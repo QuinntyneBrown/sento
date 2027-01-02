@@ -1,6 +1,6 @@
 # 028 — Resume, review and reopen completed steps
 
-**Status:** Open · **Type:** Slice · **Journey:** J05 · **Effort:** 2 days
+**Status:** Open · **Type:** Slice · **Journey:** J07 · **Effort:** 2 days
 
 ## Goal
 
@@ -75,7 +75,7 @@ Before publication run the guided and disclosure cases, `npm run readiness` and 
 
 ## Notes
 
-Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J05 in [journeys](../journeys.md) — Resume guided learning. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J07 in [journeys](../journeys.md) — Resume guided learning. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
 
 The extra L2-005.3 case initially opened standalone practice without step three.
 After explicit completion the transcript link now follows the matching next

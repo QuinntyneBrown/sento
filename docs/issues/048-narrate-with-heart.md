@@ -1,6 +1,6 @@
 # 048 — Narrate every video with Kokoro Heart
 
-**Status:** Completed · **Type:** Slice · **Journey:** J08 · **Effort:** 1 day
+**Status:** Completed · **Type:** Slice · **Journey:** J04 · **Effort:** 1 day
 
 ## Goal
 

@@ -1,6 +1,6 @@
 # 033 — Recover search and escape a missing lesson
 
-**Status:** Open · **Type:** Slice · **Journey:** J20 · **Effort:** 1 day
+**Status:** Open · **Type:** Slice · **Journey:** J19 · **Effort:** 1 day
 
 ## Goal
 
@@ -67,7 +67,7 @@ Regression commands are `npm run readiness` (including the full implemented acce
 
 ## Notes
 
-Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J20 in [journeys](../journeys.md) — Recover missing content. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [022 — Learn by video and finish a guided plan](022-learn-by-video-and-finish-a-guided-plan.md). J19 in [journeys](../journeys.md) — Recover missing content. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
 
 ## Catalogue loading appearance
 

@@ -1,6 +1,6 @@
 # 016 — Count, reverse and finish personal practice
 
-**Status:** Blocked · **Type:** Slice · **Journey:** J04 · **Effort:** 2 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J06 · **Effort:** 2 days
 
 ## Goal
 
@@ -83,8 +83,8 @@ Implementing-issues and implementing-incrementally guided one progress flow. Eng
 
 Regression checks passed on the integrated candidate with `npm test` (3 viewer tests) and `npx playwright test` (236 tests after integrating 015, including 24 progress cases). After integrating the numbered Open plan controls from 017, all 40 progress and revision cases passed together. The restart and edit tests now check exercises through the UI instead of seeding flags. Repeat the full suite before publication.
 
-**Blocked through 013.** The candidate editor is integrated. Approved exercises remain outstanding through 006 and 004. Obtain the approved files, manifest, signed rights inventory, detached signature and independent reviewer key. Verify admission under 004, repeat 005, 006 and 013, then repeat these commands with admitted exercises before closing J04. Human design and assistive technology review remain separate. No deployment.
+**Blocked through 013.** The candidate editor is integrated. Approved exercises remain outstanding through 006 and 004. Obtain the approved files, manifest, signed rights inventory, detached signature and independent reviewer key. Verify admission under 004, repeat 005, 006 and 013, then repeat these commands with admitted exercises before closing J06. Human design and assistive technology review remain separate. No deployment.
 
 ## Notes
 
-Parent — [012 — Build and protect a personal routine](012-build-and-protect-a-personal-routine.md). J04 in [journeys](../journeys.md) — Track personal progress. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [012 — Build and protect a personal routine](012-build-and-protect-a-personal-routine.md). J06 in [journeys](../journeys.md) — Track personal progress. Block completion on missing prerequisite evidence or an unresolved acceptance failure.

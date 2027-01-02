@@ -1,6 +1,6 @@
 # 005 — Read an example and open its exercise
 
-**Status:** Blocked · **Type:** Slice · **Journey:** J07 · **Effort:** 2 days
+**Status:** Blocked · **Type:** Slice · **Journey:** J03 · **Effort:** 2 days
 
 ## Goal
 
@@ -67,7 +67,7 @@ The implementation used implementing-issues, implementing-incrementally, enginee
 
 ## Notes
 
-Parent — [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md). J07 in [journeys](../journeys.md) — Learn from everyday examples. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
+Parent — [003 — Publish a first lesson and practice it](003-publish-a-first-lesson-and-practice-it.md). J03 in [journeys](../journeys.md) — Learn from everyday examples. Block completion on missing prerequisite evidence or an unresolved acceptance failure.
 
 ## Local integration after 6f21adf
 

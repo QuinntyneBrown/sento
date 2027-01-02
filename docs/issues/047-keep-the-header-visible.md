@@ -1,6 +1,6 @@
 # 047 — Keep the header visible
 
-**Status:** Completed · **Type:** Slice · **Journey:** J16 · **Effort:** 1 day
+**Status:** Completed · **Type:** Slice · **Journey:** J15 · **Effort:** 1 day
 
 ## Goal
 

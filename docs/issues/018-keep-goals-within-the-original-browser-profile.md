@@ -71,7 +71,7 @@ Run the two commands above against [control-personal-data.spec.mjs](../../tests/
 - **Design** — Confirmed Empty plans, Progress, Edit plan and Library on the Sento canvas. The error view derives from Progress. Reviewed the four linked mocks in both themes at 360, 390, 768, 1280 and 1440 pixels and followed the return link by keyboard. Mock coverage (148), design-system coverage (63 pages) and contrast (192 pairs) passed.
 - **Workflow** — Used implementing-issues, implementing-incrementally, engineering-requirements, writing-html-mocks, extracting-design-systems and writing-software-design-documents. The native JavaScript candidate has no Angular, build, type-check or lint step. No browser exemptions. `npm test` passed 3 viewer cases. `npx playwright test` passed 236 cases after integrating 017. The 016 integration adds 24 progress checks.
 
-**Pending evidence.** J13 remains at 0% of two days. Both dependencies have candidate evidence. 017 and 010 still await prerequisite sign-off through 013 and 009 respectively. Follow [004](004-record-authorship-before-admitting-a-lesson.md) for approved material and reviewer evidence. Repeat the commands on admitted exercises after those checks. Editorial and assistive technology reviews remain separate.
+**Pending evidence.** Both dependencies have candidate evidence. 017 and 010 still await prerequisite sign-off through 013 and 009 respectively. Follow [004](004-record-authorship-before-admitting-a-lesson.md) for approved material and reviewer evidence. Repeat the commands on admitted exercises after those checks. Editorial and assistive technology reviews remain separate.
 
 ## Notes
 
