@@ -21,6 +21,10 @@ export class ExpertPage extends AppShell {
     this.steps = this.main.locator('.steps > li');
     this.sourceLinks = this.sources.getByRole('link');
     this.firstCard = this.cards.first();
+    this.heading = this.main.getByRole('heading', { level: 1 });
+    this.refresh = this.main.getByRole('button', { name: 'Refresh results' });
+    this.stage = this.main.locator('.watch-stage');
+    this.start = this.main.getByRole('button', { name: /^Play video/ });
   }
   async stub() {
     await this.page.route('https://www.youtube-nocookie.com/**', route => {
@@ -40,9 +44,40 @@ export class ExpertPage extends AppShell {
   tryAgain() { return this.retry.click(); }
   tryPractice() { return this.practice.click(); }
   openGuides(id = '') { return this.open(this.origin + '/guides' + (id && '/' + id)); }
-  play() { return this.main.getByRole('button', { name: /^Play video/ }).click(); }
+  play() { return this.start.click(); }
+  async playByKeyboard() {
+    await this.start.focus();
+    await this.start.press('Enter');
+  }
+  async returnToPlayer() {
+    await this.youtube.focus();
+    await this.frame.focus();
+  }
+  // The ring around the player while focus is in it.
+  ring() { return this.stage.evaluate(element => getComputedStyle(element).outlineStyle); }
+  // Hold each catalogue request until the returned function fails it.
+  async holdCatalog() {
+    let fail;
+    const held = new Promise(resolve => { fail = resolve; });
+    await this.page.route('**/catalog.json', async route => { await held; await route.abort(); });
+    return fail;
+  }
+  releaseCatalog() { return this.page.unroute('**/catalog.json'); }
+  async refreshResults() {
+    await this.refresh.focus();
+    await this.refresh.press('Enter');
+  }
+  // The title, search, topics, formats, expert menu and message, top to bottom.
+  places() {
+    return this.main.evaluate(main => ['h1', 'form', '[aria-label=Topics]', '[aria-label=Formats]', 'select', '#failure .warn']
+      .map(selector => {
+        const { left, right, top, bottom } = main.querySelector(selector).getBoundingClientRect();
+        return { selector, left, right, top, bottom };
+      }));
+  }
   jumpTo(heading) { return this.main.getByRole('button', { name: new RegExp('^Watch .*' + heading.replace(/[^\w ]/g, '.')) }).click(); }
   format(name) { return this.main.getByRole('group', { name: 'Formats' }).getByRole('button', { name, exact: true }); }
+  chooseFormat(name) { return this.format(name).click(); }
   chooseExpert(name) { return this.expert.selectOption(name); }
   async search(text) {
     const input = this.main.getByRole('searchbox');

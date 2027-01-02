@@ -75,6 +75,8 @@ export function watch(title, body) {
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.src = `https://www.youtube-nocookie.com/embed/${body.youtube}?` +
       new URLSearchParams({ autoplay: 1, rel: 0, playsinline: 1, cc_load_policy: 1, start: at });
+    // Styles can't tell how focus reached another site's page, so note a start by pointer.
+    stage.toggleAttribute('data-pointer', !document.activeElement?.matches(':focus-visible'));
     stage.replaceChildren(frame);
     stage.scrollIntoView({ block: 'nearest' });
     frame.focus();
@@ -86,6 +88,10 @@ export function watch(title, body) {
   start.append(thumbnail(body.youtube, 'hqdefault'), icon('play', 40), node('span', clock(body.seconds), 'watch-length'));
   start.onclick = () => play();
   stage.append(start);
+  // Coming back to the player shows the ring again.
+  document.addEventListener('focusin', ({ target }) => {
+    if (!stage.contains(target)) stage.removeAttribute('data-pointer');
+  });
 
   const moments = node('ol', '', 'stack moments');
   moments.setAttribute('role', 'list');

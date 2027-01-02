@@ -278,6 +278,9 @@ body.sento:has(> main > dialog[open]) {
   color: var(--on-action);
 }
 
+/* Starting an expert's video with a pointer needs no focus ring around the player. */
+.sento .watch-stage[data-pointer]:focus-within { outline: none; }
+
 /* The design gives the seek track a 24px slot. Its hit area is taller, so the slot draws the focus ring. */
 .sento .seek:not([hidden]) {
   display: flex;

@@ -42,3 +42,9 @@ None
 ## Verification
 
 The tests first failed because the library and player did not exist. They pass at 390 and 1440 px in light and dark themes with YouTube stubbed at the network.
+
+Starting a video with a pointer left a focus ring around the player while it played, which the
+[playing mock](../mocks/pages/watch/playing.html) doesn't show. The ring now appears only when the keyboard
+starts the video or focus comes back to it. Chromium draws no ring of ours when someone tabs into the
+player, and YouTube's own controls show theirs. An L2-026.3 case checks it, and failed in all four
+width and theme cases before the change.

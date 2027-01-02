@@ -89,7 +89,11 @@ function showLibrary(catalog, appliedQuery) {
   const input = form.querySelector('input');
   let searchIds = null;
   let selected = '';
-  const refine = refinements(cards, () => select(selected));
+  const refine = refinements(cards, () => {
+    if (failure.hidden && !main.hasAttribute('data-catalogue-loading')) return select(selected);
+    // Without a catalogue there is nothing to list yet. Keep the choice for when it arrives.
+    history.replaceState({ ...history.state, ...refine.chosen, page: 0, trigger: undefined }, '');
+  });
 
   function pageButton(label, topic, target) {
     const button = document.createElement('button');
@@ -304,7 +308,8 @@ async function load(appliedQuery, topic) {
     const index = await response.json();
     if (!validIndex(index)) throw new Error();
     if (pending.topic !== undefined && pending.topic !== (history.state?.topic ?? '')) {
-      history.replaceState({ topic: pending.topic }, '');
+      const { format, expert } = history.state ?? {};
+      history.replaceState({ topic: pending.topic, format, expert }, '');
     }
     showLibrary(index, pending.query);
   } catch {

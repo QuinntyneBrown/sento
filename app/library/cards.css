@@ -37,7 +37,7 @@
 
 .sento main:not([data-catalogue-empty]) :is(#unpublished, #recheck),
 .sento [data-catalogue-empty] > :not(h1, #unpublished, #recheck),
-.sento main:has(#failure:not([hidden])) > .between > .row,
+.sento main:has(#failure:not([hidden])) > .results > .row,
 .sento :is([role="group"], .grid, #pages):empty {
   display: none;
 }
@@ -45,7 +45,7 @@
 /* A search without matches keeps the space of its empty list, as the design does. */
 .sento #empty:not([hidden]) ~ .grid:empty { display: grid; }
 
-.sento main:has(#failure:not([hidden])) > .between { position: absolute; }
+.sento main:has(#failure:not([hidden])) > .results { position: absolute; }
 
 /* Refresh waits beside Clear all until a pointer or the keyboard reaches it.
    Its margins leave it no space of its own, so the heading and Clear all sit as the design shows.

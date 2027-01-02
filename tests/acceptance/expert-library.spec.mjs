@@ -67,6 +67,23 @@ for (const [width, colorScheme] of [[390, 'light'], [390, 'dark'], [1440, 'light
       expect(await view.fits()).toBe(true);
     });
 
+    test('L2-026.3 ring the player for the keyboard, not the pointer', async ({ page, origin }) => {
+      const view = new ExpertPage(page, origin);
+      await view.stub();
+      const card = readLibrary().catalog.cards.find(card => card.format === 'video');
+      await view.openLesson(card.id);
+      await view.play();
+      await expect(view.frame).toBeFocused();
+      expect(await view.ring()).toBe('none');
+      await view.returnToPlayer();
+      await expect(view.frame).toBeFocused();
+      expect(await view.ring()).toBe('solid');
+      await view.openLesson(card.id);
+      await view.playByKeyboard();
+      await expect(view.frame).toBeFocused();
+      expect(await view.ring()).toBe('solid');
+    });
+
     test('L2-026.4 find videos by format, expert and search', async ({ page, origin }) => {
       const view = new ExpertPage(page, origin);
       await view.stub();
@@ -90,6 +107,44 @@ for (const [width, colorScheme] of [[390, 'light'], [390, 'dark'], [1440, 'light
       await view.search('fisher');
       await expect(view.firstCard).toContainText('Jefferson Fisher');
       expect(await view.fits()).toBe(true);
+    });
+
+    test('L2-026.4 keep the filters in place and in use when a refresh fails', async ({ page, origin }) => {
+      const view = new ExpertPage(page, origin);
+      await view.stub();
+      await view.openLibrary();
+      await expect(view.firstCard).toBeVisible();
+      await view.chooseExpert('Marc Brackett');
+      const fail = await view.holdCatalog();
+      await view.refreshResults();
+      await expect(view.count).toHaveText('Loading lessons…');
+      await view.chooseFormat('Videos');
+      await expect(view.format('Videos')).toHaveAttribute('aria-pressed', 'true');
+      await expect(view.cards).toHaveCount(0);
+      await expect(view.count).toHaveText('Loading lessons…');
+      fail();
+      await expect(view.alert).toContainText('We couldn’t load the library');
+      await expect(view.expert).toHaveValue('Marc Brackett');
+      const places = await view.places();
+      for (const [index, place] of places.entries()) {
+        expect(place.left, place.selector).toBeGreaterThanOrEqual(0);
+        expect(place.right, place.selector).toBeLessThanOrEqual(width);
+        // The formats and the expert menu may share a row.
+        if (index && place.selector !== 'select') {
+          const above = places.slice(0, index);
+          expect(place.top, place.selector).toBeGreaterThanOrEqual(Math.max(...above.map(other => other.bottom)));
+        }
+      }
+      expect(places[4].top).toBeGreaterThanOrEqual(places[2].bottom);
+      expect(await view.fits()).toBe(true);
+      await view.chooseExpert('Jefferson Fisher');
+      await expect(view.cards).toHaveCount(0);
+      await expect(view.alert).toBeVisible();
+      await view.releaseCatalog();
+      await view.tryAgain();
+      await expect(view.firstCard).toContainText('Jefferson Fisher');
+      await expect(view.expert).toHaveValue('Jefferson Fisher');
+      await expect(view.format('Videos')).toHaveAttribute('aria-pressed', 'true');
     });
 
     test('L2-026.5 read a sourced article, practice and follow its plan', async ({ page, origin }) => {

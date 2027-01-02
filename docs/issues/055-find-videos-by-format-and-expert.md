@@ -38,3 +38,12 @@ Learners narrow the library to videos or to one person, newest first, and return
 ## Verification
 
 The tests first failed because neither filter existed. Existing topic and search checks still pass.
+
+When a refresh failed, the Expert menu was drawn over the page title, and at 390 px it ran past
+the edge. The format buttons vanished. A rule that hides the result count after a failure also
+caught the row of filters, which has the same class. It now names the results row, so the filters
+stay where they were.
+
+Choosing a format or an expert while the library reloaded also drew the old cards under
+"Loading lessons…". The choice is now kept and used when the list arrives, including after
+Try again. An L2-026.4 case checks both at 390 and 1440 px in each theme. It failed in all four before the change.
