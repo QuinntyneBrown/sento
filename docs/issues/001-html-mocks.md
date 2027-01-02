@@ -52,7 +52,7 @@ Of the 1,656, 230 have two or three causes from items 1 to 3. The rest have one.
 | 8. Which plan mock governs which width | 68 | Confirm the split at 576 px, or name one mock | |
 | 9. Unfinished outline steps are buttons in the mocks and text in the app | 0 | Accept, or let learners open steps out of order | |
 | 10. The five expert video mocks lack some of the app's styles | 150, counted apart | Repair the mocks, as below | |
-| 11. Which edition the 100% goal covers | [Counted apart](#the-edition-on-the-live-site) | The preview edition, the personal library at https://sento.local, or both. Then whether `/lesson/pause` must open there, and whether home needs a mock with its expert section | |
+| 11. Which edition the 100% goal covers | [6,151, counted apart](#the-edition-on-the-live-site) | The preview edition, the personal library at https://sento.local, or both. Then whether `/lesson/pause` must open there, and whether home needs a mock with its expert section | |
 
 Items 1 to 9 also account for every difference at 360, 430, 480, 640, 820, 1024, 1280
 and 1920 px, at two device pixels per CSS pixel at 390 and 1440 px, with text at 200%
@@ -128,5 +128,18 @@ come from the preview edition, which holds the lessons the mocks show. The two d
   At 1440 px it is 1,710 px tall against 936, and at 390 px 3,395 against 1,273. No mock shows that section.
   The part above it matches apart from the minutes, which come from the real lessons.
 - **Other pages show sourced lessons, plans and exercises**, so their words, lengths and counts can't match the mocks.
+
+The live edition was compared with every mock that shares a route, at the same widths, text sizes and themes, at
+`aee0ac1`. Of 7,772 captures, 1,621 match and 6,151 differ:
+
+| Cause | Captures |
+|---|---:|
+| Sourced lessons, plans and exercises | 5,763 |
+| Home's added section and the real minutes above it | 220 |
+| `/lesson/pause` and `/lesson/focus` unavailable | 168 |
+
+The same code was then given the lessons the mocks show, to rule out anything else. Of 8,148 captures, 6,514 match.
+The rest are items 1 to 3 (1,262, all exact once those choices are undone), home's added section (220, exact above it),
+the article's figure credit, which only the preview has (84), and item 8 (68).
 
 If the goal covers the live site, the mocks need the sourced content, or the live site needs the two lessons back.
