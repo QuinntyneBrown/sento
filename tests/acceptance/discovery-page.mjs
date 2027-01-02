@@ -17,10 +17,14 @@ export class DiscoveryPage extends AppShell {
       const at = button.getBoundingClientRect();
       const clear = document.querySelector('#clear').getBoundingClientRect();
       const top = document.elementFromPoint(at.left + at.width / 2, at.top + at.height / 2);
+      const words = document.createRange();
+      words.selectNodeContents(document.querySelector('.results h2'));
       return {
         inside: at.left >= 0 && at.right <= innerWidth,
         clear: at.right <= clear.left || at.left >= clear.right || at.bottom <= clear.top || at.top >= clear.bottom,
         covered: !button.contains(top),
+        overCount: [...words.getClientRects()].some(line =>
+          line.left < at.right && line.right > at.left && line.top < at.bottom && line.bottom > at.top),
         beside: Math.abs(at.top - clear.top) < 1 && Math.abs(clear.left - at.right - parseFloat(getComputedStyle(document.documentElement).fontSize) / 2) < 1,
         wrapped: at.top < clear.top - 1,
       };

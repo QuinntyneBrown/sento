@@ -286,7 +286,7 @@ matrix(() => {
     await expect(library.title).toBeFocused();
     expect(await library.clearOffset()).toBe(0);
     await library.tabToRefresh();
-    expect(await library.refreshPlace()).toMatchObject({ inside: true, clear: true, covered: false });
+    expect(await library.refreshPlace()).toMatchObject({ inside: true, clear: true, covered: false, overCount: false });
   });
 
   test('L2-017.3 rotate a long draft at 200% and cancel or save', async ({ page, origin }) => {

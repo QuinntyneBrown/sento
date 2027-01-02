@@ -56,7 +56,10 @@
   position: relative;
   flex: none;
   align-self: start;
-  margin-inline-start: calc(-24px - 2 * var(--space-3) - var(--space-2));
+  /* Enlarged padding is held back on a phone, so the button clears a count that fills two lines. */
+  --refresh-padding: min(var(--space-3), 5vw);
+  padding-inline: var(--refresh-padding);
+  margin-inline-start: calc(-24px - 2 * var(--refresh-padding) - var(--space-2));
   margin-block-end: -100%;
   opacity: 0;
 }
