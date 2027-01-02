@@ -1,0 +1,49 @@
+{
+  "id": "repair-after-a-fight",
+  "format": "exercise",
+  "release": "v2",
+  "title": "Repair after a fight",
+  "skill": "Hard conversations",
+  "minutes": 8,
+  "purpose": "Get ready to reconnect after an argument without starting it again.",
+  "actions": [
+    "Check that you are calm. If your body is still tense, take at least 20 minutes and do something soothing.",
+    "Write three feelings you had during the fight. Use feeling words only.",
+    "Write what happened from your side, then how it may have looked from theirs.",
+    "Name your part in one sentence, with no “but”: “I raised my voice, and I’m sorry.”",
+    "Write one thing you will do differently next time.",
+    "Ask the person if now is a good time. Share your part, then listen to theirs."
+  ],
+  "finish": "Finish when you have written your part and your plan, whether or not you talk today.",
+  "prompt": "Which part of this can I own with my whole heart?",
+  "sources": [
+    {
+      "title": "How to Heal and Process a Fight - The Gottmans Act it out",
+      "by": "John and Julie Gottman",
+      "role": "Psychologists, PhD · Co-founders, The Gottman Institute",
+      "url": "https://www.youtube.com/watch?v=1xBCYkvoMAg",
+      "kind": "video"
+    },
+    {
+      "title": "The Single Most Important Parenting Strategy | Becky Kennedy | TED",
+      "by": "Becky Kennedy",
+      "role": "Clinical psychologist, PhD · Founder, Good Inside",
+      "url": "https://www.youtube.com/watch?v=PHpPtdk9rco",
+      "kind": "video"
+    },
+    {
+      "title": "Why Won’t He Apologize? | Harriet Lerner | TEDxKC",
+      "by": "Harriet Lerner",
+      "role": "Clinical psychologist, PhD · Author",
+      "url": "https://www.youtube.com/watch?v=5r6Y9uhmL6Y",
+      "kind": "video"
+    },
+    {
+      "title": "After the holiday blowup: How couples repair",
+      "by": "The Gottman Institute",
+      "role": "Relationship education organization",
+      "url": "https://www.gottman.com/blog/after-the-holiday-blowup-how-couples-repair/",
+      "kind": "guide"
+    }
+  ]
+}

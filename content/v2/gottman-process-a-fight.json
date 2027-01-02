@@ -1,0 +1,50 @@
+{
+  "id": "gottman-process-a-fight",
+  "format": "video",
+  "release": "v2",
+  "youtube": "1xBCYkvoMAg",
+  "seconds": 1327,
+  "speaker": "John Gottman & Julie Gottman",
+  "credentials": "Psychologists, PhD · Co-founders, The Gottman Institute",
+  "channel": "The Gottman Institute",
+  "published": "2025-10-10",
+  "objective": "Use five steps to talk through a past argument calmly.",
+  "ideas": [
+    {
+      "at": 110,
+      "heading": "Step one: name the feelings",
+      "text": "Each person says what they felt during the fight, such as flooded, misunderstood or ashamed. They pick from a list of feelings before telling the story."
+    },
+    {
+      "at": 171,
+      "heading": "Step two: hear both realities",
+      "text": "Each tells the story as they lived it. The listener repeats it back, checks they got it right and says what makes sense about it."
+    },
+    {
+      "at": 724,
+      "heading": "Step three: share what it stirred up",
+      "text": "They look at old hurts the moment touched. For both of them, that included being bullied when they were young."
+    },
+    {
+      "at": 839,
+      "heading": "Step four: own your part",
+      "text": "Each names what they did and the stress they brought to it, then apologizes for that specifically."
+    },
+    {
+      "at": 1128,
+      "heading": "Step five: plan for next time",
+      "text": "Each offers one concrete thing they could do differently, and hears one idea from the other."
+    }
+  ],
+  "practice": "Pick a small, finished disagreement. Write down what you felt, then what the other person may have lived through in the same moment.",
+  "exerciseId": "repair-after-a-fight",
+  "sources": [
+    {
+      "title": "How to Heal and Process a Fight - The Gottmans Act it out",
+      "by": "John Gottman & Julie Gottman",
+      "role": "The Gottman Institute on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=1xBCYkvoMAg"
+    }
+  ]
+}

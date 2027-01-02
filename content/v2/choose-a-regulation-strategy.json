@@ -1,0 +1,68 @@
+{
+  "id": "choose-a-regulation-strategy",
+  "format": "article",
+  "release": "v2",
+  "objective": "Pick a regulation strategy based on the feeling and the situation.",
+  "exampleTitle": "The unanswered text",
+  "example": "You texted a friend yesterday and heard nothing back. You decide they are upset with you, and your stomach drops. You take a slow breath and look for other explanations. They could be travelling, busy or worn out, or they may have read it and forgotten to reply. You do not know which is true, but you feel steady enough to send a friendly note tomorrow.",
+  "ideas": [
+    {
+      "heading": "Decide if it needs changing",
+      "text": "Stanford psychologist James Gross says regulation starts with understanding an emotion and asking whether it is helpful here. Some unpleasant feelings tell you something important, so you may not want to push them away. If a feeling is getting in the way of your goals, you can choose a strategy. That choice comes second, after you have listened to what the feeling has to say.",
+      "source": 0
+    },
+    {
+      "heading": "Rethink what is happening",
+      "text": "Reappraisal means changing how you think about a situation so that your feeling changes. Gross describes two routes. One is to check your picture of events: is this person hostile to me, or just having a bad day? The other is to change your goal in the moment, perhaps from being treated well to being kind to someone who is struggling.",
+      "source": 0
+    },
+    {
+      "heading": "Rethinking and hiding are different",
+      "text": "In a 2002 review, Gross compared reappraisal with suppression, which means holding back the outward signs of a feeling. He reported that reappraisal is often more effective, because it reduced both the feeling and how much it showed. Suppression hid the signs without reducing the feeling, and it impaired memory. These are overall findings from a review of studies, so they describe a pattern and not a rule for every person or moment.",
+      "source": 1
+    },
+    {
+      "heading": "Match the tool to the feeling",
+      "text": "Brackett has watched what works for him. Overwhelm calls for a short break and a walk. Anxiety needs self-talk about what he can and cannot control. Relationship worries go better when he asks a friend for their view. Your own list may look different, so keep track of what you tried, what you were feeling, and whether it helped.",
+      "source": 2
+    },
+    {
+      "heading": "Look after the basics",
+      "text": "A Yale article on Brackett’s work describes a toolkit with four parts. You can calm the body, shift your thoughts, seek support from people you trust, and care for your body with sleep, food and exercise. It compares the work to physical fitness, where consistency matters more than perfection. On a hard day, a meal or an early night may be the strategy you need first.",
+      "source": 3
+    }
+  ],
+  "practice": "Draw three columns: feeling, where I usually am, what helps. Fill in one row for a feeling you had this week. Add a second strategy you could use when the first is not possible, such as something you can do silently in a meeting. When you try rethinking, keep it honest: look for another fair reading of events, and do not talk yourself out of a real problem.",
+  "exerciseId": "catch-the-thought",
+  "videoId": "gross-rethink-the-story",
+  "sources": [
+    {
+      "title": "STOP OVERTHINKING! Dr. James Gross on Beating Negative Thoughts | Dealing With Feelings",
+      "by": "James Gross",
+      "role": "Psychologist, PhD · Professor of psychology, Stanford University",
+      "url": "https://www.youtube.com/watch?v=RzeE7L-tDDk",
+      "kind": "video"
+    },
+    {
+      "title": "Emotion regulation: affective, cognitive, and social consequences",
+      "by": "James J. Gross",
+      "role": "Psychologist, PhD · Professor of psychology, Stanford University",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12212647/",
+      "kind": "study"
+    },
+    {
+      "title": "Why Being Your Best Self Doesn't Mean Being Nice | Marc Brackett",
+      "by": "Marc Brackett",
+      "role": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+      "url": "https://www.youtube.com/watch?v=qApiiRyPhjs",
+      "kind": "video"
+    },
+    {
+      "title": "Emotion Regulation is the Linchpin for Mental Health",
+      "by": "Erin Brough",
+      "role": "Yale School of Medicine news article on Marc Brackett's work",
+      "url": "https://medicine.yale.edu/news-article/emotion-regulation-is-the-linchpin-for-mental-health/",
+      "kind": "guide"
+    }
+  ]
+}

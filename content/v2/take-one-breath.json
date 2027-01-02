@@ -1,0 +1,34 @@
+{
+  "id": "take-one-breath",
+  "format": "exercise",
+  "release": "v2",
+  "title": "Take one breath before you answer",
+  "skill": "Self-regulation",
+  "minutes": 2,
+  "purpose": "Practice Jefferson Fisher’s conversational breath so it is ready when you feel pressed.",
+  "actions": [
+    "Think of a question or remark that puts you on edge. Keep it mild for now.",
+    "Breathe in through your nose for about two seconds, then take in a little more at the top.",
+    "Let the breath out through your nose for three or four seconds. Let your shoulders and hands loosen.",
+    "Say one short answer out loud, slowly and quietly.",
+    "Repeat twice more, with the breath first each time. Go back to normal breathing if you feel dizzy."
+  ],
+  "finish": "Finish when you have given three answers that each began with a breath.",
+  "prompt": "What did you want to say before the breath, and what did you choose after it?",
+  "sources": [
+    {
+      "title": "Stop Overexplaining",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=2TiHY6gSqok",
+      "kind": "video"
+    },
+    {
+      "title": "How to De-Escalate a Shouting Match",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=5p9oSBtz51s",
+      "kind": "video"
+    }
+  ]
+}

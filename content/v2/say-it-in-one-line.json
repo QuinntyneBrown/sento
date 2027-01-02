@@ -1,0 +1,35 @@
+{
+  "id": "say-it-in-one-line",
+  "format": "exercise",
+  "release": "v2",
+  "title": "Say it in one line",
+  "skill": "Hard conversations",
+  "minutes": 4,
+  "purpose": "Practice Jefferson Fisher’s frame of issue, impact and request, with one line for each.",
+  "actions": [
+    "Pick something you need to raise. Say it out loud the long way, story and all.",
+    "Write the issue in one sentence. If you are stuck, begin with “My problem is...”",
+    "Write the impact on you in one sentence.",
+    "Write exactly what you are asking for in one sentence.",
+    "Cross out apologies, guesses and background. Keep three sentences at most.",
+    "Read it aloud and stop after the last word."
+  ],
+  "finish": "Finish when you can say the issue, the impact and the request in three sentences or fewer.",
+  "prompt": "What were you hoping the extra words would do for you?",
+  "sources": [
+    {
+      "title": "How to Be Direct Without Sounding Rude",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=kozZ0Vt26A8",
+      "kind": "video"
+    },
+    {
+      "title": "Stop Overexplaining",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=2TiHY6gSqok",
+      "kind": "video"
+    }
+  ]
+}

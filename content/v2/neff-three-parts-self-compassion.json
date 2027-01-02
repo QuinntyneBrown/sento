@@ -1,0 +1,45 @@
+{
+  "id": "neff-three-parts-self-compassion",
+  "format": "video",
+  "release": "v2",
+  "youtube": "11U0h0DPu7k",
+  "seconds": 379,
+  "speaker": "Kristin Neff",
+  "credentials": "Psychologist, PhD · Self-compassion researcher, University of Texas at Austin",
+  "channel": "Greater Good Science Center",
+  "published": "2014-10-16",
+  "objective": "Name the three parts of self-compassion and notice which one you tend to skip.",
+  "ideas": [
+    {
+      "at": 49,
+      "heading": "Kindness is active",
+      "text": "Self-kindness is more than a warm feeling. Neff describes it as wanting to comfort and soothe yourself when you are suffering, instead of judging yourself."
+    },
+    {
+      "at": 85,
+      "heading": "You are not the only one",
+      "text": "When something goes wrong, it is easy to feel like the only person it happens to. Common humanity means seeing your struggle as part of being human."
+    },
+    {
+      "at": 202,
+      "heading": "Notice that it hurts",
+      "text": "You have to be aware of pain before you can respond to it with care. Mindfulness here means turning toward the pain and being with it as it is."
+    },
+    {
+      "at": 290,
+      "heading": "Pause before you fix it",
+      "text": "Many of us jump straight to solving the problem. Neff suggests first acknowledging how hard this is, because we are not at our best when we skip that step."
+    }
+  ],
+  "practice": "Next time something goes wrong, stop before you start fixing it. Say to yourself that this is difficult and that you could use a little care.",
+  "exerciseId": "self-compassion-break",
+  "sources": [
+    {
+      "title": "Kristin Neff: The Three Components of Self-Compassion",
+      "by": "Kristin Neff",
+      "role": "Greater Good Science Center on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=11U0h0DPu7k"
+    }
+  ]
+}

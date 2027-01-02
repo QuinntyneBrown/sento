@@ -1,0 +1,50 @@
+{
+  "id": "riess-seven-keys-to-empathy",
+  "format": "video",
+  "release": "v2",
+  "youtube": "baHrcC8B4WM",
+  "seconds": 1022,
+  "speaker": "Helen Riess",
+  "credentials": "Psychiatrist, MD · Harvard Medical School",
+  "channel": "TEDx Talks",
+  "published": "2013-12-13",
+  "objective": "Notice one unspoken signal and use it to understand someone better.",
+  "ideas": [
+    {
+      "at": 206,
+      "heading": "Calm can hide a lot",
+      "text": "Riess saw a patient’s body signals during a session and learned that a woman who seemed confident was very anxious. She had missed it."
+    },
+    {
+      "at": 240,
+      "heading": "Small signs were there",
+      "text": "Watching the video again, she noticed a flick of the hair, a downward glance, a change in tone. Responding to these took their work deeper."
+    },
+    {
+      "at": 541,
+      "heading": "Silently name the feeling",
+      "text": "Her memory aid spells EMPATHY. The A is for affect. Ask yourself whether the person seems sad, excited or upset, and you will hear them differently."
+    },
+    {
+      "at": 571,
+      "heading": "Listen to tone",
+      "text": "The T is for tone of voice. A crack or an edge in a voice can tell you about emotion the words leave out."
+    },
+    {
+      "at": 630,
+      "heading": "Hear the whole person",
+      "text": "The H is a reminder that words are only part of it. Stay curious about someone’s life and hold off judging until you understand."
+    }
+  ],
+  "practice": "In one conversation today, quietly put a name to what the other person may be feeling. Then ask, because you might be wrong.",
+  "exerciseId": "name-the-feeling",
+  "sources": [
+    {
+      "title": "The power of empathy: Helen Riess at TEDxMiddlebury",
+      "by": "Helen Riess",
+      "role": "TEDx Talks on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=baHrcC8B4WM"
+    }
+  ]
+}

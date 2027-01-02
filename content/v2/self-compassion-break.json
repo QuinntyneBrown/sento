@@ -1,0 +1,35 @@
+{
+  "id": "self-compassion-break",
+  "format": "exercise",
+  "release": "v2",
+  "title": "Self-compassion break",
+  "skill": "Self-regulation",
+  "minutes": 5,
+  "purpose": "Give yourself the care you would give a friend when something hurts.",
+  "actions": [
+    "Bring to mind something mildly hard. Notice where you feel it in your body.",
+    "Say to yourself: this is hard right now.",
+    "Say to yourself: other people feel this way too. I am not alone.",
+    "Put a hand on your heart, or anywhere that feels comforting. Notice the warmth.",
+    "Think of what you would say to a dear friend. Say something like it to yourself.",
+    "Feel the soles of your feet on the floor and let the practice go."
+  ],
+  "finish": "Finish when you have said one kind sentence to yourself and felt your feet on the floor.",
+  "prompt": "Which sentence did you most need to hear?",
+  "sources": [
+    {
+      "title": "Tender Self-Compassion Break | Soothing Meditation for Emotional Support Guided by Dr. Kristin Neff",
+      "by": "Kristin Neff",
+      "role": "Psychologist, PhD; self-compassion researcher",
+      "url": "https://www.youtube.com/watch?v=LX71ZTAsmg8",
+      "kind": "video"
+    },
+    {
+      "title": "Self-Compassion Break",
+      "by": "Greater Good in Action",
+      "role": "Greater Good Science Center, UC Berkeley",
+      "url": "https://ggia.berkeley.edu/practice/self_compassion_break",
+      "kind": "guide"
+    }
+  ]
+}

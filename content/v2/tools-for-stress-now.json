@@ -1,0 +1,61 @@
+{
+  "id": "tools-for-stress-now",
+  "format": "article",
+  "release": "v2",
+  "objective": "Use your breath, eyes or surroundings to settle in a stressful moment.",
+  "exampleTitle": "Two minutes before the call",
+  "example": "A difficult call starts in two minutes. Your heart is pounding and you have read the same line of your notes four times. You do not have time for a walk or a long meditation. You do have time for three breaths.",
+  "ideas": [
+    {
+      "heading": "Stress is a body response",
+      "text": "Neuroscientist Andrew Huberman describes stress as a general system that gets your brain and body ready to act. Your heart speeds up and your focus narrows. In short bursts this can be helpful. It also means that you can work with your body, and do not have to talk yourself out of the feeling.",
+      "source": 0
+    },
+    {
+      "heading": "Breathe out for longer",
+      "text": "Huberman explains that long exhales help slow your heart. He teaches the physiological sigh: a deep inhale, a second small inhale on top, then a long exhale. One to three rounds may be enough to notice a change, but give it about half a minute, because your heart rate needs a little time to come down.",
+      "source": 0
+    },
+    {
+      "heading": "What one study found",
+      "text": "Huberman and his colleagues asked adults to practice for five minutes a day over a month. Those who did this kind of sighing had a bigger lift in mood than those who did mindfulness meditation. Anxiety went down in both groups. The authors call the study small and exploratory, so treat it as a promising tool and not a cure.",
+      "source": 1
+    },
+    {
+      "heading": "Widen what you see",
+      "text": "Stress can give you tunnel vision. Huberman suggests keeping your head still and letting your view open up, so that you take in more of the room at once. Therapist Emma McAdam offers a similar way back to the present. Look around slowly and name three things you see, three you hear and three you feel.",
+      "source": 0
+    },
+    {
+      "heading": "For stress that lasts, add people",
+      "text": "Quick tools help with a moment. For stress that goes on for weeks or longer, Huberman points to sleep, exercise and especially social connection. It does not have to be a big circle, because one trusted person, a pet or something that delights you can count. If stress keeps you from sleeping or coping, it is a good idea to talk to a health professional.",
+      "source": 0
+    }
+  ],
+  "practice": "Try the sigh once now, while you are calm, so that it is familiar later. Inhale, take a second small inhale, then let out a long exhale, up to three times. Stop if you feel dizzy, and breathe normally.",
+  "exerciseId": "cyclic-sigh",
+  "videoId": "huberman-tools-for-stress",
+  "sources": [
+    {
+      "title": "Tools for Managing Stress & Anxiety | Huberman Lab Essentials",
+      "by": "Andrew Huberman",
+      "role": "Neuroscientist, PhD · Professor, Stanford School of Medicine",
+      "url": "https://www.youtube.com/watch?v=qUz93CyNIz0",
+      "kind": "video"
+    },
+    {
+      "title": "Brief structured respiration practices enhance mood and reduce physiological arousal",
+      "by": "Melis Yilmaz Balban and colleagues",
+      "role": "Cell Reports Medicine, 2023",
+      "url": "https://doi.org/10.1016/j.xcrm.2022.100895",
+      "kind": "study"
+    },
+    {
+      "title": "9 Micro Habits for Self-Regulation of Trauma or Anxiety",
+      "by": "Emma McAdam",
+      "role": "Licensed marriage and family therapist · Therapy in a Nutshell",
+      "url": "https://www.youtube.com/watch?v=7nj7Z2lPLnU",
+      "kind": "video"
+    }
+  ]
+}

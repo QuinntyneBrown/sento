@@ -28,7 +28,7 @@ export function sequences({ guides, cards, release, topics }, { allowEmpty = fal
     const minutes = steps.reduce((sum, step) => sum + step.card.minutes, 0);
     return { ...guide, steps, minutes, summary: `${steps.length} steps · ${minutes} min`, release };
   });
-  for (const topic of ['emotions', 'patterns', 'regulate', 'empathy', 'reflect']) {
+  for (const topic of new Set(['emotions', 'patterns', 'regulate', 'empathy', 'reflect', ...Object.keys(topics)])) {
     if (!coverage.has(topic + ':lesson') || !coverage.has(topic + ':exercise')) throw Error('Missing skill');
   }
   return result;

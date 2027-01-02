@@ -1,0 +1,51 @@
+{
+  "id": "mcgonigal-make-stress-your-friend",
+  "format": "video",
+  "release": "v2",
+  "youtube": "RcGyVTAoXEU",
+  "seconds": 869,
+  "speaker": "Kelly McGonigal",
+  "credentials": "Health psychologist, PhD · Lecturer, Stanford University",
+  "channel": "TED",
+  "published": "2013-09-04",
+  "objective": "Reframe one stress signal in your body as help for the challenge ahead.",
+  "ideas": [
+    {
+      "at": 98,
+      "heading": "Be careful with the headline statistic",
+      "text": "She opens with a survey that linked high stress, plus the belief that stress is harmful, to a higher risk of dying. It found a link. It does not prove that the belief caused the deaths."
+    },
+    {
+      "at": 300,
+      "heading": "Read the signals another way",
+      "text": "A pounding heart and faster breath usually get read as not coping. She asks you to see them as your body gaining energy to meet a challenge."
+    },
+    {
+      "at": 329,
+      "heading": "What a lab study found",
+      "text": "People taught to see their stress response as helpful felt less anxious and more confident during a stressful task. Their blood vessels also stayed more relaxed."
+    },
+    {
+      "at": 531,
+      "heading": "Stress can push you toward people",
+      "text": "She says part of the stress response nudges you to tell someone how you feel and to notice who else is struggling."
+    },
+    {
+      "at": 831,
+      "heading": "Choose meaning over avoiding discomfort",
+      "text": "Asked about taking a stressful job, she suggests going after what gives your life meaning, then trusting yourself to handle the stress that follows."
+    }
+  ],
+  "practice": "Next time your heart pounds before something that matters, tell yourself: this is my body helping me meet this. Then message one person you trust.",
+  "quote": "I want to make you better at stress.",
+  "exerciseId": "distanced-self-talk",
+  "sources": [
+    {
+      "title": "How to Make Stress Your Friend | Kelly McGonigal | TED",
+      "by": "Kelly McGonigal",
+      "role": "TED on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=RcGyVTAoXEU"
+    }
+  ]
+}

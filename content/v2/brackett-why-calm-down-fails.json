@@ -1,0 +1,51 @@
+{
+  "id": "brackett-why-calm-down-fails",
+  "format": "video",
+  "release": "v2",
+  "youtube": "JcFefehMpZ0",
+  "seconds": 3508,
+  "speaker": "Marc Brackett",
+  "credentials": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+  "channel": "Talks at Google",
+  "published": "2017-07-31",
+  "objective": "Ask what someone is feeling before you suggest a way to handle it.",
+  "ideas": [
+    {
+      "at": 640,
+      "heading": "Calm down often backfires",
+      "text": "Brackett asks a room whether telling someone to calm down has ever really worked. One person says they use it when they want to make someone mad."
+    },
+    {
+      "at": 697,
+      "heading": "We affect each other",
+      "text": "Your face, tone and posture shape how the other person feels, and theirs come back to you. He calls this co-regulation."
+    },
+    {
+      "at": 724,
+      "heading": "Be specific",
+      "text": "Being calm or present is a goal, not a method. Ask what you would actually do to get there."
+    },
+    {
+      "at": 2343,
+      "heading": "Ask what happened",
+      "text": "After he failed a karate test he shouted at his parents and was punished. Nobody asked what had happened or how he felt."
+    },
+    {
+      "at": 2619,
+      "heading": "Fit the plan to the place",
+      "text": "He cannot start yoga in the middle of a talk. Different settings need different strategies, so it helps to have some you can use in your head."
+    }
+  ],
+  "practice": "When someone near you is upset, leave out the instruction. Ask what happened, then ask how they are feeling.",
+  "quote": "we spend way too much time judging behavior",
+  "exerciseId": "pause-and-ask",
+  "sources": [
+    {
+      "title": "Emotional Intelligence Superpowers | Marc Brackett | Talks at Google",
+      "by": "Marc Brackett",
+      "role": "Talks at Google on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=JcFefehMpZ0"
+    }
+  ]
+}

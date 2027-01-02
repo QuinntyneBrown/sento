@@ -1,0 +1,51 @@
+{
+  "id": "kanojia-process-your-emotions",
+  "format": "video",
+  "release": "v2",
+  "youtube": "KyLXDC_vrsc",
+  "seconds": 2745,
+  "speaker": "Alok Kanojia",
+  "credentials": "Psychiatrist, MD · Co-founder, Healthy Gamer",
+  "channel": "HealthyGamerGG",
+  "published": "2025-11-26",
+  "objective": "Ask what a feeling is telling you and what it is pushing you to do, then choose your response.",
+  "ideas": [
+    {
+      "at": 102,
+      "heading": "Talking is not always processing",
+      "text": "Many people believe that talking about a feeling is the same as working through it. Kanojia says that is not quite true, and describes a patient who talked about being sad for months without getting better."
+    },
+    {
+      "at": 917,
+      "heading": "Numbing leaves the feeling there",
+      "text": "When you numb a strong feeling, it can seem to be gone. Kanojia describes it as dormant, so the next hard day adds to the pile."
+    },
+    {
+      "at": 1203,
+      "heading": "Ask what it is telling you",
+      "text": "Before you fight a feeling or numb it, ask what it is trying to tell you. Treat the answer as a clue, not as proof."
+    },
+    {
+      "at": 1386,
+      "heading": "Ask what it wants you to do",
+      "text": "A strong feeling usually pushes you toward one action. Name that push, and remember that other choices exist."
+    },
+    {
+      "at": 2294,
+      "heading": "Let your reasoning pick the answer",
+      "text": "Let the feeling point you to the problem. Then think it through and look for other answers, so the first impulse is not the only option."
+    }
+  ],
+  "practice": "Next time a feeling shows up, write two short lines: what it is telling me, and what it wants me to do. Then add one other option.",
+  "quote": "What is this emotion trying to tell me?",
+  "exerciseId": "name-the-feeling",
+  "sources": [
+    {
+      "title": "How To Actually Process Your Emotions",
+      "by": "Alok Kanojia",
+      "role": "HealthyGamerGG on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=KyLXDC_vrsc"
+    }
+  ]
+}

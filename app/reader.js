@@ -78,7 +78,13 @@ function watchLink(catalog, topic) {
   return video ? [link('Watch a lesson', `/lesson/${video.id}?release=${catalog.release}`)] : [];
 }
 
-function articleView(body, topic) {
+// The video a sourced article was written from comes before any other on its topic.
+function companion(catalog, id) {
+  const video = catalog.cards.find(card => card.id === id && card.format === 'video');
+  return video && link('Watch ' + video.speaker, `/lesson/${video.id}?release=${catalog.release}`);
+}
+
+function articleView(body, topic, ideas = []) {
   const panel = document.querySelector('#example').content.firstElementChild.cloneNode(true);
   panel.querySelector('h2').textContent = body.exampleTitle;
   panel.querySelector('p').textContent = body.example;
@@ -90,7 +96,7 @@ function articleView(body, topic) {
     figure.querySelector('img').after(art);
     panel.append(figure);
   } else panel.append(art);
-  return [node('p', body.objective), panel, node('h2', 'Try this'), node('p', body.practice)];
+  return [node('p', body.objective), panel, ...ideas, node('h2', 'Try this'), node('p', body.practice)];
 }
 
 // Open the outline of a plan that teaches this lesson.
@@ -175,20 +181,23 @@ async function openLesson(retrying = false) {
       document.title = activity.card.title + ' · Sento';
       const chooser = pinned && params.get('from') !== 'practice' ? await import('./plans/chooser.js') : null;
       showPractice(activity.body, chooser?.planButton(activity.card, catalog), session);
+      if (activity.body.sources) main.append((await import('./watch.js')).sourceList(activity.body.sources));
     } else if (catalog.cards.some(card => card.id === id && card.format === 'video')) {
       const { card, body } = await resource(catalog, id, 'video');
       if (!Number.isSafeInteger(body.seconds) || body.seconds <= 0 ||
           Math.ceil(body.seconds / 60) !== card.minutes) throw new Error('Invalid duration');
-      const { player } = await import('./player.js');
+      const embedded = body.youtube !== undefined;
+      const { player, watch, validVideo, sourceList } = await import(embedded ? './watch.js' : './player.js');
+      if (embedded && !validVideo(body)) throw new Error('Incomplete video');
       const activity = await exercise(catalog, body.exerciseId);
       const practice = practiceLink(activity.card, catalog.release);
-      const panel = player(card.title, body, practice, session);
+      const panel = embedded ? watch(card.title, body) : [player(card.title, body, practice, session)];
       const format = 'Video lesson · ' + card.minutes + ' min';
       const heading = node('h1', card.title);
       heading.tabIndex = -1;
       document.title = card.title + ' · Sento';
       main.replaceChildren(lessonLead(node('span', session ? session.position + ' · ' + format : format, 'tag'),
-        backToExplore()), heading, panel);
+        backToExplore()), heading, ...panel);
       const outline = session ? [session.back('outline')] : outlineLink(catalog, id);
       if (session) {
         session.practice(practice, activity.card.id);
@@ -196,6 +205,7 @@ async function openLesson(retrying = false) {
       } else {
         main.append(row(practice, ...outline));
       }
+      if (embedded) main.append(sourceList(body.sources));
     } else {
       const { card, body } = await resource(catalog, id, 'article');
       if (![body.objective, body.exampleTitle, body.example, body.practice].every(hasText)) {
@@ -206,12 +216,15 @@ async function openLesson(retrying = false) {
       document.title = card.title + ' · Sento';
       const heading = node('h1', card.title);
       heading.tabIndex = -1;
-      const watch = watchLink(catalog, topic);
+      const { ideaList, sourceList } = body.sources ? await import('./watch.js') : {};
+      const related = companion(catalog, body.videoId);
+      const watch = related ? [related] : watchLink(catalog, topic);
       main.replaceChildren(
         lessonLead(session?.back() ?? backToExplore(), node('span', session?.position ?? catalog.topics[topic], 'tag')),
-        node('span', 'Article · ' + card.minutes + ' min', 'tag'), heading, ...articleView(body, topic));
+        node('span', 'Article · ' + card.minutes + ' min', 'tag'), heading, ...articleView(body, topic, body.ideas && [ideaList(body.ideas)]));
       main.append(...session ? session.controls(...watch)
         : [row(practiceLink(activity.card, catalog.release), ...watch)]);
+      if (body.sources) main.append(sourceList(body.sources));
     }
     const directVideo = !guided && main.querySelector('video');
     if (retrying || (!directVideo && document.activeElement === document.body)) {

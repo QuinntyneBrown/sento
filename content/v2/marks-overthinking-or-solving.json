@@ -1,0 +1,47 @@
+{
+  "id": "marks-overthinking-or-solving",
+  "format": "video",
+  "release": "v2",
+  "youtube": "TGUouL4ZAN4",
+  "seconds": 623,
+  "speaker": "Tracey Marks",
+  "credentials": "Psychiatrist, MD",
+  "channel": "Dr. Tracey Marks",
+  "published": "2024-09-25",
+  "objective": "Turn a circling worry into one question with a time limit.",
+  "ideas": [
+    {
+      "heading": "Overthinking goes in circles",
+      "text": "Marks compares it to a hamster wheel. You replay scenes and what-ifs, and end up more stuck or drained than when you began."
+    },
+    {
+      "heading": "Solving has an end",
+      "text": "Problem-solving starts by defining what you need to solve. Then you gather what you need and work through a plan."
+    },
+    {
+      "heading": "Ask what you are solving",
+      "text": "Ask yourself what exactly you are trying to solve, and whether it is a real problem or a what-if. Then ask what is in your control right now."
+    },
+    {
+      "heading": "Set a time limit",
+      "text": "Give yourself 15 to 20 minutes to think of possible solutions. When the timer ends, move on to doing something."
+    }
+  ],
+  "practice": "Pick one worry and write down exactly what you are trying to solve. Set a timer for 15 minutes, then choose one action.",
+  "exerciseId": "write-it-out",
+  "sources": [
+    {
+      "title": "How To Stop Overthinking",
+      "by": "Tracey Marks",
+      "role": "Dr. Tracey Marks on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=TGUouL4ZAN4"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "Dr. Tracey Marks",
+      "kind": "guide",
+      "url": "https://markspsychiatry.com/overthinking-vs-problem-solving-breaking-free-from-mental-spirals/"
+    }
+  ]
+}

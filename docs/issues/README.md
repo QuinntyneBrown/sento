@@ -100,3 +100,9 @@ The [implementation plan](implementation-plan.md) lists only work to build. Jour
 - [044 — Complete guided learning across a media outage](044-complete-guided-learning-across-a-media-outage.md) · J24 · 1d
 - [045 — Complete a personal plan through a failed edit](045-complete-a-personal-plan-through-a-failed-edit.md) · J24 · 2d
 - [046 — Reject incomplete release evidence](046-reject-incomplete-release-evidence.md) · J27 · 2d
+
+### [052 — Learn from real experts](052-learn-from-real-experts.md)
+
+- [053 — Watch expert videos in Sento](053-watch-expert-videos-in-sento.md) · J04 · 2d · Completed
+- [054 — Replace every lesson with sourced material](054-replace-every-lesson-with-sourced-material.md) · J03 · 2d · Completed
+- [055 — Find videos by format and expert](055-find-videos-by-format-and-expert.md) · J09 · 1d · Completed

@@ -1,0 +1,68 @@
+{
+  "id": "pause-before-replying",
+  "format": "article",
+  "release": "v2",
+  "objective": "Use a breath and a slower pace to stay in control of your reply.",
+  "exampleTitle": "A question in a meeting",
+  "example": "You are in a meeting and someone asks, “Why isn’t this finished?” Your face gets warm. You start explaining before they have stopped speaking, and two minutes later you are still going. Nobody is sure what your answer was, including you.",
+  "ideas": [
+    {
+      "heading": "Your body reacts first",
+      "text": "Jefferson Fisher points out that your body can treat an ordinary disagreement as a threat. Someone dismisses your idea, and your jaw tightens before you have thought about it. He calls this normal and natural. The reaction is not a failure, but you do not have to let it choose your words.",
+      "source": 1
+    },
+    {
+      "heading": "Make your breath the first word",
+      "text": "Fisher’s most repeated advice is to put a breath where your first word would go. He teaches it to witnesses before they testify. Breathe in through your nose for about two seconds, take in a little more at the top, and let it out through your nose for three or four seconds. He notices that shoulders drop and thinking gets clearer.",
+      "source": 0
+    },
+    {
+      "heading": "You set the pace",
+      "text": "Under pressure, many people speed up and try to say everything at once. Fisher reminds his clients that nobody can ask questions faster than they answer them. A short silence may feel long to you. He says it is better than having to take back something you did not think through.",
+      "source": 0
+    },
+    {
+      "heading": "Slow and low sounds steady",
+      "text": "When someone is shouting, Fisher suggests staying at a one or a three, even if they are at a ten. He also slows his words down. He says one sentence fast and then slowly to show the difference, and the slow version sounds like someone who never lost control. You can do this even while you feel upset.",
+      "source": 2
+    },
+    {
+      "heading": "Steady does not mean blank",
+      "text": "Fisher also warns that calm can come across as not caring. What he wants instead is grounded connection, which means staying stable while you are still in it with the other person. You can say, “I’m upset about this too.” The breath is there to help you stay in the conversation, not to hide from it.",
+      "source": 3
+    }
+  ],
+  "practice": "Choose one ordinary conversation today. Before each answer, take one breath through your nose and let it out slowly. Then say your first sentence a little more slowly than usual. Starting with easy conversations makes it easier to remember in hard ones.",
+  "exerciseId": "take-one-breath",
+  "videoId": "fisher-steady-under-pressure",
+  "sources": [
+    {
+      "title": "Stop Overexplaining",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=2TiHY6gSqok",
+      "kind": "video"
+    },
+    {
+      "title": "You’re Not Responsible for Their Emotions",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=3iLRq2KsNBM",
+      "kind": "video"
+    },
+    {
+      "title": "How to De-Escalate a Shouting Match",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=5p9oSBtz51s",
+      "kind": "video"
+    },
+    {
+      "title": "STOP Trying to Be Calm. This Is How You Actually Handle Emotional People",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=JCsKzqReynk",
+      "kind": "video"
+    }
+  ]
+}

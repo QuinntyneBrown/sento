@@ -1,0 +1,51 @@
+{
+  "id": "finkel-build-your-private-world",
+  "format": "video",
+  "release": "v2",
+  "youtube": "UNTZMlgf2To",
+  "seconds": 754,
+  "speaker": "Eli J. Finkel",
+  "credentials": "Social psychologist · Director, Relationships and Motivation Lab, Northwestern University",
+  "channel": "TED",
+  "published": "2026-10-05",
+  "objective": "Name one shared ritual or joke and bring it back this week.",
+  "ideas": [
+    {
+      "at": 59,
+      "heading": "Every couple has a private world",
+      "text": "Finkel calls it a lovemotif. It is the set of shared jokes, words and experiences that belongs only to the two of you."
+    },
+    {
+      "at": 284,
+      "heading": "Compatibility is something you build",
+      "text": "In his research, the traits people said they wanted stopped mattering much once they met someone in person. Closeness grows out of many small moments together."
+    },
+    {
+      "at": 600,
+      "heading": "Lean into what is yours",
+      "text": "Finkel and a colleague followed couples day by day. Couples were happier on days they leaned into their shared world. He notes the article was still being finished."
+    },
+    {
+      "at": 685,
+      "heading": "Find it, feed it, fight for it",
+      "text": "Notice what is uniquely yours, and come back to it until it becomes a ritual. Then protect it from distraction and drift."
+    }
+  ],
+  "practice": "Think of one joke, song or habit that only the two of you understand. Bring it back today.",
+  "exerciseId": "one-small-discovery",
+  "sources": [
+    {
+      "title": "The Secret to Lasting Love | Eli J. Finkel | TED",
+      "by": "Eli J. Finkel",
+      "role": "TED on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=UNTZMlgf2To"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "TED",
+      "kind": "guide",
+      "url": "https://www.ted.com/talks/eli_j_finkel_the_secret_to_lasting_love"
+    }
+  ]
+}

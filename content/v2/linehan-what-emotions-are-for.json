@@ -1,0 +1,46 @@
+{
+  "id": "linehan-what-emotions-are-for",
+  "format": "video",
+  "release": "v2",
+  "youtube": "tR-O12A78hw",
+  "seconds": 135,
+  "speaker": "Marsha Linehan",
+  "credentials": "Psychologist, PhD · Creator of Dialectical Behavior Therapy, professor emeritus, University of Washington",
+  "channel": "BorderlinerNotes",
+  "published": "2017-04-14",
+  "objective": "Validate someone’s feeling before you try to solve or correct it.",
+  "ideas": [
+    {
+      "at": 1,
+      "heading": "Three jobs",
+      "text": "Linehan says emotions move you to act, tell other people something and tell you something. That last one is like a quick nudge to check what is going on."
+    },
+    {
+      "at": 30,
+      "heading": "Faster than thinking",
+      "text": "In danger there is no time to analyze. Emotion gets you moving at once, and the emotion in your voice gets others moving too."
+    },
+    {
+      "at": 84,
+      "heading": "Why feelings escalate",
+      "text": "If you show an emotion and nobody listens, you are likely to turn up the volume. The other person may then dismiss you even more, and it climbs from there."
+    },
+    {
+      "at": 113,
+      "heading": "Validation brings it down",
+      "text": "Parents often worry that validating a feeling will feed it. Linehan says the opposite happens: once the message is received, the emotion can ease."
+    }
+  ],
+  "practice": "When someone is upset today, say what makes sense about their feeling before you offer a fix. You can validate a feeling without agreeing with everything.",
+  "quote": "If you validate, they go down.",
+  "exerciseId": "reflect-back",
+  "sources": [
+    {
+      "title": "The Function of Emotions | MARSHA LINEHAN",
+      "by": "Marsha Linehan",
+      "role": "BorderlinerNotes on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=tR-O12A78hw"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "emotional-first-aid",
+  "format": "article",
+  "release": "v2",
+  "objective": "Match a common emotional hurt with one simple thing that can help.",
+  "exampleTitle": "No reply",
+  "example": "You send a message to someone you like and hear nothing for two days. By the second night you have a list of everything that is wrong with you. You would put a bandage on a cut. This deserves some care too.",
+  "ideas": [
+    {
+      "heading": "Notice the injury",
+      "text": "Psychologist Guy Winch says we learn to care for cuts and teeth when we are small, but few of us learn to care for emotional hurts. He suggests treating emotional pain as a signal. If a rejection, a failure or a low mood is not getting better, it needs your attention. Naming what happened is a good place to start.",
+      "source": 1
+    },
+    {
+      "heading": "After rejection, do not pile on",
+      "text": "Rejection already hurts. Many of us make it worse by listing our own faults. Winch suggests imagining that a dear friend feels this way for the same reason and writing them a short, caring message. Then read it as if it were written to you.",
+      "source": 1
+    },
+    {
+      "heading": "After failure, find what you control",
+      "text": "A setback can convince you that you are not able to do something. Winch warns that if you believe it, you may stop trying too soon. He suggests listing the things that would be in your control if you tried again, such as how you prepare or plan. The list gives you somewhere to begin.",
+      "source": 1
+    },
+    {
+      "heading": "When you feel lonely, doubt the story",
+      "text": "Loneliness can change what you see. Winch says it can make you think people care about you less than they do, and make you afraid to reach out. One birthday, he spent a sad night sure that his twin brother no longer missed him. In fact, he had knocked the phone off the hook, and it had never occurred to him to call first. If you feel forgotten, consider making the first move.",
+      "source": 0
+    },
+    {
+      "heading": "When your mind replays, interrupt it",
+      "text": "Going over an upsetting moment again and again can feel important, but it often leads nowhere. Winch suggests a short task that needs your full attention, such as a crossword. He says even two minutes can weaken the urge in that moment. You may have to do it several times.",
+      "source": 1
+    }
+  ],
+  "practice": "Ask yourself which hurt is closest right now: rejection, failure, loneliness or replaying. Choose the matching step and do it in the next ten minutes. If pain is strong, lasts for weeks or makes you feel unsafe, reach out to a professional or a crisis line.",
+  "exerciseId": "self-compassion-break",
+  "videoId": "winch-emotional-first-aid",
+  "sources": [
+    {
+      "title": "How to practice emotional first aid | Guy Winch | TED",
+      "by": "Guy Winch",
+      "role": "Licensed psychologist, PhD",
+      "url": "https://www.youtube.com/watch?v=F2hc2FLOdhI",
+      "kind": "video"
+    },
+    {
+      "title": "7 ways to practice emotional first aid",
+      "by": "Guy Winch",
+      "role": "Licensed psychologist, PhD; TED Ideas",
+      "url": "https://ideas.ted.com/7-ways-to-practice-emotional-first-aid/",
+      "kind": "guide"
+    }
+  ]
+}

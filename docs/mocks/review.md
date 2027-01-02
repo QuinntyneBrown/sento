@@ -4,7 +4,7 @@
 
 The [manifest](manifest.json) pins the Magic Patterns project, prototype, brief and all 75 frame IDs at revision `cc63907d51561315b57c2bda0212219839dae736`. The project brief matches the [repository brief](../project-brief.md) at `37ae07b5659d68c4a6ee3a757501506a326b0081`. The frame source and shared Kit were read locally from that project. The HTML contains the rendered content, original paths and icons. It has no React runtime or network dependency.
 
-The gallery lists 125 page states, 14 dialog states and 9 notification states. The 148 state files and one gallery use 15 page groups, four dialog groups and two notification groups. Entries with no separate frame are extrapolations. Cross-cutting L2-024 and L2-025 concern test procedures and evidence, so they have no product route.
+The gallery lists 130 page states, 14 dialog states and 9 notification states. The 153 state files and one gallery use 16 page groups, four dialog groups and two notification groups. Entries with no separate frame are extrapolations. Cross-cutting L2-024 and L2-025 concern test procedures and evidence, so they have no product route.
 
 ## Reproduce
 

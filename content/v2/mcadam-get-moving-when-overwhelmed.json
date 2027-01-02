@@ -1,0 +1,51 @@
+{
+  "id": "mcadam-get-moving-when-overwhelmed",
+  "format": "video",
+  "release": "v2",
+  "youtube": "TOdmVMepGkA",
+  "seconds": 1194,
+  "speaker": "Emma McAdam",
+  "credentials": "Licensed marriage and family therapist · Therapy in a Nutshell",
+  "channel": "Therapy in a Nutshell",
+  "published": "2026-07-09",
+  "objective": "Settle yourself first, then pick one very small task to begin.",
+  "ideas": [
+    {
+      "heading": "Settle first, solve second",
+      "text": "Pressure and shame tend to keep you stuck. Speak kindly to yourself, then breathe slowly, hum, take a short walk or drink some cold water."
+    },
+    {
+      "heading": "Get it out of your head",
+      "text": "Write everything down and cross out what is not required. Circle three things, or put just one on a sticky note."
+    },
+    {
+      "heading": "Shrink the task",
+      "text": "Make it almost embarrassingly small. Clean the kitchen becomes put one plate in the sink."
+    },
+    {
+      "heading": "Make it more interesting",
+      "text": "Turn it into a game, race a timer, or do it alongside another person."
+    },
+    {
+      "heading": "Work in short blocks",
+      "text": "Set a timer for 10 to 20 minutes and stop when it ends, even if the task is not finished."
+    }
+  ],
+  "practice": "Choose one thing you have been avoiding. Cut it down to a step that takes about a minute, and do only that.",
+  "exerciseId": "take-one-breath",
+  "sources": [
+    {
+      "title": "How to make yourself do stuff when you're paralyzed with overwhelm",
+      "by": "Emma McAdam",
+      "role": "Therapy in a Nutshell on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=TOdmVMepGkA"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "Therapy in a Nutshell",
+      "kind": "guide",
+      "url": "https://therapyinanutshell.com/procrastination/"
+    }
+  ]
+}

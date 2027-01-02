@@ -1,0 +1,35 @@
+{
+  "id": "set-a-boundary",
+  "format": "exercise",
+  "release": "v2",
+  "title": "Set a boundary in one breath",
+  "skill": "Hard conversations",
+  "minutes": 4,
+  "purpose": "Practice Jefferson Fisher’s advice to state a boundary in one breath, without a “because.”",
+  "actions": [
+    "Choose a request you want to decline or a behavior you will not accept.",
+    "Write one sentence about you, such as “I can’t make it” or “I don’t respond to that volume.”",
+    "Delete “because” and everything after it. Add a thank you if it was an invitation.",
+    "Say it out loud in one breath, slowly.",
+    "Imagine they push back. Repeat it in fewer words: “I can’t.” Then: “My answer is no.”",
+    "Stay quiet for a few seconds after the last line. Notice any discomfort and let it pass."
+  ],
+  "finish": "Finish when you have said your boundary in one breath and repeated it once without adding a reason.",
+  "prompt": "Whose disappointment are you trying to prevent, and is it yours to carry?",
+  "sources": [
+    {
+      "title": "The Right Way to Set Boundaries",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=WWEqPb5eYhE",
+      "kind": "video"
+    },
+    {
+      "title": "How To Say 'No' Without Feeling Guilty | Jefferson Fisher",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=XcHHs1UlA6M",
+      "kind": "video"
+    }
+  ]
+}

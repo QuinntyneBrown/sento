@@ -1,0 +1,35 @@
+{
+  "id": "body-scan",
+  "format": "exercise",
+  "release": "v2",
+  "title": "Five-minute body scan",
+  "skill": "Self-regulation",
+  "minutes": 5,
+  "purpose": "Notice what your body is telling you before you decide what it means.",
+  "actions": [
+    "Sit or lie down. Look around the room and remind yourself that you are safe right now.",
+    "Close your eyes or soften your gaze. Feel the chair or floor holding you and take a few slow breaths.",
+    "Notice your feet, then your legs, then your back. Look for pressure, warmth, heaviness or nothing at all.",
+    "Move to your stomach, hands, arms and shoulders. Let any tight spot soften if it wants to.",
+    "Notice your neck, jaw and face. Then feel your whole body at once for one breath.",
+    "Open your eyes and look around. If any area feels upsetting, skip it or stop."
+  ],
+  "finish": "Finish when you can name one place that feels tense and one that feels at ease or neutral.",
+  "prompt": "What was your body carrying that you had not noticed?",
+  "sources": [
+    {
+      "title": "Body Scan Meditation",
+      "by": "Greater Good in Action",
+      "role": "Practice library, University of California, Berkeley",
+      "url": "https://ggia.berkeley.edu/practice/body_scan_meditation",
+      "kind": "guide"
+    },
+    {
+      "title": "5-minute Guided Mediation with Jon Kabat-Zinn | MasterClass",
+      "by": "Jon Kabat-Zinn",
+      "role": "Mindfulness teacher, PhD, founder of Mindfulness-Based Stress Reduction",
+      "url": "https://www.youtube.com/watch?v=7WnZisfYMsE",
+      "kind": "video"
+    }
+  ]
+}

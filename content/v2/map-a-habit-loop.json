@@ -1,0 +1,42 @@
+{
+  "id": "map-a-habit-loop",
+  "format": "exercise",
+  "release": "v2",
+  "title": "Map a habit loop",
+  "skill": "Notice patterns",
+  "minutes": 4,
+  "purpose": "Mapping a habit helps you see it clearly, which is the first step in Judson Brewer’s approach to changing one.",
+  "actions": [
+    "Choose one habit that bothers you a little. Keep it small and specific.",
+    "Trigger: write what came just before. It could be a feeling, a thought, a place or a time.",
+    "Behavior: write exactly what you did, in plain words. Worrying counts.",
+    "Result: write how you felt right away, and how you felt later.",
+    "Compare the two. Did the habit give you what you hoped for?",
+    "Choose one thing to be curious about the next time the trigger shows up."
+  ],
+  "finish": "Finish when you have a trigger, a behavior and a result written down for one habit.",
+  "prompt": "What were you hoping this habit would do for you?",
+  "sources": [
+    {
+      "title": "Free Habit Mapper PDF — Map Your Habits for Change",
+      "by": "Judson Brewer",
+      "role": "Psychiatrist, MD, PhD · Habit and mindfulness researcher",
+      "url": "https://drjud.com/mapmyhabit/",
+      "kind": "guide"
+    },
+    {
+      "title": "A Simple Way to Break a Bad Habit | Judson Brewer | TED",
+      "by": "Judson Brewer",
+      "role": "Psychiatrist, MD, PhD · Habit and mindfulness researcher",
+      "url": "https://www.youtube.com/watch?v=-moW9jvvMr4",
+      "kind": "video"
+    },
+    {
+      "title": "The Habit Loop - Anxiety",
+      "by": "Judson Brewer",
+      "role": "Psychiatrist, MD, PhD · Habit and mindfulness researcher",
+      "url": "https://www.youtube.com/watch?v=zPw3BbHLHoM",
+      "kind": "video"
+    }
+  ]
+}

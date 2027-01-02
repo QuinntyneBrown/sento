@@ -1,0 +1,68 @@
+{
+  "id": "answer-a-rude-comment",
+  "format": "article",
+  "release": "v2",
+  "objective": "Respond to an unkind remark without trading insults.",
+  "exampleTitle": "Nice of you to join us",
+  "example": "You walk into a family lunch ten minutes late. A cousin says, “Nice of you to show up,” and a few people look at their plates. You can think of three sharp replies. You know that any of them would become the story of the afternoon.",
+  "ideas": [
+    {
+      "heading": "You do not have to play",
+      "text": "Jefferson Fisher compares rude remarks to a card game where each person plays a worse card. Nobody wins, and the person who plays the last card usually owes an apology. A sharp reply can also seem to prove the other person’s point. You can look at the card and leave it on the table.",
+      "source": 0
+    },
+    {
+      "heading": "Give it four seconds",
+      "text": "Fisher’s favorite answer is no answer at all. He looks at the person for about four seconds, a little puzzled, and then carries on. The silence shows that you heard the remark and decided it did not deserve a reply. It also gives the other person a chance to hear what they said.",
+      "source": 0
+    },
+    {
+      "heading": "Ask what they meant",
+      "text": "If you want to speak, ask about intent: “Did you mean for that to sound rude?” Some people will realize it came out wrong and clear it up. When an airport agent made a smug remark, Fisher waited, then asked how it felt to say that kind of thing to someone. The agent apologized.",
+      "source": 1
+    },
+    {
+      "heading": "Throw out the insult, keep the point",
+      "text": "Sometimes a real concern comes wrapped in an insult. Fisher pictures a trash can beside him and drops the unkind part into it. Then he listens for the part that matters and answers only that. You can also say that you are not interested in returning what you were just given.",
+      "source": 2
+    },
+    {
+      "heading": "Use two words and move on",
+      "text": "For opinions that do not need a debate, Fisher often says, “Maybe so.” He once used a version of it with a witness who insulted lawyers in the middle of a deposition. It acknowledges the remark without agreeing or arguing. Kindness can also mean leaving, he says, if someone keeps berating you.",
+      "source": 3
+    }
+  ],
+  "practice": "Pick one response to keep ready: four quiet seconds, “Did you mean for that to sound rude?” or “Maybe so.” Say it out loud three times in a level voice. Use it the next time a remark catches you off guard, then return to what you were doing.",
+  "exerciseId": "pause-and-ask",
+  "videoId": "fisher-respond-to-rude-comments",
+  "sources": [
+    {
+      "title": "Responding To Rude Comments Without Losing Your Cool",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=cOSEgCFNJcw",
+      "kind": "video"
+    },
+    {
+      "title": "You’re Not Responsible for Their Emotions",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=3iLRq2KsNBM",
+      "kind": "video"
+    },
+    {
+      "title": "How To Keep Your Cool When Facing Criticism or Attacking You Personally",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=XEgbftxDvJs",
+      "kind": "video"
+    },
+    {
+      "title": "One Phrase That Instantly Ends Arguments",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=WNL_SSrWl4s",
+      "kind": "video"
+    }
+  ]
+}

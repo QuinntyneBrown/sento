@@ -1,0 +1,56 @@
+{
+  "id": "kasriel-listen-when-you-disagree",
+  "format": "video",
+  "release": "v2",
+  "youtube": "Pba4OZjn3cY",
+  "seconds": 651,
+  "speaker": "Emily Kasriel",
+  "credentials": "Author and mediator · Has reported for the BBC",
+  "channel": "TED",
+  "published": "2026-10-26",
+  "objective": "Listen to someone you disagree with without giving up your view.",
+  "ideas": [
+    {
+      "at": 168,
+      "heading": "Two ideas get tangled",
+      "text": "Many of us learned as children that listening means obeying. As adults we can fear that hearing someone out means giving in."
+    },
+    {
+      "at": 312,
+      "heading": "Listen to yourself first",
+      "text": "Before the conversation, notice what this person stirs up in you. They may remind you of someone, or you may already be judging them."
+    },
+    {
+      "at": 383,
+      "heading": "Let there be silence",
+      "text": "A warm pause gives the other person room to reflect. It also gives you time to make sense of what they mean."
+    },
+    {
+      "at": 442,
+      "heading": "Being heard can soften people",
+      "text": "In a large training project she ran with partners, people felt safer and more connected. They also began to question some of their own attitudes."
+    },
+    {
+      "at": 570,
+      "heading": "Try a small experiment",
+      "text": "Choose someone whose different view stings, though not your most extreme case. Listen with curiosity and notice your own discomfort."
+    }
+  ],
+  "practice": "Pick one person you mildly disagree with. Ask about their view and let three quiet seconds pass before you reply.",
+  "exerciseId": "reflect-back",
+  "sources": [
+    {
+      "title": "Why It’s So Hard to Listen When You Disagree | Emily Kasriel | TED",
+      "by": "Emily Kasriel",
+      "role": "TED on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=Pba4OZjn3cY"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "TED",
+      "kind": "guide",
+      "url": "https://www.ted.com/talks/emily_kasriel_why_it_s_so_hard_to_listen_when_you_disagree"
+    }
+  ]
+}

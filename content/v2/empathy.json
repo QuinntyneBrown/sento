@@ -1,0 +1,75 @@
+{
+  "id": "empathy",
+  "format": "article",
+  "release": "v2",
+  "objective": "Form a kinder guess about someone’s view, then ask so you can correct it.",
+  "exampleTitle": "The short reply",
+  "example": "You send a friend a long message and get back one word: “Fine.” You decide they are annoyed with you. Later you ask, and learn they were reading it in a hospital waiting room. Your guess felt like a fact until you checked it.",
+  "ideas": [
+    {
+      "heading": "Empathy can grow",
+      "text": "Psychologist Jamil Zaki argues that empathy is more like a skill than a fixed trait. In his team’s studies, people who believed it could grow put more effort into it when it was hard. So if you find someone difficult to understand, that is not proof you lack empathy. It is a place to practice, and the people who stretch you most may teach you most.",
+      "source": 0
+    },
+    {
+      "heading": "Stepping into their shoes has limits",
+      "text": "Imagining another person’s view can soften a harsh judgment, and that is worth doing. But it is still your imagination, built from what you already believe. Nicholas Epley and his colleagues ran 25 experiments and found no consistent evidence that imagining someone’s perspective makes you more accurate about it. Hold your picture loosely, as a first draft.",
+      "source": 1
+    },
+    {
+      "heading": "Ask, then listen",
+      "text": "Epley calls the better route getting perspective rather than taking it. In the same research, people became more accurate when they could actually ask the other person. He notes that we often skip this with those we are closest to, because we believe we already know them. A partner, parent or old friend can still surprise you if you give them the chance.",
+      "source": 2
+    },
+    {
+      "heading": "Look for what goes unsaid",
+      "text": "Psychiatrist Helen Riess teaches people to notice faces, posture and tone as well as words. A tight voice or a glance away can tell you there is more to the story. Try quietly naming what someone seems to feel. Treat that name as a question to bring to them, not a verdict.",
+      "source": 3
+    },
+    {
+      "heading": "Reaching out usually goes better",
+      "text": "Asking can feel awkward. In another line of research, Epley found that people tend to expect conversations to go worse than they do. It will not work every time, and you can stop if someone does not want to talk. Still, the question is often more welcome than you fear.",
+      "source": 4
+    }
+  ],
+  "practice": "Think of someone who puzzled or annoyed you this week. Write your best guess about what the moment was like for them, then write one thing you do not know. Ask them about it with an open question, such as “What was that like for you?”",
+  "exerciseId": "switch-seats",
+  "videoId": "zaki-empathy-is-a-skill",
+  "sources": [
+    {
+      "title": "We’re experiencing an empathy shortage, but we can fix it together | Jamil Zaki | TEDxMarin",
+      "by": "Jamil Zaki",
+      "role": "Psychologist, PhD · Professor of psychology, Stanford University",
+      "url": "https://www.youtube.com/watch?v=-DspKSYxYDM",
+      "kind": "video"
+    },
+    {
+      "title": "Perspective mistaking: Accurately understanding the mind of another requires getting perspective, not taking perspective",
+      "by": "Tal Eyal, Mary Steffel and Nicholas Epley",
+      "role": "Journal of Personality and Social Psychology, 2018",
+      "url": "https://doi.org/10.1037/pspa0000115",
+      "kind": "study"
+    },
+    {
+      "title": "Want Another's Perspective? Ask Them. Guessing Doesn't Work.",
+      "by": "Nicholas Epley",
+      "role": "Psychologist, PhD · Professor of behavioral science, University of Chicago",
+      "url": "https://www.npr.org/sections/health-shots/2018/03/22/594023688/invisibilia-to-understand-another-s-mind-get-perspective-don-t-take-it",
+      "kind": "guide"
+    },
+    {
+      "title": "The power of empathy: Helen Riess at TEDxMiddlebury",
+      "by": "Helen Riess",
+      "role": "Psychiatrist, MD · Harvard Medical School",
+      "url": "https://www.youtube.com/watch?v=baHrcC8B4WM",
+      "kind": "video"
+    },
+    {
+      "title": "The Simple Habit for a Happier Social Life | Nicholas Epley | TED",
+      "by": "Nicholas Epley",
+      "role": "Psychologist, PhD · Professor of behavioral science, University of Chicago",
+      "url": "https://www.youtube.com/watch?v=myjZrpMVLRE",
+      "kind": "video"
+    }
+  ]
+}

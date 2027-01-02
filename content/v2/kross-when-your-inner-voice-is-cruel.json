@@ -1,0 +1,51 @@
+{
+  "id": "kross-when-your-inner-voice-is-cruel",
+  "format": "video",
+  "release": "v2",
+  "youtube": "z5XdX_ryHoc",
+  "seconds": 396,
+  "speaker": "Ethan Kross",
+  "credentials": "Psychologist, PhD · Professor, University of Michigan, and director of its Emotion and Self-Control Lab",
+  "channel": "Big Think",
+  "published": "2022-05-25",
+  "objective": "Choose one simple ritual to use when your thoughts feel out of control.",
+  "ideas": [
+    {
+      "at": 29,
+      "heading": "When reflection turns into a loop",
+      "text": "You look inward to solve a problem, and end up worrying or going over it again. Kross calls this dark side of the inner voice chatter."
+    },
+    {
+      "at": 87,
+      "heading": "The same voice helps you",
+      "text": "Your inner voice holds information in mind, rehearses what is coming and helps you control yourself. The goal is to use it well, not to get rid of it."
+    },
+    {
+      "at": 207,
+      "heading": "Chatter keeps stress going",
+      "text": "A stress response is useful in the moment. Chatter can stretch it out, because you keep replaying the event after it has ended."
+    },
+    {
+      "at": 298,
+      "heading": "Rituals bring back some order",
+      "text": "When thoughts feel in charge, a set sequence of actions done the same way each time can give you a sense of control."
+    },
+    {
+      "at": 358,
+      "heading": "Find your own mix",
+      "text": "No single tool works for everyone in every situation. The real task is finding the combination that suits you. Having chatter does not make you weak."
+    }
+  ],
+  "practice": "Make a short ritual of three small steps, such as filling a glass, sitting down and taking one breath. Do it the same way each time chatter starts.",
+  "quote": "You are human for experiencing chatter",
+  "exerciseId": "distanced-self-talk",
+  "sources": [
+    {
+      "title": "What to do if your inner voice is cruel | Ethan Kross for Big Think+",
+      "by": "Ethan Kross",
+      "role": "Big Think on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=z5XdX_ryHoc"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "eurich-ask-what-not-why",
+  "format": "video",
+  "release": "v2",
+  "youtube": "tGdsOXZpyWE",
+  "seconds": 1037,
+  "speaker": "Tasha Eurich",
+  "credentials": "Organizational psychologist, PhD · Author of Insight",
+  "channel": "TEDx Talks",
+  "published": "2017-12-19",
+  "objective": "Turn a stuck why question about yourself into a useful what question.",
+  "ideas": [
+    {
+      "at": 323,
+      "heading": "More thinking is not more insight",
+      "text": "Eurich’s team expected people who introspect to be better off. In their data, those who did it more were more stressed and less satisfied."
+    },
+    {
+      "at": 498,
+      "heading": "Why invites made-up answers",
+      "text": "Much of what drives us is out of our awareness. When we ask why, we can settle on answers that feel true but are wrong."
+    },
+    {
+      "at": 625,
+      "heading": "Why gets pulled by yesterday",
+      "text": "If you had a fight last night, asking why your relationship is the way it is gives that one fight too much weight."
+    },
+    {
+      "at": 722,
+      "heading": "What opens a next step",
+      "text": "The people her team studied for strong self-awareness used the word what far more than why. One asked what situations made him feel terrible and what they had in common."
+    },
+    {
+      "at": 844,
+      "heading": "Even the expert forgets",
+      "text": "After reading harsh reviews of her book, Eurich got stuck on why people were so mean. Changing the question to a what question shifted where her attention went."
+    }
+  ],
+  "practice": "Catch one why question you ask yourself today. Rewrite it so it starts with what, then answer the new one.",
+  "quote": "Thinking about ourselves isn’t related to knowing ourselves.",
+  "exerciseId": "one-small-discovery",
+  "sources": [
+    {
+      "title": "Increase your self-awareness with one simple fix | Tasha Eurich | TEDxMileHigh",
+      "by": "Tasha Eurich",
+      "role": "TEDx Talks on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=tGdsOXZpyWE"
+    }
+  ]
+}

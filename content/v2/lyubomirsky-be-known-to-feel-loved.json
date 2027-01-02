@@ -1,0 +1,52 @@
+{
+  "id": "lyubomirsky-be-known-to-feel-loved",
+  "format": "video",
+  "release": "v2",
+  "youtube": "pdRWeK9f02w",
+  "seconds": 300,
+  "speaker": "Sonja Lyubomirsky",
+  "credentials": "Professor of psychology, University of California, Riverside",
+  "channel": "TED",
+  "published": "2026-02-03",
+  "objective": "Share one honest thing and ask one extra question in your next conversation.",
+  "ideas": [
+    {
+      "at": 44,
+      "heading": "Happiness runs through connection",
+      "text": "After decades of experiments, Lyubomirsky saw a pattern. Practices like gratitude and kindness seem to help because they leave us feeling more connected and loved."
+    },
+    {
+      "at": 138,
+      "heading": "Let yourself be known",
+      "text": "Walls protect us, and they also keep people out. Share something real about yourself, not only your best moments. Start small, such as admitting you have had a rough day."
+    },
+    {
+      "at": 219,
+      "heading": "Ask one more question",
+      "text": "Listen as if there will be a quiz tomorrow, instead of rehearsing your own story. Then ask one question more than you normally would."
+    },
+    {
+      "at": 252,
+      "heading": "Keep both sides going",
+      "text": "Only sharing turns into a monologue. Only listening turns into an interview. Closeness grows when you do both."
+    }
+  ],
+  "practice": "In your next conversation, swap an automatic I’m fine for one honest sentence. Then ask one extra question about the other person.",
+  "quote": "Sharing and listening hold hands.",
+  "exerciseId": "reflect-back",
+  "sources": [
+    {
+      "title": "1 Thing You Can Do Today to Be Happier | Sonja Lyubomirsky | TED",
+      "by": "Sonja Lyubomirsky",
+      "role": "TED on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=pdRWeK9f02w"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "TED",
+      "kind": "guide",
+      "url": "https://www.ted.com/talks/sonja_lyubomirsky_1_thing_you_can_do_today_to_be_happier"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "huberman-tools-for-stress",
+  "format": "video",
+  "release": "v2",
+  "youtube": "qUz93CyNIz0",
+  "seconds": 1949,
+  "speaker": "Andrew Huberman",
+  "credentials": "Neuroscientist, PhD · Professor, Stanford School of Medicine",
+  "channel": "Andrew Huberman",
+  "published": "2025-01-16",
+  "objective": "Use a double inhale and a long exhale when stress rises.",
+  "ideas": [
+    {
+      "at": 409,
+      "heading": "Long exhales slow you down",
+      "text": "Huberman explains that heart rate tends to rise as you inhale and fall as you exhale. Making exhales longer than inhales is a way to calm down while life carries on around you."
+    },
+    {
+      "at": 712,
+      "heading": "Try the physiological sigh",
+      "text": "Take a deep inhale, sneak in a second small one, then let out a long exhale. He suggests one to three rounds, and says your heart rate may need 20 to 30 seconds to settle."
+    },
+    {
+      "at": 1261,
+      "heading": "Widen your gaze",
+      "text": "Stress narrows your vision. Without moving your head, let yourself take in more of the scene at once, which he says has a calming effect on the mind."
+    },
+    {
+      "at": 1500,
+      "heading": "Invest in connection",
+      "text": "For stress that lasts, he points to sleep, exercise and especially social connection. A few people, one person, a pet or something that delights you can all count."
+    }
+  ],
+  "practice": "The next time you feel tense, do one to three double inhales, each followed by a long exhale. Then wait half a minute before you judge whether it helped.",
+  "exerciseId": "cyclic-sigh",
+  "sources": [
+    {
+      "title": "Tools for Managing Stress & Anxiety | Huberman Lab Essentials",
+      "by": "Andrew Huberman",
+      "role": "Andrew Huberman on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=qUz93CyNIz0"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "Andrew Huberman",
+      "kind": "guide",
+      "url": "https://www.hubermanlab.com/episode/essentials-tools-for-managing-stress-anxiety"
+    }
+  ]
+}

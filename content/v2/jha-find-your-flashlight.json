@@ -1,0 +1,57 @@
+{
+  "id": "jha-find-your-flashlight",
+  "format": "video",
+  "release": "v2",
+  "youtube": "f0kgtH0pJ2A",
+  "seconds": 4809,
+  "speaker": "Amishi Jha",
+  "credentials": "Cognitive neuroscientist, PhD · Professor, University of Miami",
+  "channel": "Mel Robbins",
+  "published": "2025-10-27",
+  "objective": "Practice noticing a wandering mind and returning to one anchor without judging yourself.",
+  "ideas": [
+    {
+      "at": 2249,
+      "heading": "Some pressure helps, too much drains",
+      "text": "A little demand can sharpen you. Jha explains that when high demand goes on for a long time, the same level of pressure starts to wear your attention down."
+    },
+    {
+      "at": 2944,
+      "heading": "Pick an anchor",
+      "text": "Sit comfortably and choose one sensation of breathing, such as air at your nose or your belly moving. Point your attention there like a flashlight."
+    },
+    {
+      "at": 3064,
+      "heading": "Notice, then come back",
+      "text": "Your mind will wander, and that is normal. Notice where it went and bring it back. Jha calls this the push-up for the mind."
+    },
+    {
+      "at": 4417,
+      "heading": "Try STOP while you wait",
+      "text": "At a red light or in a line: stop, take a breath, observe what is going on, then proceed. It is a tiny practice you can do almost anywhere."
+    },
+    {
+      "at": 4539,
+      "heading": "Attention is a form of care",
+      "text": "Being cared for starts with someone paying attention to you. Training your attention can also be something you do for the people you love."
+    }
+  ],
+  "practice": "The next time you are waiting in a line, try STOP once: stop, take a breath, observe, proceed.",
+  "quote": "Attention is a form of love.",
+  "exerciseId": "take-one-breath",
+  "sources": [
+    {
+      "title": "12 Minutes to a Better Brain: Neuroscientist Reveals the #1 Habit for Clarity & Focus",
+      "by": "Amishi Jha",
+      "role": "Mel Robbins on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=f0kgtH0pJ2A"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "Mel Robbins",
+      "kind": "guide",
+      "url": "https://www.melrobbins.com/episode/episode-337/"
+    }
+  ]
+}

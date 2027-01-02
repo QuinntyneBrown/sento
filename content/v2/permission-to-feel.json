@@ -1,0 +1,61 @@
+{
+  "id": "permission-to-feel",
+  "format": "article",
+  "release": "v2",
+  "objective": "Replace a judgment about a feeling with a curious question.",
+  "exampleTitle": "Snapping at breakfast",
+  "example": "You snap at your partner over a missing mug. On the way to work you call yourself a terrible person. Then you try a question: what was going on? You slept badly and you are worried about a bill. None of that excuses the snapping, and you still owe an apology. But now you also know what needs care tonight.",
+  "ideas": [
+    {
+      "heading": "All emotions carry information",
+      "text": "Marc Brackett says there are no bad emotions, and that anxiety and anger tell you something. Regular anger around one person may be a sign that the relationship needs work. Red and blue feelings are part of life, so the aim is not to remove them. The aim is to learn what they are telling you, and then to decide whether something in your life needs to change.",
+      "source": 1
+    },
+    {
+      "heading": "Allow it first",
+      "text": "Brackett calls permission to feel the first strategy for healthy regulation. In practice this can be as small as greeting the feeling: hello, anxiety. He contrasts that with the alarm of thinking, oh no, I am anxious. The feeling may be the same, but your attitude toward it has changed, and you have one less thing to fight.",
+      "source": 2
+    },
+    {
+      "heading": "Scientist or judge",
+      "text": "Brackett asks whether you act as an emotion scientist or an emotion judge. The scientist is curious, explores and reflects. The judge sees feelings as something in the way. You can hear the judge after a mistake, when the voice in your head says you are bad or stupid. He suggests seeing yourself as a learner who can apologize, forgive and do better next time.",
+      "source": 0
+    },
+    {
+      "heading": "Bring the same curiosity to others",
+      "text": "It is easy to see a behavior and decide what it means. Brackett says that to know how someone feels, you have to ask, and they have to feel safe enough to tell you. A slammed door could be anger, fear or shame. Hold your guess loosely until you have heard from them, and make it easy for them to say that you guessed wrong.",
+      "source": 0
+    },
+    {
+      "heading": "Permission is not the same as dwelling",
+      "text": "Brackett is clear that this is not about talking through feelings all day. A quick check-in can take about 20 seconds. You ask how you are and whether you need a strategy, and then you carry on with your day. He sees self-awareness as a path to the life you want, not as an end in itself.",
+      "source": 2
+    }
+  ],
+  "practice": "Notice one judgment you make about a feeling today, such as: I should not feel this way. Say the feeling back to yourself without the verdict. Then ask one question: what might this be telling me? Write down whatever comes, even if it is only a guess. If you owe someone a repair, do that too, because being curious about a feeling does not cancel its effect on other people.",
+  "exerciseId": "self-compassion-break",
+  "videoId": "brackett-emotion-scientist-or-judge",
+  "sources": [
+    {
+      "title": "Permission to Feel: The Power of Emotional Intelligence to Change Lives",
+      "by": "Marc Brackett",
+      "role": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+      "url": "https://www.youtube.com/watch?v=9bvn7EZZFdY",
+      "kind": "video"
+    },
+    {
+      "title": "‘There’s No Such Thing as Bad Emotions’ and Other Truths Students Need to Know",
+      "by": "Marc Brackett",
+      "role": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+      "url": "https://www.edweek.org/leadership/opinion-theres-no-such-thing-as-bad-emotions-and-other-truths-students-need-to-know/2022/12",
+      "kind": "guide"
+    },
+    {
+      "title": "Dealing with Feelings: A Conversation With Dr. Marc Brackett",
+      "by": "Marc Brackett",
+      "role": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+      "url": "https://www.youtube.com/watch?v=4dG8aizqucc",
+      "kind": "video"
+    }
+  ]
+}

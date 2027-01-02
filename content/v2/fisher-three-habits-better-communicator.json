@@ -1,0 +1,43 @@
+{
+  "id": "fisher-three-habits-better-communicator",
+  "format": "video",
+  "release": "v2",
+  "youtube": "GeqiwtvxF0g",
+  "seconds": 983,
+  "speaker": "Jefferson Fisher",
+  "credentials": "Trial lawyer and communication teacher",
+  "channel": "Jefferson Fisher",
+  "published": "2026-12-22",
+  "objective": "Write what you will and will not do in a hard conversation, and slow your words.",
+  "ideas": [
+    {
+      "heading": "Write your I will list",
+      "text": "Write down what you will do and what you will not do when you communicate."
+    },
+    {
+      "heading": "Ask about ten years from now",
+      "text": "Before you react, ask whether you will be proud of this response ten years from now."
+    },
+    {
+      "heading": "Slow down your words",
+      "text": "The third habit is to slow down your words."
+    }
+  ],
+  "practice": "Write two sentences for your next hard talk. Start one with I will and the other with I will not.",
+  "exerciseId": "frame-a-hard-talk",
+  "sources": [
+    {
+      "title": "Give Me 17 Minutes and You'll Speak Better Than 99.5% of People",
+      "by": "Jefferson Fisher",
+      "role": "Jefferson Fisher on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=GeqiwtvxF0g"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "Jefferson Fisher",
+      "kind": "guide",
+      "url": "https://www.jeffersonfisher.com/podcast/speak-better-than-99-5-of-people"
+    }
+  ]
+}

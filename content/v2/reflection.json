@@ -1,0 +1,54 @@
+{
+  "id": "reflection",
+  "format": "article",
+  "release": "v2",
+  "objective": "Swap a why question that keeps you stuck for a what question you can act on.",
+  "exampleTitle": "After a tense meeting",
+  "example": "You leave a meeting feeling small. All evening you ask yourself why you are like this, and each answer is worse than the last. Then you try a different question: what was happening just before I went quiet? You remember that someone cut you off twice. Now you have something to work with.",
+  "ideas": [
+    {
+      "heading": "Thinking more is not knowing more",
+      "text": "It seems natural that the more you look inward, the better you will know yourself. Organizational psychologist Tasha Eurich expected that too. In one of her team’s studies, people who introspected more were more stressed and less satisfied with their work and relationships. She does not tell people to stop reflecting. She suggests doing it a little differently.",
+      "source": 0
+    },
+    {
+      "heading": "Why can lead you astray",
+      "text": "Eurich gives two reasons to be careful with why. First, much of what drives us sits outside our awareness, so we can invent an answer that feels true and is not. Second, whatever happened most recently gets too much weight. One argument about the dishwasher can start to look like proof that the whole relationship is in trouble.",
+      "source": 0
+    },
+    {
+      "heading": "What points you forward",
+      "text": "Eurich’s team studied 50 people who had become much more self-aware, and who were rated that way by someone who knew them well. In their interviews, the word what came up far more often than why. One man hated his job. He did not ask why he felt so terrible. He asked what situations made him feel that way and what they had in common, and he used the answer to change careers.",
+      "source": 0
+    },
+    {
+      "heading": "Seeing yourself has two sides",
+      "text": "Eurich describes self-awareness as knowing who you are and also knowing how others see you. Your own reflection covers only part of that picture. A what question can help with the other part too. You might ask someone you trust what they noticed in a conversation, and then listen without arguing.",
+      "source": 0
+    },
+    {
+      "heading": "Keep it light",
+      "text": "This is a helpful habit, not a strict rule. Some why questions are worth asking, and Eurich admits that she gets caught by them too. When a question leaves you going in circles or feeling worse, treat that as your cue to change it. One honest answer is enough for today.",
+      "source": 0
+    }
+  ],
+  "practice": "Write down one why question you have been asking yourself. Rewrite it so it starts with what, such as what was I feeling, or what do I need next. Answer it in two or three sentences, then stop.",
+  "exerciseId": "one-small-discovery",
+  "videoId": "eurich-ask-what-not-why",
+  "sources": [
+    {
+      "title": "Increase your self-awareness with one simple fix | Tasha Eurich | TEDxMileHigh",
+      "by": "Tasha Eurich",
+      "role": "Organizational psychologist, PhD",
+      "url": "https://www.youtube.com/watch?v=tGdsOXZpyWE",
+      "kind": "video"
+    },
+    {
+      "title": "What Self-Awareness Really Is (and How to Cultivate It)",
+      "by": "Tasha Eurich",
+      "role": "Organizational psychologist, PhD; Harvard Business Review",
+      "url": "https://hbr.org/2018/01/what-self-awareness-really-is-and-how-to-cultivate-it",
+      "kind": "guide"
+    }
+  ]
+}

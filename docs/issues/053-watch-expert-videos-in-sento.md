@@ -1,0 +1,44 @@
+# 053 — Watch expert videos in Sento
+
+**Status:** Completed · **Type:** Slice · **Journey:** J04 · **Effort:** 2 days
+
+## Goal
+
+Learners watch YouTube videos from real experts inside a lesson, jump to the moment an idea is explained and keep the key ideas when YouTube is out of reach.
+
+## Dependencies
+
+None
+
+## Requirements
+
+[L2-026](../specs/L2.md#l2-026-sourced-expert-library) — criteria 3, 6.
+
+## Design
+
+[Expert library](../detailed-designs/learning/expert-library/README.md) · [Watch mock](../mocks/pages/watch/default.html)
+
+## Acceptance tests
+
+### L2-026.3
+
+`npx playwright test tests/acceptance/expert-library.spec.mjs -g 'L2-026.3'`
+
+### L2-026.6
+
+`npx playwright test tests/acceptance/expert-library.spec.mjs -g 'L2-026.6'`
+
+## Definition of done
+
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design — N/A, existing cards, buttons, panels and the player stage are reused
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+
+## Verification
+
+The tests first failed because the library and player did not exist. They pass at 390 and 1440 px in light and dark themes with YouTube stubbed at the network.

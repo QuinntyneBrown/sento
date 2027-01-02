@@ -64,3 +64,5 @@ Legend: ✅ mock exists · ➖ not applicable (reason in manifest) · ❌ missin
 | Removal feedback (`removal`) | ➖ | [✅](notifications/removal/success.html) | ➖ | ➖ |  |  | [✅](notifications/removal/cleared.html) | [✅](notifications/removal/discarded.html) | `L2-014`, `L2-017`, `L2-018`, `L2-019`, `L2-021` |
 
 <!-- coverage:end -->
+
+**Expert video (`watch`)** — [default](pages/watch/default.html) · [playing](pages/watch/playing.html) · [offline](pages/watch/offline.html) · [mobile](pages/watch/mobile.html) · [library filters](pages/watch/library.html). Covers `L2-026`. Loading and missing lessons reuse the article states. YouTube pictures are left out.

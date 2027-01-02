@@ -1,0 +1,56 @@
+{
+  "id": "kross-quiet-your-inner-chatter",
+  "format": "video",
+  "release": "v2",
+  "youtube": "Og56hmAspV8",
+  "seconds": 11342,
+  "speaker": "Ethan Kross",
+  "credentials": "Psychologist, PhD · Professor, University of Michigan",
+  "channel": "Andrew Huberman",
+  "published": "2024-11-25",
+  "objective": "Use your own name, or a future view, to get some distance from a worry.",
+  "ideas": [
+    {
+      "at": 3024,
+      "heading": "Chatter is a loop",
+      "text": "Kross uses the word chatter for turning the same material over and over in your head. He adds that having it does not mean something is wrong with you."
+    },
+    {
+      "at": 3385,
+      "heading": "Coach yourself by name",
+      "text": "His first line of defense is to use his own name and the word you to think through a problem. It nudges you to treat yourself the way you would treat someone asking for advice."
+    },
+    {
+      "at": 3870,
+      "heading": "Ask how tomorrow will feel",
+      "text": "When worry hits at 2 AM, he asks himself how he will feel about it in the morning. Looking ahead reminds him that what he feels is temporary."
+    },
+    {
+      "heading": "Talk to someone who widens the view",
+      "text": "Venting can bring you closer to a friend, but on its own it can leave the problem in place. Kross goes to people who listen first, then help him see the bigger picture."
+    },
+    {
+      "at": 6020,
+      "heading": "Take a walk somewhere green",
+      "text": "A walk in a safe, natural place holds your attention gently, which gives tired focus a rest. He also points to awe, which can make problems feel smaller."
+    }
+  ],
+  "practice": "Pick one thing on your mind. Ask yourself, using your own name, how you are going to handle it.",
+  "quote": "Ethan, how are you going to manage this situation?",
+  "exerciseId": "distanced-self-talk",
+  "sources": [
+    {
+      "title": "How to Control Your Inner Voice & Increase Your Resilience | Dr. Ethan Kross",
+      "by": "Ethan Kross",
+      "role": "Andrew Huberman on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=Og56hmAspV8"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "Andrew Huberman",
+      "kind": "guide",
+      "url": "https://www.hubermanlab.com/episode/dr-ethan-kross-how-to-control-your-inner-voice-increase-your-resilience"
+    }
+  ]
+}

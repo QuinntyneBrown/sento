@@ -1,0 +1,52 @@
+{
+  "id": "duckworth-too-big-not-impossible",
+  "format": "video",
+  "release": "v2",
+  "youtube": "rmW3Afu9npY",
+  "seconds": 5507,
+  "speaker": "Angela Duckworth",
+  "credentials": "Psychologist, PhD · Professor, University of Pennsylvania · Author of Grit",
+  "channel": "Mel Robbins",
+  "published": "2025-10-13",
+  "objective": "Turn one discouraging task into a step small enough to finish today.",
+  "ideas": [
+    {
+      "at": 3199,
+      "heading": "A three is better than zero",
+      "text": "Duckworth says the real trouble is not a low-effort day. It is dropping to nothing. Each small effort is like a deposit you can draw on later."
+    },
+    {
+      "at": 3277,
+      "heading": "Talk to someone besides yourself",
+      "text": "When motivation dips, take the conversation out of your own head. A friend, mentor or teammate can offer a view you cannot see from inside."
+    },
+    {
+      "at": 4695,
+      "heading": "Too big, not impossible",
+      "text": "When you feel discouraged, tell yourself the step is too big. Cut it down until it is almost silly, such as opening the document. Then check it off."
+    },
+    {
+      "at": 5199,
+      "heading": "Use distance as a tool",
+      "text": "Put what you want more of within arm’s reach. Move what you want less of out of sight. Physical distance can create mental distance too."
+    }
+  ],
+  "practice": "Take one task you have been avoiding. Shrink it to something you can do in two minutes, and do only that.",
+  "quote": "Not impossible, too big, right?",
+  "exerciseId": "map-a-habit-loop",
+  "sources": [
+    {
+      "title": "How to Create a Successful Mindset: The Science of Passion and Perseverance",
+      "by": "Angela Duckworth",
+      "role": "Mel Robbins on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=rmW3Afu9npY"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "Mel Robbins",
+      "kind": "guide",
+      "url": "https://www.melrobbins.com/episode/episode-333/"
+    }
+  ]
+}

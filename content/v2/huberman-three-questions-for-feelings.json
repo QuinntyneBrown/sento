@@ -1,0 +1,50 @@
+{
+  "id": "huberman-three-questions-for-feelings",
+  "format": "video",
+  "release": "v2",
+  "youtube": "qdk7XuBgSjw",
+  "seconds": 2266,
+  "speaker": "Andrew Huberman",
+  "credentials": "Neuroscientist, PhD · Professor, Stanford School of Medicine",
+  "channel": "Andrew Huberman",
+  "published": "2025-02-06",
+  "objective": "Describe how you feel using energy, pleasantness and where your attention is.",
+  "ideas": [
+    {
+      "at": 0,
+      "heading": "People feel things differently",
+      "text": "Huberman points out that your idea of happy is probably not the same as someone else’s. Emotions are complicated, but you can learn to make sense of them."
+    },
+    {
+      "at": 395,
+      "heading": "Find a more exact word",
+      "text": "He shows the Mood Meter app, built by people at Yale. You choose your energy and pleasantness, then a word that fits, and over time you can learn what affects how you feel."
+    },
+    {
+      "heading": "Ask three questions",
+      "text": "Ask how alert or calm you are, how good or bad you feel, and whether your attention is mostly inside your body or out in the world. He says much of what we call emotion is made of these three things."
+    },
+    {
+      "at": 912,
+      "heading": "Practice shifting your attention",
+      "text": "Close your eyes and notice your breath, heartbeat and stomach, then put your full attention on one thing across the room. He says this shift takes work, but you can do it on purpose."
+    }
+  ],
+  "practice": "Right now, rate your alertness and how good you feel, each from 1 to 10. Then notice whether your attention is mostly inside or outside.",
+  "exerciseId": "mood-meter-check",
+  "sources": [
+    {
+      "title": "The Science of Emotions & Relationships | Huberman Lab Essentials",
+      "by": "Andrew Huberman",
+      "role": "Andrew Huberman on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=qdk7XuBgSjw"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "Andrew Huberman",
+      "kind": "guide",
+      "url": "https://www.hubermanlab.com/episode/essentials-the-science-of-emotions-relationships"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "david-emotional-courage",
+  "format": "video",
+  "release": "v2",
+  "youtube": "NDQ1Mi5I4rg",
+  "seconds": 1009,
+  "speaker": "Susan David",
+  "credentials": "Psychologist, PhD · Harvard Medical School faculty and author of Emotional Agility",
+  "channel": "TED",
+  "published": "2018-02-20",
+  "objective": "Describe a feeling as something you notice, then choose a step that fits your values.",
+  "ideas": [
+    {
+      "at": 330,
+      "heading": "Brooding and bottling",
+      "text": "Some of us get stuck going over our feelings. Others push them aside. David sees both as rigid ways of responding."
+    },
+    {
+      "at": 475,
+      "heading": "Pushed-down feelings grow",
+      "text": "She says emotions that are ignored tend to get stronger. Like cake in the fridge, the more you try not to think about it, the more it pulls at you."
+    },
+    {
+      "at": 690,
+      "heading": "Find the accurate word",
+      "text": "“Stressed” is the label she hears most. But stress is not the same as disappointment, or dread about your career. The right word helps you see the cause and the next step."
+    },
+    {
+      "at": 751,
+      "heading": "Listen, but don’t obey",
+      "text": "An emotion can show you what you care about without telling you what to do. You can hear out a frustrated child without agreeing to their plan. The same goes for your own feelings."
+    },
+    {
+      "at": 810,
+      "heading": "Say “I’m noticing”",
+      "text": "“I am sad” makes it sound as if you are the sadness. “I’m noticing that I’m feeling sad” leaves room for you to be more than the feeling."
+    }
+  ],
+  "practice": "Write down one tough feeling starting with “I’m noticing that I’m feeling...” Then ask which action would take you toward your values.",
+  "quote": "Emotions are data, they are not directives.",
+  "exerciseId": "write-it-out",
+  "sources": [
+    {
+      "title": "The gift and power of emotional courage | Susan David",
+      "by": "Susan David",
+      "role": "TED on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=NDQ1Mi5I4rg"
+    }
+  ]
+}

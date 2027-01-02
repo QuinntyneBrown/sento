@@ -1,0 +1,42 @@
+{
+  "id": "write-it-out",
+  "format": "exercise",
+  "release": "v2",
+  "title": "Write it out",
+  "skill": "Reflection",
+  "minutes": 17,
+  "purpose": "Put a hard experience into words in a private and manageable way.",
+  "actions": [
+    "Choose something that bothers you but feels manageable today. Skip a recent or overwhelming trauma.",
+    "Find a private place and set a timer for 15 minutes.",
+    "Write without stopping about what happened and how you feel. Ignore spelling and grammar. If you run out, repeat yourself.",
+    "Stop at any time if it feels like too much. Look around the room and feel your feet on the floor.",
+    "When the timer ends, keep the page somewhere private or tear it up.",
+    "Take two minutes to do something ordinary, like getting a glass of water. Feeling a little sad can be normal."
+  ],
+  "finish": "Finish when the timer ends, or sooner if you choose to stop, and the page is put away or torn up.",
+  "prompt": "How do you feel now compared with before you started?",
+  "sources": [
+    {
+      "title": "The expressive writing method",
+      "by": "James Pennebaker",
+      "role": "Social psychologist, PhD",
+      "url": "https://www.youtube.com/watch?v=XsHIV9PxAV4",
+      "kind": "video"
+    },
+    {
+      "title": "Expressive Writing",
+      "by": "John F. Evans",
+      "role": "EdD; writer and workshop facilitator; Psychology Today",
+      "url": "https://www.psychologytoday.com/us/blog/write-yourself-well/201208/expressive-writing",
+      "kind": "guide"
+    },
+    {
+      "title": "Expressive Writing",
+      "by": "Greater Good in Action",
+      "role": "Greater Good Science Center, UC Berkeley",
+      "url": "https://ggia.berkeley.edu/practice/expressive_writing",
+      "kind": "guide"
+    }
+  ]
+}

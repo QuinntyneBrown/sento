@@ -1,0 +1,68 @@
+{
+  "id": "writing-about-what-hurts",
+  "format": "article",
+  "release": "v2",
+  "objective": "Decide whether writing is right for you today, and do it in a way that feels safe.",
+  "exampleTitle": "A thought that keeps returning",
+  "example": "A friendship ended months ago and you still replay the last conversation while you wash the dishes. You have not told anyone how much it bothers you. You set a timer, open a blank page that no one else will see, and start with the sentence you keep repeating in your head.",
+  "ideas": [
+    {
+      "heading": "The basic method",
+      "text": "Social psychologist James Pennebaker tested this method in the 1980s. People wrote about an upsetting experience for about 15 minutes a day, four days in a row. They were asked to explore their deepest thoughts and feelings and to keep writing without worrying about spelling or grammar. They could also link the experience to other parts of their lives.",
+      "source": 0
+    },
+    {
+      "heading": "Why words might help",
+      "text": "Researchers are still working out why writing helps some people. One idea in Pennebaker’s video is that words change how an experience is organized in your mind. Something you have never talked about may feel separate from the rest of your life. Writing can help you see how it connects to other things.",
+      "source": 0
+    },
+    {
+      "heading": "Be realistic about results",
+      "text": "Expressive writing is not a cure. Joanne Frattaroli’s review combined 146 randomized studies and found a benefit, but on average it was small. Later reviews have not all agreed. It helps some people and not others, and it does not replace care from a professional. If you try it and nothing changes, you did not do it wrong.",
+      "source": 3
+    },
+    {
+      "heading": "Know when to stop",
+      "text": "Writing teacher John F. Evans shares a clear rule for this exercise. If you feel that writing about an event will push you over the edge, stop. Feeling a bit sad afterward is common and usually passes within an hour or two. If you feel much worse, or the feeling does not lift, leave the topic alone and talk to someone you trust or a professional.",
+      "source": 1
+    },
+    {
+      "heading": "Choose something you can handle",
+      "text": "The Greater Good Science Center at UC Berkeley advises choosing something you feel able to handle now. Avoid writing about a severe trauma too soon after it happened, or if it feels too overwhelming. You can start with a smaller hurt. The writing is for you alone, so you can keep it, hide it or tear it up.",
+      "source": 2
+    }
+  ],
+  "practice": "Pick a hurt that matters but feels manageable. Set a timer for 15 minutes, find a private place and write without editing. Afterward, check how you feel and do something ordinary and calming. Come back tomorrow only if you want to.",
+  "exerciseId": "write-it-out",
+  "videoId": "pennebaker-expressive-writing-method",
+  "sources": [
+    {
+      "title": "The expressive writing method",
+      "by": "James Pennebaker",
+      "role": "Social psychologist, PhD",
+      "url": "https://www.youtube.com/watch?v=XsHIV9PxAV4",
+      "kind": "video"
+    },
+    {
+      "title": "Expressive Writing",
+      "by": "John F. Evans",
+      "role": "EdD; writer and workshop facilitator; Psychology Today",
+      "url": "https://www.psychologytoday.com/us/blog/write-yourself-well/201208/expressive-writing",
+      "kind": "guide"
+    },
+    {
+      "title": "Expressive Writing",
+      "by": "Greater Good in Action",
+      "role": "Greater Good Science Center, UC Berkeley",
+      "url": "https://ggia.berkeley.edu/practice/expressive_writing",
+      "kind": "guide"
+    },
+    {
+      "title": "Experimental disclosure and its moderators: a meta-analysis",
+      "by": "Joanne Frattaroli",
+      "role": "Psychological Bulletin, 2006",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17073523/",
+      "kind": "study"
+    }
+  ]
+}

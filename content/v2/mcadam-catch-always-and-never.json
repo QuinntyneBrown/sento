@@ -1,0 +1,51 @@
+{
+  "id": "mcadam-catch-always-and-never",
+  "format": "video",
+  "release": "v2",
+  "youtube": "lOpma22SiXk",
+  "seconds": 1048,
+  "speaker": "Emma McAdam",
+  "credentials": "Licensed marriage and family therapist · Therapy in a Nutshell",
+  "channel": "Therapy in a Nutshell",
+  "published": "2026-07-21",
+  "objective": "Turn one sweeping thought into a specific, accurate sentence.",
+  "ideas": [
+    {
+      "heading": "One event becomes a rule",
+      "text": "Overgeneralizing turns one awkward moment into I’m hopeless with people. McAdam sees it as the brain trying to keep you safe with a quick rule."
+    },
+    {
+      "heading": "Listen for the big words",
+      "text": "Always, never, everyone and nothing are your cue to pause. Add, I’m having the thought that, before the sentence."
+    },
+    {
+      "heading": "Shrink it to size",
+      "text": "Ask what exactly happened and where it starts and ends. I always fail can become I failed this time."
+    },
+    {
+      "heading": "Look for exceptions",
+      "text": "Think of times the rule was not true, or someone who has shown you care. You are looking for a fuller picture, not proof that you are perfect."
+    },
+    {
+      "heading": "Take one helpful step",
+      "text": "Ask what is within your control and what fits your values. It might be trying again differently, or apologizing."
+    }
+  ],
+  "practice": "Listen for one always or never in your thoughts today. Rewrite it as what happened this one time.",
+  "exerciseId": "catch-the-thought",
+  "sources": [
+    {
+      "title": "This Thinking Pattern Makes Everything Feel Worse - Overgeneralization-  Emotion Regulation 2/30",
+      "by": "Emma McAdam",
+      "role": "Therapy in a Nutshell on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=lOpma22SiXk"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "Therapy in a Nutshell",
+      "kind": "guide",
+      "url": "https://therapyinanutshell.com/overgeneralization/"
+    }
+  ]
+}

@@ -24,6 +24,6 @@ export function readPlan() {
       scope: issue.match(/^Non-browser scope — (.+)/m)?.[1],
       checked: /^- \[x\] 7\./m.test(issue) });
   }
-  if (rows.length !== 44) throw Error('Expected 44 planned slices');
+  if (rows.length !== 47) throw Error('Expected 47 planned slices');
   return rows;
 }

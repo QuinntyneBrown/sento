@@ -1,0 +1,34 @@
+{
+  "id": "pause-and-ask",
+  "format": "exercise",
+  "release": "v2",
+  "title": "Pause, then ask what they meant",
+  "skill": "Hard conversations",
+  "minutes": 3,
+  "purpose": "Practice Jefferson Fisher’s two-step answer to a rude comment: a pause, then a question about intent.",
+  "actions": [
+    "Recall a rude or sharp remark. Write it down word for word.",
+    "Read it once, then count four slow seconds without answering.",
+    "Ask out loud, in a level voice: “Did you mean for that to sound rude?”",
+    "For a sideways remark, try this instead: “It sounds like there’s more to that.”",
+    "Decide whether the remark needs more from you. If not, picture setting it to one side."
+  ],
+  "finish": "Finish when you have said one question out loud after a full four-second pause.",
+  "prompt": "What changes when you ask about the remark and do not defend yourself?",
+  "sources": [
+    {
+      "title": "Responding To Rude Comments Without Losing Your Cool",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=cOSEgCFNJcw",
+      "kind": "video"
+    },
+    {
+      "title": "You’re Not Responsible for Their Emotions",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=3iLRq2KsNBM",
+      "kind": "video"
+    }
+  ]
+}

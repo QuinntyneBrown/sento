@@ -1,0 +1,45 @@
+{
+  "id": "gottman-four-horsemen",
+  "format": "video",
+  "release": "v2",
+  "youtube": "1o30Ps-_8is",
+  "seconds": 133,
+  "speaker": "John Gottman & Julie Gottman",
+  "credentials": "Relationship education organization founded by John and Julie Gottman, PhDs",
+  "channel": "The Gottman Institute",
+  "published": "2014-12-15",
+  "objective": "Name which of four habits shows up in your arguments and pick its antidote.",
+  "ideas": [
+    {
+      "at": 0,
+      "heading": "Four patterns to notice",
+      "text": "The video introduces criticism, contempt, defensiveness and stonewalling. John Gottman calls them the Four Horsemen."
+    },
+    {
+      "at": 30,
+      "heading": "Trade criticism for a request",
+      "text": "Criticism goes after someone’s character. Instead, say how you feel with an “I” statement, then ask for what you need."
+    },
+    {
+      "at": 59,
+      "heading": "Trade contempt for respect",
+      "text": "Contempt is sarcasm, name-calling or eye rolling from a place of superiority. The antidote is a steady habit of respect and appreciation."
+    },
+    {
+      "at": 88,
+      "heading": "Own a part, and take a break",
+      "text": "For defensiveness, accept responsibility for even a small part. For stonewalling, pause for at least 20 minutes, calm down, then return."
+    }
+  ],
+  "practice": "Think of your last argument. Name one of the four habits you used, and say aloud what you could have said instead.",
+  "exerciseId": "soft-start",
+  "sources": [
+    {
+      "title": "Four Horsemen of the Apocalypse | The Gottman Institute: Relationship Behaviors that Lead to Failure",
+      "by": "John Gottman & Julie Gottman",
+      "role": "The Gottman Institute on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=1o30Ps-_8is"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "epley-when-in-doubt-reach-out",
+  "format": "video",
+  "release": "v2",
+  "youtube": "myjZrpMVLRE",
+  "seconds": 855,
+  "speaker": "Nicholas Epley",
+  "credentials": "Psychologist, PhD · Professor of behavioral science, University of Chicago",
+  "channel": "TED",
+  "published": "2026-05-28",
+  "objective": "Test one gloomy guess about how someone will respond to you.",
+  "ideas": [
+    {
+      "at": 233,
+      "heading": "Connection is a choice",
+      "text": "After a surprisingly good talk with a stranger on a train, Epley saw that we keep choosing whether to approach or hold back."
+    },
+    {
+      "at": 313,
+      "heading": "Our guesses can be backward",
+      "text": "Commuters expected to be happier sitting alone. When people were randomly assigned to try, those who talked to a stranger had the better ride."
+    },
+    {
+      "at": 371,
+      "heading": "Pessimism protects itself",
+      "text": "If you expect a conversation to go badly, you never have it. Then you never learn that you might be wrong."
+    },
+    {
+      "at": 456,
+      "heading": "Kind words land well",
+      "text": "Compliments and thanks tended to lift people more than the giver predicted. So did asking for help and offering support."
+    },
+    {
+      "at": 798,
+      "heading": "It won’t work every time",
+      "text": "He is clear that you need not reach out constantly, and it will not always go well. We just tend to underestimate the odds."
+    }
+  ],
+  "practice": "Send one sincere thank-you or compliment you have been holding back. Guess first how it will land, then compare.",
+  "quote": "And when in doubt, reach out.",
+  "exerciseId": "one-small-discovery",
+  "sources": [
+    {
+      "title": "The Simple Habit for a Happier Social Life | Nicholas Epley | TED",
+      "by": "Nicholas Epley",
+      "role": "TED on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=myjZrpMVLRE"
+    }
+  ]
+}

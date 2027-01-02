@@ -1,0 +1,68 @@
+{
+  "id": "body-cues",
+  "format": "article",
+  "release": "v2",
+  "objective": "Move from a body signal to a feeling word that fits.",
+  "exampleTitle": "The tight jaw",
+  "example": "You close your laptop after a call and notice your jaw is tight. Your first thought is that you are stressed. You wait a few seconds and replay the call in your mind. A decision was made without you, and it felt unfair. The word that fits is angry, and now you know what you want to talk about.",
+  "ideas": [
+    {
+      "heading": "Start with your body",
+      "text": "Psychologist Marc Brackett asks people to turn their attention inward before they look for a word. How is your heart going, and how are you breathing? Do you feel heavy or light, jumpy or slow? You are not trying to change anything yet, only collecting information about how much energy you have and where you notice it.",
+      "source": 0
+    },
+    {
+      "heading": "Add pleasant or unpleasant",
+      "text": "Next, ask how pleasant this moment feels. Brackett’s mood meter puts the two answers together. High energy and pleasant is yellow, and low energy and pleasant is green. High energy and unpleasant is red, and low energy and unpleasant is blue. You now have a rough location, which is easier to find than an exact word, and it narrows the list of words that could fit.",
+      "source": 1
+    },
+    {
+      "heading": "Choose a more exact word",
+      "text": "Brackett says many people clump anxiety, stress, fear, pressure and worry together. When everything has one name, it is hard to know what would help. In his work, for example, anger is about injustice. So ask whether something felt unfair to you, or whether the day was simply too full and another word from your list fits better.",
+      "source": 1
+    },
+    {
+      "heading": "Ask what caused it",
+      "text": "Brackett separates feelings by what sits underneath them. Disappointment comes from expectations that were not met, and anxiety is about uncertainty. Stress means too many demands and not enough resources. If you are unsure of the word, describe the situation first, see which of these it matches, and remember that more than one may be true.",
+      "source": 2
+    },
+    {
+      "heading": "What the research can tell you",
+      "text": "In a 2007 brain imaging study, Matthew Lieberman and colleagues asked people to put words to negative emotional images. Labeling the emotion went along with a smaller response in the amygdala and related areas than other ways of processing the images did. This was one lab study using pictures, so it supports the idea that naming can help without promising instant calm. Treat the word as a starting point for deciding what to do.",
+      "source": 3
+    }
+  ],
+  "practice": "Pause once today and notice three things in your body. Rate your energy and how pleasant you feel, then pick a word. Finish with the sentence: I feel this because. If the word does not fit, try a milder one, a stronger one, or one from a different color. Do this for a few days and look for words you had been missing.",
+  "exerciseId": "name-the-feeling",
+  "videoId": "brackett-every-color-has-a-use",
+  "sources": [
+    {
+      "title": "Marc Brackett on Emotional Intelligence and the Mood Meter, Part 1",
+      "by": "Marc Brackett",
+      "role": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+      "url": "https://www.youtube.com/watch?v=d36ksgP72Z4",
+      "kind": "video"
+    },
+    {
+      "title": "‘There’s No Such Thing as Bad Emotions’ and Other Truths Students Need to Know",
+      "by": "Marc Brackett",
+      "role": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+      "url": "https://www.edweek.org/leadership/opinion-theres-no-such-thing-as-bad-emotions-and-other-truths-students-need-to-know/2022/12",
+      "kind": "guide"
+    },
+    {
+      "title": "How to Increase Your Emotional Intelligence | Dr. Marc Brackett",
+      "by": "Marc Brackett",
+      "role": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+      "url": "https://www.youtube.com/watch?v=kG5Qb9sr0YQ",
+      "kind": "video"
+    },
+    {
+      "title": "Putting feelings into words: affect labeling disrupts amygdala activity in response to affective stimuli",
+      "by": "Matthew D. Lieberman and colleagues",
+      "role": "Psychology researchers, University of California, Los Angeles",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17576282/",
+      "kind": "study"
+    }
+  ]
+}

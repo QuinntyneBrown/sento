@@ -1,0 +1,61 @@
+{
+  "id": "calm-with-high-conflict",
+  "format": "article",
+  "release": "v2",
+  "objective": "Respond to hostility with respect, useful choices and a clear limit.",
+  "exampleTitle": "The late-night email",
+  "example": "A relative sends a long email at 11 PM. It says you ruined the family dinner and always do this. You start typing a reply that answers every line. Three paragraphs in, you are as angry as they are.",
+  "ideas": [
+    {
+      "heading": "Give up on winning the point",
+      "text": "Bill Eddy is a lawyer, therapist and mediator who works with high-conflict disputes. He suggests you stop trying to make the person see what they are doing wrong, because it makes them more defensive. He also advises against arguing about the past, or labeling them as high-conflict, since you may be wrong and the label does not help. Turn to what can be done now.",
+      "source": 0
+    },
+    {
+      "heading": "Start with one honest sentence",
+      "text": "Eddy teaches what he calls EAR statements, which show empathy, attention or respect. You might say, I can see how frustrating this is, or, tell me more, I want to understand. You only need one of the three, and it has to be true. You are not agreeing with the blame, only showing that they do not have to fight to be heard.",
+      "source": 2
+    },
+    {
+      "heading": "Offer a choice",
+      "text": "Strong emotion makes it hard to think. Eddy suggests giving the person something to think about, such as two options or a request for their own proposal. Would you like to talk on Saturday, or sort this out by email? A real choice points both of you toward solving the problem.",
+      "source": 0
+    },
+    {
+      "heading": "Keep written replies short",
+      "text": "For hostile messages, Eddy teaches BIFF: brief, informative, friendly and firm. Give the facts that matter and leave out the rest. The more you write, the more there is to criticize. He also points out that many hostile messages do not need a reply at all.",
+      "source": 1
+    },
+    {
+      "heading": "Set a limit you will keep",
+      "text": "Say what you will do if the behavior goes on. Eddy told a caller that he would hang up if the insults continued, and then he did, and the next day the caller held back. A limit is about your own action, so choose one you can carry out. If someone threatens or harms you, put your safety first and get help instead of trying these steps.",
+      "source": 0
+    }
+  ],
+  "practice": "Find a tense message you have received, or imagine one. Draft a reply of two to four sentences with one respectful line and one useful fact. Remove anything that defends or blames, then wait an hour before you decide whether to send it.",
+  "exerciseId": "set-a-boundary",
+  "videoId": "eddy-calm-with-high-conflict-people",
+  "sources": [
+    {
+      "title": "How to Deal With High Conflict People | Bill Eddy",
+      "by": "Bill Eddy",
+      "role": "Lawyer, licensed therapist and mediator",
+      "url": "https://www.youtube.com/watch?v=SuR0DaYoe0Y",
+      "kind": "video"
+    },
+    {
+      "title": "How To Write A BIFF Response®",
+      "by": "Bill Eddy",
+      "role": "Lawyer, licensed therapist and mediator",
+      "url": "https://highconflictinstitute.com/high-conflict-strategies/how-to-write-a-biff-response/",
+      "kind": "guide"
+    },
+    {
+      "title": "EAR Statements™: How to Calm Upset Clients and Anyone",
+      "by": "Bill Eddy",
+      "role": "Lawyer, licensed therapist and mediator",
+      "url": "https://highconflictinstitute.com/high-conflict-strategies/ear-statements-can-calm-clients-and-anyone/",
+      "kind": "guide"
+    }
+  ]
+}

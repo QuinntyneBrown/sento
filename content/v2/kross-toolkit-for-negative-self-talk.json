@@ -1,0 +1,56 @@
+{
+  "id": "kross-toolkit-for-negative-self-talk",
+  "format": "video",
+  "release": "v2",
+  "youtube": "jqArVJXZXaE",
+  "seconds": 4867,
+  "speaker": "Ethan Kross",
+  "credentials": "Psychologist, PhD · Professor, University of Michigan",
+  "channel": "Mel Robbins",
+  "published": "2025-05-08",
+  "objective": "Recognize which kind of chatter you are in and pick one tool to try.",
+  "ideas": [
+    {
+      "at": 1355,
+      "heading": "Three kinds of chatter",
+      "text": "Kross describes going over the past, worrying about what might come, and beating yourself up. The sign of chatter is that you keep turning it over without getting anywhere."
+    },
+    {
+      "at": 1767,
+      "heading": "No single tool works for everyone",
+      "text": "In his study of anxiety during the pandemic, combinations of tools helped more than any one alone. Journaling was the exception, and it was also the one people used least."
+    },
+    {
+      "at": 1876,
+      "heading": "Write without editing yourself",
+      "text": "Write for 15 to 20 minutes about your deepest thoughts and feelings on what is bothering you. Skip grammar and punctuation. A story shape helps organize the jumble."
+    },
+    {
+      "at": 2420,
+      "heading": "Use a small ritual",
+      "text": "Chatter often shows up when life feels out of your control. Doing the same steps in the same order gives you something you can control."
+    },
+    {
+      "at": 4025,
+      "heading": "Choose your chatter advisors",
+      "text": "Look for people who listen and connect first, then help you see the wider picture. Only venting can leave you close but still stuck."
+    }
+  ],
+  "practice": "Notice one loop today and name it: past, future or self-criticism. Then write about it for 15 minutes without stopping to edit.",
+  "exerciseId": "write-it-out",
+  "sources": [
+    {
+      "title": "How to Stop Negative Thoughts & Reset Your Mind for Positive Thinking",
+      "by": "Ethan Kross",
+      "role": "Mel Robbins on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=jqArVJXZXaE"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "Mel Robbins",
+      "kind": "guide",
+      "url": "https://www.melrobbins.com/episode/episode-287/"
+    }
+  ]
+}

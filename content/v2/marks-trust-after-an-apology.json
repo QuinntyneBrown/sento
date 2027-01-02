@@ -1,0 +1,47 @@
+{
+  "id": "marks-trust-after-an-apology",
+  "format": "video",
+  "release": "v2",
+  "youtube": "BiRBu5dS9KM",
+  "seconds": 637,
+  "speaker": "Tracey Marks",
+  "credentials": "Psychiatrist, MD",
+  "channel": "Dr. Tracey Marks",
+  "published": "2026-06-17",
+  "objective": "Write a specific apology and name the change that will follow it.",
+  "ideas": [
+    {
+      "heading": "Forgiving and trusting are different",
+      "text": "Forgiveness is a decision. Trust is more like a prediction about what someone will do next. You can forgive and still not feel safe yet."
+    },
+    {
+      "heading": "One apology meets a long history",
+      "text": "Repeated hurts teach you what to expect. An apology begins a new record, and it cannot replace the old one at once."
+    },
+    {
+      "heading": "Be specific",
+      "text": "Name what you did, how it affected the other person and what you will do differently. I’m sorry you feel that way leaves all of this out."
+    },
+    {
+      "heading": "Change is the repair",
+      "text": "Apology comes first, then owning your choice, then changed behavior over time. Pressing someone to get past it can set trust back."
+    }
+  ],
+  "practice": "Think of an apology you owe. Write three short lines: what I did, how it affected you, and what I will do next time.",
+  "exerciseId": "repair-after-a-fight",
+  "sources": [
+    {
+      "title": "The Reason Trust Doesn't Return After an Apology",
+      "by": "Tracey Marks",
+      "role": "Dr. Tracey Marks on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=BiRBu5dS9KM"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "Dr. Tracey Marks",
+      "kind": "guide",
+      "url": "https://markspsychiatry.com/why-apology-fails-at-rebuilding-trust-after-an-apology/"
+    }
+  ]
+}

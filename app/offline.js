@@ -3,7 +3,7 @@
 const name = 'sento-offline';
 const shells = ['/', '/plans', '/offline'];
 const assets = ['/tokens.css', '/components.css', '/reader.css', '/app-brand.svg', '/header.js', '/unsupported.js',
-  '/home.js', '/reader.js', '/view.js', '/player.js', '/guides.js', '/sequences.mjs', '/exercise/practice.js',
+  '/home.js', '/reader.js', '/library/watch.css', '/view.js', '/player.js', '/guides.js', '/sequences.mjs', '/exercise/practice.js',
   '/plans/chooser.js', '/plans/disclosure.js', '/plans/editor.js', '/plans/storage.js'];
 
 // Replace the copy as a set, so its files always belong together. Plans name their exercises

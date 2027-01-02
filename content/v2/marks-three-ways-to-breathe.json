@@ -1,0 +1,51 @@
+{
+  "id": "marks-three-ways-to-breathe",
+  "format": "video",
+  "release": "v2",
+  "youtube": "rPXuhXndOZc",
+  "seconds": 543,
+  "speaker": "Tracey Marks",
+  "credentials": "Psychiatrist, MD",
+  "channel": "Dr. Tracey Marks",
+  "published": "2025-03-05",
+  "objective": "Choose a breathing pattern that suits the moment and practice it gently.",
+  "ideas": [
+    {
+      "at": 53,
+      "heading": "Slow breathing signals calm",
+      "text": "Marks compares your nervous system to a gas pedal and a brake. Slow, controlled breaths help send calming signals to your brain."
+    },
+    {
+      "at": 265,
+      "heading": "Box breathing",
+      "text": "Breathe in for four counts, hold for four, breathe out for four and hold for four. Marks suggests it for staying focused under pressure."
+    },
+    {
+      "at": 293,
+      "heading": "4-7-8 breathing",
+      "text": "Breathe in for four counts, hold for seven and breathe out for eight. If the long hold is uncomfortable, she suggests starting with box breathing."
+    },
+    {
+      "at": 320,
+      "heading": "Even, slow breathing",
+      "text": "Breathe in for five seconds and out for five, with no pauses. Marks likes this one for a few quiet minutes, such as between work and home."
+    },
+    {
+      "at": 430,
+      "heading": "Keep it gentle",
+      "text": "Do not force your breath. If you feel lightheaded or uncomfortable, go back to normal breathing. Check with your doctor first if you have a condition that affects your breathing."
+    }
+  ],
+  "practice": "Try one or two minutes of box breathing while you are already calm. That makes it easier to use when you need it.",
+  "quote": "The goal is gentle control, not strain.",
+  "exerciseId": "take-one-breath",
+  "sources": [
+    {
+      "title": "The Neuroscience of Breath: How to Use Breathing to Control Emotions",
+      "by": "Tracey Marks",
+      "role": "Dr. Tracey Marks on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=rPXuhXndOZc"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "distanced-self-talk",
+  "format": "exercise",
+  "release": "v2",
+  "title": "Coach yourself by name",
+  "skill": "Self-regulation",
+  "minutes": 5,
+  "purpose": "Step back from a looping thought so you can see your next move.",
+  "actions": [
+    "Choose one worry or regret that is bothering you but is not overwhelming.",
+    "Write the thought exactly as it sounds in your head.",
+    "Ask, using your own name: “Why does [name] feel this way?” Write for about three minutes.",
+    "Use “you” or your name instead of “I” the whole way through.",
+    "Write one piece of advice you would give a good friend in the same spot.",
+    "Write one small next step, starting with your own name."
+  ],
+  "finish": "Finish when you have written one next step that starts with your name.",
+  "prompt": "What did you say to yourself by name that you would not have said as “I”?",
+  "sources": [
+    {
+      "title": "Do You Talk to Yourself? Here’s How to Harness Your Inner Voice | Ethan Kross | TED",
+      "by": "Ethan Kross",
+      "role": "Psychologist, PhD, University of Michigan",
+      "url": "https://www.youtube.com/watch?v=xb0nLpdWttA",
+      "kind": "video"
+    },
+    {
+      "title": "Gaining Perspective on Negative Events",
+      "by": "Greater Good in Action",
+      "role": "Practice library, University of California, Berkeley",
+      "url": "https://ggia.berkeley.edu/practice/gaining_perspective_on_negative_events",
+      "kind": "guide"
+    },
+    {
+      "title": "Self-talk as a regulatory mechanism: how you do it matters",
+      "by": "Ethan Kross and colleagues",
+      "role": "Researchers, published in Journal of Personality and Social Psychology, 2014",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24467424/",
+      "kind": "study"
+    }
+  ]
+}

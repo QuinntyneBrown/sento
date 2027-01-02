@@ -1,0 +1,51 @@
+{
+  "id": "martin-why-we-get-mad",
+  "format": "video",
+  "release": "v2",
+  "youtube": "0rAngiiXBAc",
+  "seconds": 787,
+  "speaker": "Ryan Martin",
+  "credentials": "Psychologist, PhD · Anger researcher and professor, University of Wisconsin-Green Bay",
+  "channel": "TED",
+  "published": "2019-07-11",
+  "objective": "Trace one angry moment back to your state, your interpretation and your goal.",
+  "ideas": [
+    {
+      "at": 292,
+      "heading": "The ingredients of anger",
+      "text": "Anger tends to show up when something is unpleasant, feels unfair, blocks a goal, could have been avoided or leaves you feeling powerless."
+    },
+    {
+      "at": 320,
+      "heading": "Your state beforehand counts",
+      "text": "The trigger is not the whole story. Being hungry, tired, anxious or late makes the same event feel worse."
+    },
+    {
+      "at": 349,
+      "heading": "Interpretation matters most",
+      "text": "You judge whether something is bad or unfair, then whether you can cope with it. A slow driver is no big deal until you are late for an interview."
+    },
+    {
+      "at": 490,
+      "heading": "Thoughts that fan the flames",
+      "text": "Watch for making the worst of things, blaming the wrong target, words like “always” and “never”, putting your needs above everyone else’s, and name-calling. Some angry thoughts are fair, though."
+    },
+    {
+      "at": 690,
+      "heading": "Use it as fuel",
+      "text": "Martin sees anger as a motivator. It can alert you to injustice, and you can channel it without aggression by writing, protesting, volunteering or making something."
+    }
+  ],
+  "practice": "Think of the last time you got mad. Write down your state just before, what you told yourself it meant, and one useful thing the anger pointed to.",
+  "quote": "Just as your fear alerts you to danger, your anger alerts you to injustice.",
+  "exerciseId": "catch-the-thought",
+  "sources": [
+    {
+      "title": "Why we get mad -- and why it's healthy | Ryan Martin",
+      "by": "Ryan Martin",
+      "role": "TED on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=0rAngiiXBAc"
+    }
+  ]
+}

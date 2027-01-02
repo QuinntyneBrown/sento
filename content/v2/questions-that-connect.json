@@ -1,0 +1,68 @@
+{
+  "id": "questions-that-connect",
+  "format": "article",
+  "release": "v2",
+  "objective": "Ask one follow-up question that helps you learn something new.",
+  "exampleTitle": "Same table, new answer",
+  "example": "Every Sunday you ask your dad how he is, and he says, “Can’t complain.” This week you say, “You’ve been in the garden a lot more. What do you like about it?” He talks for twenty minutes about the tomatoes, and about his own father. You had no idea.",
+  "ideas": [
+    {
+      "heading": "Follow up on what you hear",
+      "text": "Alison Wood Brooks calls asking a direct way to learn what is in someone else’s head. You do not need a clever list. Listen to the answer, then ask about it. Each follow-up shows you were paying attention, and it gives the other person room to go further if they want to.",
+      "source": 0
+    },
+    {
+      "heading": "Think ahead for half a minute",
+      "text": "Brooks’s research found that even 30 seconds spent thinking of topics made conversations flow better. This helps with people you know well too. Before you meet, ask yourself what they are looking forward to, or worried about. You may never use the idea, but having it can ease the worry about running dry.",
+      "source": 0
+    },
+    {
+      "heading": "Move gradually from small to deep",
+      "text": "Brooks pictures conversation as a pyramid. Small talk is the base, more personal topics sit above it and deep talk is at the top. A question like “What are you good at that you don’t enjoy?” can help you climb. You do not have to reach the top with everyone, so let the other person’s answers show you how far to go.",
+      "source": 0
+    },
+    {
+      "heading": "Look for what has changed",
+      "text": "Robert Waldinger suggests asking yourself what you have never noticed about someone familiar. Tell them what you see and check it: “You seem calmer lately. Is that right?” Being noticed like this can help a person feel understood.",
+      "source": 1
+    },
+    {
+      "heading": "Lean in, in small ways",
+      "text": "Waldinger directs a study that has followed people’s lives for decades. He says its clearest message is that good relationships go with happier, healthier lives. His suggestions are modest: swap some screen time for time with people, try something new together, or call a relative you have lost touch with. It is the warmth of a few ties that counts, not a long list of contacts.",
+      "source": 2
+    }
+  ],
+  "practice": "Choose one person you will see today. Ask about one thing going on in their life. When they answer, ask one more question before you tell a story of your own. If they would rather not say, let it go kindly; for a longer version with someone willing, try the 36 Questions in the sources.",
+  "exerciseId": "one-small-discovery",
+  "videoId": "brooks-ask-better-questions",
+  "sources": [
+    {
+      "title": "How to Communicate With Confidence & Ease (From Harvard Business School’s #1 Professor)",
+      "by": "Alison Wood Brooks",
+      "role": "Behavioral scientist, PhD · Professor, Harvard Business School",
+      "url": "https://www.youtube.com/watch?v=5yCqhY1D-VE",
+      "kind": "video"
+    },
+    {
+      "title": "What Makes a Good Life? Lessons From the Longest Study on Happiness",
+      "by": "Robert Waldinger",
+      "role": "Psychiatrist, MD · Director, Harvard Study of Adult Development",
+      "url": "https://www.youtube.com/watch?v=5jnEizYzQl0",
+      "kind": "video"
+    },
+    {
+      "title": "What Makes a Good Life? Lessons from the Longest Study on Happiness | Robert Waldinger | TED",
+      "by": "Robert Waldinger",
+      "role": "Psychiatrist, MD · Director, Harvard Study of Adult Development",
+      "url": "https://www.youtube.com/watch?v=8KkKuTCFvzI",
+      "kind": "video"
+    },
+    {
+      "title": "36 Questions for Increasing Closeness",
+      "by": "Greater Good in Action",
+      "role": "Greater Good Science Center, UC Berkeley",
+      "url": "https://ggia.berkeley.edu/practice/36_questions_for_increasing_closeness",
+      "kind": "guide"
+    }
+  ]
+}

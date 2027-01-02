@@ -1,0 +1,50 @@
+{
+  "id": "gottman-fight-to-understand",
+  "format": "video",
+  "release": "v2",
+  "youtube": "nBN9zG1JNPg",
+  "seconds": 1036,
+  "speaker": "John Gottman & Julie Gottman",
+  "credentials": "Psychologists, PhD · Co-founders, The Gottman Institute",
+  "channel": "TED",
+  "published": "2024-06-12",
+  "objective": "Begin a disagreement gently and ask what matters underneath it.",
+  "ideas": [
+    {
+      "at": 309,
+      "heading": "Notice four harmful habits",
+      "text": "They describe criticism, contempt, defensiveness and stonewalling. Criticism, for example, blames a problem on a flaw in the person."
+    },
+    {
+      "at": 461,
+      "heading": "Call a break when you are flooded",
+      "text": "If your body is in alarm, stop and say when you will come back. During the break, soothe yourself and leave the argument alone."
+    },
+    {
+      "at": 520,
+      "heading": "Open softly",
+      "text": "Start with what you feel, describe the situation, then say what you need. Leave out what you resent about the other person."
+    },
+    {
+      "at": 640,
+      "heading": "Many problems never fully go away",
+      "text": "In their research, 69 percent of relationship conflicts were ongoing ones. Those need managing more than solving."
+    },
+    {
+      "at": 703,
+      "heading": "Look for what is beneath",
+      "text": "People who do this well ask about the history, feelings and hopes behind a position. They do not interrupt, and then they swap roles."
+    }
+  ],
+  "practice": "In your next disagreement, ask one question before making your point: “Is there some history behind this for you?”",
+  "exerciseId": "soft-start",
+  "sources": [
+    {
+      "title": "Even Healthy Couples Fight — the Difference Is How | Julie and John Gottman | TED",
+      "by": "John Gottman & Julie Gottman",
+      "role": "TED on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=nBN9zG1JNPg"
+    }
+  ]
+}

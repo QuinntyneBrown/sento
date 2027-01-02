@@ -1,0 +1,42 @@
+{
+  "id": "frame-a-hard-talk",
+  "format": "exercise",
+  "release": "v2",
+  "title": "Frame a hard talk",
+  "skill": "Hard conversations",
+  "minutes": 5,
+  "purpose": "Use Jefferson Fisher’s questions and openers to begin a difficult conversation with a clear aim.",
+  "actions": [
+    "Name the conversation. Ask: does it need to be said, now, and by me? Wait if it could put your safety at risk.",
+    "Write one sentence about where you want the conversation to end.",
+    "Finish this opener: “I can tell I’m feeling...”",
+    "Finish this one too: “I’m telling you this because...”",
+    "Write one question that invites their side, starting with how or what.",
+    "Choose a day and time that suits both of you. Read your openers aloud once."
+  ],
+  "finish": "Finish when you have two openers, one question and a time written down.",
+  "prompt": "What has waiting cost you so far?",
+  "sources": [
+    {
+      "title": "Why Waiting to Speak Up Always Makes Things Worse",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=lQveplAjYzE",
+      "kind": "video"
+    },
+    {
+      "title": "How to Handle Nervousness Before a Big Conversation",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=xazsq5XeXZI",
+      "kind": "video"
+    },
+    {
+      "title": "How To Talk To Someone You Completely Disagree With",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=ntS2x2Lsfo8",
+      "kind": "video"
+    }
+  ]
+}

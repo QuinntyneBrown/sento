@@ -1,0 +1,51 @@
+{
+  "id": "brewer-break-habit-with-curiosity",
+  "format": "video",
+  "release": "v2",
+  "youtube": "-moW9jvvMr4",
+  "seconds": 565,
+  "speaker": "Judson Brewer",
+  "credentials": "Psychiatrist, MD, PhD · Habit and mindfulness researcher",
+  "channel": "TED",
+  "published": "2016-02-24",
+  "objective": "Notice an urge with curiosity instead of acting on it right away.",
+  "ideas": [
+    {
+      "at": 94,
+      "heading": "Trigger, behavior, reward",
+      "text": "Brewer describes how we learn habits. Something sets us off, we do something, it feels good, and the brain stores the sequence to repeat."
+    },
+    {
+      "at": 121,
+      "heading": "Feelings can be triggers too",
+      "text": "The same process that starts with hunger can start with feeling sad or stressed. Eating something sweet brings brief relief, so the brain learns to reach for it again."
+    },
+    {
+      "at": 292,
+      "heading": "Stress weakens willpower",
+      "text": "He explains that the part of the brain we use to hold ourselves back goes offline under stress. That is when old habits take over, even when we know better."
+    },
+    {
+      "at": 349,
+      "heading": "Look at what you really get",
+      "text": "Mindfulness here means seeing clearly what a habit gives you. When the result turns out to be less appealing than expected, letting go takes less force."
+    },
+    {
+      "at": 407,
+      "heading": "Cravings are made of sensations",
+      "text": "Get curious and a craving becomes tightness, tension or restlessness that comes and goes. Small pieces like that are easier to manage than one big urge."
+    }
+  ],
+  "practice": "Next time you feel pulled to check your phone when you are bored, pause. Get curious about what is happening in your body and mind before you decide.",
+  "quote": "notice the urge, get curious, feel the joy of letting go and repeat",
+  "exerciseId": "map-a-habit-loop",
+  "sources": [
+    {
+      "title": "A Simple Way to Break a Bad Habit | Judson Brewer | TED",
+      "by": "Judson Brewer",
+      "role": "TED on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=-moW9jvvMr4"
+    }
+  ]
+}

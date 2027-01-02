@@ -1,0 +1,50 @@
+{
+  "id": "brackett-every-color-has-a-use",
+  "format": "video",
+  "release": "v2",
+  "youtube": "d36ksgP72Z4",
+  "seconds": 4754,
+  "speaker": "Marc Brackett",
+  "credentials": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+  "channel": "Greater Good Science Center",
+  "published": "2014-07-22",
+  "objective": "Place a feeling on the mood meter and name what caused it.",
+  "ideas": [
+    {
+      "at": 167,
+      "heading": "Rate how pleasant it feels",
+      "text": "Picture a line from minus five to plus five. Minus five is the most unpleasant you have ever felt, and you choose your number right now."
+    },
+    {
+      "at": 196,
+      "heading": "Then rate your energy",
+      "text": "Check your heart, your breathing, and whether you feel heavy or jumpy. The two numbers place you in red, blue, green or yellow."
+    },
+    {
+      "at": 403,
+      "heading": "You cannot always be yellow",
+      "text": "Pleasant feelings are great, but Brackett says it is not realistic to live there. He sees value in the full range."
+    },
+    {
+      "at": 640,
+      "heading": "Use the energy well",
+      "text": "Anger about an injustice can be destructive, or it can be channelled to help people see the problem. He would not want to stay there all day."
+    },
+    {
+      "at": 1128,
+      "heading": "Finish the word because",
+      "text": "After you choose a place and a word, ask what put you there. Try the sentence: I am in this color because."
+    }
+  ],
+  "practice": "Give yourself two numbers, one for pleasantness and one for energy. Then finish the sentence: I am here because.",
+  "exerciseId": "mood-meter-check",
+  "sources": [
+    {
+      "title": "Marc Brackett on Emotional Intelligence and the Mood Meter, Part 1",
+      "by": "Marc Brackett",
+      "role": "Greater Good Science Center on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=d36ksgP72Z4"
+    }
+  ]
+}

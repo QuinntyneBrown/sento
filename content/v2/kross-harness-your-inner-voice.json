@@ -1,0 +1,46 @@
+{
+  "id": "kross-harness-your-inner-voice",
+  "format": "video",
+  "release": "v2",
+  "youtube": "xb0nLpdWttA",
+  "seconds": 772,
+  "speaker": "Ethan Kross",
+  "credentials": "Psychologist, PhD · Professor, University of Michigan, and director of its Emotion and Self-Control Lab",
+  "channel": "TED",
+  "published": "2025-02-19",
+  "objective": "Use your own name to coach yourself through a worry.",
+  "ideas": [
+    {
+      "at": 180,
+      "heading": "Know the signs of chatter",
+      "text": "Your inner voice is useful, but it can jam. Two signs are working on a problem without getting anywhere, and putting yourself down over and over."
+    },
+    {
+      "at": 472,
+      "heading": "Coach yourself by name",
+      "text": "Most of us give better advice to others than to ourselves. Using your own name and “you” nudges you into the role of adviser, which makes it easier to think a problem through."
+    },
+    {
+      "at": 530,
+      "heading": "Venting is only half the job",
+      "text": "Venting can bring you closer to a friend, but Kross says it does not settle the chatter alone. Look for someone who listens first, then helps you see the bigger picture."
+    },
+    {
+      "at": 615,
+      "heading": "Let awe make you feel smaller",
+      "text": "Awe is what you feel near something vast, like a great sunset or deep space. Kross says it shrinks your sense of self, and the chatter can shrink with it."
+    }
+  ],
+  "practice": "Take one worry and write yourself two lines of advice. Start with your own name and use “you” instead of “I”.",
+  "quote": "Venting doesn’t help us work through our chatter.",
+  "exerciseId": "distanced-self-talk",
+  "sources": [
+    {
+      "title": "Do You Talk to Yourself? Here’s How to Harness Your Inner Voice | Ethan Kross | TED",
+      "by": "Ethan Kross",
+      "role": "TED on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=xb0nLpdWttA"
+    }
+  ]
+}

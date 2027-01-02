@@ -1,0 +1,68 @@
+{
+  "id": "making-room-for-hard-feelings",
+  "format": "article",
+  "release": "v2",
+  "objective": "Let a difficult feeling be present while you act on something that matters.",
+  "exampleTitle": "The party you almost skipped",
+  "example": "You said yes to a friend’s birthday, and now your stomach is in knots. You tell yourself to calm down, then get annoyed that you can’t. You could stay home and feel relief for an hour. You could also bring the nerves with you and stay for one drink.",
+  "ideas": [
+    {
+      "heading": "Fighting a feeling adds more",
+      "text": "Russ Harris asks you to imagine a struggle switch at the back of your mind. Anxiety shows up, the switch goes on, and now you are anxious about being anxious, then angry, then guilty. Switching it off does not mean liking the feeling, only that you stop pouring energy into the fight.",
+      "source": 2
+    },
+    {
+      "heading": "Running can shrink your life",
+      "text": "Steven Hayes describes how he tried to run from panic, fight it and hide from it. The attacks spread from work to restaurants, elevators and home. What he learned to do instead was turn toward his experience, and he says he is still learning. He calls the skill behind this psychological flexibility.",
+      "source": 1
+    },
+    {
+      "heading": "Information, not orders",
+      "text": "Susan David says emotions are data but not directives. Strong feelings tend to gather around things you care about, so they are worth hearing. That does not mean doing what they say. Anger might show you that fairness matters to you, while you still choose how and when to speak.",
+      "source": 0
+    },
+    {
+      "heading": "Put a little space in the sentence",
+      "text": "David suggests swapping “I am sad” for “I’m noticing that I’m feeling sad”. The first makes it sound as if you are the feeling. Hayes makes a related point when he talks about looking at your thoughts and not just from them. A few extra words can give you room to choose.",
+      "source": 0
+    },
+    {
+      "heading": "Let values pick the next step",
+      "text": "Harris calls actions that bring you closer to the life you want toward moves, and the opposite away moves. Hard feelings can hook you into away moves. Ask what matters here and what the person you want to be would do. The feeling can come along while you do it.",
+      "source": 3
+    }
+  ],
+  "practice": "Pick a mild feeling, not your hardest one. Say “I’m noticing that I’m feeling...” and let it be there for three slow breaths. Then choose one small toward move. If a feeling is overwhelming or tied to trauma, work with a therapist or someone you trust.",
+  "exerciseId": "rain-check",
+  "videoId": "david-emotional-courage",
+  "sources": [
+    {
+      "title": "The gift and power of emotional courage | Susan David",
+      "by": "Susan David",
+      "role": "Psychologist, PhD, Harvard Medical School",
+      "url": "https://www.youtube.com/watch?v=NDQ1Mi5I4rg",
+      "kind": "video"
+    },
+    {
+      "title": "Psychological flexibility: How love turns pain into purpose | Steven Hayes | TEDxUniversityofNevada",
+      "by": "Steven Hayes",
+      "role": "Psychologist, PhD, originator of Acceptance and Commitment Therapy",
+      "url": "https://www.youtube.com/watch?v=o79_gmO5ppg",
+      "kind": "video"
+    },
+    {
+      "title": "The Struggle Switch - By Dr. Russ Harris",
+      "by": "Russ Harris",
+      "role": "Physician and psychotherapist, MBBS",
+      "url": "https://www.youtube.com/watch?v=rCp1l16GCXI",
+      "kind": "video"
+    },
+    {
+      "title": "The Choice Point: A Map for a Meaningful Life",
+      "by": "Russ Harris",
+      "role": "Physician and psychotherapist, MBBS",
+      "url": "https://www.youtube.com/watch?v=OV15x8LvwAQ",
+      "kind": "video"
+    }
+  ]
+}

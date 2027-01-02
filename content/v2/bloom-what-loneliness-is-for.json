@@ -1,0 +1,51 @@
+{
+  "id": "bloom-what-loneliness-is-for",
+  "format": "video",
+  "release": "v2",
+  "youtube": "ny26teC-4bU",
+  "seconds": 735,
+  "speaker": "Paul Bloom",
+  "credentials": "Professor of psychology, University of Toronto · Professor emeritus, Yale",
+  "channel": "TED",
+  "published": "2026-09-30",
+  "objective": "Read a lonely feeling as a signal and choose one step toward someone.",
+  "ideas": [
+    {
+      "at": 71,
+      "heading": "Being around people is not enough",
+      "text": "Solitude is one source of loneliness. You can also feel lonely next to someone when you do not feel loved, needed, respected or understood."
+    },
+    {
+      "at": 311,
+      "heading": "Loneliness can be a signal",
+      "text": "Bloom draws on neuroscientist John Cacioppo, who compared it to hunger or thirst. It can push you to accept an invitation, call a friend or repair a relationship."
+    },
+    {
+      "at": 378,
+      "heading": "Social missteps teach us",
+      "text": "We learn from getting things wrong with people. A companion that never gets bored and never needs an apology takes that lesson away."
+    },
+    {
+      "at": 583,
+      "heading": "Relief with a cost",
+      "text": "Bloom sees real value in AI company for very isolated people. For most of us, he hopes for tools we eventually outgrow in favor of people."
+    }
+  ],
+  "practice": "If you feel lonely today, ask what it is pointing to: company, understanding or a repair. Send one message that fits.",
+  "exerciseId": "name-the-feeling",
+  "sources": [
+    {
+      "title": "AI and the End of Loneliness | Paul Bloom | TED",
+      "by": "Paul Bloom",
+      "role": "TED on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=ny26teC-4bU"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "TED",
+      "kind": "guide",
+      "url": "https://www.ted.com/talks/paul_bloom_ai_and_the_end_of_loneliness"
+    }
+  ]
+}

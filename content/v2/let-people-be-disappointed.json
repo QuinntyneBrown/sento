@@ -1,0 +1,75 @@
+{
+  "id": "let-people-be-disappointed",
+  "format": "article",
+  "release": "v2",
+  "objective": "Say a short, clear no and leave the other person’s reaction with them.",
+  "exampleTitle": "The weekend favor",
+  "example": "A relative asks you to help them move on your only free day. You want to say no. You have already typed three paragraphs of reasons and two apologies. You delete them and write: I can’t help this weekend. I hope the move goes well.",
+  "ideas": [
+    {
+      "heading": "Disappointment is not harm",
+      "text": "Jefferson Fisher, a trial lawyer who teaches communication, says that disappointing people does not make you a bad person. If you are always managing what everyone else expects, you can lose sight of what you want. Someone can be let down by your answer and still be all right. So can you.",
+      "source": 1
+    },
+    {
+      "heading": "Expect the feeling afterward",
+      "text": "Fisher points out that the feeling after the no is often harder than the no itself. You may feel guilty or want to take it back. That feeling does not prove that you chose wrong. Give it some time before you change your answer.",
+      "source": 1
+    },
+    {
+      "heading": "Use fewer words",
+      "text": "It is tempting to explain until the other person agrees with you. Fisher says that giving too many reasons weakens a boundary and turns your no into a negotiation. Each reason is something the other person can try to solve. A short, warm sentence is easier to say and harder to argue with.",
+      "source": 2
+    },
+    {
+      "heading": "Leave their mood with them",
+      "text": "Someone else’s bad mood can quickly become yours. Fisher suggests separating a person’s tone from what is true in their message. He also talks about protecting your own presence instead of trying to fix their problems. You can care that someone is upset without making it your job to change how they feel.",
+      "source": 3
+    },
+    {
+      "heading": "Say what you will do",
+      "text": "In Fisher’s conversation with clinical psychologist Henry Cloud, a boundary is not a rule for the other person. It is a decision about what you will do if a line is crossed. For example, you might decide to end a call when the shouting starts. That part is in your hands. If someone’s reaction could put you in danger, put safety first and get support.",
+      "source": 4
+    }
+  ],
+  "practice": "Choose a small request you would like to decline. Write your answer in one or two sentences with no list of reasons. Send it, then wait an hour before you add anything.",
+  "exerciseId": "set-a-boundary",
+  "videoId": "fisher-disappoint-more-people",
+  "sources": [
+    {
+      "title": "You Need to Disappoint More People",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=V3hvD_7FAK8",
+      "kind": "video"
+    },
+    {
+      "title": "You Need to Disappoint More People (episode page)",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.jeffersonfisher.com/podcast/you-need-to-disappoint-more-people",
+      "kind": "guide"
+    },
+    {
+      "title": "Why People Ignore Your Boundaries",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.jeffersonfisher.com/podcast/why-people-ignore-your-boundaries",
+      "kind": "guide"
+    },
+    {
+      "title": "This Is Why Emotional People Hijack Conversations",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.jeffersonfisher.com/podcast/people-hijack-conversations",
+      "kind": "guide"
+    },
+    {
+      "title": "Clinical Psychologist: How To Set Boundaries ft. Dr. Henry Cloud",
+      "by": "Henry Cloud and Jefferson Fisher",
+      "role": "Clinical psychologist; trial lawyer and communication teacher",
+      "url": "https://www.jeffersonfisher.com/podcast/dr-henry-cloud",
+      "kind": "guide"
+    }
+  ]
+}

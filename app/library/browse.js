@@ -1,4 +1,5 @@
 import { icon, node } from '../view.js';
+import { thumbnail } from '../watch.js';
 import { sequences } from '../sequences.mjs';
 
 const main = document.querySelector('main');
@@ -16,7 +17,7 @@ const formats = { article: 'Article', exercise: 'Exercise', video: 'Video', guid
 function validIndex({ release, topics, cards }) {
   const text = value => typeof value === 'string' && value.trim().length > 0;
   const id = value => text(value) && /^[a-z0-9-]+$/.test(value);
-  if (!id(release) || !topics || typeof topics !== 'object' || Array.isArray(topics) || Object.keys(topics).length !== 5 ||
+  if (!id(release) || !topics || typeof topics !== 'object' || Array.isArray(topics) || Object.keys(topics).length < 5 ||
       !Object.entries(topics).every(([key, label]) => id(key) && text(label))) return false;
   return Array.isArray(cards) && new Set(cards.map(card => card.id)).size === cards.length &&
     cards.every(card => id(card.id) && text(card.title) && text(card.summary) &&
@@ -46,7 +47,12 @@ function resourceLink(card, topics, release) {
   const footer = document.createElement('span');
   footer.className = 'row between';
   footer.append(formats[card.format] + ' · ' + card.minutes + ' min', icon('arrow'));
-  link.append(tags, title, footer);
+  if (card.youtube) {
+    const picture = node('span', '', 'watch-thumb');
+    picture.append(thumbnail(card.youtube));
+    link.append(picture);
+  }
+  link.append(tags, title, ...card.speaker ? [node('span', card.speaker, 'byline')] : [], footer);
   return link;
 }
 
@@ -72,16 +78,18 @@ function showLibrary(catalog, appliedQuery) {
   })));
   filters.replaceChildren();
   main.toggleAttribute('data-catalogue-empty', !cards.length);
-  cards.sort((a, b) => a.title.localeCompare(b.title, 'en') || (a.id < b.id ? -1 : 1));
+  // Dated videos lead, newest first. Everything else follows by title.
+  cards.sort((a, b) => (b.published ?? '').localeCompare(a.published ?? '') || a.title.localeCompare(b.title, 'en') || (a.id < b.id ? -1 : 1));
 
   const index = cards.map(card => ({
     id: keyOf(card),
-    fields: [card.title, card.summary, ...card.topics.map(key => topics[key])]
-      .map(field => field.toLowerCase()),
+    fields: [card.title, card.summary, ...card.topics.map(key => topics[key]), card.speaker, card.channel]
+      .filter(Boolean).map(field => field.toLowerCase()),
   }));
   const input = form.querySelector('input');
   let searchIds = null;
   let selected = '';
+  const refine = refinements(cards, () => select(selected));
 
   function pageButton(label, topic, target) {
     const button = document.createElement('button');
@@ -99,7 +107,7 @@ function showLibrary(catalog, appliedQuery) {
     heading.textContent = topics[topic] || 'Find a lesson';
     press(topic);
     const matches = cards.filter(card =>
-      (!topic || card.topics.includes(topic)) && (!searchIds || searchIds.has(keyOf(card))));
+      (!topic || card.topics.includes(topic)) && refine.allows(card) && (!searchIds || searchIds.has(keyOf(card))));
     const position = matches.findIndex(card => keyOf(card) === trigger);
     const lastPage = Math.max(0, Math.ceil(matches.length / pageSize) - 1);
     page = position >= 0 ? Math.floor(position / pageSize) : Math.min(page, lastPage);
@@ -109,16 +117,16 @@ function showLibrary(catalog, appliedQuery) {
       ? `${start + 1}–${start + visible.length} of ${matches.length.toLocaleString('en')} results`
       : matches.length + (matches.length === 1 ? ' result' : ' results');
 
-    history.replaceState({ topic, page, searchIds, trigger }, '');
+    history.replaceState({ topic, page, searchIds, trigger, ...refine.chosen }, '');
     grid.replaceChildren();
-    document.querySelector('#empty').hidden = matches.length > 0 || !searchIds;
-    if (!matches.length && !searchIds) grid.textContent = 'No lessons here yet. Choose another topic.';
+    document.querySelector('#empty').hidden = matches.length > 0 || !(searchIds || refine.active());
+    if (!matches.length && !searchIds && !refine.active()) grid.textContent = 'No lessons here yet. Choose another topic.';
     let target = count;
     for (const card of visible) {
       const link = resourceLink(card, topics, release);
       link.onclick = event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        history.replaceState({ topic, page, searchIds, trigger: keyOf(card) }, '');
+        history.replaceState({ topic, page, searchIds, trigger: keyOf(card), ...refine.chosen }, '');
         window.navigation?.updateCurrentEntry({ state: { destination: link.href } });
       };
       if (keyOf(card) === trigger) target = link;
@@ -164,11 +172,13 @@ function showLibrary(catalog, appliedQuery) {
     input.value = '';
     input.placeholder = 'Try “feeling”';
     searchIds = null;
+    refine.choose();
     select('');
     input.focus();
   };
   function restore() {
     const { topic, page, trigger, searchIds: saved } = history.state ?? {};
+    refine.choose(history.state ?? {});
     searchIds = appliedQuery === undefined
       ? (saved instanceof Set ? saved : null) : matches(appliedQuery);
     if (searchIds && !input.value) input.placeholder = 'Search again or clear filters';
@@ -180,6 +190,56 @@ function showLibrary(catalog, appliedQuery) {
   window.onpageshow = event => {
     if (event.persisted) restore();
   };
+}
+
+// A library with named experts can be narrowed by format and by person.
+function refinements(cards, changed) {
+  document.querySelector('.refine')?.remove();
+  const count = new Map();
+  for (const name of cards.flatMap(card => speakers(card))) count.set(name, (count.get(name) ?? 0) + 1);
+  const chosen = { format: '', expert: '' };
+  const allows = card => (!chosen.format || card.format === chosen.format) &&
+    (!chosen.expert || speakers(card).includes(chosen.expert));
+  const active = () => !!(chosen.format || chosen.expert);
+  if (!count.size) return { chosen, allows, active, choose() {} };
+
+  const group = node('div', '', 'row');
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-label', 'Formats');
+  const plural = { video: 'Videos', article: 'Articles', exercise: 'Exercises', guide: 'Guided plans' };
+  for (const [value, label] of [['', 'All formats'], ...Object.entries(plural)]) {
+    const button = node('button', label);
+    button.type = 'button';
+    button.value = value;
+    button.onclick = () => { choose({ ...chosen, format: value }); changed(); };
+    group.append(button);
+  }
+  const label = node('label', 'Expert');
+  const list = node('select');
+  list.append(new Option('Every expert', ''), ...[...count].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'en'))
+    .map(([name, total]) => new Option(`${name} (${total})`, name)));
+  list.onchange = () => { choose({ ...chosen, expert: list.value }); changed(); };
+  label.append(list);
+  const box = node('div', '', 'row between refine');
+  box.append(group, label);
+  filters.after(box);
+
+  function choose({ format = '', expert = '' } = {}) {
+    chosen.format = Object.hasOwn(plural, format) ? format : '';
+    chosen.expert = count.has(expert) ? expert : '';
+    list.value = chosen.expert;
+    for (const button of group.children) {
+      const active = button.value === chosen.format;
+      button.setAttribute('aria-pressed', String(active));
+      button.className = active ? 'active' : 'outline';
+    }
+  }
+  choose();
+  return { chosen, allows, active, choose };
+}
+
+function speakers(card) {
+  return card.speaker ? card.speaker.split(' & ') : [];
 }
 
 function press(topic) {
@@ -264,4 +324,7 @@ async function load(appliedQuery, topic) {
   }
 }
 
+// A link can open the library on one format. The address then returns to the library's own.
+const opened = new URLSearchParams(location.search).get('format');
+if (opened) history.replaceState({ format: opened }, '', '/explore');
 load();

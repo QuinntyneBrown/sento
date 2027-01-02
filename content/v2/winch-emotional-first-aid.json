@@ -1,0 +1,51 @@
+{
+  "id": "winch-emotional-first-aid",
+  "format": "video",
+  "release": "v2",
+  "youtube": "F2hc2FLOdhI",
+  "seconds": 1048,
+  "speaker": "Guy Winch",
+  "credentials": "Licensed psychologist, PhD · Author of Emotional First Aid",
+  "channel": "TED",
+  "published": "2015-02-16",
+  "objective": "Spot an emotional injury early and choose one caring response to it.",
+  "ideas": [
+    {
+      "at": 103,
+      "heading": "We care for teeth, not minds",
+      "text": "Even a small child knows to cover a cut. Winch says few of us learn what to do about failure, rejection or loneliness, which can also get worse if ignored."
+    },
+    {
+      "at": 337,
+      "heading": "Loneliness bends what you see",
+      "text": "Loneliness can make you believe people care about you less than they do. It can also make you afraid to reach out."
+    },
+    {
+      "at": 517,
+      "heading": "Watch how you react to failure",
+      "text": "After a setback, your mind may tell you that you cannot do it. If you believe that, you may stop trying too soon."
+    },
+    {
+      "at": 722,
+      "heading": "Do not add to a rejection",
+      "text": "After being rejected, we often list our own faults. Winch suggests treating yourself with the compassion you would expect from a good friend."
+    },
+    {
+      "at": 807,
+      "heading": "Break the replay",
+      "text": "Going over an upsetting event again and again can become a habit. Winch says even two minutes of focusing on something else can break the urge in that moment."
+    }
+  ],
+  "practice": "When you notice yourself replaying something upsetting, put your full attention on a different task for two minutes. Repeat when the urge comes back.",
+  "quote": "you can’t treat a psychological wound if you don’t even know you’re injured",
+  "exerciseId": "self-compassion-break",
+  "sources": [
+    {
+      "title": "How to practice emotional first aid | Guy Winch | TED",
+      "by": "Guy Winch",
+      "role": "TED on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=F2hc2FLOdhI"
+    }
+  ]
+}

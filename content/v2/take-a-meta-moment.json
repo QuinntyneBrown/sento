@@ -1,0 +1,54 @@
+{
+  "id": "take-a-meta-moment",
+  "format": "article",
+  "release": "v2",
+  "objective": "Use four steps to respond in a way that matches who you want to be.",
+  "exampleTitle": "The message at 9 p.m.",
+  "example": "A message arrives late in the evening: we need to redo this. Your face gets hot and you start typing. You stop and put the phone down for a minute. You want to be someone who is direct and fair. You write: I can look at this tomorrow morning. Can you tell me which part is not working?",
+  "ideas": [
+    {
+      "heading": "Sense the shift",
+      "text": "Marc Brackett created the Meta-Moment with psychoanalyst Robin Stern. It begins when you notice you have been activated or caught off guard. You may feel it in your thinking, your body or both. An urge to say or do something you might regret is a good clue, so learn what that urge is like for you.",
+      "source": 1
+    },
+    {
+      "heading": "Stop or pause",
+      "text": "Step back and breathe, then breathe again. You might count, or take a walk around the block. Brackett’s point is that clear thinking is hard while your emotional temperature is high. This step does not solve the problem, but it gives you room to think and keeps a passing feeling from making a lasting decision.",
+      "source": 1
+    },
+    {
+      "heading": "See your best self",
+      "text": "Think of a few adjectives for the person you want to be, or picture an image that reminds you. Ask how you want to be seen, talked about and experienced. Brackett says this moves your attention away from the trigger and back to your values. If words do not come easily, he suggests an object, like the small figure a school principal he knows keeps on her desk.",
+      "source": 1
+    },
+    {
+      "heading": "Your best self can be firm",
+      "text": "This is not about being nice at any cost. Brackett says your best self should not be a doormat. It should protect your dignity and the other person’s, and sometimes that calls for being strong and assertive. It can also look different in each role, so the way you joke on stage may not suit a tired evening at home.",
+      "source": 0
+    },
+    {
+      "heading": "Strategize, act, then look back",
+      "text": "Choose a response that lines up with your best self, such as a break, a walk or a steadying phrase. Afterwards, ask what worked and what set you off. Brackett admits that he still misses the moment at times, especially when he is tired. Then the work is to apologize without excuses, repair, and plan for next time.",
+      "source": 0
+    }
+  ],
+  "practice": "Choose one situation that often sets you off. Write three words for how you want to be in it, and one thing you will do to pause. Read them just before the next time it is likely to happen. Afterwards, take a minute to note what you did and what you would change. If you missed the pause this time, you have still learned something about what sets you off.",
+  "exerciseId": "meta-moment",
+  "videoId": "brackett-meta-moment-step-by-step",
+  "sources": [
+    {
+      "title": "Why Being Your Best Self Doesn't Mean Being Nice | Marc Brackett",
+      "by": "Marc Brackett",
+      "role": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+      "url": "https://www.youtube.com/watch?v=qApiiRyPhjs",
+      "kind": "video"
+    },
+    {
+      "title": "Feel like you’re about to lose it? It could be a good time for a Meta-Moment",
+      "by": "Marc Brackett",
+      "role": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+      "url": "https://www.ted.com/ideas/feel-like-youre-about-to-lose-it-it-could-be-a-good-time-for-a-meta-moment/",
+      "kind": "guide"
+    }
+  ]
+}

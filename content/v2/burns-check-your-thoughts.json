@@ -1,0 +1,50 @@
+{
+  "id": "burns-check-your-thoughts",
+  "format": "video",
+  "release": "v2",
+  "youtube": "H1T5uMeYv9Q",
+  "seconds": 1077,
+  "speaker": "David Burns",
+  "credentials": "Psychiatrist, MD · Author of Feeling Good",
+  "channel": "TEDx Talks",
+  "published": "2014-09-05",
+  "objective": "Write down a harsh thought and look for evidence on both sides of it.",
+  "ideas": [
+    {
+      "at": 175,
+      "heading": "A cognition is just a thought",
+      "text": "Burns introduces cognitive therapy, developed by Aaron Beck. Its starting point is that the messages you give yourself shape how you feel."
+    },
+    {
+      "at": 264,
+      "heading": "Look for common distortions",
+      "text": "Thoughts in low moods often follow familiar patterns. He names all-or-nothing thinking, overgeneralization, should statements and self-blame."
+    },
+    {
+      "at": 421,
+      "heading": "Examine the evidence",
+      "text": "Burns tells of a patient who believed she had never accomplished anything. Beck’s suggestion was to check whether that was true by listing what she had done."
+    },
+    {
+      "at": 509,
+      "heading": "The facts can surprise you",
+      "text": "Her list included getting her children out of Nazi Germany and speaking five languages. Seeing it on paper, she said her old belief no longer made sense."
+    },
+    {
+      "at": 870,
+      "heading": "Use the tool on yourself",
+      "text": "When his newborn son was in intensive care, Burns wrote down his own frightened thoughts. He noticed he was predicting a future that no doctor had told him about."
+    }
+  ],
+  "practice": "Write down one harsh thought about yourself. Then list several facts that do not fit it.",
+  "exerciseId": "catch-the-thought",
+  "sources": [
+    {
+      "title": "Feeling good | David Burns | TEDxReno",
+      "by": "David Burns",
+      "role": "TEDx Talks on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=H1T5uMeYv9Q"
+    }
+  ]
+}

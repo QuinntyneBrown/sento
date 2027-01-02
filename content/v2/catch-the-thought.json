@@ -1,0 +1,42 @@
+{
+  "id": "catch-the-thought",
+  "format": "exercise",
+  "release": "v2",
+  "title": "Catch the thought",
+  "skill": "Notice patterns",
+  "minutes": 5,
+  "purpose": "Putting a thought on paper gives you a chance to check it before you act on it.",
+  "actions": [
+    "Think of a recent moment when your mood dropped. Write what happened in one sentence, facts only.",
+    "Write the thought that hurt the most, in the words you used in your head.",
+    "Look for a trap: all-or-nothing, one event becoming always, a should, or blaming yourself for everything.",
+    "List facts that support the thought. Then list facts that do not fit it.",
+    "Write a fairer sentence that takes both lists into account.",
+    "If you keep arguing with it, say maybe, maybe not, and go back to your day."
+  ],
+  "finish": "Finish when you have a fairer sentence written down, or have chosen to let the thought be.",
+  "prompt": "What would you say to a friend who told you this thought?",
+  "sources": [
+    {
+      "title": "Feeling good | David Burns | TEDxReno",
+      "by": "David Burns",
+      "role": "Psychiatrist, MD · Author of Feeling Good",
+      "url": "https://www.youtube.com/watch?v=H1T5uMeYv9Q",
+      "kind": "video"
+    },
+    {
+      "title": "Emotional Reasoning- The Cognitive Distortion that Makes You Emotionally Reactive – Anxiety 18/30",
+      "by": "Emma McAdam",
+      "role": "Licensed marriage and family therapist · Therapy in a Nutshell",
+      "url": "https://therapyinanutshell.com/emotional-reasoning/",
+      "kind": "guide"
+    },
+    {
+      "title": "Overthinking and Intrusive Thoughts - 6 Phrases to get Unstuck from Overthinking and Uncertainty",
+      "by": "Emma McAdam",
+      "role": "Licensed marriage and family therapist · Therapy in a Nutshell",
+      "url": "https://www.youtube.com/watch?v=8Ws8_Y_PQ8E",
+      "kind": "video"
+    }
+  ]
+}

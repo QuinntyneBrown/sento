@@ -1,0 +1,56 @@
+{
+  "id": "davidson-five-minutes-and-everyday-moments",
+  "format": "video",
+  "release": "v2",
+  "youtube": "hlOA8ObQJXo",
+  "seconds": 9825,
+  "speaker": "Richard Davidson",
+  "credentials": "Psychologist, PhD · Professor of psychology and psychiatry, University of Wisconsin–Madison",
+  "channel": "Andrew Huberman",
+  "published": "2026-03-16",
+  "objective": "Try a five-minute practice and attach a moment of appreciation to a daily task.",
+  "ideas": [
+    {
+      "at": 2130,
+      "heading": "The best practice is one you do",
+      "text": "Davidson suggests five minutes a day for 30 days, sitting or while doing something active. His trials with beginners found less stress and anxiety on average."
+    },
+    {
+      "at": 2791,
+      "heading": "A busy mind is not failure",
+      "text": "Many people feel more anxious in the first week. He tells them they are doing it right, because they are noticing how busy the mind already is."
+    },
+    {
+      "at": 3167,
+      "heading": "Know what your mind is doing",
+      "text": "Think of reading a page and realizing you took in nothing. The moment you notice is meta-awareness, and he says it can be trained."
+    },
+    {
+      "at": 4893,
+      "heading": "Pair appreciation with a meal",
+      "text": "When he sits down to eat, he takes 30 to 90 seconds to think about everyone who helped bring the food to his plate. It fits into something he already does."
+    },
+    {
+      "at": 8139,
+      "heading": "Borrow someone else’s view",
+      "text": "In a difficult situation, imagine how a very different person would see it. It can loosen your grip on your own version of events."
+    }
+  ],
+  "practice": "At your next meal, take 30 seconds before you eat to think about the people who made it possible.",
+  "exerciseId": "body-scan",
+  "sources": [
+    {
+      "title": "Science-Based Meditation Tools to Improve Your Brain & Health | Dr. Richard Davidson",
+      "by": "Richard Davidson",
+      "role": "Andrew Huberman on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=hlOA8ObQJXo"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "Andrew Huberman",
+      "kind": "guide",
+      "url": "https://www.hubermanlab.com/episode/science-based-meditation-tools-to-improve-your-brain-and-health-richard-davidson"
+    }
+  ]
+}

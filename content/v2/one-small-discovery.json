@@ -1,0 +1,34 @@
+{
+  "id": "one-small-discovery",
+  "format": "exercise",
+  "release": "v2",
+  "title": "One small discovery",
+  "skill": "Reflection",
+  "minutes": 4,
+  "purpose": "Learn one useful thing about yourself without going in circles.",
+  "actions": [
+    "Think of one moment from today that stayed with you. Describe it in one sentence.",
+    "Write the why question you have been asking about it.",
+    "Rewrite the question so it starts with what. For example: what was happening just before I felt this?",
+    "Answer the new question in two or three sentences. Stick to what you saw, felt or did.",
+    "Finish this sentence: one small thing I noticed is..."
+  ],
+  "finish": "Finish when you have written one sentence that starts with: one small thing I noticed is.",
+  "prompt": "What did the new question show you that the old one did not?",
+  "sources": [
+    {
+      "title": "Increase your self-awareness with one simple fix | Tasha Eurich | TEDxMileHigh",
+      "by": "Tasha Eurich",
+      "role": "Organizational psychologist, PhD",
+      "url": "https://www.youtube.com/watch?v=tGdsOXZpyWE",
+      "kind": "video"
+    },
+    {
+      "title": "What Self-Awareness Really Is (and How to Cultivate It)",
+      "by": "Tasha Eurich",
+      "role": "Organizational psychologist, PhD; Harvard Business Review",
+      "url": "https://hbr.org/2018/01/what-self-awareness-really-is-and-how-to-cultivate-it",
+      "kind": "guide"
+    }
+  ]
+}

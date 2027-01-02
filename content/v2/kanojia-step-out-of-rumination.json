@@ -1,0 +1,51 @@
+{
+  "id": "kanojia-step-out-of-rumination",
+  "format": "video",
+  "release": "v2",
+  "youtube": "tfbM6vYsW9g",
+  "seconds": 1603,
+  "speaker": "Alok Kanojia",
+  "credentials": "Psychiatrist, MD · Co-founder, Healthy Gamer",
+  "channel": "HealthyGamerGG",
+  "published": "2025-09-04",
+  "objective": "Notice when you are replaying a problem, settle the feeling first, and choose one concrete step.",
+  "ideas": [
+    {
+      "at": 341,
+      "heading": "Replaying turns the volume up",
+      "text": "Going over something again and again can make a sad or angry feeling stronger and longer. One bad moment can keep hurting well after it ends."
+    },
+    {
+      "at": 628,
+      "heading": "Beware the sweeping verdict",
+      "text": "The mind can turn several separate events into one big conclusion, such as I am a loser. Kanojia points out that a verdict like that gives you nothing to act on."
+    },
+    {
+      "at": 1256,
+      "heading": "Settle the feeling first",
+      "text": "Looping can feel like problem solving, but Kanojia says it does that job badly. Calm the feeling first, then come back to the problem."
+    },
+    {
+      "at": 1332,
+      "heading": "Pick a small, concrete step",
+      "text": "Think in specific actions. A step can be worth taking if it moves you the right way, even when it will not fix everything."
+    },
+    {
+      "at": 1486,
+      "heading": "Ask what thought comes next",
+      "text": "Step back and watch the chain of thoughts. Keep asking your mind what is next, without arguing with any of the answers."
+    }
+  ],
+  "practice": "When you catch a loop, ask okay brain, what thought is next, a few times. Once you feel calmer, choose one small action.",
+  "quote": "Okay, brain, what thought is next?",
+  "exerciseId": "catch-the-thought",
+  "sources": [
+    {
+      "title": "Why Overthinkers Make No Progress (Rumination)",
+      "by": "Alok Kanojia",
+      "role": "HealthyGamerGG on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=tfbM6vYsW9g"
+    }
+  ]
+}

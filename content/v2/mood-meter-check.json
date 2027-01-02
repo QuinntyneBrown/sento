@@ -1,0 +1,41 @@
+{
+  "id": "mood-meter-check",
+  "format": "exercise",
+  "release": "v2",
+  "title": "Mood meter check",
+  "skill": "Name emotions",
+  "minutes": 2,
+  "purpose": "Use two quick ratings to locate how you feel before you look for a word.",
+  "actions": [
+    "Rate how pleasant you feel right now, from minus five to plus five.",
+    "Rate your energy from minus five to plus five. Check your heart, your breathing, and how heavy or light you feel.",
+    "Find your color. Red is high energy, unpleasant. Blue is low, unpleasant. Yellow is high, pleasant. Green is low, pleasant.",
+    "Pick one word that fits that spot.",
+    "Ask what put you there, and whether you want to stay or shift."
+  ],
+  "finish": "Finish when you have two numbers, a color, one word and one cause.",
+  "prompt": "Which color do you visit most, and what tends to take you there?",
+  "sources": [
+    {
+      "title": "Marc Brackett on Emotional Intelligence and the Mood Meter, Part 1",
+      "by": "Marc Brackett",
+      "role": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+      "url": "https://www.youtube.com/watch?v=d36ksgP72Z4",
+      "kind": "video"
+    },
+    {
+      "title": "‘There’s No Such Thing as Bad Emotions’ and Other Truths Students Need to Know",
+      "by": "Marc Brackett",
+      "role": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+      "url": "https://www.edweek.org/leadership/opinion-theres-no-such-thing-as-bad-emotions-and-other-truths-students-need-to-know/2022/12",
+      "kind": "guide"
+    },
+    {
+      "title": "The How We Feel App: Helping Emotions Work for Us, Not Against Us",
+      "by": "Megan Happ, Erin Brough, Nicole Elbertson and Marc A. Brackett",
+      "role": "Yale School of Medicine news article",
+      "url": "https://medicine.yale.edu/news-article/the-how-we-feel-app-helping-emotions-work-for-us-not-against-us/",
+      "kind": "guide"
+    }
+  ]
+}

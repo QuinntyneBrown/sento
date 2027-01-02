@@ -1,0 +1,51 @@
+{
+  "id": "brackett-five-emotion-skills",
+  "format": "video",
+  "release": "v2",
+  "youtube": "t8UhRBwmvd4",
+  "seconds": 1049,
+  "speaker": "Marc Brackett",
+  "credentials": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+  "channel": "TEDx Talks",
+  "published": "2011-10-02",
+  "objective": "List the five emotion skills and pick the one you want to practice.",
+  "ideas": [
+    {
+      "at": 137,
+      "heading": "Finding the word is hard",
+      "text": "Brackett asks the audience for the exact word for how they feel, and many struggle. He says most of us rely on just a few words."
+    },
+    {
+      "at": 295,
+      "heading": "Start by recognizing",
+      "text": "The first skill is noticing emotion in yourself and others. He shows it by reading the faces in the room and wondering if the interest is real."
+    },
+    {
+      "at": 322,
+      "heading": "Understand and label",
+      "text": "Next, ask what caused the feeling and what may follow from it. Then choose a word that describes it."
+    },
+    {
+      "at": 351,
+      "heading": "Notice your rules for showing it",
+      "text": "We all carry rules about sharing feelings. His brother texted him before the talk, asking him not to mention the family."
+    },
+    {
+      "at": 378,
+      "heading": "Build more strategies",
+      "text": "The last skill is regulating, which means having ways to manage what you feel. Most of us would like more of them."
+    }
+  ],
+  "practice": "Pick one feeling from today and take it through all five steps: notice it, find the cause, name it, decide how to show it, choose a strategy.",
+  "quote": "We all have rules.",
+  "exerciseId": "mood-meter-check",
+  "sources": [
+    {
+      "title": "TEDxGoldenGateED - Marc Brackett",
+      "by": "Marc Brackett",
+      "role": "TEDx Talks on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=t8UhRBwmvd4"
+    }
+  ]
+}

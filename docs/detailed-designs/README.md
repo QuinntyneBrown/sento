@@ -1,12 +1,13 @@
 # Sento detailed designs
 
-Proposed architecture for the [project brief](../project-brief.md), [L1 outcomes](../specs/L1.md) and [L2 criteria](../specs/L2.md). Each feature owns its listed criteria. Dependencies identify integration points. The 85 cases describe future tests.
+Proposed architecture for the [project brief](../project-brief.md), [L1 outcomes](../specs/L1.md) and [L2 criteria](../specs/L2.md). Each feature owns its listed criteria. Dependencies identify integration points. The 91 cases describe future tests.
 
 | Parent | Feature | Requirements | Cases |
 | --- | --- | --- | ---: |
 | `L1-001` | [Find learning material](discovery/find-material/README.md) | `L2-001`, `L2-002`, `L2-003` | 9 |
 | `L1-002` | [Practice a skill](learning/practice-a-skill/README.md) | `L2-004`, `L2-005` | 6 |
 | `L1-003` | [Watch a lesson](learning/watch-a-lesson/README.md) | `L2-006`, `L2-007` | 6 |
+| `L1-002` | [Expert library](learning/expert-library/README.md) | `L2-026` | 6 |
 | `L1-004` | [Follow a guided plan](learning/follow-a-plan/README.md) | `L2-008`, `L2-009` | 7 |
 | `L1-005` | [Manage a personal plan](practice/manage-a-plan/README.md) | `L2-010`, `L2-011`, `L2-012` | 10 |
 | `L1-006` | [Control personal data](privacy/control-personal-data/README.md) | `L2-013`, `L2-014`, `L2-015` | 12 |
@@ -62,4 +63,4 @@ Non-browser tests in the same suite use runner fixtures without a page where a b
 
 ## Design verification
 
-The index maps 11 outcomes to 25 detailed requirements. Each requirement owns one sequence diagram and each feature adds three C4 views and a class diagram. The requirement tables retain the imperative wording of the source. L2-013 through L2-015 constrain all data handling. L2-017 through L2-021 apply to every relevant view. L2-024 and L2-025 govern implementation evidence.
+The index maps 11 outcomes to 26 detailed requirements. Each requirement owns one sequence diagram and each feature adds three C4 views and a class diagram. The requirement tables retain the imperative wording of the source. L2-013 through L2-015 constrain all data handling. L2-017 through L2-021 apply to every relevant view. L2-024 and L2-025 govern implementation evidence.

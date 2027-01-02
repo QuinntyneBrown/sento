@@ -1,0 +1,68 @@
+{
+  "id": "patterns",
+  "format": "article",
+  "release": "v2",
+  "objective": "Name the trigger, behavior and reward in one habit you would like to change.",
+  "exampleTitle": "The evening scroll",
+  "example": "You close your laptop after a hard day and feel a knot in your stomach. Without deciding to, you pick up your phone. Forty minutes later the knot is still there, and now you are tired as well. Tomorrow evening, the same thing happens.",
+  "ideas": [
+    {
+      "heading": "Every habit has three parts",
+      "text": "Psychiatrist Judson Brewer describes habits as a loop of trigger, behavior and reward. Something happens, you do something, and it feels good or takes away something bad, so your brain remembers the sequence and repeats it. In the evening scroll, the trigger is the knot in your stomach and the behavior is picking up the phone. The reward is a short break from the feeling.",
+      "source": 0
+    },
+    {
+      "heading": "Worry can be the behavior",
+      "text": "Not every loop ends in something you do with your hands. Brewer explains that a stressful thought can trigger more worried thoughts, and then worrying becomes the habit. It may feel like you are getting somewhere, yet it leaves you more wound up. If you cannot find the behavior in your loop, check whether it was thinking.",
+      "source": 1
+    },
+    {
+      "heading": "Curiosity does more than force",
+      "text": "Brewer says that the part of the brain we use for self-control goes offline when we are stressed. That is why promising to try harder often fails on a hard day. He suggests getting curious instead, by asking what the urge feels like in your body and watching it change. An urge is easier to sit with when you see it as tightness or restlessness that comes and goes.",
+      "source": 0
+    },
+    {
+      "heading": "Check what you really got",
+      "text": "This step is easy to skip. In his Habit Mapper guide, Brewer asks you to notice how you feel afterward and not to guess. Did the scroll help, or are you just more tired? Seeing the real result, without scolding yourself for it, is what makes an old habit less appealing.",
+      "source": 2
+    },
+    {
+      "heading": "What the research can tell us",
+      "text": "Brewer and his colleagues tested mindfulness training with 88 adults who wanted to stop smoking. After 17 weeks, 31 percent of that group were not smoking, compared with 6 percent in a standard program. It was a small first trial about smoking, so it does not prove that the same approach works for every habit.",
+      "source": 3
+    }
+  ],
+  "practice": "Choose one small habit and watch it for three days. Each time, write down what came just before, what you did and how you felt ten minutes later. Then read your notes together and look for what repeats.",
+  "exerciseId": "map-a-habit-loop",
+  "videoId": "brewer-break-habit-with-curiosity",
+  "sources": [
+    {
+      "title": "A Simple Way to Break a Bad Habit | Judson Brewer | TED",
+      "by": "Judson Brewer",
+      "role": "Psychiatrist, MD, PhD · Habit and mindfulness researcher",
+      "url": "https://www.youtube.com/watch?v=-moW9jvvMr4",
+      "kind": "video"
+    },
+    {
+      "title": "The Habit Loop - Anxiety",
+      "by": "Judson Brewer",
+      "role": "Psychiatrist, MD, PhD · Habit and mindfulness researcher",
+      "url": "https://www.youtube.com/watch?v=zPw3BbHLHoM",
+      "kind": "video"
+    },
+    {
+      "title": "Free Habit Mapper PDF — Map Your Habits for Change",
+      "by": "Judson Brewer",
+      "role": "Psychiatrist, MD, PhD · Habit and mindfulness researcher",
+      "url": "https://drjud.com/mapmyhabit/",
+      "kind": "guide"
+    },
+    {
+      "title": "Mindfulness training for smoking cessation: Results from a randomized controlled trial",
+      "by": "Judson Brewer and colleagues",
+      "role": "Drug and Alcohol Dependence, 2011",
+      "url": "https://doi.org/10.1016/j.drugalcdep.2011.05.027",
+      "kind": "study"
+    }
+  ]
+}

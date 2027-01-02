@@ -210,6 +210,34 @@
       "route": "/lesson/:id"
     },
     {
+      "id": "watch",
+      "title": "Expert video",
+      "kind": "page",
+      "requirements": [
+        "L2-013",
+        "L2-015",
+        "L2-017",
+        "L2-018",
+        "L2-019",
+        "L2-020",
+        "L2-026"
+      ],
+      "states": [
+        "default",
+        "playing",
+        "offline",
+        "mobile",
+        "library"
+      ],
+      "references": {},
+      "not_applicable": {
+        "empty": "This is a single resource. A missing record uses the article error view.",
+        "loading": "The article loading view applies.",
+        "error": "The offline state covers an unreachable player."
+      },
+      "route": "/lesson/:id"
+    },
+    {
       "id": "guides",
       "title": "Guided plans",
       "kind": "page",

@@ -1,0 +1,3433 @@
+{
+  "release": "v2",
+  "topics": {
+    "emotions": "Name emotions",
+    "patterns": "Notice patterns",
+    "empathy": "Practice empathy",
+    "regulate": "Self-regulation",
+    "reflect": "Reflection",
+    "communicate": "Hard conversations"
+  },
+  "featured": [
+    "brackett-observe-dont-absorb",
+    "fisher-disappoint-more-people",
+    "brooks-ask-better-questions",
+    "brackett-find-the-right-word",
+    "fisher-stop-getting-defensive",
+    "huberman-tools-for-stress"
+  ],
+  "cards": [
+    {
+      "id": "answer-a-rude-comment",
+      "title": "Answering insults and rude comments",
+      "summary": "Calm replies for remarks that catch you off guard.",
+      "format": "article",
+      "topics": [
+        "communicate",
+        "regulate"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/answer-a-rude-comment.json"
+    },
+    {
+      "id": "be-direct-without-overexplaining",
+      "title": "Be direct without overexplaining",
+      "summary": "How to say the point first and let it stand.",
+      "format": "article",
+      "topics": [
+        "communicate"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/be-direct-without-overexplaining.json"
+    },
+    {
+      "id": "body-cues",
+      "title": "From body cue to the right word",
+      "summary": "Use your body’s signals and a few simple questions to name what you feel.",
+      "format": "article",
+      "topics": [
+        "emotions"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/body-cues.json"
+    },
+    {
+      "id": "calm-with-high-conflict",
+      "title": "Stay steady with high-conflict people",
+      "summary": "Keep your footing when someone stays angry and blames others.",
+      "format": "article",
+      "topics": [
+        "communicate",
+        "regulate"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/calm-with-high-conflict.json"
+    },
+    {
+      "id": "check-the-thought",
+      "title": "Check a thought before you believe it",
+      "summary": "Feelings are real, but the thoughts behind them are worth checking.",
+      "format": "article",
+      "topics": [
+        "patterns",
+        "reflect"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/check-the-thought.json"
+    },
+    {
+      "id": "choose-a-regulation-strategy",
+      "title": "Choose a strategy that fits the feeling",
+      "summary": "Build a small set of strategies, including reappraisal, and match them to the moment.",
+      "format": "article",
+      "topics": [
+        "regulate",
+        "reflect"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/choose-a-regulation-strategy.json"
+    },
+    {
+      "id": "emotional-first-aid",
+      "title": "Emotional first aid for a bad day",
+      "summary": "Small ways to care for rejection, failure, loneliness and a mind that keeps replaying.",
+      "format": "article",
+      "topics": [
+        "regulate",
+        "patterns"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/emotional-first-aid.json"
+    },
+    {
+      "id": "empathy",
+      "title": "Seeing it from their side",
+      "summary": "Imagine another point of view, then check it. Asking beats guessing.",
+      "format": "article",
+      "topics": [
+        "empathy"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/empathy.json"
+    },
+    {
+      "id": "five-minutes-of-cyclic-sighing",
+      "title": "The double inhale: five minutes to settle",
+      "summary": "How to do cyclic sighing, what one study found and what it did not show.",
+      "format": "article",
+      "topics": [
+        "regulate"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/five-minutes-of-cyclic-sighing.json"
+    },
+    {
+      "id": "how-your-brain-builds-emotions",
+      "title": "How your brain builds emotions",
+      "summary": "Body signals, context and past experience may combine into what you feel.",
+      "format": "article",
+      "topics": [
+        "emotions",
+        "patterns"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/how-your-brain-builds-emotions.json"
+    },
+    {
+      "id": "let-people-be-disappointed",
+      "title": "Let people be disappointed",
+      "summary": "You can say no kindly without managing how the other person feels about it.",
+      "format": "article",
+      "topics": [
+        "communicate",
+        "regulate"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/let-people-be-disappointed.json"
+    },
+    {
+      "id": "listen-to-understand",
+      "title": "Listening so people feel heard",
+      "summary": "Stay with someone’s feeling, show what you heard and save the advice.",
+      "format": "article",
+      "topics": [
+        "empathy",
+        "communicate"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/listen-to-understand.json"
+    },
+    {
+      "id": "making-room-for-hard-feelings",
+      "title": "Making room for hard feelings",
+      "summary": "Stop fighting a feeling, hear what it says and choose your next step.",
+      "format": "article",
+      "topics": [
+        "regulate",
+        "reflect"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/making-room-for-hard-feelings.json"
+    },
+    {
+      "id": "name-it-to-tame-it",
+      "title": "Name it to tame it",
+      "summary": "Why finding the right word can take some heat out of a feeling.",
+      "format": "article",
+      "topics": [
+        "emotions",
+        "empathy"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/name-it-to-tame-it.json"
+    },
+    {
+      "id": "patterns",
+      "title": "Spot your habit loop",
+      "summary": "Break a repeated reaction into three parts so you can see it clearly.",
+      "format": "article",
+      "topics": [
+        "patterns",
+        "reflect"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/patterns.json"
+    },
+    {
+      "id": "pause-before-replying",
+      "title": "Breathe before you speak",
+      "summary": "How one breath gives you time to choose your reply.",
+      "format": "article",
+      "topics": [
+        "regulate",
+        "communicate"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/pause-before-replying.json"
+    },
+    {
+      "id": "permission-to-feel",
+      "title": "Give yourself permission to feel",
+      "summary": "Swap judgment for curiosity about your own feelings and other people’s.",
+      "format": "article",
+      "topics": [
+        "reflect",
+        "emotions"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/permission-to-feel.json"
+    },
+    {
+      "id": "questions-that-connect",
+      "title": "Questions that bring you closer",
+      "summary": "Better questions, and real curiosity, help familiar people feel seen.",
+      "format": "article",
+      "topics": [
+        "empathy",
+        "communicate"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/questions-that-connect.json"
+    },
+    {
+      "id": "quiet-your-inner-critic",
+      "title": "Quiet your inner critic with distance",
+      "summary": "Talk to yourself the way you would advise a friend.",
+      "format": "article",
+      "topics": [
+        "regulate",
+        "patterns"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/quiet-your-inner-critic.json"
+    },
+    {
+      "id": "reflection",
+      "title": "Ask what, not why",
+      "summary": "One small change to your questions can turn overthinking into something you can use.",
+      "format": "article",
+      "topics": [
+        "reflect",
+        "patterns"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/reflection.json"
+    },
+    {
+      "id": "repair-after-conflict",
+      "title": "Coming back after a fight",
+      "summary": "How to calm down, own your part and make a real apology.",
+      "format": "article",
+      "topics": [
+        "communicate",
+        "reflect"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/repair-after-conflict.json"
+    },
+    {
+      "id": "say-no-and-mean-it",
+      "title": "Saying no and holding a boundary",
+      "summary": "Why a shorter no is clearer, and how to hold it.",
+      "format": "article",
+      "topics": [
+        "communicate",
+        "regulate"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/say-no-and-mean-it.json"
+    },
+    {
+      "id": "self-compassion-is-not-self-pity",
+      "title": "Self-compassion is not self-pity",
+      "summary": "Being kind to yourself is not feeling sorry for yourself or letting yourself off.",
+      "format": "article",
+      "topics": [
+        "reflect",
+        "regulate"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/self-compassion-is-not-self-pity.json"
+    },
+    {
+      "id": "start-softly",
+      "title": "Start gently when something is wrong",
+      "summary": "Four habits that heat up an argument, and calmer moves to try.",
+      "format": "article",
+      "topics": [
+        "communicate",
+        "patterns"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/start-softly.json"
+    },
+    {
+      "id": "support-someone-elses-feelings",
+      "title": "Support someone without fixing them",
+      "summary": "Learn how to steady yourself, listen, and help another person find their own way.",
+      "format": "article",
+      "topics": [
+        "empathy",
+        "communicate"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/support-someone-elses-feelings.json"
+    },
+    {
+      "id": "take-a-meta-moment",
+      "title": "Take a Meta-Moment",
+      "summary": "Learn a four-step pause between what sets you off and what you do next.",
+      "format": "article",
+      "topics": [
+        "regulate"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/take-a-meta-moment.json"
+    },
+    {
+      "id": "tools-for-stress-now",
+      "title": "What to do when stress hits",
+      "summary": "A few quick tools for your body, and one for the long run.",
+      "format": "article",
+      "topics": [
+        "regulate"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/tools-for-stress-now.json"
+    },
+    {
+      "id": "unstuck-from-overthinking",
+      "title": "Get unstuck from overthinking",
+      "summary": "Tell useful thinking from circling, and find a way back to your day.",
+      "format": "article",
+      "topics": [
+        "patterns",
+        "regulate"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/unstuck-from-overthinking.json"
+    },
+    {
+      "id": "when-someone-gets-defensive",
+      "title": "When someone gets defensive",
+      "summary": "How to lower the walls on both sides of a conversation.",
+      "format": "article",
+      "topics": [
+        "communicate",
+        "empathy"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/when-someone-gets-defensive.json"
+    },
+    {
+      "id": "writing-about-what-hurts",
+      "title": "Writing about what hurts",
+      "summary": "How to write about something painful, what to expect, and when to stop.",
+      "format": "article",
+      "topics": [
+        "reflect",
+        "emotions"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/writing-about-what-hurts.json"
+    },
+    {
+      "id": "body-scan",
+      "title": "Five-minute body scan",
+      "summary": "Move your attention slowly from feet to face.",
+      "format": "exercise",
+      "topics": [
+        "regulate",
+        "emotions"
+      ],
+      "minutes": 5,
+      "path": "/content/v2/body-scan.json"
+    },
+    {
+      "id": "catch-the-thought",
+      "title": "Catch the thought",
+      "summary": "Write down a painful thought and check it against the facts.",
+      "format": "exercise",
+      "topics": [
+        "patterns",
+        "reflect"
+      ],
+      "minutes": 5,
+      "path": "/content/v2/catch-the-thought.json"
+    },
+    {
+      "id": "compare-two-moments",
+      "title": "Compare two moments",
+      "summary": "Put two similar moments side by side and see what repeats.",
+      "format": "exercise",
+      "topics": [
+        "patterns",
+        "reflect"
+      ],
+      "minutes": 4,
+      "path": "/content/v2/compare-two-moments.json"
+    },
+    {
+      "id": "cyclic-sigh",
+      "title": "Five minutes of cyclic sighing",
+      "summary": "Two inhales, one long exhale, repeated gently.",
+      "format": "exercise",
+      "topics": [
+        "regulate"
+      ],
+      "minutes": 5,
+      "path": "/content/v2/cyclic-sigh.json"
+    },
+    {
+      "id": "distanced-self-talk",
+      "title": "Coach yourself by name",
+      "summary": "Answer a worry as if you were advising a friend.",
+      "format": "exercise",
+      "topics": [
+        "regulate",
+        "patterns"
+      ],
+      "minutes": 5,
+      "path": "/content/v2/distanced-self-talk.json"
+    },
+    {
+      "id": "frame-a-hard-talk",
+      "title": "Frame a hard talk",
+      "summary": "Plan the opening of a conversation you have been avoiding.",
+      "format": "exercise",
+      "topics": [
+        "communicate"
+      ],
+      "minutes": 5,
+      "path": "/content/v2/frame-a-hard-talk.json"
+    },
+    {
+      "id": "map-a-habit-loop",
+      "title": "Map a habit loop",
+      "summary": "Write down the trigger, the behavior and what you really got.",
+      "format": "exercise",
+      "topics": [
+        "patterns"
+      ],
+      "minutes": 4,
+      "path": "/content/v2/map-a-habit-loop.json"
+    },
+    {
+      "id": "meta-moment",
+      "title": "Take a Meta-Moment",
+      "summary": "Pause, picture your best self, then choose your response.",
+      "format": "exercise",
+      "topics": [
+        "regulate"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/meta-moment.json"
+    },
+    {
+      "id": "mood-meter-check",
+      "title": "Mood meter check",
+      "summary": "Plot your energy and pleasantness, then choose a word.",
+      "format": "exercise",
+      "topics": [
+        "emotions",
+        "patterns"
+      ],
+      "minutes": 2,
+      "path": "/content/v2/mood-meter-check.json"
+    },
+    {
+      "id": "name-the-feeling",
+      "title": "Name the feeling",
+      "summary": "Find a feeling word that fits better than fine or stressed.",
+      "format": "exercise",
+      "topics": [
+        "emotions"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/name-the-feeling.json"
+    },
+    {
+      "id": "one-small-discovery",
+      "title": "One small discovery",
+      "summary": "Turn one why question into a what question.",
+      "format": "exercise",
+      "topics": [
+        "reflect",
+        "patterns"
+      ],
+      "minutes": 4,
+      "path": "/content/v2/one-small-discovery.json"
+    },
+    {
+      "id": "pause-and-ask",
+      "title": "Pause, then ask what they meant",
+      "summary": "Meet a rude remark with silence and one question.",
+      "format": "exercise",
+      "topics": [
+        "communicate",
+        "regulate"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/pause-and-ask.json"
+    },
+    {
+      "id": "rain-check",
+      "title": "A short RAIN practice",
+      "summary": "Recognize, allow, investigate and nurture one feeling.",
+      "format": "exercise",
+      "topics": [
+        "regulate",
+        "emotions"
+      ],
+      "minutes": 8,
+      "path": "/content/v2/rain-check.json"
+    },
+    {
+      "id": "reflect-back",
+      "title": "Reflect back",
+      "summary": "Say back what you heard before you respond.",
+      "format": "exercise",
+      "topics": [
+        "empathy",
+        "communicate"
+      ],
+      "minutes": 5,
+      "path": "/content/v2/reflect-back.json"
+    },
+    {
+      "id": "repair-after-a-fight",
+      "title": "Repair after a fight",
+      "summary": "Prepare to come back calmly and own your part.",
+      "format": "exercise",
+      "topics": [
+        "communicate",
+        "reflect"
+      ],
+      "minutes": 8,
+      "path": "/content/v2/repair-after-a-fight.json"
+    },
+    {
+      "id": "say-it-in-one-line",
+      "title": "Say it in one line",
+      "summary": "Cut a long explanation down to the point.",
+      "format": "exercise",
+      "topics": [
+        "communicate"
+      ],
+      "minutes": 4,
+      "path": "/content/v2/say-it-in-one-line.json"
+    },
+    {
+      "id": "self-compassion-break",
+      "title": "Self-compassion break",
+      "summary": "Three kind sentences for a hard moment.",
+      "format": "exercise",
+      "topics": [
+        "regulate",
+        "reflect"
+      ],
+      "minutes": 5,
+      "path": "/content/v2/self-compassion-break.json"
+    },
+    {
+      "id": "set-a-boundary",
+      "title": "Set a boundary in one breath",
+      "summary": "Write a short no and practice holding it.",
+      "format": "exercise",
+      "topics": [
+        "communicate",
+        "regulate"
+      ],
+      "minutes": 4,
+      "path": "/content/v2/set-a-boundary.json"
+    },
+    {
+      "id": "soft-start",
+      "title": "Soft start",
+      "summary": "Turn a complaint into a feeling, fact and request.",
+      "format": "exercise",
+      "topics": [
+        "communicate"
+      ],
+      "minutes": 4,
+      "path": "/content/v2/soft-start.json"
+    },
+    {
+      "id": "switch-seats",
+      "title": "Switch seats",
+      "summary": "Imagine the other side, then find what to ask.",
+      "format": "exercise",
+      "topics": [
+        "empathy",
+        "reflect"
+      ],
+      "minutes": 5,
+      "path": "/content/v2/switch-seats.json"
+    },
+    {
+      "id": "take-one-breath",
+      "title": "Take one breath before you answer",
+      "summary": "Put a slow breath where your first word would go.",
+      "format": "exercise",
+      "topics": [
+        "regulate",
+        "communicate"
+      ],
+      "minutes": 2,
+      "path": "/content/v2/take-one-breath.json"
+    },
+    {
+      "id": "write-it-out",
+      "title": "Write it out",
+      "summary": "Write privately about something that weighs on you.",
+      "format": "exercise",
+      "topics": [
+        "reflect",
+        "emotions"
+      ],
+      "minutes": 17,
+      "path": "/content/v2/write-it-out.json"
+    },
+    {
+      "id": "abrahams-speak-with-less-worry",
+      "format": "video",
+      "title": "Speak up with less worry",
+      "summary": "Ways to settle nerves before you speak and steer talk politely.",
+      "topics": [
+        "communicate",
+        "regulate"
+      ],
+      "minutes": 147,
+      "path": "/content/v2/abrahams-speak-with-less-worry.json",
+      "speaker": "Matt Abrahams",
+      "channel": "Andrew Huberman",
+      "youtube": "ZtTUfMHuioA",
+      "published": "2025-11-17"
+    },
+    {
+      "id": "adolphs-many-ways-to-steady-emotions",
+      "format": "video",
+      "title": "Have more than one way to steady yourself",
+      "summary": "Understand what emotions do for you and why flexible coping matters.",
+      "topics": [
+        "emotions",
+        "regulate"
+      ],
+      "minutes": 130,
+      "path": "/content/v2/adolphs-many-ways-to-steady-emotions.json",
+      "speaker": "Ralph Adolphs",
+      "channel": "Andrew Huberman",
+      "youtube": "P-h5WSQG1Sw",
+      "published": "2026-08-17"
+    },
+    {
+      "id": "barrett-how-emotions-work",
+      "format": "video",
+      "title": "How emotions work, in nine minutes",
+      "summary": "Learn how body signals and past experience combine into an emotion.",
+      "topics": [
+        "emotions",
+        "patterns"
+      ],
+      "minutes": 10,
+      "path": "/content/v2/barrett-how-emotions-work.json",
+      "speaker": "Lisa Feldman Barrett",
+      "channel": "Big Think",
+      "youtube": "mJLROKV2SzU",
+      "published": "2023-06-20"
+    },
+    {
+      "id": "barrett-your-brain-creates-emotions",
+      "format": "video",
+      "title": "Your brain builds your emotions",
+      "summary": "See why emotions may be your brain’s best guesses, and what that lets you change.",
+      "topics": [
+        "emotions",
+        "patterns"
+      ],
+      "minutes": 19,
+      "path": "/content/v2/barrett-your-brain-creates-emotions.json",
+      "speaker": "Lisa Feldman Barrett",
+      "channel": "TED",
+      "youtube": "0gks6ceq4eQ",
+      "published": "2018-01-23"
+    },
+    {
+      "id": "bloom-what-loneliness-is-for",
+      "format": "video",
+      "title": "What loneliness is trying to tell you",
+      "summary": "Why loneliness hurts, what it can push us to do, and where AI companions fit.",
+      "topics": [
+        "emotions",
+        "reflect"
+      ],
+      "minutes": 13,
+      "path": "/content/v2/bloom-what-loneliness-is-for.json",
+      "speaker": "Paul Bloom",
+      "channel": "TED",
+      "youtube": "ny26teC-4bU",
+      "published": "2026-09-30"
+    },
+    {
+      "id": "brach-rain-meditation",
+      "format": "video",
+      "title": "RAIN: a guided practice for hard feelings",
+      "summary": "Follow four steps to meet a difficult feeling with attention and care.",
+      "topics": [
+        "regulate",
+        "emotions"
+      ],
+      "minutes": 21,
+      "path": "/content/v2/brach-rain-meditation.json",
+      "speaker": "Tara Brach",
+      "channel": "Tara Brach",
+      "youtube": "W8e_tAEM80k",
+      "published": "2019-02-26"
+    },
+    {
+      "id": "brach-rain-of-self-compassion",
+      "format": "video",
+      "title": "RAIN when you are hard on yourself",
+      "summary": "Use four gentle steps to meet self-judgment with care.",
+      "topics": [
+        "regulate",
+        "emotions"
+      ],
+      "minutes": 12,
+      "path": "/content/v2/brach-rain-of-self-compassion.json",
+      "speaker": "Tara Brach",
+      "channel": "Tara Brach",
+      "youtube": "wm1t5FyK5Ek",
+      "published": "2016-09-27"
+    },
+    {
+      "id": "brackett-be-an-emotional-ally",
+      "format": "video",
+      "title": "How to be there without fixing",
+      "summary": "Learn what people value most in someone they can open up to.",
+      "topics": [
+        "empathy",
+        "communicate"
+      ],
+      "minutes": 83,
+      "path": "/content/v2/brackett-be-an-emotional-ally.json",
+      "speaker": "Marc Brackett",
+      "channel": "Lewis Howes",
+      "youtube": "46jJn4v5I8c",
+      "published": "2025-10-29"
+    },
+    {
+      "id": "brackett-change-how-you-see-anxiety",
+      "format": "video",
+      "title": "Change your relationship with anxiety",
+      "summary": "Learn to treat an uncomfortable feeling as information, without trying to delete it.",
+      "topics": [
+        "regulate",
+        "emotions"
+      ],
+      "minutes": 148,
+      "path": "/content/v2/brackett-change-how-you-see-anxiety.json",
+      "speaker": "Marc Brackett",
+      "channel": "Andrew Huberman",
+      "youtube": "FBgM7jndkLQ",
+      "published": "2026-04-20"
+    },
+    {
+      "id": "brackett-emotion-scientist-or-judge",
+      "format": "video",
+      "title": "Be an emotion scientist, not a judge",
+      "summary": "Learn to get curious about feelings, both yours and other people’s.",
+      "topics": [
+        "reflect",
+        "empathy"
+      ],
+      "minutes": 56,
+      "path": "/content/v2/brackett-emotion-scientist-or-judge.json",
+      "speaker": "Marc Brackett",
+      "channel": "Yale University",
+      "youtube": "9bvn7EZZFdY",
+      "published": "2021-03-03"
+    },
+    {
+      "id": "brackett-every-color-has-a-use",
+      "format": "video",
+      "title": "Every part of the mood meter has a use",
+      "summary": "Learn to read your energy and pleasantness, and see what each feeling can offer.",
+      "topics": [
+        "emotions",
+        "patterns"
+      ],
+      "minutes": 80,
+      "path": "/content/v2/brackett-every-color-has-a-use.json",
+      "speaker": "Marc Brackett",
+      "channel": "Greater Good Science Center",
+      "youtube": "d36ksgP72Z4",
+      "published": "2014-07-22"
+    },
+    {
+      "id": "brackett-feeling-about-the-feeling",
+      "format": "video",
+      "title": "The feeling about the feeling",
+      "summary": "Learn the difference between an emotion, a mood and your reaction to either one.",
+      "topics": [
+        "emotions",
+        "reflect"
+      ],
+      "minutes": 142,
+      "path": "/content/v2/brackett-feeling-about-the-feeling.json",
+      "speaker": "Marc Brackett",
+      "channel": "Rich Roll",
+      "youtube": "jwZ-C_3tMBU",
+      "published": "2025-09-15"
+    },
+    {
+      "id": "brackett-find-the-right-word",
+      "format": "video",
+      "title": "Angry or disappointed? Find the right word",
+      "summary": "Learn why the exact feeling word matters, and what can hide behind stress.",
+      "topics": [
+        "emotions",
+        "patterns"
+      ],
+      "minutes": 155,
+      "path": "/content/v2/brackett-find-the-right-word.json",
+      "speaker": "Marc Brackett",
+      "channel": "Andrew Huberman",
+      "youtube": "kG5Qb9sr0YQ",
+      "published": "2024-09-09"
+    },
+    {
+      "id": "brackett-find-what-is-missing",
+      "format": "video",
+      "title": "Ask which part of you needs care",
+      "summary": "Learn to check sleep, movement, thoughts and connection before you grab a quick fix.",
+      "topics": [
+        "regulate",
+        "patterns"
+      ],
+      "minutes": 9,
+      "path": "/content/v2/brackett-find-what-is-missing.json",
+      "speaker": "Marc Brackett",
+      "channel": "Huberman Lab Clips",
+      "youtube": "fhi114waTOQ",
+      "published": "2026-04-21"
+    },
+    {
+      "id": "brackett-five-emotion-skills",
+      "format": "video",
+      "title": "Five skills for handling emotions",
+      "summary": "Learn the five skills behind RULER in a short early talk.",
+      "topics": [
+        "emotions",
+        "regulate"
+      ],
+      "minutes": 18,
+      "path": "/content/v2/brackett-five-emotion-skills.json",
+      "speaker": "Marc Brackett",
+      "channel": "TEDx Talks",
+      "youtube": "t8UhRBwmvd4",
+      "published": "2011-10-02"
+    },
+    {
+      "id": "brackett-help-good-feelings-last",
+      "format": "video",
+      "title": "Help good feelings last longer",
+      "summary": "Learn to share other people’s good news and plan more of your own good moments.",
+      "topics": [
+        "empathy",
+        "emotions"
+      ],
+      "minutes": 80,
+      "path": "/content/v2/brackett-help-good-feelings-last.json",
+      "speaker": "Marc Brackett",
+      "channel": "10% Happier",
+      "youtube": "yRlaL3IAmdY",
+      "published": "2026-03-16"
+    },
+    {
+      "id": "brackett-meta-moment-step-by-step",
+      "format": "video",
+      "title": "The Meta-Moment, step by step",
+      "summary": "Learn a pause you can use in a tense moment or plan ahead of one.",
+      "topics": [
+        "regulate",
+        "reflect"
+      ],
+      "minutes": 77,
+      "path": "/content/v2/brackett-meta-moment-step-by-step.json",
+      "speaker": "Marc Brackett",
+      "channel": "10% Happier",
+      "youtube": "qApiiRyPhjs",
+      "published": "2026-09-21"
+    },
+    {
+      "id": "brackett-observe-dont-absorb",
+      "format": "video",
+      "title": "Observe a hard moment, don’t absorb it",
+      "summary": "Learn two ways to get some distance when a person or a moment sets you off.",
+      "topics": [
+        "regulate",
+        "communicate"
+      ],
+      "minutes": 65,
+      "path": "/content/v2/brackett-observe-dont-absorb.json",
+      "speaker": "Marc Brackett",
+      "channel": "Mel Robbins",
+      "youtube": "SWvHZkkrAjc",
+      "published": "2026-07-16"
+    },
+    {
+      "id": "brackett-say-how-you-feel-and-what-you-need",
+      "format": "video",
+      "title": "Say how you feel and what you need",
+      "summary": "Learn a short, honest way to share a hard day with the people at home.",
+      "topics": [
+        "communicate",
+        "regulate"
+      ],
+      "minutes": 46,
+      "path": "/content/v2/brackett-say-how-you-feel-and-what-you-need.json",
+      "speaker": "Marc Brackett",
+      "channel": "Good Inside",
+      "youtube": "4dG8aizqucc",
+      "published": "2025-09-16"
+    },
+    {
+      "id": "brackett-sensitive-is-not-a-flaw",
+      "format": "video",
+      "title": "Being sensitive is not a flaw",
+      "summary": "Learn to treat sensitivity as part of you, and build skills around it.",
+      "topics": [
+        "emotions",
+        "regulate"
+      ],
+      "minutes": 88,
+      "path": "/content/v2/brackett-sensitive-is-not-a-flaw.json",
+      "speaker": "Marc Brackett",
+      "channel": "Chris Williamson",
+      "youtube": "leYITU7MdIE",
+      "published": "2025-11-01"
+    },
+    {
+      "id": "brackett-this-feeling-will-pass",
+      "format": "video",
+      "title": "Remind yourself this feeling will pass",
+      "summary": "Learn a short practice for sitting with a feeling that seems stuck.",
+      "topics": [
+        "regulate"
+      ],
+      "minutes": 5,
+      "path": "/content/v2/brackett-this-feeling-will-pass.json",
+      "speaker": "Marc Brackett",
+      "channel": "Marc Brackett",
+      "youtube": "STQ7nJRwpVI",
+      "published": "2024-02-23"
+    },
+    {
+      "id": "brackett-why-calm-down-fails",
+      "format": "video",
+      "title": "Why saying calm down rarely works",
+      "summary": "Learn why vague advice falls flat and what to offer in its place.",
+      "topics": [
+        "empathy",
+        "regulate"
+      ],
+      "minutes": 59,
+      "path": "/content/v2/brackett-why-calm-down-fails.json",
+      "speaker": "Marc Brackett",
+      "channel": "Talks at Google",
+      "youtube": "JcFefehMpZ0",
+      "published": "2017-07-31"
+    },
+    {
+      "id": "brewer-anxiety-habit-loop",
+      "format": "video",
+      "title": "How worry becomes a habit loop",
+      "summary": "A three-minute look at how distraction and worry can turn into loops.",
+      "topics": [
+        "patterns"
+      ],
+      "minutes": 4,
+      "path": "/content/v2/brewer-anxiety-habit-loop.json",
+      "speaker": "Judson Brewer",
+      "channel": "DrJud",
+      "youtube": "zPw3BbHLHoM",
+      "published": "2019-05-22"
+    },
+    {
+      "id": "brewer-break-habit-with-curiosity",
+      "format": "video",
+      "title": "Use curiosity to loosen a habit",
+      "summary": "See how habits form, and why curiosity can work better than force.",
+      "topics": [
+        "patterns",
+        "regulate"
+      ],
+      "minutes": 10,
+      "path": "/content/v2/brewer-break-habit-with-curiosity.json",
+      "speaker": "Judson Brewer",
+      "channel": "TED",
+      "youtube": "-moW9jvvMr4",
+      "published": "2016-02-24"
+    },
+    {
+      "id": "brooks-ask-better-questions",
+      "format": "video",
+      "title": "Ask, listen, and show that you heard",
+      "summary": "Simple ways to prepare, ask follow-ups and show someone you heard them.",
+      "topics": [
+        "communicate",
+        "empathy"
+      ],
+      "minutes": 73,
+      "path": "/content/v2/brooks-ask-better-questions.json",
+      "speaker": "Alison Wood Brooks",
+      "channel": "Mel Robbins",
+      "youtube": "5yCqhY1D-VE",
+      "published": "2025-10-30"
+    },
+    {
+      "id": "brown-empathy-vs-sympathy",
+      "format": "video",
+      "title": "Empathy or sympathy?",
+      "summary": "How to be with someone in pain without rushing to fix it.",
+      "topics": [
+        "empathy",
+        "communicate"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/brown-empathy-vs-sympathy.json",
+      "speaker": "Brené Brown",
+      "channel": "Royal Society of Arts",
+      "youtube": "1Evwgu369Jw",
+      "published": "2013-12-10"
+    },
+    {
+      "id": "burke-harris-everyday-stress-buffers",
+      "format": "video",
+      "title": "Build your everyday stress buffers",
+      "summary": "Learn what helps your body settle after stress, starting with small daily habits.",
+      "topics": [
+        "regulate",
+        "patterns"
+      ],
+      "minutes": 71,
+      "path": "/content/v2/burke-harris-everyday-stress-buffers.json",
+      "speaker": "Nadine Burke Harris",
+      "channel": "Mel Robbins",
+      "youtube": "2aI8q3gE2-c",
+      "published": "2026-04-27"
+    },
+    {
+      "id": "burns-check-your-thoughts",
+      "format": "video",
+      "title": "Examine the evidence for a harsh thought",
+      "summary": "How to test a harsh thought against the facts. Talks about suicide and depression.",
+      "topics": [
+        "patterns",
+        "reflect"
+      ],
+      "minutes": 18,
+      "path": "/content/v2/burns-check-your-thoughts.json",
+      "speaker": "David Burns",
+      "channel": "TEDx Talks",
+      "youtube": "H1T5uMeYv9Q",
+      "published": "2014-09-05"
+    },
+    {
+      "id": "chugh-when-someone-wont-change",
+      "format": "video",
+      "title": "When someone you love won’t change",
+      "summary": "Learn what you can do, and what you cannot, when you want someone to change.",
+      "topics": [
+        "communicate",
+        "empathy"
+      ],
+      "minutes": 65,
+      "path": "/content/v2/chugh-when-someone-wont-change.json",
+      "speaker": "Dolly Chugh",
+      "channel": "Mel Robbins",
+      "youtube": "N5OjMuyqdJQ",
+      "published": "2026-08-27"
+    },
+    {
+      "id": "cloud-boundaries-are-about-you",
+      "format": "video",
+      "title": "Boundaries are about what you will do",
+      "summary": "Learn why a boundary describes your own actions, not someone else’s.",
+      "topics": [
+        "communicate",
+        "patterns"
+      ],
+      "minutes": 56,
+      "path": "/content/v2/cloud-boundaries-are-about-you.json",
+      "speaker": "Henry Cloud & Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "r3Dckcm887M",
+      "published": "2026-07-03"
+    },
+    {
+      "id": "crum-acknowledge-welcome-use-stress",
+      "format": "video",
+      "title": "Acknowledge, welcome and use stress",
+      "summary": "Look at what you believe about stress and try a three-step way to meet it.",
+      "topics": [
+        "regulate",
+        "patterns"
+      ],
+      "minutes": 35,
+      "path": "/content/v2/crum-acknowledge-welcome-use-stress.json",
+      "speaker": "Alia Crum",
+      "channel": "Andrew Huberman",
+      "youtube": "alVWRl_X_AA",
+      "published": "2025-09-04"
+    },
+    {
+      "id": "david-emotional-courage",
+      "format": "video",
+      "title": "The courage to feel what you feel",
+      "summary": "Learn to treat hard emotions as information without letting them give the orders.",
+      "topics": [
+        "emotions",
+        "reflect"
+      ],
+      "minutes": 17,
+      "path": "/content/v2/david-emotional-courage.json",
+      "speaker": "Susan David",
+      "channel": "TED",
+      "youtube": "NDQ1Mi5I4rg",
+      "published": "2018-02-20"
+    },
+    {
+      "id": "davidson-five-minutes-and-everyday-moments",
+      "format": "video",
+      "title": "Five minutes, and what you already do",
+      "summary": "Begin a short meditation habit and fold awareness into things you already do.",
+      "topics": [
+        "regulate",
+        "reflect"
+      ],
+      "minutes": 164,
+      "path": "/content/v2/davidson-five-minutes-and-everyday-moments.json",
+      "speaker": "Richard Davidson",
+      "channel": "Andrew Huberman",
+      "youtube": "hlOA8ObQJXo",
+      "published": "2026-03-16"
+    },
+    {
+      "id": "duckworth-too-big-not-impossible",
+      "format": "video",
+      "title": "When a goal feels too big",
+      "summary": "Make discouraging goals smaller, easier to reach and less lonely.",
+      "topics": [
+        "patterns",
+        "reflect"
+      ],
+      "minutes": 92,
+      "path": "/content/v2/duckworth-too-big-not-impossible.json",
+      "speaker": "Angela Duckworth",
+      "channel": "Mel Robbins",
+      "youtube": "rmW3Afu9npY",
+      "published": "2025-10-13"
+    },
+    {
+      "id": "eddy-calm-with-high-conflict-people",
+      "format": "video",
+      "title": "Stay calm with high-conflict people",
+      "summary": "What to avoid, and what to say, when someone stays angry and blaming.",
+      "topics": [
+        "communicate",
+        "empathy"
+      ],
+      "minutes": 160,
+      "path": "/content/v2/eddy-calm-with-high-conflict-people.json",
+      "speaker": "Bill Eddy",
+      "channel": "Andrew Huberman",
+      "youtube": "SuR0DaYoe0Y",
+      "published": "2024-10-28"
+    },
+    {
+      "id": "epley-small-moments-of-connection",
+      "format": "video",
+      "title": "Small moments of connection add up",
+      "summary": "Find out why reaching out usually goes better than you expect.",
+      "topics": [
+        "empathy",
+        "communicate"
+      ],
+      "minutes": 69,
+      "path": "/content/v2/epley-small-moments-of-connection.json",
+      "speaker": "Nicholas Epley",
+      "channel": "Mel Robbins",
+      "youtube": "N7rShowwYro",
+      "published": "2026-11-26"
+    },
+    {
+      "id": "epley-when-in-doubt-reach-out",
+      "format": "video",
+      "title": "When in doubt, reach out",
+      "summary": "Why reaching out usually goes better than you expect, and how to begin.",
+      "topics": [
+        "empathy",
+        "patterns"
+      ],
+      "minutes": 15,
+      "path": "/content/v2/epley-when-in-doubt-reach-out.json",
+      "speaker": "Nicholas Epley",
+      "channel": "TED",
+      "youtube": "myjZrpMVLRE",
+      "published": "2026-05-28"
+    },
+    {
+      "id": "eurich-ask-what-not-why",
+      "format": "video",
+      "title": "Ask what, not why",
+      "summary": "Change one word in your self-questions so reflection moves you forward.",
+      "topics": [
+        "reflect",
+        "patterns"
+      ],
+      "minutes": 18,
+      "path": "/content/v2/eurich-ask-what-not-why.json",
+      "speaker": "Tasha Eurich",
+      "channel": "TEDx Talks",
+      "youtube": "tGdsOXZpyWE",
+      "published": "2017-12-19"
+    },
+    {
+      "id": "finkel-build-your-private-world",
+      "format": "video",
+      "title": "The small things that make you two an us",
+      "summary": "How shared jokes, words and rituals help a couple feel like an us.",
+      "topics": [
+        "empathy",
+        "reflect"
+      ],
+      "minutes": 13,
+      "path": "/content/v2/finkel-build-your-private-world.json",
+      "speaker": "Eli J. Finkel",
+      "channel": "TED",
+      "youtube": "UNTZMlgf2To",
+      "published": "2026-10-05"
+    },
+    {
+      "id": "fisher-answer-a-put-down",
+      "format": "video",
+      "title": "Three calm ways to answer a put-down",
+      "summary": "Learn to answer a belittling comment by asking for a repeat, a question or silence.",
+      "topics": [
+        "communicate",
+        "regulate"
+      ],
+      "minutes": 17,
+      "path": "/content/v2/fisher-answer-a-put-down.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "l686kTH2Rlg",
+      "published": "2024-09-24"
+    },
+    {
+      "id": "fisher-be-direct-without-being-rude",
+      "format": "video",
+      "title": "How to be direct without being rude",
+      "summary": "Learn a three-part frame: the issue, its impact and what you want.",
+      "topics": [
+        "communicate"
+      ],
+      "minutes": 21,
+      "path": "/content/v2/fisher-be-direct-without-being-rude.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "kozZ0Vt26A8",
+      "published": "2026-03-24"
+    },
+    {
+      "id": "fisher-become-fluent-in-emotions",
+      "format": "video",
+      "title": "Three habits for emotional fluency",
+      "summary": "Learn to voice a need, stay curious and study what sets you off.",
+      "topics": [
+        "emotions",
+        "communicate"
+      ],
+      "minutes": 16,
+      "path": "/content/v2/fisher-become-fluent-in-emotions.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "Fkg_uhb_2tA",
+      "published": "2024-08-27"
+    },
+    {
+      "id": "fisher-behind-a-belittling-comment",
+      "format": "video",
+      "title": "What may sit behind a belittling comment",
+      "summary": "Learn to take a put-down less personally and answer with a question.",
+      "topics": [
+        "communicate",
+        "empathy"
+      ],
+      "minutes": 16,
+      "path": "/content/v2/fisher-behind-a-belittling-comment.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "JhC-zrdnfbQ",
+      "published": "2025-09-23"
+    },
+    {
+      "id": "fisher-choose-the-kind-thing",
+      "format": "video",
+      "title": "Two small words that cool an argument",
+      "summary": "Learn to use “maybe so” and choose words you will not regret.",
+      "topics": [
+        "communicate",
+        "reflect"
+      ],
+      "minutes": 14,
+      "path": "/content/v2/fisher-choose-the-kind-thing.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "WNL_SSrWl4s",
+      "published": "2025-07-15"
+    },
+    {
+      "id": "fisher-de-escalate-a-shouting-match",
+      "format": "video",
+      "title": "How to settle a shouting match",
+      "summary": "Learn to keep your voice low and slow when someone else is yelling.",
+      "topics": [
+        "regulate",
+        "communicate"
+      ],
+      "minutes": 16,
+      "path": "/content/v2/fisher-de-escalate-a-shouting-match.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "5p9oSBtz51s",
+      "published": "2025-06-09"
+    },
+    {
+      "id": "fisher-disappoint-more-people",
+      "format": "video",
+      "title": "Saying no when it disappoints someone",
+      "summary": "Learn to say no without taking on the other person’s reaction.",
+      "topics": [
+        "communicate",
+        "regulate"
+      ],
+      "minutes": 25,
+      "path": "/content/v2/fisher-disappoint-more-people.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "V3hvD_7FAK8",
+      "published": "2026-09-01"
+    },
+    {
+      "id": "fisher-ease-defensiveness",
+      "format": "video",
+      "title": "Ease defensiveness, yours and theirs",
+      "summary": "Learn to let words drop and choose openers that keep people listening.",
+      "topics": [
+        "communicate",
+        "regulate"
+      ],
+      "minutes": 18,
+      "path": "/content/v2/fisher-ease-defensiveness.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "sELt0_QfR0U",
+      "published": "2024-11-19"
+    },
+    {
+      "id": "fisher-grounded-not-just-calm",
+      "format": "video",
+      "title": "Grounded is better than blank calm",
+      "summary": "Learn to stay steady and present without hiding what you feel.",
+      "topics": [
+        "regulate",
+        "communicate"
+      ],
+      "minutes": 15,
+      "path": "/content/v2/fisher-grounded-not-just-calm.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "JCsKzqReynk",
+      "published": "2025-09-30"
+    },
+    {
+      "id": "fisher-handle-the-silent-treatment",
+      "format": "video",
+      "title": "When someone gives you the silent treatment",
+      "summary": "Learn to name the silence once, step back and get on with your day.",
+      "topics": [
+        "communicate",
+        "regulate"
+      ],
+      "minutes": 14,
+      "path": "/content/v2/fisher-handle-the-silent-treatment.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "jWSn4mkON-Q",
+      "published": "2025-06-17"
+    },
+    {
+      "id": "fisher-keep-cool-when-criticized",
+      "format": "video",
+      "title": "Keep your cool when criticism gets personal",
+      "summary": "Learn to sort the useful part of a criticism from the insult.",
+      "topics": [
+        "regulate",
+        "communicate"
+      ],
+      "minutes": 15,
+      "path": "/content/v2/fisher-keep-cool-when-criticized.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "XEgbftxDvJs",
+      "published": "2026-01-03"
+    },
+    {
+      "id": "fisher-kennedy-patience-when-triggered",
+      "format": "video",
+      "title": "Dr. Becky Kennedy on patience with children",
+      "summary": "Learn to see a struggling child behind hard behavior, and respond with steadiness.",
+      "topics": [
+        "empathy",
+        "regulate"
+      ],
+      "minutes": 49,
+      "path": "/content/v2/fisher-kennedy-patience-when-triggered.json",
+      "speaker": "Becky Kennedy & Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "qLYtTEgOOzY",
+      "published": "2025-10-14"
+    },
+    {
+      "id": "fisher-lower-their-defenses",
+      "format": "video",
+      "title": "Three ways to lower someone’s defenses",
+      "summary": "Learn wording that keeps a hard conversation from turning into a fight.",
+      "topics": [
+        "communicate",
+        "empathy"
+      ],
+      "minutes": 24,
+      "path": "/content/v2/fisher-lower-their-defenses.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "d1_LIMbYiTk",
+      "published": "2026-08-18"
+    },
+    {
+      "id": "fisher-nervous-before-a-big-talk",
+      "format": "video",
+      "title": "Nervous before a big conversation",
+      "summary": "Learn to name your nerves out loud so they stop running the conversation.",
+      "topics": [
+        "communicate",
+        "emotions"
+      ],
+      "minutes": 19,
+      "path": "/content/v2/fisher-nervous-before-a-big-talk.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "xazsq5XeXZI",
+      "published": "2025-04-08"
+    },
+    {
+      "id": "fisher-observe-dont-absorb",
+      "format": "video",
+      "title": "Observe, don’t absorb",
+      "summary": "Learn how Fisher prepares legal clients to stay steady in a tense conversation.",
+      "topics": [
+        "regulate",
+        "communicate"
+      ],
+      "minutes": 19,
+      "path": "/content/v2/fisher-observe-dont-absorb.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "t_ls3U0Ys-Y",
+      "published": "2025-10-28"
+    },
+    {
+      "id": "fisher-put-it-down",
+      "format": "video",
+      "title": "Put it down: taking things less personally",
+      "summary": "Learn a short self-reminder for the moment a remark starts to sting.",
+      "topics": [
+        "regulate",
+        "communicate"
+      ],
+      "minutes": 15,
+      "path": "/content/v2/fisher-put-it-down.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "9HFKnPiYxWQ",
+      "published": "2025-10-23"
+    },
+    {
+      "id": "fisher-respectful-not-just-nice",
+      "format": "video",
+      "title": "Be kind and honest, not just nice",
+      "summary": "Learn how to be kind and honest without always giving in.",
+      "topics": [
+        "communicate"
+      ],
+      "minutes": 21,
+      "path": "/content/v2/fisher-respectful-not-just-nice.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "QvIodMG8tKE",
+      "published": "2025-10-07"
+    },
+    {
+      "id": "fisher-respond-to-rude-comments",
+      "format": "video",
+      "title": "Three ways to answer a rude comment",
+      "summary": "Learn to meet a rude remark with a question, an observation or silence.",
+      "topics": [
+        "communicate",
+        "regulate"
+      ],
+      "minutes": 17,
+      "path": "/content/v2/fisher-respond-to-rude-comments.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "cOSEgCFNJcw",
+      "published": "2024-07-30"
+    },
+    {
+      "id": "fisher-say-no-without-guilt",
+      "format": "video",
+      "title": "Say no without feeling guilty",
+      "summary": "Learn to lead with the no and sit with someone else’s disappointment.",
+      "topics": [
+        "communicate",
+        "regulate"
+      ],
+      "minutes": 17,
+      "path": "/content/v2/fisher-say-no-without-guilt.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "XcHHs1UlA6M",
+      "published": "2026-05-09"
+    },
+    {
+      "id": "fisher-set-boundaries-in-one-breath",
+      "format": "video",
+      "title": "Set a boundary without overexplaining",
+      "summary": "Learn why “because” weakens a no, and what to say instead.",
+      "topics": [
+        "communicate"
+      ],
+      "minutes": 22,
+      "path": "/content/v2/fisher-set-boundaries-in-one-breath.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "WWEqPb5eYhE",
+      "published": "2026-03-17"
+    },
+    {
+      "id": "fisher-steady-under-pressure",
+      "format": "video",
+      "title": "Stay steady when you are put on the spot",
+      "summary": "Learn how Fisher prepares witnesses to answer pressure with breath and fewer words.",
+      "topics": [
+        "communicate",
+        "regulate"
+      ],
+      "minutes": 23,
+      "path": "/content/v2/fisher-steady-under-pressure.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "2TiHY6gSqok",
+      "published": "2026-02-24"
+    },
+    {
+      "id": "fisher-stop-getting-defensive",
+      "format": "video",
+      "title": "What to say instead of getting defensive",
+      "summary": "Learn to acknowledge a complaint first, then ask to share your side.",
+      "topics": [
+        "communicate",
+        "empathy"
+      ],
+      "minutes": 24,
+      "path": "/content/v2/fisher-stop-getting-defensive.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "bzPVUB4Z7wI",
+      "published": "2026-06-02"
+    },
+    {
+      "id": "fisher-stop-waiting-to-speak-up",
+      "format": "video",
+      "title": "Stop waiting for the perfect time to talk",
+      "summary": "Learn when to speak, when to wait and how to tell the difference.",
+      "topics": [
+        "communicate",
+        "reflect"
+      ],
+      "minutes": 22,
+      "path": "/content/v2/fisher-stop-waiting-to-speak-up.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "lQveplAjYzE",
+      "published": "2026-01-27"
+    },
+    {
+      "id": "fisher-talk-across-disagreement",
+      "format": "video",
+      "title": "Talking with someone you disagree with",
+      "summary": "Learn to hear the need behind an opinion and protect your own peace.",
+      "topics": [
+        "empathy",
+        "communicate"
+      ],
+      "minutes": 17,
+      "path": "/content/v2/fisher-talk-across-disagreement.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "ntS2x2Lsfo8",
+      "published": "2025-11-25"
+    },
+    {
+      "id": "fisher-three-communication-truths",
+      "format": "video",
+      "title": "Three truths about difficult conversations",
+      "summary": "Learn to untangle an argument instead of trying to win it.",
+      "topics": [
+        "communicate",
+        "empathy"
+      ],
+      "minutes": 17,
+      "path": "/content/v2/fisher-three-communication-truths.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "ZqxOAhC8HJk",
+      "published": "2025-02-18"
+    },
+    {
+      "id": "fisher-three-habits-better-communicator",
+      "format": "video",
+      "title": "Three habits for clearer conversations",
+      "summary": "Learn three simple habits that help you respond in a way you respect.",
+      "topics": [
+        "communicate",
+        "reflect"
+      ],
+      "minutes": 17,
+      "path": "/content/v2/fisher-three-habits-better-communicator.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "GeqiwtvxF0g",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "fisher-what-to-say-in-grief",
+      "format": "video",
+      "title": "What to say to someone who is grieving",
+      "summary": "Learn to offer help and words that do not add to a grieving person’s load.",
+      "topics": [
+        "empathy",
+        "communicate"
+      ],
+      "minutes": 15,
+      "path": "/content/v2/fisher-what-to-say-in-grief.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "K5KKtd_C7gg",
+      "published": "2025-07-29"
+    },
+    {
+      "id": "fisher-when-others-get-emotional",
+      "format": "video",
+      "title": "Stay steady when someone else is upset",
+      "summary": "Learn to stay present with big emotions without taking them on.",
+      "topics": [
+        "regulate",
+        "communicate"
+      ],
+      "minutes": 22,
+      "path": "/content/v2/fisher-when-others-get-emotional.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "j-6PiyyZGQs",
+      "published": "2025-09-09"
+    },
+    {
+      "id": "fisher-when-someone-insults-you",
+      "format": "video",
+      "title": "Answer an insult with a question",
+      "summary": "Learn how a good question can slow down an insult or a pointless argument.",
+      "topics": [
+        "communicate",
+        "regulate"
+      ],
+      "minutes": 23,
+      "path": "/content/v2/fisher-when-someone-insults-you.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "K3-N5PwGpcI",
+      "published": "2026-09-22"
+    },
+    {
+      "id": "fisher-when-someone-talks-over-you",
+      "format": "video",
+      "title": "When someone talks over you",
+      "summary": "Learn a calm way to respond when you are interrupted.",
+      "topics": [
+        "communicate"
+      ],
+      "minutes": 13,
+      "path": "/content/v2/fisher-when-someone-talks-over-you.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "aScXTuVVVbQ",
+      "published": "2025-07-01"
+    },
+    {
+      "id": "fisher-you-are-not-a-target",
+      "format": "video",
+      "title": "You are not a target",
+      "summary": "Learn to steady yourself when someone aims their frustration at you.",
+      "topics": [
+        "regulate",
+        "communicate"
+      ],
+      "minutes": 18,
+      "path": "/content/v2/fisher-you-are-not-a-target.json",
+      "speaker": "Jefferson Fisher",
+      "channel": "Jefferson Fisher",
+      "youtube": "3iLRq2KsNBM",
+      "published": "2025-04-01"
+    },
+    {
+      "id": "gibson-emotionally-immature-parents",
+      "format": "video",
+      "title": "Stay yourself around a difficult parent",
+      "summary": "Understand emotional immaturity in a parent and protect your own sense of self.",
+      "topics": [
+        "patterns",
+        "communicate"
+      ],
+      "minutes": 72,
+      "path": "/content/v2/gibson-emotionally-immature-parents.json",
+      "speaker": "Lindsay C. Gibson",
+      "channel": "Mel Robbins",
+      "youtube": "wLsp_67xi4U",
+      "published": "2025-05-15"
+    },
+    {
+      "id": "gibson-look-behind-the-behavior",
+      "format": "video",
+      "title": "Look behind a child’s hard behavior",
+      "summary": "Learn to stay curious about a child’s feelings while still setting limits.",
+      "topics": [
+        "empathy",
+        "regulate"
+      ],
+      "minutes": 28,
+      "path": "/content/v2/gibson-look-behind-the-behavior.json",
+      "speaker": "Lindsay C. Gibson & Becky Kennedy",
+      "channel": "Good Inside",
+      "youtube": "Q_eHWl3AdXc",
+      "published": "2026-05-19"
+    },
+    {
+      "id": "gibson-steady-around-family",
+      "format": "video",
+      "title": "Stay steady with a difficult relative",
+      "summary": "Learn to lower the stakes, step back and keep it light with difficult relatives.",
+      "topics": [
+        "regulate",
+        "communicate"
+      ],
+      "minutes": 78,
+      "path": "/content/v2/gibson-steady-around-family.json",
+      "speaker": "Lindsay C. Gibson",
+      "channel": "10% Happier",
+      "youtube": "Z9b5z4tJfQ4",
+      "published": "2026-11-23"
+    },
+    {
+      "id": "gottman-complain-without-blame",
+      "format": "video",
+      "title": "How to raise a complaint without blame",
+      "summary": "A three-part sentence for raising a problem: feeling, facts, need.",
+      "topics": [
+        "communicate"
+      ],
+      "minutes": 4,
+      "path": "/content/v2/gottman-complain-without-blame.json",
+      "speaker": "Julie Gottman",
+      "channel": "The Gottman Institute",
+      "youtube": "bShsyKUFjKE",
+      "published": "2011-03-30"
+    },
+    {
+      "id": "gottman-everyday-habits",
+      "format": "video",
+      "title": "Small habits that keep couples close",
+      "summary": "Learn everyday ways to stay curious, show thanks and raise a problem gently.",
+      "topics": [
+        "empathy",
+        "communicate"
+      ],
+      "minutes": 13,
+      "path": "/content/v2/gottman-everyday-habits.json",
+      "speaker": "John Gottman & Julie Gottman",
+      "channel": "The Gottman Institute",
+      "youtube": "nQ5DYlbi9y8",
+      "published": "2025-02-11"
+    },
+    {
+      "id": "gottman-fight-to-understand",
+      "format": "video",
+      "title": "Fight to understand, not to win",
+      "summary": "How to open gently, pause when overwhelmed and find what sits beneath a disagreement.",
+      "topics": [
+        "communicate",
+        "empathy"
+      ],
+      "minutes": 18,
+      "path": "/content/v2/gottman-fight-to-understand.json",
+      "speaker": "John Gottman & Julie Gottman",
+      "channel": "TED",
+      "youtube": "nBN9zG1JNPg",
+      "published": "2024-06-12"
+    },
+    {
+      "id": "gottman-four-horsemen",
+      "format": "video",
+      "title": "Four habits that hurt, and what to do instead",
+      "summary": "Spot criticism, contempt, defensiveness and stonewalling, and learn an antidote for each.",
+      "topics": [
+        "communicate",
+        "patterns"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/gottman-four-horsemen.json",
+      "speaker": "John Gottman & Julie Gottman",
+      "channel": "The Gottman Institute",
+      "youtube": "1o30Ps-_8is",
+      "published": "2014-12-15"
+    },
+    {
+      "id": "gottman-listen-when-upset",
+      "format": "video",
+      "title": "What to do when your partner is upset",
+      "summary": "Slow down, take notes, pause when flooded and notice small bids for attention.",
+      "topics": [
+        "communicate",
+        "empathy"
+      ],
+      "minutes": 85,
+      "path": "/content/v2/gottman-listen-when-upset.json",
+      "speaker": "John Gottman & Julie Gottman",
+      "channel": "Mel Robbins",
+      "youtube": "sNzswsEIJ-E",
+      "published": "2026-06-18"
+    },
+    {
+      "id": "gottman-problems-that-keep-coming-back",
+      "format": "video",
+      "title": "Living with problems that keep coming back",
+      "summary": "Learn why many couple conflicts never go away, and what helps people stay close.",
+      "topics": [
+        "communicate",
+        "patterns"
+      ],
+      "minutes": 25,
+      "path": "/content/v2/gottman-problems-that-keep-coming-back.json",
+      "speaker": "John Gottman & Julie Gottman",
+      "channel": "Big Think Clips",
+      "youtube": "cuNPqmX15gs",
+      "published": "2026-08-25"
+    },
+    {
+      "id": "gottman-process-a-fight",
+      "format": "video",
+      "title": "Talk about a fight without restarting it",
+      "summary": "Watch the Gottmans act out five steps for talking through a fight afterward.",
+      "topics": [
+        "communicate",
+        "reflect"
+      ],
+      "minutes": 23,
+      "path": "/content/v2/gottman-process-a-fight.json",
+      "speaker": "John Gottman & Julie Gottman",
+      "channel": "The Gottman Institute",
+      "youtube": "1xBCYkvoMAg",
+      "published": "2025-10-10"
+    },
+    {
+      "id": "gottman-repair-that-works",
+      "format": "video",
+      "title": "Why some repairs work and others don’t",
+      "summary": "Good repair depends less on perfect words and more on everyday friendship.",
+      "topics": [
+        "communicate",
+        "empathy"
+      ],
+      "minutes": 4,
+      "path": "/content/v2/gottman-repair-that-works.json",
+      "speaker": "John Gottman",
+      "channel": "The Gottman Institute",
+      "youtube": "SqPvgDYmJnY",
+      "published": "2010-01-18"
+    },
+    {
+      "id": "gottman-when-you-need-to-talk",
+      "format": "video",
+      "title": "When your partner says we need to talk",
+      "summary": "Learn to slow down, listen and repair when a partner is upset.",
+      "topics": [
+        "communicate",
+        "empathy"
+      ],
+      "minutes": 21,
+      "path": "/content/v2/gottman-when-you-need-to-talk.json",
+      "speaker": "John Gottman & Julie Gottman",
+      "channel": "Big Think Clips",
+      "youtube": "mlpV7mzGfIE",
+      "published": "2026-08-26"
+    },
+    {
+      "id": "gross-rethink-the-story",
+      "format": "video",
+      "title": "Rethink the story behind a feeling",
+      "summary": "Learn two ways to rethink an upsetting event, from a leading emotion researcher.",
+      "topics": [
+        "regulate",
+        "reflect"
+      ],
+      "minutes": 53,
+      "path": "/content/v2/gross-rethink-the-story.json",
+      "speaker": "James Gross",
+      "channel": "Marc Brackett",
+      "youtube": "RzeE7L-tDDk",
+      "published": "2024-04-17"
+    },
+    {
+      "id": "harris-the-choice-point",
+      "format": "video",
+      "title": "The choice point: toward or away",
+      "summary": "Learn a simple map for noticing when a feeling pulls you off course.",
+      "topics": [
+        "patterns",
+        "reflect"
+      ],
+      "minutes": 4,
+      "path": "/content/v2/harris-the-choice-point.json",
+      "speaker": "Russ Harris",
+      "channel": "Dr. Russ Harris - Acceptance Commitment Therapy",
+      "youtube": "OV15x8LvwAQ",
+      "published": "2017-12-07"
+    },
+    {
+      "id": "harris-the-struggle-switch",
+      "format": "video",
+      "title": "Switch off the struggle with anxiety",
+      "summary": "See how fighting a feeling can pile more feelings on top of it.",
+      "topics": [
+        "regulate",
+        "emotions"
+      ],
+      "minutes": 4,
+      "path": "/content/v2/harris-the-struggle-switch.json",
+      "speaker": "Russ Harris",
+      "channel": "Dr. Russ Harris - Acceptance Commitment Therapy",
+      "youtube": "rCp1l16GCXI",
+      "published": "2015-11-02"
+    },
+    {
+      "id": "harris-values-vs-goals",
+      "format": "video",
+      "title": "Values or goals: enjoy the drive",
+      "summary": "Learn how living by your values can make the road to a goal more satisfying.",
+      "topics": [
+        "reflect"
+      ],
+      "minutes": 4,
+      "path": "/content/v2/harris-values-vs-goals.json",
+      "speaker": "Russ Harris",
+      "channel": "Dr. Russ Harris - Acceptance Commitment Therapy",
+      "youtube": "T-lRbuy4XtA",
+      "published": "2015-08-19"
+    },
+    {
+      "id": "hayes-psychological-flexibility",
+      "format": "video",
+      "title": "Turning toward pain instead of running",
+      "summary": "Learn what it means to face hard feelings with openness and move toward what matters.",
+      "topics": [
+        "regulate",
+        "reflect"
+      ],
+      "minutes": 20,
+      "path": "/content/v2/hayes-psychological-flexibility.json",
+      "speaker": "Steven Hayes",
+      "channel": "TEDx Talks",
+      "youtube": "o79_gmO5ppg",
+      "published": "2016-02-23"
+    },
+    {
+      "id": "heen-learn-from-feedback",
+      "format": "video",
+      "title": "How to hear feedback and learn from it",
+      "summary": "Know your three feedback triggers and ask for one useful thing.",
+      "topics": [
+        "communicate",
+        "patterns"
+      ],
+      "minutes": 20,
+      "path": "/content/v2/heen-learn-from-feedback.json",
+      "speaker": "Sheila Heen",
+      "channel": "TEDx Talks",
+      "youtube": "FQNbaKkYk_Q",
+      "published": "2015-06-22"
+    },
+    {
+      "id": "huberman-build-and-break-habits",
+      "format": "video",
+      "title": "Small tools for building and breaking habits",
+      "summary": "Walk through a new habit in your mind and redirect an old one.",
+      "topics": [
+        "patterns"
+      ],
+      "minutes": 37,
+      "path": "/content/v2/huberman-build-and-break-habits.json",
+      "speaker": "Andrew Huberman",
+      "channel": "Andrew Huberman",
+      "youtube": "HXuj7wAt7u8",
+      "published": "2025-12-04"
+    },
+    {
+      "id": "huberman-physiological-sigh",
+      "format": "video",
+      "title": "The double inhale that helps you settle",
+      "summary": "Learn a simple breathing pattern you can use in the middle of a stressful moment.",
+      "topics": [
+        "regulate"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/huberman-physiological-sigh.json",
+      "speaker": "Andrew Huberman",
+      "channel": "Andrew Huberman",
+      "youtube": "rBdhqBGqiMc",
+      "published": "2021-04-07"
+    },
+    {
+      "id": "huberman-three-questions-for-feelings",
+      "format": "video",
+      "title": "Three questions to read your feelings",
+      "summary": "Break an emotion into three simple parts you can check at any time.",
+      "topics": [
+        "emotions"
+      ],
+      "minutes": 38,
+      "path": "/content/v2/huberman-three-questions-for-feelings.json",
+      "speaker": "Andrew Huberman",
+      "channel": "Andrew Huberman",
+      "youtube": "qdk7XuBgSjw",
+      "published": "2025-02-06"
+    },
+    {
+      "id": "huberman-tools-for-stress",
+      "format": "video",
+      "title": "Tools for stress, now and over time",
+      "summary": "A breathing tool for stress right now, and habits that help over time.",
+      "topics": [
+        "regulate"
+      ],
+      "minutes": 33,
+      "path": "/content/v2/huberman-tools-for-stress.json",
+      "speaker": "Andrew Huberman",
+      "channel": "Andrew Huberman",
+      "youtube": "qUz93CyNIz0",
+      "published": "2025-01-16"
+    },
+    {
+      "id": "jha-find-your-flashlight",
+      "format": "video",
+      "title": "Find your flashlight: training attention",
+      "summary": "Learn a simple practice for noticing where your mind went and bringing it back.",
+      "topics": [
+        "regulate",
+        "reflect"
+      ],
+      "minutes": 81,
+      "path": "/content/v2/jha-find-your-flashlight.json",
+      "speaker": "Amishi Jha",
+      "channel": "Mel Robbins",
+      "youtube": "f0kgtH0pJ2A",
+      "published": "2025-10-27"
+    },
+    {
+      "id": "johnson-what-is-under-the-anger",
+      "format": "video",
+      "title": "What sits underneath the anger",
+      "summary": "How couples therapy looks beneath a repeating fight for softer feelings and needs.",
+      "topics": [
+        "emotions",
+        "communicate"
+      ],
+      "minutes": 20,
+      "path": "/content/v2/johnson-what-is-under-the-anger.json",
+      "speaker": "Sue Johnson",
+      "channel": "Dr. Sue Johnson",
+      "youtube": "xQCg-jC25fo",
+      "published": "2014-02-19"
+    },
+    {
+      "id": "kabat-zinn-five-minute-meditation",
+      "format": "video",
+      "title": "A five-minute kindness meditation",
+      "summary": "Follow a short guided practice with breath, body and a memory of being accepted.",
+      "topics": [
+        "regulate"
+      ],
+      "minutes": 7,
+      "path": "/content/v2/kabat-zinn-five-minute-meditation.json",
+      "speaker": "Jon Kabat-Zinn",
+      "channel": "MasterClass",
+      "youtube": "7WnZisfYMsE",
+      "published": "2022-12-23"
+    },
+    {
+      "id": "kanojia-process-your-emotions",
+      "format": "video",
+      "title": "How to work through an emotion",
+      "summary": "Learn two questions that help you work with a feeling, not just push it away.",
+      "topics": [
+        "emotions",
+        "regulate"
+      ],
+      "minutes": 46,
+      "path": "/content/v2/kanojia-process-your-emotions.json",
+      "speaker": "Alok Kanojia",
+      "channel": "HealthyGamerGG",
+      "youtube": "KyLXDC_vrsc",
+      "published": "2025-11-26"
+    },
+    {
+      "id": "kanojia-share-feelings-with-care",
+      "format": "video",
+      "title": "How to share feelings with a partner",
+      "summary": "Learn what to consider before you share something heavy with a partner.",
+      "topics": [
+        "communicate",
+        "emotions"
+      ],
+      "minutes": 24,
+      "path": "/content/v2/kanojia-share-feelings-with-care.json",
+      "speaker": "Alok Kanojia",
+      "channel": "HealthyGamerGG",
+      "youtube": "2unELGOein8",
+      "published": "2026-02-22"
+    },
+    {
+      "id": "kanojia-step-out-of-rumination",
+      "format": "video",
+      "title": "Step out of a thought loop",
+      "summary": "Learn why replaying a problem rarely solves it, and how to step back.",
+      "topics": [
+        "patterns",
+        "regulate"
+      ],
+      "minutes": 27,
+      "path": "/content/v2/kanojia-step-out-of-rumination.json",
+      "speaker": "Alok Kanojia",
+      "channel": "HealthyGamerGG",
+      "youtube": "tfbM6vYsW9g",
+      "published": "2025-09-04"
+    },
+    {
+      "id": "kasriel-listen-when-you-disagree",
+      "format": "video",
+      "title": "Listening doesn’t mean agreeing",
+      "summary": "How to hear someone out while keeping your own values.",
+      "topics": [
+        "communicate",
+        "empathy"
+      ],
+      "minutes": 11,
+      "path": "/content/v2/kasriel-listen-when-you-disagree.json",
+      "speaker": "Emily Kasriel",
+      "channel": "TED",
+      "youtube": "Pba4OZjn3cY",
+      "published": "2026-10-26"
+    },
+    {
+      "id": "kennedy-get-good-at-repair",
+      "format": "video",
+      "title": "Get good at repair",
+      "summary": "How to come back after you snap, with a child or any adult.",
+      "topics": [
+        "communicate",
+        "reflect"
+      ],
+      "minutes": 15,
+      "path": "/content/v2/kennedy-get-good-at-repair.json",
+      "speaker": "Becky Kennedy",
+      "channel": "TED",
+      "youtube": "PHpPtdk9rco",
+      "published": "2023-09-14"
+    },
+    {
+      "id": "kennedy-is-it-really-guilt",
+      "format": "video",
+      "title": "Is it guilt, or someone else’s feeling?",
+      "summary": "Tell useful guilt apart from discomfort about someone else being upset.",
+      "topics": [
+        "emotions",
+        "communicate"
+      ],
+      "minutes": 219,
+      "path": "/content/v2/kennedy-is-it-really-guilt.json",
+      "speaker": "Becky Kennedy",
+      "channel": "Andrew Huberman",
+      "youtube": "qi4VwpEs3LE",
+      "published": "2025-01-13"
+    },
+    {
+      "id": "kross-harness-your-inner-voice",
+      "format": "video",
+      "title": "Three ways to quiet mental chatter",
+      "summary": "Learn three tools for when your inner voice gets stuck on a loop.",
+      "topics": [
+        "regulate",
+        "patterns"
+      ],
+      "minutes": 13,
+      "path": "/content/v2/kross-harness-your-inner-voice.json",
+      "speaker": "Ethan Kross",
+      "channel": "TED",
+      "youtube": "xb0nLpdWttA",
+      "published": "2025-02-19"
+    },
+    {
+      "id": "kross-quiet-your-inner-chatter",
+      "format": "video",
+      "title": "Quiet the chatter in your head",
+      "summary": "Simple ways to step back when your inner voice keeps looping.",
+      "topics": [
+        "regulate",
+        "patterns"
+      ],
+      "minutes": 190,
+      "path": "/content/v2/kross-quiet-your-inner-chatter.json",
+      "speaker": "Ethan Kross",
+      "channel": "Andrew Huberman",
+      "youtube": "Og56hmAspV8",
+      "published": "2024-11-25"
+    },
+    {
+      "id": "kross-toolkit-for-negative-self-talk",
+      "format": "video",
+      "title": "A toolkit for negative self-talk",
+      "summary": "Spot three common kinds of mental chatter and try several tools to quiet them.",
+      "topics": [
+        "patterns",
+        "regulate"
+      ],
+      "minutes": 82,
+      "path": "/content/v2/kross-toolkit-for-negative-self-talk.json",
+      "speaker": "Ethan Kross",
+      "channel": "Mel Robbins",
+      "youtube": "jqArVJXZXaE",
+      "published": "2025-05-08"
+    },
+    {
+      "id": "kross-when-your-inner-voice-is-cruel",
+      "format": "video",
+      "title": "When your inner voice turns cruel",
+      "summary": "Understand why chatter takes hold and how a small ritual can steady you.",
+      "topics": [
+        "regulate",
+        "patterns"
+      ],
+      "minutes": 7,
+      "path": "/content/v2/kross-when-your-inner-voice-is-cruel.json",
+      "speaker": "Ethan Kross",
+      "channel": "Big Think",
+      "youtube": "z5XdX_ryHoc",
+      "published": "2022-05-25"
+    },
+    {
+      "id": "lerner-real-apology",
+      "format": "video",
+      "title": "How to ask for an apology, and give one",
+      "summary": "Short, honest words help on both sides of an apology. Mentions a suicide attempt.",
+      "topics": [
+        "communicate",
+        "empathy"
+      ],
+      "minutes": 14,
+      "path": "/content/v2/lerner-real-apology.json",
+      "speaker": "Harriet Lerner",
+      "channel": "TEDx Talks",
+      "youtube": "5r6Y9uhmL6Y",
+      "published": "2016-10-21"
+    },
+    {
+      "id": "linehan-emotion-regulation-skills",
+      "format": "video",
+      "title": "Where to step in when emotions run high",
+      "summary": "Learn the order in which to look at a strong emotion, from sleep to facts.",
+      "topics": [
+        "regulate",
+        "patterns"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/linehan-emotion-regulation-skills.json",
+      "speaker": "Marsha Linehan",
+      "channel": "BorderlinerNotes",
+      "youtube": "lXFYV8L3sHQ",
+      "published": "2017-04-14"
+    },
+    {
+      "id": "linehan-what-emotions-are-for",
+      "format": "video",
+      "title": "What emotions are for",
+      "summary": "Learn three jobs emotions do, and why feeling heard helps them settle.",
+      "topics": [
+        "emotions",
+        "empathy"
+      ],
+      "minutes": 3,
+      "path": "/content/v2/linehan-what-emotions-are-for.json",
+      "speaker": "Marsha Linehan",
+      "channel": "BorderlinerNotes",
+      "youtube": "tR-O12A78hw",
+      "published": "2017-04-14"
+    },
+    {
+      "id": "lyubomirsky-be-known-to-feel-loved",
+      "format": "video",
+      "title": "One change for your next conversation",
+      "summary": "Share a little more and listen a little deeper to feel closer to people.",
+      "topics": [
+        "empathy",
+        "communicate"
+      ],
+      "minutes": 5,
+      "path": "/content/v2/lyubomirsky-be-known-to-feel-loved.json",
+      "speaker": "Sonja Lyubomirsky",
+      "channel": "TED",
+      "youtube": "pdRWeK9f02w",
+      "published": "2026-02-03"
+    },
+    {
+      "id": "marks-calm-during-arguments",
+      "format": "video",
+      "title": "When an argument feels like a threat",
+      "summary": "Spot when you are flooded and take a break that helps you return.",
+      "topics": [
+        "regulate",
+        "communicate"
+      ],
+      "minutes": 17,
+      "path": "/content/v2/marks-calm-during-arguments.json",
+      "speaker": "Tracey Marks",
+      "channel": "Dr. Tracey Marks",
+      "youtube": "pXhG1Mt14Tk",
+      "published": "2026-06-10"
+    },
+    {
+      "id": "marks-evidence-check",
+      "format": "video",
+      "title": "Check the evidence for a thought",
+      "summary": "One question that separates a real concern from an imagined one.",
+      "topics": [
+        "patterns"
+      ],
+      "minutes": 11,
+      "path": "/content/v2/marks-evidence-check.json",
+      "speaker": "Tracey Marks",
+      "channel": "Dr. Tracey Marks",
+      "youtube": "kJI2Y1lpaoY",
+      "published": "2025-08-13"
+    },
+    {
+      "id": "marks-guilt-or-shame",
+      "format": "video",
+      "title": "Guilt or shame? How to move forward",
+      "summary": "Tell guilt from shame and take a small step after a mistake.",
+      "topics": [
+        "emotions",
+        "regulate"
+      ],
+      "minutes": 12,
+      "path": "/content/v2/marks-guilt-or-shame.json",
+      "speaker": "Tracey Marks",
+      "channel": "Dr. Tracey Marks",
+      "youtube": "mxXqYRBwL14",
+      "published": "2025-07-23"
+    },
+    {
+      "id": "marks-overthinking-or-solving",
+      "format": "video",
+      "title": "Are you overthinking or solving?",
+      "summary": "Tell circling thoughts from real problem-solving, and move toward a next step.",
+      "topics": [
+        "patterns",
+        "regulate"
+      ],
+      "minutes": 11,
+      "path": "/content/v2/marks-overthinking-or-solving.json",
+      "speaker": "Tracey Marks",
+      "channel": "Dr. Tracey Marks",
+      "youtube": "TGUouL4ZAN4",
+      "published": "2024-09-25"
+    },
+    {
+      "id": "marks-pause-reactive-or-responsive",
+      "format": "video",
+      "title": "From reacting to responding: PAUSE",
+      "summary": "A five-step way to slow down when something sets you off.",
+      "topics": [
+        "regulate"
+      ],
+      "minutes": 8,
+      "path": "/content/v2/marks-pause-reactive-or-responsive.json",
+      "speaker": "Tracey Marks",
+      "channel": "Dr. Tracey Marks",
+      "youtube": "Mx2JtZZJFHA",
+      "published": "2025-02-26"
+    },
+    {
+      "id": "marks-perspective-pause",
+      "format": "video",
+      "title": "Pause before you judge someone’s mood",
+      "summary": "Simple exercises for seeing what else might be going on for someone.",
+      "topics": [
+        "empathy"
+      ],
+      "minutes": 10,
+      "path": "/content/v2/marks-perspective-pause.json",
+      "speaker": "Tracey Marks",
+      "channel": "Dr. Tracey Marks",
+      "youtube": "_D2ckhzw7cE",
+      "published": "2025-09-17"
+    },
+    {
+      "id": "marks-signs-you-need-boundaries",
+      "format": "video",
+      "title": "Five signs you need stronger boundaries",
+      "summary": "Learn to spot weak boundaries and take one small step with each.",
+      "topics": [
+        "patterns",
+        "communicate"
+      ],
+      "minutes": 9,
+      "path": "/content/v2/marks-signs-you-need-boundaries.json",
+      "speaker": "Tracey Marks",
+      "channel": "Dr. Tracey Marks",
+      "youtube": "JGswK4UPfoU",
+      "published": "2024-02-14"
+    },
+    {
+      "id": "marks-three-ways-to-breathe",
+      "format": "video",
+      "title": "Three breathing patterns to try",
+      "summary": "Learn three simple breathing patterns and when each one may help.",
+      "topics": [
+        "regulate"
+      ],
+      "minutes": 10,
+      "path": "/content/v2/marks-three-ways-to-breathe.json",
+      "speaker": "Tracey Marks",
+      "channel": "Dr. Tracey Marks",
+      "youtube": "rPXuhXndOZc",
+      "published": "2025-03-05"
+    },
+    {
+      "id": "marks-trust-after-an-apology",
+      "format": "video",
+      "title": "Why trust lags behind an apology",
+      "summary": "What an apology can do, and what rebuilds trust afterward.",
+      "topics": [
+        "communicate",
+        "empathy"
+      ],
+      "minutes": 11,
+      "path": "/content/v2/marks-trust-after-an-apology.json",
+      "speaker": "Tracey Marks",
+      "channel": "Dr. Tracey Marks",
+      "youtube": "BiRBu5dS9KM",
+      "published": "2026-06-17"
+    },
+    {
+      "id": "marks-two-tools-for-overwhelm",
+      "format": "video",
+      "title": "Two tools for when you feel overwhelmed",
+      "summary": "Learn to ground yourself through one sense and name what you feel.",
+      "topics": [
+        "regulate",
+        "emotions"
+      ],
+      "minutes": 12,
+      "path": "/content/v2/marks-two-tools-for-overwhelm.json",
+      "speaker": "Tracey Marks",
+      "channel": "Dr. Tracey Marks",
+      "youtube": "8uZNGWPpdms",
+      "published": "2024-11-06"
+    },
+    {
+      "id": "marks-why-bad-habits-stick",
+      "format": "video",
+      "title": "Why a bad habit keeps coming back",
+      "summary": "Work with cues, replacements and small delays instead of relying on willpower.",
+      "topics": [
+        "patterns"
+      ],
+      "minutes": 12,
+      "path": "/content/v2/marks-why-bad-habits-stick.json",
+      "speaker": "Tracey Marks",
+      "channel": "Dr. Tracey Marks",
+      "youtube": "GjXY-l1EnhQ",
+      "published": "2025-04-16"
+    },
+    {
+      "id": "martin-why-we-get-mad",
+      "format": "video",
+      "title": "Why you get mad, and why it can help",
+      "summary": "Learn what feeds anger and how to put its energy to good use.",
+      "topics": [
+        "emotions",
+        "patterns"
+      ],
+      "minutes": 14,
+      "path": "/content/v2/martin-why-we-get-mad.json",
+      "speaker": "Ryan Martin",
+      "channel": "TED",
+      "youtube": "0rAngiiXBAc",
+      "published": "2019-07-11"
+    },
+    {
+      "id": "mcadam-boundary-or-power-struggle",
+      "format": "video",
+      "title": "Is it a boundary or a power struggle?",
+      "summary": "Tell a boundary from a request or an attempt to control someone.",
+      "topics": [
+        "communicate"
+      ],
+      "minutes": 13,
+      "path": "/content/v2/mcadam-boundary-or-power-struggle.json",
+      "speaker": "Emma McAdam",
+      "channel": "Therapy in a Nutshell",
+      "youtube": "t6pqXxJrQ-o",
+      "published": "2025-01-30"
+    },
+    {
+      "id": "mcadam-catch-always-and-never",
+      "format": "video",
+      "title": "Catch always, never and everyone",
+      "summary": "Shrink a sweeping thought back to the one moment it came from.",
+      "topics": [
+        "patterns",
+        "regulate"
+      ],
+      "minutes": 18,
+      "path": "/content/v2/mcadam-catch-always-and-never.json",
+      "speaker": "Emma McAdam",
+      "channel": "Therapy in a Nutshell",
+      "youtube": "lOpma22SiXk",
+      "published": "2026-07-21"
+    },
+    {
+      "id": "mcadam-five-levels-of-boundaries",
+      "format": "video",
+      "title": "Boundaries with difficult family",
+      "summary": "Options between staying silent and cutting someone off.",
+      "topics": [
+        "communicate",
+        "regulate"
+      ],
+      "minutes": 19,
+      "path": "/content/v2/mcadam-five-levels-of-boundaries.json",
+      "speaker": "Emma McAdam",
+      "channel": "Therapy in a Nutshell",
+      "youtube": "dDoE14Duxr8",
+      "published": "2026-11-25"
+    },
+    {
+      "id": "mcadam-four-habits-steady-emotions",
+      "format": "video",
+      "title": "Four habits of steadier people",
+      "summary": "Pause, question your thoughts, process feelings and learn from each hard moment.",
+      "topics": [
+        "regulate",
+        "patterns"
+      ],
+      "minutes": 18,
+      "path": "/content/v2/mcadam-four-habits-steady-emotions.json",
+      "speaker": "Emma McAdam",
+      "channel": "Therapy in a Nutshell",
+      "youtube": "AyP4wujnb0g",
+      "published": "2026-06-25"
+    },
+    {
+      "id": "mcadam-four-kinds-of-overthinking",
+      "format": "video",
+      "title": "Four kinds of overthinking",
+      "summary": "Match worry, unwanted thoughts, overplanning and rumination with a skill for each.",
+      "topics": [
+        "patterns",
+        "regulate"
+      ],
+      "minutes": 20,
+      "path": "/content/v2/mcadam-four-kinds-of-overthinking.json",
+      "speaker": "Emma McAdam",
+      "channel": "Therapy in a Nutshell",
+      "youtube": "28BkdLXQA-c",
+      "published": "2026-04-23"
+    },
+    {
+      "id": "mcadam-get-moving-when-overwhelmed",
+      "format": "video",
+      "title": "Get moving when you feel frozen",
+      "summary": "Gentle ways to start when everything feels like too much.",
+      "topics": [
+        "regulate",
+        "patterns"
+      ],
+      "minutes": 20,
+      "path": "/content/v2/mcadam-get-moving-when-overwhelmed.json",
+      "speaker": "Emma McAdam",
+      "channel": "Therapy in a Nutshell",
+      "youtube": "TOdmVMepGkA",
+      "published": "2026-07-09"
+    },
+    {
+      "id": "mcadam-help-your-body-settle",
+      "format": "video",
+      "title": "Small ways to help your body settle",
+      "summary": "Everyday ways to help your body wind down after stress.",
+      "topics": [
+        "regulate"
+      ],
+      "minutes": 20,
+      "path": "/content/v2/mcadam-help-your-body-settle.json",
+      "speaker": "Emma McAdam",
+      "channel": "Therapy in a Nutshell",
+      "youtube": "TL-AsBnRfd4",
+      "published": "2024-02-22"
+    },
+    {
+      "id": "mcadam-label-your-stories",
+      "format": "video",
+      "title": "The story behind a strong reaction",
+      "summary": "Notice the story your mind adds to an event, then decide if it helps.",
+      "topics": [
+        "patterns",
+        "regulate"
+      ],
+      "minutes": 20,
+      "path": "/content/v2/mcadam-label-your-stories.json",
+      "speaker": "Emma McAdam",
+      "channel": "Therapy in a Nutshell",
+      "youtube": "sTR9a0e3d1o",
+      "published": "2026-02-05"
+    },
+    {
+      "id": "mcadam-micro-habits-to-settle",
+      "format": "video",
+      "title": "Tiny habits for steadier days",
+      "summary": "Small daily habits for recovering from stress a little more easily.",
+      "topics": [
+        "regulate",
+        "patterns"
+      ],
+      "minutes": 17,
+      "path": "/content/v2/mcadam-micro-habits-to-settle.json",
+      "speaker": "Emma McAdam",
+      "channel": "Therapy in a Nutshell",
+      "youtube": "7nj7Z2lPLnU",
+      "published": "2025-09-04"
+    },
+    {
+      "id": "mcadam-phrases-for-overthinking",
+      "format": "video",
+      "title": "Phrases that help you get unstuck",
+      "summary": "Short phrases for noticing a worry without fighting it.",
+      "topics": [
+        "patterns",
+        "regulate"
+      ],
+      "minutes": 10,
+      "path": "/content/v2/mcadam-phrases-for-overthinking.json",
+      "speaker": "Emma McAdam",
+      "channel": "Therapy in a Nutshell",
+      "youtube": "8Ws8_Y_PQ8E",
+      "published": "2024-10-24"
+    },
+    {
+      "id": "mcadam-train-a-new-reaction",
+      "format": "video",
+      "title": "Train yourself to react less quickly",
+      "summary": "Why trying harder rarely works, and what to practice instead.",
+      "topics": [
+        "regulate",
+        "patterns"
+      ],
+      "minutes": 22,
+      "path": "/content/v2/mcadam-train-a-new-reaction.json",
+      "speaker": "Emma McAdam",
+      "channel": "Therapy in a Nutshell",
+      "youtube": "QLgH5_mqX28",
+      "published": "2026-03-19"
+    },
+    {
+      "id": "mcgonigal-make-stress-your-friend",
+      "format": "video",
+      "title": "A kinder way to see your stress response",
+      "summary": "Learn to read a pounding heart as energy, and to reach out under stress.",
+      "topics": [
+        "regulate",
+        "patterns"
+      ],
+      "minutes": 15,
+      "path": "/content/v2/mcgonigal-make-stress-your-friend.json",
+      "speaker": "Kelly McGonigal",
+      "channel": "TED",
+      "youtube": "RcGyVTAoXEU",
+      "published": "2013-09-04"
+    },
+    {
+      "id": "mcgonigal-stress-joy-and-asking-for-help",
+      "format": "video",
+      "title": "Small resources for hard days",
+      "summary": "Use your body, attention and relationships as everyday resources when life is heavy.",
+      "topics": [
+        "regulate",
+        "empathy"
+      ],
+      "minutes": 73,
+      "path": "/content/v2/mcgonigal-stress-joy-and-asking-for-help.json",
+      "speaker": "Kelly McGonigal",
+      "channel": "Mel Robbins",
+      "youtube": "UL6h-OqJQh8",
+      "published": "2026-09-10"
+    },
+    {
+      "id": "milkman-make-change-easier",
+      "format": "video",
+      "title": "Make a new habit easier to keep",
+      "summary": "Match your habit plan to what is really getting in your way.",
+      "topics": [
+        "patterns"
+      ],
+      "minutes": 74,
+      "path": "/content/v2/milkman-make-change-easier.json",
+      "speaker": "Katy Milkman",
+      "channel": "Mel Robbins",
+      "youtube": "iHpFwHYDnKE",
+      "published": "2025-12-29"
+    },
+    {
+      "id": "nasserzadeh-six-ingredients-of-love",
+      "format": "video",
+      "title": "Six ingredients of a loving relationship",
+      "summary": "Six things thriving couples had in common, and how each one looks day to day.",
+      "topics": [
+        "reflect",
+        "empathy"
+      ],
+      "minutes": 10,
+      "path": "/content/v2/nasserzadeh-six-ingredients-of-love.json",
+      "speaker": "Sara Nasserzadeh",
+      "channel": "TED",
+      "youtube": "21U0jTwBKIc",
+      "published": "2026-02-10"
+    },
+    {
+      "id": "neff-self-esteem-vs-self-compassion",
+      "format": "video",
+      "title": "Self-compassion instead of self-esteem",
+      "summary": "See how self-compassion differs from self-esteem, and why harsh self-criticism can backfire.",
+      "topics": [
+        "reflect",
+        "patterns"
+      ],
+      "minutes": 20,
+      "path": "/content/v2/neff-self-esteem-vs-self-compassion.json",
+      "speaker": "Kristin Neff",
+      "channel": "TEDx Talks",
+      "youtube": "IvtZBUSplr4",
+      "published": "2013-02-07"
+    },
+    {
+      "id": "neff-tender-self-compassion-break",
+      "format": "video",
+      "title": "A guided self-compassion break",
+      "summary": "Follow a five-minute guided practice for a moment when you need some care.",
+      "topics": [
+        "regulate",
+        "reflect"
+      ],
+      "minutes": 5,
+      "path": "/content/v2/neff-tender-self-compassion-break.json",
+      "speaker": "Kristin Neff",
+      "channel": "Dr. Kristin Neff",
+      "youtube": "LX71ZTAsmg8",
+      "published": "2025-02-02"
+    },
+    {
+      "id": "neff-three-parts-self-compassion",
+      "format": "video",
+      "title": "The three parts of self-compassion",
+      "summary": "Learn the three parts of self-compassion and why problem-solving too fast can skip it.",
+      "topics": [
+        "reflect",
+        "regulate"
+      ],
+      "minutes": 7,
+      "path": "/content/v2/neff-three-parts-self-compassion.json",
+      "speaker": "Kristin Neff",
+      "channel": "Greater Good Science Center",
+      "youtube": "11U0h0DPu7k",
+      "published": "2014-10-16"
+    },
+    {
+      "id": "nerurkar-when-stress-catches-up",
+      "format": "video",
+      "title": "When stress catches up with you",
+      "summary": "See why you may fall apart after the hard part ends, and start small.",
+      "topics": [
+        "regulate",
+        "reflect"
+      ],
+      "minutes": 66,
+      "path": "/content/v2/nerurkar-when-stress-catches-up.json",
+      "speaker": "Aditi Nerurkar",
+      "channel": "Mel Robbins",
+      "youtube": "6TiJuzF0iD0",
+      "published": "2025-01-20"
+    },
+    {
+      "id": "pennebaker-expressive-writing-method",
+      "format": "video",
+      "title": "How expressive writing works",
+      "summary": "Learn the basic method of writing about something that still weighs on you.",
+      "topics": [
+        "reflect",
+        "emotions"
+      ],
+      "minutes": 6,
+      "path": "/content/v2/pennebaker-expressive-writing-method.json",
+      "speaker": "James Pennebaker",
+      "channel": "James Pennebaker",
+      "youtube": "XsHIV9PxAV4",
+      "published": "2011-08-24"
+    },
+    {
+      "id": "perel-from-reactive-to-curious",
+      "format": "video",
+      "title": "Move from reactive to curious",
+      "summary": "How curiosity, ownership and care can change a repeating argument.",
+      "topics": [
+        "communicate",
+        "empathy"
+      ],
+      "minutes": 127,
+      "path": "/content/v2/perel-from-reactive-to-curious.json",
+      "speaker": "Esther Perel",
+      "channel": "Andrew Huberman",
+      "youtube": "ajneRM-ET1Q",
+      "published": "2024-09-16"
+    },
+    {
+      "id": "pillemer-lessons-from-older-adults",
+      "format": "video",
+      "title": "What older adults wish they had known",
+      "summary": "Hear what people in later life say about worry, regret and time with others.",
+      "topics": [
+        "reflect",
+        "patterns"
+      ],
+      "minutes": 83,
+      "path": "/content/v2/pillemer-lessons-from-older-adults.json",
+      "speaker": "Karl Pillemer",
+      "channel": "Mel Robbins",
+      "youtube": "IF0QIfwYQnw",
+      "published": "2025-11-20"
+    },
+    {
+      "id": "quintane-burnout-relationship-check",
+      "format": "video",
+      "title": "Is your work circle wearing you out?",
+      "summary": "Four work relationship patterns linked to burnout, and questions to spot them.",
+      "topics": [
+        "patterns",
+        "reflect"
+      ],
+      "minutes": 17,
+      "path": "/content/v2/quintane-burnout-relationship-check.json",
+      "speaker": "Eric Quintane",
+      "channel": "TED",
+      "youtube": "FvV8vMV105E",
+      "published": "2026-03-04"
+    },
+    {
+      "id": "riess-seven-keys-to-empathy",
+      "format": "video",
+      "title": "Seven ways to really see someone",
+      "summary": "Learn to notice faces, tone and context, and to hear the whole person.",
+      "topics": [
+        "empathy",
+        "emotions"
+      ],
+      "minutes": 18,
+      "path": "/content/v2/riess-seven-keys-to-empathy.json",
+      "speaker": "Helen Riess",
+      "channel": "TEDx Talks",
+      "youtube": "baHrcC8B4WM",
+      "published": "2013-12-13"
+    },
+    {
+      "id": "rosmarin-four-steps-with-anxiety",
+      "format": "video",
+      "title": "Four steps for everyday anxiety",
+      "summary": "Learn to identify, share, face and let go of ordinary anxiety instead of fighting it.",
+      "topics": [
+        "regulate",
+        "emotions"
+      ],
+      "minutes": 67,
+      "path": "/content/v2/rosmarin-four-steps-with-anxiety.json",
+      "speaker": "David Rosmarin",
+      "channel": "Mel Robbins",
+      "youtube": "FJ5tXuBi4EM",
+      "published": "2025-05-26"
+    },
+    {
+      "id": "santos-why-negative-emotions-help",
+      "format": "video",
+      "title": "Why unpleasant feelings are useful signals",
+      "summary": "Learn to treat hard feelings like dashboard lights, not faults to hide.",
+      "topics": [
+        "emotions",
+        "reflect"
+      ],
+      "minutes": 9,
+      "path": "/content/v2/santos-why-negative-emotions-help.json",
+      "speaker": "Laurie Santos",
+      "channel": "Huberman Lab Clips",
+      "youtube": "66A0IN5wMyk",
+      "published": "2025-01-09"
+    },
+    {
+      "id": "seppala-breathing-and-emotion",
+      "format": "video",
+      "title": "How your breath shapes how you feel",
+      "summary": "Learn how slower breathing and longer exhales can help you settle.",
+      "topics": [
+        "regulate"
+      ],
+      "minutes": 10,
+      "path": "/content/v2/seppala-breathing-and-emotion.json",
+      "speaker": "Emma Seppälä",
+      "channel": "TEDx Talks",
+      "youtube": "Uvli7NBUfY4",
+      "published": "2016-04-14"
+    },
+    {
+      "id": "shankar-when-life-changes-your-plan",
+      "format": "video",
+      "title": "When life changes your plan",
+      "summary": "Practice small shifts in perspective when change shakes your sense of who you are.",
+      "topics": [
+        "reflect",
+        "regulate"
+      ],
+      "minutes": 53,
+      "path": "/content/v2/shankar-when-life-changes-your-plan.json",
+      "speaker": "Maya Shankar",
+      "channel": "Mel Robbins",
+      "youtube": "q6POJ8FWyNw",
+      "published": "2026-03-26"
+    },
+    {
+      "id": "siegel-hand-model-of-the-brain",
+      "format": "video",
+      "title": "Your brain in the palm of your hand",
+      "summary": "Use your hand as a simple model for what happens when you lose your cool.",
+      "topics": [
+        "regulate",
+        "emotions"
+      ],
+      "minutes": 9,
+      "path": "/content/v2/siegel-hand-model-of-the-brain.json",
+      "speaker": "Dan Siegel",
+      "channel": "Dr. Dan Siegel",
+      "youtube": "f-m2YcdMdFw",
+      "published": "2017-08-09"
+    },
+    {
+      "id": "siegel-name-it-to-tame-it",
+      "format": "video",
+      "title": "Name it to tame it",
+      "summary": "Learn why connecting first, then naming the feeling, can calm a strong emotion.",
+      "topics": [
+        "emotions",
+        "empathy"
+      ],
+      "minutes": 5,
+      "path": "/content/v2/siegel-name-it-to-tame-it.json",
+      "speaker": "Dan Siegel",
+      "channel": "Dalai Lama Center for Peace and Education",
+      "youtube": "ZcDLzppD4Jc",
+      "published": "2014-12-08"
+    },
+    {
+      "id": "taitz-stress-resets",
+      "format": "video",
+      "title": "Small resets for a stressful moment",
+      "summary": "Learn quick ways to stop one stressful moment from spilling into the next.",
+      "topics": [
+        "regulate",
+        "patterns"
+      ],
+      "minutes": 11,
+      "path": "/content/v2/taitz-stress-resets.json",
+      "speaker": "Jenny Taitz",
+      "channel": "TED",
+      "youtube": "wnM-6D2LGdg",
+      "published": "2026-03-30"
+    },
+    {
+      "id": "ten-brinke-dealing-with-difficult-people",
+      "format": "video",
+      "title": "Judge the pattern, not one moment",
+      "summary": "Learn to look for patterns in hurtful behavior and lean on people you trust.",
+      "topics": [
+        "patterns",
+        "communicate"
+      ],
+      "minutes": 64,
+      "path": "/content/v2/ten-brinke-dealing-with-difficult-people.json",
+      "speaker": "Leanne ten Brinke",
+      "channel": "Mel Robbins",
+      "youtube": "ybrv66DM9Dw",
+      "published": "2026-07-20"
+    },
+    {
+      "id": "waldinger-good-life-relationships",
+      "format": "video",
+      "title": "What a long study says about a good life",
+      "summary": "What decades of following people’s lives suggest about warm relationships and wellbeing.",
+      "topics": [
+        "empathy",
+        "reflect"
+      ],
+      "minutes": 13,
+      "path": "/content/v2/waldinger-good-life-relationships.json",
+      "speaker": "Robert Waldinger",
+      "channel": "TED",
+      "youtube": "8KkKuTCFvzI",
+      "published": "2016-01-25"
+    },
+    {
+      "id": "waldinger-stay-curious",
+      "format": "video",
+      "title": "Stay curious about people you know well",
+      "summary": "Small habits that keep friendships alive and help familiar people feel seen.",
+      "topics": [
+        "empathy",
+        "reflect"
+      ],
+      "minutes": 100,
+      "path": "/content/v2/waldinger-stay-curious.json",
+      "speaker": "Robert Waldinger",
+      "channel": "Mel Robbins",
+      "youtube": "5jnEizYzQl0",
+      "published": "2024-04-04"
+    },
+    {
+      "id": "winch-emotional-first-aid",
+      "format": "video",
+      "title": "Emotional first aid for everyday hurts",
+      "summary": "Learn to treat loneliness, failure, rejection and rumination as injuries that need care.",
+      "topics": [
+        "regulate",
+        "patterns"
+      ],
+      "minutes": 18,
+      "path": "/content/v2/winch-emotional-first-aid.json",
+      "speaker": "Guy Winch",
+      "channel": "TED",
+      "youtube": "F2hc2FLOdhI",
+      "published": "2015-02-16"
+    },
+    {
+      "id": "zaki-empathy-is-a-skill",
+      "format": "video",
+      "title": "Empathy is a skill you can build",
+      "summary": "Why empathy is less like your height and more like something you train.",
+      "topics": [
+        "empathy"
+      ],
+      "minutes": 14,
+      "path": "/content/v2/zaki-empathy-is-a-skill.json",
+      "speaker": "Jamil Zaki",
+      "channel": "TEDx Talks",
+      "youtube": "-DspKSYxYDM",
+      "published": "2017-10-18"
+    },
+    {
+      "id": "zaki-question-your-cynicism",
+      "format": "video",
+      "title": "Question your first suspicion",
+      "summary": "Learn to check suspicious thoughts about people against real evidence.",
+      "topics": [
+        "empathy",
+        "patterns"
+      ],
+      "minutes": 137,
+      "path": "/content/v2/zaki-question-your-cynicism.json",
+      "speaker": "Jamil Zaki",
+      "channel": "Andrew Huberman",
+      "youtube": "U2BPitASUh0",
+      "published": "2024-09-02"
+    }
+  ],
+  "guides": [
+    {
+      "id": "find-the-right-word",
+      "title": "Name what you feel",
+      "objective": "Go from a vague feeling to a word you can use, with Dr. Marc Brackett and Dr. Dan Siegel.",
+      "steps": [
+        {
+          "id": "body-cues",
+          "resource": "body-cues"
+        },
+        {
+          "id": "brackett-every-color-has-a-use",
+          "resource": "brackett-every-color-has-a-use"
+        },
+        {
+          "id": "mood-meter-check",
+          "resource": "mood-meter-check"
+        },
+        {
+          "id": "siegel-name-it-to-tame-it",
+          "resource": "siegel-name-it-to-tame-it"
+        },
+        {
+          "id": "name-the-feeling",
+          "resource": "name-the-feeling"
+        }
+      ]
+    },
+    {
+      "id": "pause-before-you-react",
+      "title": "Pause before you react",
+      "objective": "Build a pause you can trust in tense moments, with Dr. Marc Brackett, Dr. Ethan Kross and Dr. James Gross.",
+      "steps": [
+        {
+          "id": "take-a-meta-moment",
+          "resource": "take-a-meta-moment"
+        },
+        {
+          "id": "brackett-meta-moment-step-by-step",
+          "resource": "brackett-meta-moment-step-by-step"
+        },
+        {
+          "id": "meta-moment",
+          "resource": "meta-moment"
+        },
+        {
+          "id": "kross-harness-your-inner-voice",
+          "resource": "kross-harness-your-inner-voice"
+        },
+        {
+          "id": "distanced-self-talk",
+          "resource": "distanced-self-talk"
+        },
+        {
+          "id": "gross-rethink-the-story",
+          "resource": "gross-rethink-the-story"
+        }
+      ]
+    },
+    {
+      "id": "settle-your-body",
+      "title": "Settle your body first",
+      "objective": "Use your breath and attention to settle before you respond, with Dr. Andrew Huberman and Dr. Jon Kabat-Zinn.",
+      "steps": [
+        {
+          "id": "five-minutes-of-cyclic-sighing",
+          "resource": "five-minutes-of-cyclic-sighing"
+        },
+        {
+          "id": "huberman-physiological-sigh",
+          "resource": "huberman-physiological-sigh"
+        },
+        {
+          "id": "cyclic-sigh",
+          "resource": "cyclic-sigh"
+        },
+        {
+          "id": "kabat-zinn-five-minute-meditation",
+          "resource": "kabat-zinn-five-minute-meditation"
+        },
+        {
+          "id": "body-scan",
+          "resource": "body-scan"
+        }
+      ]
+    },
+    {
+      "id": "steady-under-pressure",
+      "title": "Stay steady under pressure",
+      "objective": "Answer criticism and rude remarks without losing your footing, with Jefferson Fisher.",
+      "steps": [
+        {
+          "id": "pause-before-replying",
+          "resource": "pause-before-replying"
+        },
+        {
+          "id": "fisher-steady-under-pressure",
+          "resource": "fisher-steady-under-pressure"
+        },
+        {
+          "id": "take-one-breath",
+          "resource": "take-one-breath"
+        },
+        {
+          "id": "answer-a-rude-comment",
+          "resource": "answer-a-rude-comment"
+        },
+        {
+          "id": "fisher-respond-to-rude-comments",
+          "resource": "fisher-respond-to-rude-comments"
+        },
+        {
+          "id": "pause-and-ask",
+          "resource": "pause-and-ask"
+        }
+      ]
+    },
+    {
+      "id": "have-the-hard-talk",
+      "title": "Have the talk you keep putting off",
+      "objective": "Prepare one difficult conversation and open it well, with Jefferson Fisher.",
+      "steps": [
+        {
+          "id": "fisher-stop-waiting-to-speak-up",
+          "resource": "fisher-stop-waiting-to-speak-up"
+        },
+        {
+          "id": "frame-a-hard-talk",
+          "resource": "frame-a-hard-talk"
+        },
+        {
+          "id": "be-direct-without-overexplaining",
+          "resource": "be-direct-without-overexplaining"
+        },
+        {
+          "id": "fisher-be-direct-without-being-rude",
+          "resource": "fisher-be-direct-without-being-rude"
+        },
+        {
+          "id": "say-it-in-one-line",
+          "resource": "say-it-in-one-line"
+        }
+      ]
+    },
+    {
+      "id": "say-no-and-stay-kind",
+      "title": "Say no and stay kind",
+      "objective": "Set one clear boundary and let others have their own feelings, with Jefferson Fisher and Dr. Henry Cloud.",
+      "steps": [
+        {
+          "id": "say-no-and-mean-it",
+          "resource": "say-no-and-mean-it"
+        },
+        {
+          "id": "fisher-set-boundaries-in-one-breath",
+          "resource": "fisher-set-boundaries-in-one-breath"
+        },
+        {
+          "id": "set-a-boundary",
+          "resource": "set-a-boundary"
+        },
+        {
+          "id": "let-people-be-disappointed",
+          "resource": "let-people-be-disappointed"
+        },
+        {
+          "id": "cloud-boundaries-are-about-you",
+          "resource": "cloud-boundaries-are-about-you"
+        }
+      ]
+    },
+    {
+      "id": "see-their-side",
+      "title": "See their side",
+      "objective": "Move from guessing about people to asking them, with Dr. Jamil Zaki and Dr. Brené Brown.",
+      "steps": [
+        {
+          "id": "empathy",
+          "resource": "empathy"
+        },
+        {
+          "id": "zaki-empathy-is-a-skill",
+          "resource": "zaki-empathy-is-a-skill"
+        },
+        {
+          "id": "switch-seats",
+          "resource": "switch-seats"
+        },
+        {
+          "id": "listen-to-understand",
+          "resource": "listen-to-understand"
+        },
+        {
+          "id": "brown-empathy-vs-sympathy",
+          "resource": "brown-empathy-vs-sympathy"
+        },
+        {
+          "id": "reflect-back",
+          "resource": "reflect-back"
+        }
+      ]
+    },
+    {
+      "id": "argue-and-repair",
+      "title": "Argue gently, then repair",
+      "objective": "Raise a problem without blame and come back after a fight, with Drs. John and Julie Gottman and Dr. Becky Kennedy.",
+      "steps": [
+        {
+          "id": "start-softly",
+          "resource": "start-softly"
+        },
+        {
+          "id": "gottman-complain-without-blame",
+          "resource": "gottman-complain-without-blame"
+        },
+        {
+          "id": "soft-start",
+          "resource": "soft-start"
+        },
+        {
+          "id": "repair-after-conflict",
+          "resource": "repair-after-conflict"
+        },
+        {
+          "id": "kennedy-get-good-at-repair",
+          "resource": "kennedy-get-good-at-repair"
+        },
+        {
+          "id": "repair-after-a-fight",
+          "resource": "repair-after-a-fight"
+        }
+      ]
+    },
+    {
+      "id": "see-the-pattern",
+      "title": "See your patterns",
+      "objective": "Notice a habit loop and check a sticky thought, with Dr. Judson Brewer and Dr. David Burns.",
+      "steps": [
+        {
+          "id": "patterns",
+          "resource": "patterns"
+        },
+        {
+          "id": "brewer-break-habit-with-curiosity",
+          "resource": "brewer-break-habit-with-curiosity"
+        },
+        {
+          "id": "map-a-habit-loop",
+          "resource": "map-a-habit-loop"
+        },
+        {
+          "id": "check-the-thought",
+          "resource": "check-the-thought"
+        },
+        {
+          "id": "burns-check-your-thoughts",
+          "resource": "burns-check-your-thoughts"
+        },
+        {
+          "id": "catch-the-thought",
+          "resource": "catch-the-thought"
+        }
+      ]
+    },
+    {
+      "id": "be-a-better-friend-to-yourself",
+      "title": "Be a better friend to yourself",
+      "objective": "Reflect without going in circles and answer harsh self-talk with care, with Dr. Kristin Neff and Dr. Tasha Eurich.",
+      "steps": [
+        {
+          "id": "reflection",
+          "resource": "reflection"
+        },
+        {
+          "id": "eurich-ask-what-not-why",
+          "resource": "eurich-ask-what-not-why"
+        },
+        {
+          "id": "one-small-discovery",
+          "resource": "one-small-discovery"
+        },
+        {
+          "id": "self-compassion-is-not-self-pity",
+          "resource": "self-compassion-is-not-self-pity"
+        },
+        {
+          "id": "neff-three-parts-self-compassion",
+          "resource": "neff-three-parts-self-compassion"
+        },
+        {
+          "id": "self-compassion-break",
+          "resource": "self-compassion-break"
+        }
+      ]
+    }
+  ]
+}

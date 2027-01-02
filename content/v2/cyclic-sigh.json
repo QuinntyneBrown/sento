@@ -1,0 +1,35 @@
+{
+  "id": "cyclic-sigh",
+  "format": "exercise",
+  "release": "v2",
+  "title": "Five minutes of cyclic sighing",
+  "skill": "Self-regulation",
+  "minutes": 5,
+  "purpose": "Give your body a slow, steady rhythm when you feel tense or want a daily pause.",
+  "actions": [
+    "Sit or lie down somewhere safe and set a timer for five minutes. Do not do this while driving or in water.",
+    "Breathe in slowly through your nose until your lungs feel comfortably full.",
+    "Take a second, shorter sip of air through your nose.",
+    "Exhale slowly through your mouth until the air is gone. Use only your nose if that is easier.",
+    "Repeat at an easy pace. Return to normal breathing if you feel dizzy, breathless or unwell.",
+    "If you have a heart or lung condition or are pregnant, ask your clinician before making this a daily practice."
+  ],
+  "finish": "Finish when the timer ends and you have taken three normal breaths.",
+  "prompt": "What feels different in your body now, even slightly?",
+  "sources": [
+    {
+      "title": "Brief structured respiration practices enhance mood and reduce physiological arousal",
+      "by": "Melis Yilmaz Balban and colleagues",
+      "role": "Researchers, published in Cell Reports Medicine, 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947",
+      "kind": "study"
+    },
+    {
+      "title": "Reduce Anxiety & Stress with the Physiological Sigh | Huberman Lab Quantal Clip",
+      "by": "Andrew Huberman",
+      "role": "Neuroscientist, PhD, Stanford University",
+      "url": "https://www.youtube.com/watch?v=rBdhqBGqiMc",
+      "kind": "video"
+    }
+  ]
+}

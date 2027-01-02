@@ -1,0 +1,41 @@
+{
+  "id": "meta-moment",
+  "format": "exercise",
+  "release": "v2",
+  "title": "Take a Meta-Moment",
+  "skill": "Self-regulation",
+  "minutes": 3,
+  "purpose": "Rehearse a pause between what sets you off and what you do next.",
+  "actions": [
+    "Recall a mildly annoying moment from this week, or one you expect soon.",
+    "Sense the shift. Notice where your body or thoughts change.",
+    "Stop. Take two slow breaths and hold off on your first reaction.",
+    "See your best self. Choose two or three words for how you want to be in this role.",
+    "Strategize. Decide on one thing that person would say or do, and write it down."
+  ],
+  "finish": "Finish when you have written your best-self words and one action you will take.",
+  "prompt": "How was your best self’s response different from your first impulse?",
+  "sources": [
+    {
+      "title": "Feel like you’re about to lose it? It could be a good time for a Meta-Moment",
+      "by": "Marc Brackett",
+      "role": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+      "url": "https://www.ted.com/ideas/feel-like-youre-about-to-lose-it-it-could-be-a-good-time-for-a-meta-moment/",
+      "kind": "guide"
+    },
+    {
+      "title": "Why Being Your Best Self Doesn't Mean Being Nice | Marc Brackett",
+      "by": "Marc Brackett",
+      "role": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+      "url": "https://www.youtube.com/watch?v=qApiiRyPhjs",
+      "kind": "video"
+    },
+    {
+      "title": "Why ‘Social and Emotional Learning’ Is So Important for Kids Right Now",
+      "by": "Carrie MacMillan",
+      "role": "Yale Medicine news interview with Marc Brackett",
+      "url": "https://www.yalemedicine.org/news/social-emotional-child-development",
+      "kind": "guide"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "reflect-back",
+  "format": "exercise",
+  "release": "v2",
+  "title": "Reflect back",
+  "skill": "Practice empathy",
+  "minutes": 5,
+  "purpose": "Help someone feel heard, and find out whether you understood them.",
+  "actions": [
+    "Ask someone about their day, or something on their mind. Put your phone out of sight.",
+    "Let them finish. Notice any urge to fix, compare or say “at least”.",
+    "Say back the main point and the feeling: “It sounds like... and you felt...”",
+    "Ask, “Did I get that right?” If not, let them correct you and try again.",
+    "Ask whether they would like ideas or just company. Then follow their answer."
+  ],
+  "finish": "Finish when they say you got it right, or have corrected you once.",
+  "prompt": "What was hardest to hold back while I was listening?",
+  "sources": [
+    {
+      "title": "How to Communicate With Confidence & Ease (From Harvard Business School’s #1 Professor)",
+      "by": "Alison Wood Brooks",
+      "role": "Behavioral scientist, PhD · Professor, Harvard Business School",
+      "url": "https://www.youtube.com/watch?v=5yCqhY1D-VE",
+      "kind": "video"
+    },
+    {
+      "title": "Brené Brown on Empathy",
+      "by": "Brené Brown",
+      "role": "Research professor, PhD · University of Houston, social work",
+      "url": "https://www.youtube.com/watch?v=1Evwgu369Jw",
+      "kind": "video"
+    },
+    {
+      "title": "Active Listening",
+      "by": "Greater Good in Action",
+      "role": "Greater Good Science Center, UC Berkeley",
+      "url": "https://ggia.berkeley.edu/practice/active_listening",
+      "kind": "guide"
+    }
+  ]
+}

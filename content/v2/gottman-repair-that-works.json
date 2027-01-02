@@ -1,0 +1,50 @@
+{
+  "id": "gottman-repair-that-works",
+  "format": "video",
+  "release": "v2",
+  "youtube": "SqPvgDYmJnY",
+  "seconds": 205,
+  "speaker": "John Gottman",
+  "credentials": "Psychologist, PhD · Co-founder, The Gottman Institute",
+  "channel": "The Gottman Institute",
+  "published": "2010-01-18",
+  "objective": "Offer a simple repair and build the goodwill that helps it land.",
+  "ideas": [
+    {
+      "at": 0,
+      "heading": "Strong couples have bad arguments too",
+      "text": "Gottman says good relationships still have mean or defensive moments. The difference is that people come back later and recover from them."
+    },
+    {
+      "at": 28,
+      "heading": "Aim for a better next conversation",
+      "text": "He suggests making repair the main goal. Ask how your next talk about this problem can go better than the last."
+    },
+    {
+      "at": 56,
+      "heading": "A repair can be very plain",
+      "text": "It might be asking to try again, noticing you have wandered off topic, asking for a break or saying you are sorry."
+    },
+    {
+      "at": 84,
+      "heading": "Polish does not decide it",
+      "text": "His team could not predict success from how a repair was worded. Some beautiful ones failed and some clumsy ones worked."
+    },
+    {
+      "at": 140,
+      "heading": "Goodwill makes the difference",
+      "text": "What mattered was the emotional bank account between two people. Recent kindness, understanding and being there make a repair easier to accept."
+    }
+  ],
+  "practice": "Do one small kind thing for someone close to you today, with no argument in sight. You are adding to the account.",
+  "exerciseId": "repair-after-a-fight",
+  "sources": [
+    {
+      "title": "Relationship Repair that Works | Dr. John Gottman",
+      "by": "John Gottman",
+      "role": "The Gottman Institute on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=SqPvgDYmJnY"
+    }
+  ]
+}

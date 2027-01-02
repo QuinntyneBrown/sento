@@ -1,0 +1,45 @@
+{
+  "id": "harris-the-choice-point",
+  "format": "video",
+  "release": "v2",
+  "youtube": "OV15x8LvwAQ",
+  "seconds": 186,
+  "speaker": "Russ Harris",
+  "credentials": "Physician and psychotherapist, MBBS · Acceptance and Commitment Therapy trainer and author",
+  "channel": "Dr. Russ Harris - Acceptance Commitment Therapy",
+  "published": "2017-12-07",
+  "objective": "Label one action today as a toward move or an away move.",
+  "ideas": [
+    {
+      "at": 4,
+      "heading": "Toward moves",
+      "text": "Some things you do bring you closer to the life you want. You are acting like the person you want to be."
+    },
+    {
+      "at": 34,
+      "heading": "Away moves",
+      "text": "Other things take you away from that life and tend to make it worse over time. Choosing well is easier when life is giving you what you want."
+    },
+    {
+      "at": 63,
+      "heading": "Getting hooked",
+      "text": "Difficult situations bring up worry, self-criticism and grim predictions. When these hook you, away moves come easily."
+    },
+    {
+      "at": 124,
+      "heading": "Values and unhooking",
+      "text": "Two things help. Know what and who matters to you, and build skills for unhooking from hard thoughts and feelings."
+    }
+  ],
+  "practice": "At your next hard moment, pause and ask: is what I am about to do a toward move or an away move?",
+  "exerciseId": "pause-and-ask",
+  "sources": [
+    {
+      "title": "The Choice Point: A Map for a Meaningful Life",
+      "by": "Russ Harris",
+      "role": "Dr. Russ Harris - Acceptance Commitment Therapy on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=OV15x8LvwAQ"
+    }
+  ]
+}

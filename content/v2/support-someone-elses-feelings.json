@@ -1,0 +1,68 @@
+{
+  "id": "support-someone-elses-feelings",
+  "format": "article",
+  "release": "v2",
+  "objective": "Support someone through a strong feeling while leaving the solution in their hands.",
+  "exampleTitle": "A friend’s bad news",
+  "example": "Your friend calls because they did not get the job. You are about to list three other openings. You take a breath and say: that sounds really disappointing, what was it like to hear? They talk for a few minutes. You do not correct them or cheer them up. Then you ask what would help tonight, and they say a walk.",
+  "ideas": [
+    {
+      "heading": "What co-regulation means",
+      "text": "Yale’s article on Marc Brackett’s work describes two sides of emotion regulation. One is managing your own feelings. The other, co-regulation, is helping other people manage theirs. It calls both essential for healthy relationships. With children, it says, adults can lead by example: naming emotions, calming themselves when they are frustrated, and treating feelings as signals and not as problems.",
+      "source": 1
+    },
+    {
+      "heading": "Steady yourself first",
+      "text": "Brackett tells parents to deactivate before they try to co-regulate. That means pausing, taking a breath and becoming more present. The same idea is useful with a partner or a friend. If you are too wound up to listen, it is fair to say you need a few minutes, and to tell them when you will be back.",
+      "source": 0
+    },
+    {
+      "heading": "Offer presence, not solutions",
+      "text": "When Brackett asked people who had made it safe for them to feel, three traits led the list. Those people did not judge, they listened well, and they showed compassion. Nobody led with fixer or problem solver. This can take some pressure off, because you do not need the perfect answer to be good company in a hard moment.",
+      "source": 0
+    },
+    {
+      "heading": "Validate, then open a door",
+      "text": "In a Yale Medicine interview, Brackett advises parents to always validate a child’s feelings. You might say that it makes sense to feel worried when something is new. You could then offer something simple to do together, such as taking a few deep breaths or getting some water. He also suggests having a steadying phrase ready, along the lines of: it is okay to be worried, and I can get through this.",
+      "source": 2
+    },
+    {
+      "heading": "Aim to help them do it themselves",
+      "text": "Brackett describes co-regulation as being very intentional about supporting someone. The goal is that they can eventually regulate on their own. It is not coddling, and you are not meant to become the only way they can cope. Showing that you believe they can manage is part of the help, so stay close while they work it out.",
+      "source": 3
+    }
+  ],
+  "practice": "In your next supportive talk, try this order: breathe, listen, say back what you heard, then ask what would help. Keep your advice to yourself unless they ask for it. Afterwards, notice how hard or easy it was to wait. If someone may be in danger or is not coping, help them reach professional support.",
+  "exerciseId": "reflect-back",
+  "videoId": "brackett-be-an-emotional-ally",
+  "sources": [
+    {
+      "title": "Neuroscientist: How To REWIRE Your Mind To Heal Emotional Pain | Dr. Marc Brackett",
+      "by": "Marc Brackett",
+      "role": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+      "url": "https://www.youtube.com/watch?v=46jJn4v5I8c",
+      "kind": "video"
+    },
+    {
+      "title": "Emotion Regulation is the Linchpin for Mental Health",
+      "by": "Erin Brough",
+      "role": "Yale School of Medicine news article on Marc Brackett's work",
+      "url": "https://medicine.yale.edu/news-article/emotion-regulation-is-the-linchpin-for-mental-health/",
+      "kind": "guide"
+    },
+    {
+      "title": "Why ‘Social and Emotional Learning’ Is So Important for Kids Right Now",
+      "by": "Carrie MacMillan",
+      "role": "Yale Medicine news interview with Marc Brackett",
+      "url": "https://www.yalemedicine.org/news/social-emotional-child-development",
+      "kind": "guide"
+    },
+    {
+      "title": "How to Better Regulate Your Emotions | Dr. Marc Brackett",
+      "by": "Marc Brackett",
+      "role": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+      "url": "https://www.youtube.com/watch?v=FBgM7jndkLQ",
+      "kind": "video"
+    }
+  ]
+}

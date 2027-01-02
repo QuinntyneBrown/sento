@@ -1,0 +1,41 @@
+{
+  "id": "soft-start",
+  "format": "exercise",
+  "release": "v2",
+  "title": "Soft start",
+  "skill": "Hard conversations",
+  "minutes": 4,
+  "purpose": "Open a hard conversation in a way the other person can hear.",
+  "actions": [
+    "Choose one small, current complaint. Write it exactly as it sounds in your head.",
+    "Write how you feel, starting with “I feel”. If you are unsure, use “upset”.",
+    "Add what happened, using only facts a camera could record.",
+    "Add what you need, as something the person could do. Say what you want, not what you resent.",
+    "Read all three parts aloud. Cross out blame, “always” and “never”."
+  ],
+  "finish": "Finish when you can say your feeling, the fact and your request in one breath.",
+  "prompt": "What need was hiding inside my complaint?",
+  "sources": [
+    {
+      "title": "How to Complain Without Hurting Your Partner | Dr. Julie Gottman | Relationship Advice",
+      "by": "Julie Gottman",
+      "role": "Clinical psychologist, PhD · Co-founder, The Gottman Institute",
+      "url": "https://www.youtube.com/watch?v=bShsyKUFjKE",
+      "kind": "video"
+    },
+    {
+      "title": "Even Healthy Couples Fight — the Difference Is How | Julie and John Gottman | TED",
+      "by": "John and Julie Gottman",
+      "role": "Psychologists, PhD · Co-founders, The Gottman Institute",
+      "url": "https://www.youtube.com/watch?v=nBN9zG1JNPg",
+      "kind": "video"
+    },
+    {
+      "title": "The Four Horsemen: The Antidotes",
+      "by": "The Gottman Institute",
+      "role": "Relationship education organization",
+      "url": "https://www.gottman.com/blog/the-four-horsemen-the-antidotes/",
+      "kind": "guide"
+    }
+  ]
+}

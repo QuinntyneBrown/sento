@@ -1,0 +1,51 @@
+{
+  "id": "barrett-how-emotions-work",
+  "format": "video",
+  "release": "v2",
+  "youtube": "mJLROKV2SzU",
+  "seconds": 562,
+  "speaker": "Lisa Feldman Barrett",
+  "credentials": "Psychologist and neuroscientist, PhD · University Distinguished Professor, Northeastern University",
+  "channel": "Big Think",
+  "published": "2023-06-20",
+  "objective": "Explain the difference between a simple body feeling and an emotion.",
+  "ideas": [
+    {
+      "at": 63,
+      "heading": "Scientists still disagree",
+      "text": "Barrett says up front that researchers do not agree on how to define emotion. What follows is her account, built on about 30 years of study."
+    },
+    {
+      "at": 180,
+      "heading": "Your body sends a summary",
+      "text": "You do not sense every change inside you. You get a rough summary: pleasant or unpleasant, worked up or calm."
+    },
+    {
+      "at": 210,
+      "heading": "Your brain adds a story",
+      "text": "Those simple feelings are not the whole emotion. Your brain explains them using what is happening around you and what you have learned before."
+    },
+    {
+      "at": 305,
+      "heading": "Unpleasant does not always mean wrong",
+      "text": "Part of managing emotion is working out what a bad feeling points to. It may be a real problem, or a sign that things are uncertain or that you are doing something hard."
+    },
+    {
+      "at": 397,
+      "heading": "New experiences feed new predictions",
+      "text": "You cannot easily rewrite the past. But what you do now becomes material your brain uses later, so trying and repeating new things can shift your future reactions."
+    }
+  ],
+  "practice": "Pick one small experience outside your usual range, such as a new book, film or class. Treat it as fresh material for your brain.",
+  "quote": "the best way to change your past is to change your present",
+  "exerciseId": "name-the-feeling",
+  "sources": [
+    {
+      "title": "How emotions work | Neuroscientist Lisa Feldman Barrett",
+      "by": "Lisa Feldman Barrett",
+      "role": "Big Think on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=mJLROKV2SzU"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "start-softly",
+  "format": "article",
+  "release": "v2",
+  "objective": "Raise a problem with a feeling, a fact and a request.",
+  "exampleTitle": "The sink, again",
+  "example": "You come home to a full sink. “You never think about anyone else” is on the tip of your tongue. Instead you say, “I’m worn out and the dishes are still here. Could you do them before dinner?” It is the same problem, with a better chance of an answer. You have not hidden your frustration, only aimed it at the dishes.",
+  "ideas": [
+    {
+      "heading": "Use three parts",
+      "text": "Julie Gottman offers a simple order: how you feel, what happened and what you need. You are allowed to be angry. The key is to describe yourself and the situation, rather than the other person’s character. Ending with a clear request also tells them how they could make things better.",
+      "source": 0
+    },
+    {
+      "heading": "Watch for criticism and contempt",
+      "text": "The Gottmans call four damaging habits the Four Horsemen. Criticism blames a problem on who someone is. Contempt adds superiority, through mockery, sarcasm or rolled eyes. The antidotes are a gentle request and a regular habit of respect and appreciation, built up on ordinary days.",
+      "source": 1
+    },
+    {
+      "heading": "Catch defensiveness and shutting down",
+      "text": "Defensiveness turns the blame back or plays the victim. Its antidote is to own a part, even a small one. Stonewalling means going silent and checking out. It usually happens when someone is overwhelmed, so what looks like not caring may be a body in alarm.",
+      "source": 1
+    },
+    {
+      "heading": "Take a break with a return time",
+      "text": "When you are too worked up to listen, say so and name a time to come back. The Gottmans suggest at least 20 minutes. Do something that takes your mind off the argument, because rehearsing your next line keeps you wound up. Naming the time matters, since walking off without a word can feel like rejection.",
+      "source": 2
+    },
+    {
+      "heading": "Understanding comes before solving",
+      "text": "In the Gottmans’ research, 69 percent of couples’ conflicts were the kind that never fully go away. That makes winning a poor goal. Ask about the history and hopes behind the other person’s position, without interrupting. Then trade places, so you are both heard.",
+      "source": 3
+    }
+  ],
+  "practice": "Pick one small, real complaint. Write it as “I feel... about... and I need...” Remove any “you always” or “you never”, then choose a calm moment to say it. This is for everyday conflict: if you feel afraid of someone, put your safety first and reach out for support.",
+  "exerciseId": "soft-start",
+  "videoId": "gottman-complain-without-blame",
+  "sources": [
+    {
+      "title": "How to Complain Without Hurting Your Partner | Dr. Julie Gottman | Relationship Advice",
+      "by": "Julie Gottman",
+      "role": "Clinical psychologist, PhD · Co-founder, The Gottman Institute",
+      "url": "https://www.youtube.com/watch?v=bShsyKUFjKE",
+      "kind": "video"
+    },
+    {
+      "title": "The Four Horsemen: The Antidotes",
+      "by": "The Gottman Institute",
+      "role": "Relationship education organization",
+      "url": "https://www.gottman.com/blog/the-four-horsemen-the-antidotes/",
+      "kind": "guide"
+    },
+    {
+      "title": "The Best Relationship Advice That Everyone Needs to Hear (From the World’s #1 Love Researchers)",
+      "by": "John and Julie Gottman",
+      "role": "Psychologists, PhD · Co-founders, The Gottman Institute",
+      "url": "https://www.youtube.com/watch?v=sNzswsEIJ-E",
+      "kind": "video"
+    },
+    {
+      "title": "Even Healthy Couples Fight — the Difference Is How | Julie and John Gottman | TED",
+      "by": "John and Julie Gottman",
+      "role": "Psychologists, PhD · Co-founders, The Gottman Institute",
+      "url": "https://www.youtube.com/watch?v=nBN9zG1JNPg",
+      "kind": "video"
+    }
+  ]
+}

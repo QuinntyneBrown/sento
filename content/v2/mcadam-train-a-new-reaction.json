@@ -1,0 +1,51 @@
+{
+  "id": "mcadam-train-a-new-reaction",
+  "format": "video",
+  "release": "v2",
+  "youtube": "QLgH5_mqX28",
+  "seconds": 1309,
+  "speaker": "Emma McAdam",
+  "credentials": "Licensed marriage and family therapist · Therapy in a Nutshell",
+  "channel": "Therapy in a Nutshell",
+  "published": "2026-03-19",
+  "objective": "Plan and rehearse one new action to replace a quick reaction.",
+  "ideas": [
+    {
+      "heading": "Name what to do instead",
+      "text": "Your brain has little to work with when you only say stop it. Choose an action, such as putting your hands in your pockets or taking a breath."
+    },
+    {
+      "heading": "Noticing late still counts",
+      "text": "At first you may only see a reaction afterward. Then you catch it midway, and later near the start. McAdam treats each stage as progress."
+    },
+    {
+      "heading": "Review it like a coach",
+      "text": "Write down what happened, what led up to it and what you would do next time. The point is to learn, not to punish yourself."
+    },
+    {
+      "heading": "Build in delay",
+      "text": "Keep a ready line, such as let me think about this for a minute. Small barriers help too, like a note on your credit card."
+    },
+    {
+      "heading": "Ask for a do-over",
+      "text": "Practice first in calm moments. When you slip, try, that was fast, can I try that again?"
+    }
+  ],
+  "practice": "Think of one recent quick reaction. Write down what happened, what led up to it and what you would do next time. Say that last part out loud.",
+  "exerciseId": "map-a-habit-loop",
+  "sources": [
+    {
+      "title": "How to Train Yourself to be Less Reactive or Impulsive",
+      "by": "Emma McAdam",
+      "role": "Therapy in a Nutshell on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=QLgH5_mqX28"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "Therapy in a Nutshell",
+      "kind": "guide",
+      "url": "https://therapyinanutshell.com/how-to-change-impulsive-behaviors/"
+    }
+  ]
+}

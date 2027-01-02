@@ -1,0 +1,34 @@
+{
+  "id": "switch-seats",
+  "format": "exercise",
+  "release": "v2",
+  "title": "Switch seats",
+  "skill": "Practice empathy",
+  "minutes": 5,
+  "purpose": "Loosen your grip on one version of events and find out what you still need to ask.",
+  "actions": [
+    "Pick one mild disagreement or puzzling moment. Skip anything that still feels overwhelming or unsafe.",
+    "Sit down and tell the story from your side in two sentences. Name what you felt.",
+    "Move to another seat. Tell the same moment as the other person might, starting with “I”.",
+    "Name one feeling and one need they may have had. Add the words “I’m guessing”.",
+    "Return to your seat. Write one open question that would let them correct your guess."
+  ],
+  "finish": "Finish when you have one written question you could really ask.",
+  "prompt": "What did I assume about them that I have never checked?",
+  "sources": [
+    {
+      "title": "We’re experiencing an empathy shortage, but we can fix it together | Jamil Zaki | TEDxMarin",
+      "by": "Jamil Zaki",
+      "role": "Psychologist, PhD · Professor of psychology, Stanford University",
+      "url": "https://www.youtube.com/watch?v=-DspKSYxYDM",
+      "kind": "video"
+    },
+    {
+      "title": "Perspective mistaking: Accurately understanding the mind of another requires getting perspective, not taking perspective",
+      "by": "Tal Eyal, Mary Steffel and Nicholas Epley",
+      "role": "Journal of Personality and Social Psychology, 2018",
+      "url": "https://doi.org/10.1037/pspa0000115",
+      "kind": "study"
+    }
+  ]
+}

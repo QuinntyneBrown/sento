@@ -1,0 +1,68 @@
+{
+  "id": "listen-to-understand",
+  "format": "article",
+  "release": "v2",
+  "objective": "Show someone you understood them before you offer a view or a fix.",
+  "exampleTitle": "“At least it’s over”",
+  "example": "Your brother tells you he did not get the job. You say, “At least you got the interview practice.” He nods and changes the subject. You meant to help, but he is now alone with it. What he wanted was a moment of company in the disappointment.",
+  "ideas": [
+    {
+      "heading": "Feel with, not from above",
+      "text": "Brené Brown contrasts empathy, which connects, with sympathy, which can leave a gap between you. Empathy means recognizing someone’s feeling without judging it, and letting them know you see it. It can feel exposing, because you have to touch something in yourself that knows the feeling. You do not need to have lived the same event to do that.",
+      "source": 0
+    },
+    {
+      "heading": "Skip the silver lining",
+      "text": "Brown points out how often we reach for “at least” when someone is in pain. She suggests something simpler: admit you do not know what to say, and tell them you are glad they shared it. A reply rarely fixes a hurt. Connection is what helps.",
+      "source": 0
+    },
+    {
+      "heading": "Say back what you heard",
+      "text": "Alison Wood Brooks describes listening as three steps: take it in, think about it and show it. Nodding is a start, but words do more, because they prove you followed. Try “What I’m hearing is...” and then check whether you got it right, so they can correct you.",
+      "source": 1
+    },
+    {
+      "heading": "Listening is not agreeing",
+      "text": "Emily Kasriel says many of us fear that hearing someone out means giving in. You can learn how a person came to their view and still hold a different one. She suggests noticing what they stir up in you first, so your own reaction does not do all the talking. A few seconds of warm silence can also help them say more.",
+      "source": 2
+    },
+    {
+      "heading": "Hold the advice for later",
+      "text": "Greater Good in Action, at UC Berkeley, suggests leaving advice until the other person feels understood. If you are unsure what they want, ask. “Would it help to think it through, or do you want me to just listen?” is a kind question. Even good advice is easier to take in once someone knows you have understood the problem.",
+      "source": 3
+    }
+  ],
+  "practice": "In one conversation today, put your phone away and let the other person finish. Sum up what you heard in a single sentence, including the feeling, and ask, “Did I get that right?” Wait for the answer before you add anything of your own.",
+  "exerciseId": "reflect-back",
+  "videoId": "brown-empathy-vs-sympathy",
+  "sources": [
+    {
+      "title": "Brené Brown on Empathy",
+      "by": "Brené Brown",
+      "role": "Research professor, PhD · University of Houston, social work",
+      "url": "https://www.youtube.com/watch?v=1Evwgu369Jw",
+      "kind": "video"
+    },
+    {
+      "title": "How to Communicate With Confidence & Ease (From Harvard Business School’s #1 Professor)",
+      "by": "Alison Wood Brooks",
+      "role": "Behavioral scientist, PhD · Professor, Harvard Business School",
+      "url": "https://www.youtube.com/watch?v=5yCqhY1D-VE",
+      "kind": "video"
+    },
+    {
+      "title": "Why It’s So Hard to Listen When You Disagree | Emily Kasriel | TED",
+      "by": "Emily Kasriel",
+      "role": "Author and mediator · Has reported for the BBC",
+      "url": "https://www.youtube.com/watch?v=Pba4OZjn3cY",
+      "kind": "video"
+    },
+    {
+      "title": "Active Listening",
+      "by": "Greater Good in Action",
+      "role": "Greater Good Science Center, UC Berkeley",
+      "url": "https://ggia.berkeley.edu/practice/active_listening",
+      "kind": "guide"
+    }
+  ]
+}

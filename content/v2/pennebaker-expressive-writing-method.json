@@ -1,0 +1,50 @@
+{
+  "id": "pennebaker-expressive-writing-method",
+  "format": "video",
+  "release": "v2",
+  "youtube": "XsHIV9PxAV4",
+  "seconds": 325,
+  "speaker": "James Pennebaker",
+  "credentials": "Social psychologist, PhD · Professor emeritus, University of Texas at Austin",
+  "channel": "James Pennebaker",
+  "published": "2011-08-24",
+  "objective": "Set up a short, private writing session about something that is bothering you.",
+  "ideas": [
+    {
+      "at": 29,
+      "heading": "A simple experiment",
+      "text": "In the first study, published in 1986, students were randomly assigned to write about a trauma or a superficial topic."
+    },
+    {
+      "at": 113,
+      "heading": "Write without editing",
+      "text": "The instruction is to write continuously about your deepest thoughts and feelings. Spelling, grammar and punctuation do not matter."
+    },
+    {
+      "at": 170,
+      "heading": "Words help you organize it",
+      "text": "Why writing helps is still being studied. One possibility is that putting an experience into words changes how it is organized in your mind and connects it to the rest of your life."
+    },
+    {
+      "at": 196,
+      "heading": "Fifteen minutes, four days",
+      "text": "The video suggests finding a place where you will not be bothered. Then write for at least 15 minutes a day, four days in a row."
+    },
+    {
+      "at": 223,
+      "heading": "It can be upsetting",
+      "text": "Pennebaker says maybe a quarter of the people in that first experiment cried while writing. Feeling stirred up was part of it for many people."
+    }
+  ],
+  "practice": "If something keeps circling in your mind and you cannot talk about it openly, find a private place and write about it for 15 minutes without stopping.",
+  "exerciseId": "write-it-out",
+  "sources": [
+    {
+      "title": "The expressive writing method",
+      "by": "James Pennebaker",
+      "role": "James Pennebaker on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=XsHIV9PxAV4"
+    }
+  ]
+}

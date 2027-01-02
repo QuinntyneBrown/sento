@@ -1,0 +1,40 @@
+{
+  "id": "linehan-emotion-regulation-skills",
+  "format": "video",
+  "release": "v2",
+  "youtube": "lXFYV8L3sHQ",
+  "seconds": 154,
+  "speaker": "Marsha Linehan",
+  "credentials": "Psychologist, PhD · Creator of Dialectical Behavior Therapy, professor emeritus, University of Washington",
+  "channel": "BorderlinerNotes",
+  "published": "2017-04-14",
+  "objective": "Check your vulnerability, the trigger and your interpretation before reacting.",
+  "ideas": [
+    {
+      "at": 58,
+      "heading": "Start by naming it",
+      "text": "Linehan is describing her work with people who have borderline personality disorder. Many cannot say what they feel at first, so learning to identify the emotion comes before changing it."
+    },
+    {
+      "at": 84,
+      "heading": "Look at what made you vulnerable",
+      "text": "Today’s big reaction may come partly from yesterday’s stress, poor sleep or not eating. Ask which of those you can change."
+    },
+    {
+      "at": 110,
+      "heading": "Find the trigger, then check the facts",
+      "text": "Ask what happened right before. If you can change it, solve the problem. If you cannot, look at how you are reading it and check whether that interpretation is correct."
+    }
+  ],
+  "practice": "For one strong emotion today, write three lines: what made me vulnerable, what happened right before, and what I assumed.",
+  "exerciseId": "catch-the-thought",
+  "sources": [
+    {
+      "title": "Emotion Regulation Strategies for BPD | MARSHA LINEHAN",
+      "by": "Marsha Linehan",
+      "role": "BorderlinerNotes on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=lXFYV8L3sHQ"
+    }
+  ]
+}

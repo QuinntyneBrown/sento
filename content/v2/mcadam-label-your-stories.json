@@ -1,0 +1,47 @@
+{
+  "id": "mcadam-label-your-stories",
+  "format": "video",
+  "release": "v2",
+  "youtube": "sTR9a0e3d1o",
+  "seconds": 1155,
+  "speaker": "Emma McAdam",
+  "credentials": "Licensed marriage and family therapist · Therapy in a Nutshell",
+  "channel": "Therapy in a Nutshell",
+  "published": "2026-02-05",
+  "objective": "Spot, name and question one story you tell yourself when you are upset.",
+  "ideas": [
+    {
+      "heading": "You react to the story",
+      "text": "McAdam says we often respond to our story about an event more than to the event. An unanswered text can mean she is mad at me, or she is probably busy."
+    },
+    {
+      "heading": "Stories collect their own proof",
+      "text": "We tend to notice what fits our story and forget what does not. She admits leaving out an awkward detail of her own soccer story for years."
+    },
+    {
+      "heading": "Ask if it is helpful",
+      "text": "You may never learn which story is true. Ask which one gives you more options and helps you be who you want to be."
+    },
+    {
+      "heading": "Name it and thank your brain",
+      "text": "Give a repeating story a label, such as the victim story. Then thank your brain for trying to protect you, and remember that a thought is not proof."
+    }
+  ],
+  "practice": "Write down the last thing that upset you and why you think it happened. Then write one other possible reason.",
+  "exerciseId": "catch-the-thought",
+  "sources": [
+    {
+      "title": "The Secret Fuel of your Emotional Reactivity",
+      "by": "Emma McAdam",
+      "role": "Therapy in a Nutshell on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=sTR9a0e3d1o"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "Therapy in a Nutshell",
+      "kind": "guide",
+      "url": "https://therapyinanutshell.com/emotionally-reactive/"
+    }
+  ]
+}

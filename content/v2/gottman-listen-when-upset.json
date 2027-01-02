@@ -1,0 +1,56 @@
+{
+  "id": "gottman-listen-when-upset",
+  "format": "video",
+  "release": "v2",
+  "youtube": "sNzswsEIJ-E",
+  "seconds": 5088,
+  "speaker": "John Gottman & Julie Gottman",
+  "credentials": "Psychologists, PhD · Co-founders, The Gottman Institute",
+  "channel": "Mel Robbins",
+  "published": "2026-06-18",
+  "objective": "Listen first when someone is upset, and pause well when you are flooded.",
+  "ideas": [
+    {
+      "at": 259,
+      "heading": "Get out a notebook",
+      "text": "John Gottman keeps a small notebook in his pocket. When Julie is upset he takes notes, which slows him down and keeps him from reacting too fast."
+    },
+    {
+      "at": 2796,
+      "heading": "Say that you feel defensive",
+      "text": "Julie shows a repair in the moment. She says she is feeling defensive and asks John to put it another way, rather than attacking back."
+    },
+    {
+      "at": 4241,
+      "heading": "Take a real break",
+      "text": "If you are flooded, say so and say when you will be back. She suggests 20 to 30 minutes at least, and no rehearsing the fight."
+    },
+    {
+      "at": 4517,
+      "heading": "Turn toward small bids",
+      "text": "People often reach out in tiny ways, like a question from the kitchen. Answering, rather than ignoring or snapping, builds connection."
+    },
+    {
+      "at": 4837,
+      "heading": "Hold off on persuading",
+      "text": "Conflict has a goal, John says, and it is mutual understanding. Wait to persuade or solve until you can really hear the other person."
+    }
+  ],
+  "practice": "The next time someone close to you says something small, look up and answer. Notice what happens next.",
+  "exerciseId": "reflect-back",
+  "sources": [
+    {
+      "title": "The Best Relationship Advice That Everyone Needs to Hear (From the World’s #1 Love Researchers)",
+      "by": "John Gottman & Julie Gottman",
+      "role": "Mel Robbins on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=sNzswsEIJ-E"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "Mel Robbins",
+      "kind": "guide",
+      "url": "https://www.melrobbins.com/episode/episode-405/"
+    }
+  ]
+}

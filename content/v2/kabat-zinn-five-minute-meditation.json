@@ -1,0 +1,46 @@
+{
+  "id": "kabat-zinn-five-minute-meditation",
+  "format": "video",
+  "release": "v2",
+  "youtube": "7WnZisfYMsE",
+  "seconds": 396,
+  "speaker": "Jon Kabat-Zinn",
+  "credentials": "Mindfulness teacher, PhD in molecular biology · Founder of Mindfulness-Based Stress Reduction, UMass professor emeritus",
+  "channel": "MasterClass",
+  "published": "2022-12-23",
+  "objective": "Sit for five minutes, feel your breath and body, and recall being cared for.",
+  "ideas": [
+    {
+      "at": 0,
+      "heading": "Give yourself credit for stopping",
+      "text": "Take your seat and give yourself a small pat on the back. You have stepped out of doing and into simply being."
+    },
+    {
+      "at": 82,
+      "heading": "Feel the breath move",
+      "text": "Sit in a way that feels awake and dignified. Feel the breath come in and go out without straining."
+    },
+    {
+      "at": 150,
+      "heading": "Feel the whole body breathing",
+      "text": "Widen your attention from the breath to your whole body sitting here. He treats this simple act as a form of kindness to yourself."
+    },
+    {
+      "at": 261,
+      "heading": "Recall being fully accepted",
+      "text": "When you feel steady, bring to mind one moment when someone accepted you just as you were. Let the feeling stay as you breathe."
+    }
+  ],
+  "practice": "Set aside five minutes and follow along. If no memory of being accepted comes to mind, stay with the breath and the body.",
+  "quote": "feeling the entire body sitting here breathing",
+  "exerciseId": "body-scan",
+  "sources": [
+    {
+      "title": "5-minute Guided Mediation with Jon Kabat-Zinn | MasterClass",
+      "by": "Jon Kabat-Zinn",
+      "role": "MasterClass on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=7WnZisfYMsE"
+    }
+  ]
+}

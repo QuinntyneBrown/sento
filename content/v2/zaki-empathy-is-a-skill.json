@@ -1,0 +1,45 @@
+{
+  "id": "zaki-empathy-is-a-skill",
+  "format": "video",
+  "release": "v2",
+  "youtube": "-DspKSYxYDM",
+  "seconds": 799,
+  "speaker": "Jamil Zaki",
+  "credentials": "Psychologist, PhD · Professor of psychology, Stanford University",
+  "channel": "TEDx Talks",
+  "published": "2017-10-18",
+  "objective": "Choose one hard moment to practice empathy on purpose.",
+  "ideas": [
+    {
+      "at": 428,
+      "heading": "More a skill than a trait",
+      "text": "Zaki argues we are not stuck at one level of empathy for life. Experience can shrink it or grow it, and deliberate practice helps."
+    },
+    {
+      "at": 455,
+      "heading": "You choose it many times a day",
+      "text": "Each time someone is in pain or disagrees with you, you can turn away or get curious about why they feel that way. Choosing to engage again and again builds the skill."
+    },
+    {
+      "at": 567,
+      "heading": "What you believe changes your effort",
+      "text": "His team had people read that empathy was either fixed or changeable. Those who believed it could grow worked harder at it, and listened longer to someone different from them."
+    },
+    {
+      "at": 740,
+      "heading": "Aim it where it is hard",
+      "text": "He challenges us to empathize with purpose. Point your care at people you might ignore, and your curiosity at people who anger you."
+    }
+  ],
+  "practice": "Think of one person who has irritated you lately. Before you judge what they did, spend two minutes wondering why they might feel the way they do.",
+  "exerciseId": "switch-seats",
+  "sources": [
+    {
+      "title": "We’re experiencing an empathy shortage, but we can fix it together | Jamil Zaki | TEDxMarin",
+      "by": "Jamil Zaki",
+      "role": "TEDx Talks on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=-DspKSYxYDM"
+    }
+  ]
+}

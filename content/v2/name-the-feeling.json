@@ -1,0 +1,41 @@
+{
+  "id": "name-the-feeling",
+  "format": "exercise",
+  "release": "v2",
+  "title": "Name the feeling",
+  "skill": "Name emotions",
+  "minutes": 3,
+  "purpose": "Practice moving from a vague word to a more exact one, so you can choose what would help.",
+  "actions": [
+    "Write the first word that comes to mind for how you feel now.",
+    "Notice your body: your breathing, your energy, any tension.",
+    "Ask what caused it. Was something unfair, uncertain, too much, or not what you expected?",
+    "Write two other words that could fit, one milder and one stronger.",
+    "Choose the closest word and finish this sentence: I feel this because."
+  ],
+  "finish": "Finish when you have written one feeling word and one reason for it.",
+  "prompt": "What did the more exact word show you that the first word did not?",
+  "sources": [
+    {
+      "title": "How to Increase Your Emotional Intelligence | Dr. Marc Brackett",
+      "by": "Marc Brackett",
+      "role": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+      "url": "https://www.youtube.com/watch?v=kG5Qb9sr0YQ",
+      "kind": "video"
+    },
+    {
+      "title": "Yale Professor: THIS Is The Single GREATEST Skill You Can Have",
+      "by": "Marc Brackett",
+      "role": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+      "url": "https://www.youtube.com/watch?v=jwZ-C_3tMBU",
+      "kind": "video"
+    },
+    {
+      "title": "‘There’s No Such Thing as Bad Emotions’ and Other Truths Students Need to Know",
+      "by": "Marc Brackett",
+      "role": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+      "url": "https://www.edweek.org/leadership/opinion-theres-no-such-thing-as-bad-emotions-and-other-truths-students-need-to-know/2022/12",
+      "kind": "guide"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "be-direct-without-overexplaining",
+  "format": "article",
+  "release": "v2",
+  "objective": "State what is wrong, how it affects you and what you want in a few sentences.",
+  "exampleTitle": "The long message",
+  "example": "You need a coworker to send their part of a report by Thursday. You write three paragraphs about your week, apologize twice and mention the report near the end. They reply, “Sounds like a busy week!” The report does not come.",
+  "ideas": [
+    {
+      "heading": "Start with the point, not the story",
+      "text": "Jefferson Fisher describes being direct as a straight line from A to B. Many people begin with background because they worry about leaving something out. The listener then has to search for the issue. Context can still matter, but he suggests giving it after the point.",
+      "source": 0
+    },
+    {
+      "heading": "Use three parts",
+      "text": "Fisher’s frame has three steps: the issue, the impact and the fix. One of his examples is about toys on the floor. They were left out, he stepped on one and it hurt, so please pick them up now. Ask for exactly what you want, and do not expect the other person to work it out.",
+      "source": 0
+    },
+    {
+      "heading": "More words do not mean more trust",
+      "text": "When Fisher prepares witnesses, he finds that nearly all of them worry about not saying enough. They think more words will make them more believable. He sees the opposite. Long answers bring more questions, so answer the one you were asked and let people draw out the rest if they need it.",
+      "source": 1
+    },
+    {
+      "heading": "Say the feeling plainly",
+      "text": "Being direct includes being honest about nerves. Fisher suggests opening with “I can tell I’m nervous talking about this.” Then say why you are speaking: “I’m telling you this because I care about you.” Two plain sentences do more than a long warning about not taking it the wrong way.",
+      "source": 2
+    },
+    {
+      "heading": "Do not wait for the perfect moment",
+      "text": "Overexplaining sometimes follows a long delay, when there is suddenly too much to say. Fisher believes there is no perfect time, though some times are better than others. Ask whether it needs to be said, whether it needs to be said now, and whether it needs to come from you. If you are not sure, wait a day.",
+      "source": 3
+    }
+  ],
+  "practice": "Open a message you have been meaning to send. Write one sentence for the issue, one for the impact and one for the request. Delete the rest, read it once, and send it.",
+  "exerciseId": "say-it-in-one-line",
+  "videoId": "fisher-be-direct-without-being-rude",
+  "sources": [
+    {
+      "title": "How to Be Direct Without Sounding Rude",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=kozZ0Vt26A8",
+      "kind": "video"
+    },
+    {
+      "title": "Stop Overexplaining",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=2TiHY6gSqok",
+      "kind": "video"
+    },
+    {
+      "title": "How to Handle Nervousness Before a Big Conversation",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=xazsq5XeXZI",
+      "kind": "video"
+    },
+    {
+      "title": "Why Waiting to Speak Up Always Makes Things Worse",
+      "by": "Jefferson Fisher",
+      "role": "Trial lawyer and communication teacher",
+      "url": "https://www.youtube.com/watch?v=lQveplAjYzE",
+      "kind": "video"
+    }
+  ]
+}

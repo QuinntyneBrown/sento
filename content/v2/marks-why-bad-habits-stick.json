@@ -1,0 +1,51 @@
+{
+  "id": "marks-why-bad-habits-stick",
+  "format": "video",
+  "release": "v2",
+  "youtube": "GjXY-l1EnhQ",
+  "seconds": 687,
+  "speaker": "Tracey Marks",
+  "credentials": "Psychiatrist, MD",
+  "channel": "Dr. Tracey Marks",
+  "published": "2025-04-16",
+  "objective": "Choose a replacement and an if-then plan for one habit.",
+  "ideas": [
+    {
+      "heading": "Change what is around you",
+      "text": "Marks says willpower alone is a weak match for a habit on autopilot. Add a little friction, such as keeping your phone out of the bedroom."
+    },
+    {
+      "heading": "Replace it",
+      "text": "Removing a habit leaves a gap. Choose something that meets the same need, such as texting a friend when you scroll to feel connected."
+    },
+    {
+      "heading": "Notice your permission lines",
+      "text": "Just this once and I’ve had a hard day can keep a habit going. Ask whether the thought helps you become who you want to be."
+    },
+    {
+      "heading": "Plan ahead and wait",
+      "text": "Make an if-then plan for the trigger. When an urge comes, wait 10 minutes before you decide."
+    },
+    {
+      "heading": "Treat a slip as information",
+      "text": "Ask what set it off, what you were feeling and which thought gave you permission. What matters is returning."
+    }
+  ],
+  "practice": "Pick one habit and finish this sentence: if I feel the urge, then I will. Put one small obstacle in its way.",
+  "exerciseId": "map-a-habit-loop",
+  "sources": [
+    {
+      "title": "Why Bad Habits Stick (and How to Finally Break Free)",
+      "by": "Tracey Marks",
+      "role": "Dr. Tracey Marks on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=GjXY-l1EnhQ"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "Dr. Tracey Marks",
+      "kind": "guide",
+      "url": "https://markspsychiatry.com/why-bad-habits-stick-and-how-to-finally-break-free/"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "taitz-stress-resets",
+  "format": "video",
+  "release": "v2",
+  "youtube": "wnM-6D2LGdg",
+  "seconds": 631,
+  "speaker": "Jenny Taitz",
+  "credentials": "Clinical psychologist, PsyD · Author of Stress Resets",
+  "channel": "TED",
+  "published": "2026-03-30",
+  "objective": "Choose a small reset when stress is pushing you toward something you will regret.",
+  "ideas": [
+    {
+      "at": 226,
+      "heading": "Feelings move like waves",
+      "text": "Taitz says emotions and urges pass without your having to escape them. Replaying a two-minute moment for days is what keeps stress going."
+    },
+    {
+      "at": 287,
+      "heading": "Play with a harsh thought",
+      "text": "You do not have to take every thought literally. Picture it drifting by like a blimp, or sing it to an upbeat tune, to loosen its grip."
+    },
+    {
+      "at": 426,
+      "heading": "Do the opposite",
+      "text": "Notice what the emotion is urging you to do. If acting on it will not help, try the opposite, such as putting your phone away instead of sending a hostile text."
+    },
+    {
+      "at": 592,
+      "heading": "Use STOP",
+      "text": "STOP stands for slow down, take a step back, observe, and proceed mindfully. Taitz offers it as a quick way to do less damage."
+    }
+  ],
+  "practice": "When you feel a strong urge today, ask whether acting on it will really help. If not, do one small opposite thing.",
+  "quote": "Stress isn’t what happens. It’s what you do next.",
+  "exerciseId": "take-one-breath",
+  "sources": [
+    {
+      "title": "Stress Resets, the Ultimate Mental Health Hack | Jenny Taitz | TED",
+      "by": "Jenny Taitz",
+      "role": "TED on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=wnM-6D2LGdg"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "TED",
+      "kind": "guide",
+      "url": "https://www.ted.com/talks/jenny_taitz_stress_resets_the_ultimate_mental_health_hack"
+    }
+  ]
+}

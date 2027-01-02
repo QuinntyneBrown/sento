@@ -1,0 +1,57 @@
+{
+  "id": "milkman-make-change-easier",
+  "format": "video",
+  "release": "v2",
+  "youtube": "iHpFwHYDnKE",
+  "seconds": 4400,
+  "speaker": "Katy Milkman",
+  "credentials": "Behavioral scientist, PhD · Professor, the Wharton School, University of Pennsylvania",
+  "channel": "Mel Robbins",
+  "published": "2025-12-29",
+  "objective": "Choose one tool to make a good habit easier to start and more enjoyable.",
+  "ideas": [
+    {
+      "at": 799,
+      "heading": "Use a fresh start",
+      "text": "Milkman studies why people feel readier to change at certain moments. We think of life in chapters, so a new job, a move or a new year can feel like a clean page."
+    },
+    {
+      "at": 1409,
+      "heading": "Choose the version you enjoy",
+      "text": "Most of us pick the most efficient way to reach a goal. People tend to stick with the one they like, such as a dance class over a punishing machine."
+    },
+    {
+      "at": 1631,
+      "heading": "Pair a chore with a treat",
+      "text": "As a student, she let herself listen to Harry Potter only at the gym. Saving something you love for a task you avoid can pull you toward it."
+    },
+    {
+      "at": 2987,
+      "heading": "Treat setbacks as information",
+      "text": "When confidence drops, see yourself as a work in progress. Ask what went wrong and what you could learn, instead of taking it as proof you cannot."
+    },
+    {
+      "at": 4170,
+      "heading": "Be kind about missteps",
+      "text": "No tool works every time. Expect some slips, give yourself grace, and stay flexible about how you reach the goal."
+    }
+  ],
+  "practice": "Pick a habit you keep putting off. Choose one treat you will enjoy only while you do it, and try the pair once.",
+  "quote": "If it is painful to pursue your goal, you will quit.",
+  "exerciseId": "map-a-habit-loop",
+  "sources": [
+    {
+      "title": "Change Your Life This Year: How to Get From Where You Are to Where You Want to Be",
+      "by": "Katy Milkman",
+      "role": "Mel Robbins on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=iHpFwHYDnKE"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "Mel Robbins",
+      "kind": "guide",
+      "url": "https://www.melrobbins.com/episode/episode-356/"
+    }
+  ]
+}

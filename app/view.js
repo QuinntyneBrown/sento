@@ -2,6 +2,7 @@
 const shapes = {
   arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
+  play: '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>',
   alert: '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
   lock: '<circle cx="12" cy="16" r="1"/><rect height="12" rx="2" width="18" x="3" y="10"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/>',
 };
@@ -92,6 +93,7 @@ export function planLabel(number) {
 const skies = {
   emotions: '--swatch-f1e8c7', regulate: '--swatch-fbe4e3', empathy: '--swatch-dee9dd',
   patterns: '--swatch-bed2bc', reflect: '--swatch-f5bbb8',
+  communicate: '--swatch-f1e8c7',
 };
 
 export function landscape(topic) {

@@ -1,0 +1,75 @@
+{
+  "id": "repair-after-conflict",
+  "format": "article",
+  "release": "v2",
+  "objective": "Return to a hard moment and apologize for your part without excuses.",
+  "exampleTitle": "The slammed door",
+  "example": "You snapped at your partner over a lost key and shut the door hard. An hour later you could act as if nothing happened. Instead you knock. “I yelled, and that wasn’t fair. You didn’t deserve it. Next time I’ll step outside first.”",
+  "ideas": [
+    {
+      "heading": "Everyone ruptures, so learn to repair",
+      "text": "John Gottman says strong couples have ugly arguments too. What sets them apart is that they come back and talk about it. His team found that perfect wording did not decide whether a repair worked. Everyday goodwill between the two people mattered more.",
+      "source": 0
+    },
+    {
+      "heading": "Steady yourself, then go back",
+      "text": "Becky Kennedy suggests repairing with yourself first: you can regret what you did and still be a good person. That is not an excuse, because it gives you the footing to change. Then go to the other person, name what happened, take responsibility and say what you will do differently. Leave out “but you...”, because it hands the blame back.",
+      "source": 1
+    },
+    {
+      "heading": "Owning it matters most",
+      "text": "Roy Lewicki and colleagues tested how people responded to written apologies with different parts. Admitting responsibility mattered most, and offering to fix things came next. Asking for forgiveness mattered least. Real conversations also have tone and eye contact, so treat this as a guide and not a script.",
+      "source": 4
+    },
+    {
+      "heading": "Listen for the hurt",
+      "text": "Harriet Lerner’s advice for the person apologizing is to drop the defense and listen, even if the hurt sounds exaggerated to you. Then apologize for the part you can agree with wholeheartedly. If you are the one who was hurt, keep it short and speak about how you feel.",
+      "source": 2
+    },
+    {
+      "heading": "Talk it through in order",
+      "text": "For a bigger fight, the Gottmans use five steps: feelings, each person’s version, old triggers, responsibility and a plan. Each listener repeats back what they heard before telling their own side. The aim is to understand what happened, not to run the argument again. End with one small thing each of you will try next time.",
+      "source": 3
+    }
+  ],
+  "practice": "Wait until you are calm. Write three short lines: what I did, how it may have affected you, what I will do differently. Say them to the person, then listen, knowing they may need time and are free not to forgive you. If someone frightens or harms you, you do not owe them a repair.",
+  "exerciseId": "repair-after-a-fight",
+  "videoId": "kennedy-get-good-at-repair",
+  "sources": [
+    {
+      "title": "Relationship Repair that Works | Dr. John Gottman",
+      "by": "John Gottman",
+      "role": "Psychologist, PhD · Co-founder, The Gottman Institute",
+      "url": "https://www.youtube.com/watch?v=SqPvgDYmJnY",
+      "kind": "video"
+    },
+    {
+      "title": "The Single Most Important Parenting Strategy | Becky Kennedy | TED",
+      "by": "Becky Kennedy",
+      "role": "Clinical psychologist, PhD · Founder, Good Inside",
+      "url": "https://www.youtube.com/watch?v=PHpPtdk9rco",
+      "kind": "video"
+    },
+    {
+      "title": "Why Won’t He Apologize? | Harriet Lerner | TEDxKC",
+      "by": "Harriet Lerner",
+      "role": "Clinical psychologist, PhD · Author",
+      "url": "https://www.youtube.com/watch?v=5r6Y9uhmL6Y",
+      "kind": "video"
+    },
+    {
+      "title": "How to Heal and Process a Fight - The Gottmans Act it out",
+      "by": "John and Julie Gottman",
+      "role": "Psychologists, PhD · Co-founders, The Gottman Institute",
+      "url": "https://www.youtube.com/watch?v=1xBCYkvoMAg",
+      "kind": "video"
+    },
+    {
+      "title": "The 6 elements of an effective apology, according to science",
+      "by": "Ohio State News",
+      "role": "Report on research by Roy Lewicki, Robert Lount and Beth Polin",
+      "url": "https://news.osu.edu/the-6-elements-of-an-effective-apology-according-to-science/",
+      "kind": "guide"
+    }
+  ]
+}

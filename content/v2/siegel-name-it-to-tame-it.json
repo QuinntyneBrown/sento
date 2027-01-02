@@ -1,0 +1,51 @@
+{
+  "id": "siegel-name-it-to-tame-it",
+  "format": "video",
+  "release": "v2",
+  "youtube": "ZcDLzppD4Jc",
+  "seconds": 260,
+  "speaker": "Dan Siegel",
+  "credentials": "Psychiatrist, MD · Clinical professor of psychiatry, UCLA School of Medicine",
+  "channel": "Dalai Lama Center for Peace and Education",
+  "published": "2014-12-08",
+  "objective": "Help someone settle by connecting first, then gently guessing the feeling.",
+  "ideas": [
+    {
+      "at": 28,
+      "heading": "Upstairs and downstairs brain",
+      "text": "Siegel uses a deliberately simple picture. The upstairs brain plans and thinks. The downstairs brain handles emotion, motivation and alarm."
+    },
+    {
+      "at": 115,
+      "heading": "Naming can calm the alarm",
+      "text": "When you are upset, the downstairs part is very active. He says putting a name to the feeling helps calm it. His short version is the title of this talk."
+    },
+    {
+      "at": 143,
+      "heading": "Connect before you name",
+      "text": "In his example with an upset child, the hug comes first. He does not jump to naming. Once there is some calm, they talk about what happened."
+    },
+    {
+      "at": 198,
+      "heading": "The right word matters",
+      "text": "A wrong label does not help. What looks like anger may really be sadness or fear, so look for the word that fits."
+    },
+    {
+      "at": 225,
+      "heading": "Guess, don’t tell",
+      "text": "He offers the feeling as a wondering, such as whether the child might be scared. He does not announce what someone else feels."
+    }
+  ],
+  "practice": "When someone close to you is upset, start with warmth. Then try one soft guess that begins with “I wonder if you’re feeling...”",
+  "quote": "sometimes we think we’re angry but in fact we’re sad or we’re fearful",
+  "exerciseId": "name-the-feeling",
+  "sources": [
+    {
+      "title": "Dan Siegel: Name it to Tame it",
+      "by": "Dan Siegel",
+      "role": "Dalai Lama Center for Peace and Education on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=ZcDLzppD4Jc"
+    }
+  ]
+}

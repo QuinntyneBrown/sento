@@ -1,0 +1,68 @@
+{
+  "id": "self-compassion-is-not-self-pity",
+  "format": "article",
+  "release": "v2",
+  "objective": "Tell self-compassion apart from self-pity and use it after a mistake.",
+  "exampleTitle": "The forgotten birthday",
+  "example": "You forgot a close friend’s birthday. One voice says you are a terrible friend. Another says everything always goes wrong for you. A third says: this feels awful, people forget things, and I want to call and make it right. The third voice is the one to practice.",
+  "ideas": [
+    {
+      "heading": "Self-pity says only me",
+      "text": "Psychologist Kristin Neff says one of the biggest myths about self-compassion is that it means feeling sorry for yourself. Self-pity tends to ask why this is only happening to you. Self-compassion remembers that everyone struggles. Neff describes sitting at a playground feeling alone with her son’s challenges, then realizing that every parent there would face something hard.",
+      "source": 2
+    },
+    {
+      "heading": "It has three parts",
+      "text": "Neff describes self-compassion as kindness instead of harsh judgment, common humanity instead of isolation, and mindfulness instead of getting swept away. Each part does a job. Mindfulness lets you notice that something hurts. Common humanity reminds you that you are not the only one. Kindness asks what would help.",
+      "source": 1
+    },
+    {
+      "heading": "It does not make you lazy",
+      "text": "Many people are hard on themselves because they think it keeps them going. Neff argues the opposite. She asks you to picture a parent whose child brings home a failing grade. Shaming might work for a while, but the child may lose confidence and give up. Support is more likely to help the child try again.",
+      "source": 0
+    },
+    {
+      "heading": "It can help you own a mistake",
+      "text": "In four experiments, psychologists Juliana Breines and Serena Chen prompted some people to be self-compassionate about a failure or a wrong they had done. Compared with other groups, those people were more motivated to make amends and spent longer studying after failing a test. These were short experiments, so they do not tell us about long-term change. Still, they suggest that kindness and responsibility can go together.",
+      "source": 3
+    },
+    {
+      "heading": "Borrow a friend’s voice",
+      "text": "If kind words feel strange, start with someone else. Neff points out that most of us already know how to comfort a friend who is struggling. Imagine a good friend made the same mistake. Notice your words and your tone, then offer yourself something close to that.",
+      "source": 0
+    }
+  ],
+  "practice": "Think of a small mistake from this week. Say three things to yourself: this is hard, other people do this too, and here is one kind or useful thing I can do next. If you hurt someone, let the last one be a step toward repair.",
+  "exerciseId": "self-compassion-break",
+  "videoId": "neff-self-esteem-vs-self-compassion",
+  "sources": [
+    {
+      "title": "The Space Between Self-Esteem and Self Compassion: Kristin Neff at TEDxCentennialParkWomen",
+      "by": "Kristin Neff",
+      "role": "Psychologist, PhD; self-compassion researcher",
+      "url": "https://www.youtube.com/watch?v=IvtZBUSplr4",
+      "kind": "video"
+    },
+    {
+      "title": "Kristin Neff: The Three Components of Self-Compassion",
+      "by": "Kristin Neff",
+      "role": "Psychologist, PhD; self-compassion researcher",
+      "url": "https://www.youtube.com/watch?v=11U0h0DPu7k",
+      "kind": "video"
+    },
+    {
+      "title": "The Five Myths of Self-Compassion",
+      "by": "Kristin Neff",
+      "role": "Psychologist, PhD; self-compassion researcher; Greater Good Magazine",
+      "url": "https://greatergood.berkeley.edu/article/item/the_five_myths_of_self_compassion",
+      "kind": "guide"
+    },
+    {
+      "title": "Self-compassion increases self-improvement motivation",
+      "by": "Juliana G. Breines and Serena Chen",
+      "role": "Personality and Social Psychology Bulletin, 2012",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22645164/",
+      "kind": "study"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "quiet-your-inner-critic",
+  "format": "article",
+  "release": "v2",
+  "objective": "Use your own name to step back from a harsh or looping thought.",
+  "exampleTitle": "The email you regret",
+  "example": "You send an email with the wrong date in it. For an hour the same line plays: I’m so careless, I always do this. Then you picture a friend named Sam making the same mistake. You would tell Sam to send a correction and move on.",
+  "ideas": [
+    {
+      "heading": "Chatter is a loop, not a solution",
+      "text": "Ethan Kross calls the dark side of your inner voice chatter. You turn inward to work something out and end up worrying or berating yourself. Two signs are going over a problem without making progress, and repeating the same insult to yourself. He says having chatter makes you human, not weak.",
+      "source": 0
+    },
+    {
+      "heading": "You advise others better than yourself",
+      "text": "Kross points out that people are often much better at advising others than at taking their own advice. He calls this Solomon’s paradox, after a king known for wise counsel who struggled with his own affairs. Distance makes the difference. Another person’s problem does not fill your whole view the way your own does.",
+      "source": 0
+    },
+    {
+      "heading": "Change one word",
+      "text": "Distanced self-talk means using your own name and “you” when you think something through. Instead of “Why did I do that?”, try “Sam, what do you need to do next?” Kross says this moves you into the role of adviser. You are still facing the problem, only from a few steps back.",
+      "source": 0
+    },
+    {
+      "heading": "What the research looked at",
+      "text": "Kross and colleagues tested this with people who had to make a first impression or give a speech. As UC Berkeley’s Greater Good in Action sums it up, people who avoided “I” saw the task as more of a challenge than a threat. They also recovered from anxiety faster and dwelled on it less. These were short lab tasks, so expect a useful nudge and not a cure.",
+      "source": 2
+    },
+    {
+      "heading": "Distance is not avoidance",
+      "text": "The Berkeley guide says the goal is to look at your feelings from a clearer vantage point, not to push them away. It may also feel odd at first. Kross reminds us that no tool works for everyone every time. If this one does not suit you, try a ritual or talk with someone who listens and then helps you widen the view.",
+      "source": 2
+    }
+  ],
+  "practice": "Write down the harsh sentence exactly as you hear it. Under it, write your name and answer as you would answer a friend, using “you”. Finish with one next step that takes less than ten minutes.",
+  "exerciseId": "distanced-self-talk",
+  "videoId": "kross-harness-your-inner-voice",
+  "sources": [
+    {
+      "title": "Do You Talk to Yourself? Here’s How to Harness Your Inner Voice | Ethan Kross | TED",
+      "by": "Ethan Kross",
+      "role": "Psychologist, PhD, University of Michigan",
+      "url": "https://www.youtube.com/watch?v=xb0nLpdWttA",
+      "kind": "video"
+    },
+    {
+      "title": "What to do if your inner voice is cruel | Ethan Kross for Big Think+",
+      "by": "Ethan Kross",
+      "role": "Psychologist, PhD, University of Michigan",
+      "url": "https://www.youtube.com/watch?v=z5XdX_ryHoc",
+      "kind": "video"
+    },
+    {
+      "title": "Gaining Perspective on Negative Events",
+      "by": "Greater Good in Action",
+      "role": "Practice library, University of California, Berkeley",
+      "url": "https://ggia.berkeley.edu/practice/gaining_perspective_on_negative_events",
+      "kind": "guide"
+    },
+    {
+      "title": "Self-talk as a regulatory mechanism: how you do it matters",
+      "by": "Ethan Kross and colleagues",
+      "role": "Researchers, published in Journal of Personality and Social Psychology, 2014",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24467424/",
+      "kind": "study"
+    }
+  ]
+}

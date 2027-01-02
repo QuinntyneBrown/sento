@@ -1,0 +1,47 @@
+{
+  "id": "marks-calm-during-arguments",
+  "format": "video",
+  "release": "v2",
+  "youtube": "pXhG1Mt14Tk",
+  "seconds": 965,
+  "speaker": "Tracey Marks",
+  "credentials": "Psychiatrist, MD",
+  "channel": "Dr. Tracey Marks",
+  "published": "2026-06-10",
+  "objective": "Recognize flooding and ask for a break with a promise to come back.",
+  "ideas": [
+    {
+      "heading": "Four ways out of a threat",
+      "text": "You may get louder, leave, go blank or agree too fast. Marks describes these as defense responses, not personality types."
+    },
+    {
+      "heading": "Flooding blocks listening",
+      "text": "John Gottman’s research calls this peak flooding. Your heart races, your focus narrows, and good communication skills are hard to reach."
+    },
+    {
+      "heading": "Ask what feels at stake",
+      "text": "Notice the shift and ask what your brain just decided was at risk. It may be respect, safety, control, or fear of being left or misunderstood."
+    },
+    {
+      "heading": "Take a real reset",
+      "text": "Say you are flooded, that you want to come back, and that you need at least twenty minutes. Walk or breathe slowly instead of rehearsing your case."
+    }
+  ],
+  "practice": "Write your own break sentence now, while you are calm. Include how long you need and that you will come back.",
+  "exerciseId": "repair-after-a-fight",
+  "sources": [
+    {
+      "title": "The Real Reason You Can't Stay Calm During Arguments",
+      "by": "Tracey Marks",
+      "role": "Dr. Tracey Marks on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=pXhG1Mt14Tk"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "Dr. Tracey Marks",
+      "kind": "guide",
+      "url": "https://markspsychiatry.com/fight-flight-freeze-fawn-conflict-threat-response/"
+    }
+  ]
+}

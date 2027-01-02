@@ -1,0 +1,35 @@
+{
+  "id": "rain-check",
+  "format": "exercise",
+  "release": "v2",
+  "title": "A short RAIN practice",
+  "skill": "Self-regulation",
+  "minutes": 8,
+  "purpose": "Meet a difficult feeling with attention and care instead of pushing it away.",
+  "actions": [
+    "Pick a situation that bothers you but does not overwhelm you. Leave trauma for work with a professional.",
+    "Recognize: name the strongest feeling or sensation you notice right now.",
+    "Allow: let it be there for three slow breaths. You do not have to like it.",
+    "Investigate: find where it sits in your body. Ask what you are believing and what this part needs.",
+    "Nurture: rest a hand on your heart or belly and offer a kind sentence, such as “I care about this.”",
+    "Sit quietly for a few breaths. Stop early, open your eyes and look around if it becomes too much."
+  ],
+  "finish": "Finish when you have named the feeling and offered yourself one kind sentence.",
+  "prompt": "What did this feeling need from you?",
+  "sources": [
+    {
+      "title": "Guided Meditation: The Practice of RAIN with Tara Brach",
+      "by": "Tara Brach",
+      "role": "Clinical psychologist, PhD, and meditation teacher",
+      "url": "https://www.youtube.com/watch?v=W8e_tAEM80k",
+      "kind": "video"
+    },
+    {
+      "title": "Guided Reflection: Bringing RAIN to Difficulty",
+      "by": "Tara Brach",
+      "role": "Clinical psychologist, PhD, and meditation teacher",
+      "url": "https://www.tarabrach.com/reflection-rain-difficulty-2/",
+      "kind": "guide"
+    }
+  ]
+}

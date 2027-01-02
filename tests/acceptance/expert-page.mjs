@@ -1,0 +1,52 @@
+// Acceptance Test — Expert library controls
+// Traces to: L2-026.3, L2-026.4, L2-026.5, L2-026.6
+// Description: Locate the watch view and library filters. YouTube is replaced at the network so runs stay offline.
+import { AppShell } from './app-shell.mjs';
+
+export class ExpertPage extends AppShell {
+  requests = [];
+  constructor(page, origin) {
+    super(page, origin);
+    this.frame = this.main.locator('iframe');
+    this.youtube = this.main.getByRole('link', { name: 'Watch on YouTube' });
+    this.practice = this.main.getByRole('link', { name: /^Try / });
+    this.sources = this.main.getByRole('region', { name: 'Sources' });
+    this.alert = this.main.getByRole('alert');
+    this.retry = this.main.getByRole('button', { name: 'Try again' });
+    this.cards = this.main.locator('.grid > a');
+    this.count = this.main.getByRole('status');
+    this.expert = this.main.getByRole('combobox', { name: 'Expert' });
+    this.clear = this.main.getByRole('button', { name: 'Clear all', exact: true });
+    this.outlines = this.main.getByRole('link', { name: /^View outline/ });
+    this.steps = this.main.locator('.steps > li');
+    this.sourceLinks = this.sources.getByRole('link');
+    this.firstCard = this.cards.first();
+  }
+  async stub() {
+    await this.page.route('https://www.youtube-nocookie.com/**', route => {
+      this.requests.push(route.request().url());
+      return route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Player</title><button>Play</button>' });
+    });
+    await this.page.route('https://i.ytimg.com/**', route => route.fulfill({ contentType: 'image/svg+xml',
+      body: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"><path d="M0 0h16v9H0z"/></svg>' }));
+  }
+  openLesson(id) { return this.open(this.origin + '/lesson/' + id); }
+  openLibrary(search = '') { return this.open(this.origin + '/explore' + search); }
+  sourceLink(index) { return this.sourceLinks.nth(index); }
+  firstTitle() { return this.firstCard.getByRole('heading').textContent(); }
+  openFirst() { return this.firstCard.click(); }
+  goBack() { return this.page.goBack(); }
+  clearAll() { return this.clear.click(); }
+  tryAgain() { return this.retry.click(); }
+  tryPractice() { return this.practice.click(); }
+  openGuides(id = '') { return this.open(this.origin + '/guides' + (id && '/' + id)); }
+  play() { return this.main.getByRole('button', { name: /^Play video/ }).click(); }
+  jumpTo(heading) { return this.main.getByRole('button', { name: new RegExp('^Watch .*' + heading.replace(/[^\w ]/g, '.')) }).click(); }
+  format(name) { return this.main.getByRole('group', { name: 'Formats' }).getByRole('button', { name, exact: true }); }
+  chooseExpert(name) { return this.expert.selectOption(name); }
+  async search(text) {
+    const input = this.main.getByRole('searchbox');
+    await input.fill(text);
+    await input.press('Enter');
+  }
+}

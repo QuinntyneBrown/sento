@@ -1,0 +1,50 @@
+{
+  "id": "heen-learn-from-feedback",
+  "format": "video",
+  "release": "v2",
+  "youtube": "FQNbaKkYk_Q",
+  "seconds": 1169,
+  "speaker": "Sheila Heen",
+  "credentials": "Lecturer, Harvard Law School · Negotiation and feedback author",
+  "channel": "TEDx Talks",
+  "published": "2015-06-22",
+  "objective": "Ask for one specific piece of feedback and consider it before deciding.",
+  "ideas": [
+    {
+      "at": 85,
+      "heading": "The receiver is in charge",
+      "text": "Heen’s team spent years teaching people to give feedback. Then they saw that the listener decides what gets in and what changes."
+    },
+    {
+      "at": 313,
+      "heading": "We decide too quickly",
+      "text": "You do not have to take every piece of feedback. But most of us hunt for what is wrong with it so we can set it aside."
+    },
+    {
+      "at": 396,
+      "heading": "Three kinds of trigger",
+      "text": "Feedback can set us off because it seems untrue, because of who is giving it, or because of what it seems to say about who we are."
+    },
+    {
+      "at": 811,
+      "heading": "One comment can become everything",
+      "text": "When you are very sensitive, a single remark can bring up every past mistake. Shrink it back to its actual size before you try to learn from it."
+    },
+    {
+      "at": 975,
+      "heading": "Ask for one thing",
+      "text": "“Do you have any feedback for me?” is hard to answer. Ask for one thing you could change that would make a difference."
+    }
+  ],
+  "practice": "Ask someone you trust: “What’s one thing I could change that would make a difference to you?” Thank them, and wait a day before you judge it.",
+  "exerciseId": "pause-and-ask",
+  "sources": [
+    {
+      "title": "How to use others' feedback to learn and grow | Sheila Heen | TEDxAmoskeagMillyardWomen",
+      "by": "Sheila Heen",
+      "role": "TEDx Talks on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=FQNbaKkYk_Q"
+    }
+  ]
+}

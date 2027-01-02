@@ -1,0 +1,61 @@
+{
+  "id": "name-it-to-tame-it",
+  "format": "article",
+  "release": "v2",
+  "objective": "Find an accurate word for a strong feeling, in yourself or with someone else.",
+  "exampleTitle": "“I’m fine. I’m just angry.”",
+  "example": "Your partner comes home late and you snap about the dishes. In the kitchen, you ask yourself what this is really about. Angry does not quite fit. Worried does, and under that, a little lonely. You go back in and say that instead.",
+  "ideas": [
+    {
+      "heading": "An alarm under the thinking",
+      "text": "Psychiatrist Dan Siegel offers a picture of an upstairs brain that thinks and plans, and a downstairs brain that handles emotion and alarm. When you are upset, the downstairs part is very active. He says plainly that this is a simplified picture. It is a way to remember the idea, not a map of the brain.",
+      "source": 0
+    },
+    {
+      "heading": "Words can turn it down a little",
+      "text": "Siegel’s phrase “name it to tame it” sums up his view that naming a feeling helps calm it. In a 2007 brain imaging study, Matthew Lieberman and colleagues had people look at upsetting images. Putting a feeling into words went with less activity in the amygdala, a region involved in emotional reactions, than other ways of processing the images did.",
+      "source": 1
+    },
+    {
+      "heading": "Don’t stretch the evidence",
+      "text": "That study measured brain responses to pictures in a scanner. It did not test arguments, grief or panic in daily life. So treat naming as a small, low-cost step that may take the edge off. It is not proof that the right word will make a big feeling go away.",
+      "source": 1
+    },
+    {
+      "heading": "The accurate word matters",
+      "text": "Siegel says naming just anything will not do. We may think we are angry when we are really sad or afraid. Susan David makes a similar point about “stressed”, a label that can hide disappointment or dread about being in the wrong job. A closer word helps you see the cause and what to do next.",
+      "source": 2
+    },
+    {
+      "heading": "With other people, connect first",
+      "text": "In Siegel’s example with an upset child, comfort comes before words. Only then does he offer a feeling, and he offers it as a guess. You might say “I wonder if you’re feeling scared” and leave room for a no. Telling someone what they feel can land very differently from wondering with them.",
+      "source": 0
+    }
+  ],
+  "practice": "When you feel stirred up, write down the first word that comes. Then ask what else might be there, and try two more exact words. Keep the one that fits best and say it in a full sentence: “I’m noticing that I’m feeling...”",
+  "exerciseId": "name-the-feeling",
+  "videoId": "siegel-name-it-to-tame-it",
+  "sources": [
+    {
+      "title": "Dan Siegel: Name it to Tame it",
+      "by": "Dan Siegel",
+      "role": "Psychiatrist, MD, UCLA School of Medicine",
+      "url": "https://www.youtube.com/watch?v=ZcDLzppD4Jc",
+      "kind": "video"
+    },
+    {
+      "title": "Putting feelings into words: affect labeling disrupts amygdala activity in response to affective stimuli",
+      "by": "Matthew Lieberman and colleagues",
+      "role": "Researchers, published in Psychological Science, 2007",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17576282/",
+      "kind": "study"
+    },
+    {
+      "title": "The gift and power of emotional courage | Susan David",
+      "by": "Susan David",
+      "role": "Psychologist, PhD, Harvard Medical School",
+      "url": "https://www.youtube.com/watch?v=NDQ1Mi5I4rg",
+      "kind": "video"
+    }
+  ]
+}

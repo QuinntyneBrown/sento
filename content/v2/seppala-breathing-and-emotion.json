@@ -1,0 +1,51 @@
+{
+  "id": "seppala-breathing-and-emotion",
+  "format": "video",
+  "release": "v2",
+  "youtube": "Uvli7NBUfY4",
+  "seconds": 599,
+  "speaker": "Emma Seppälä",
+  "credentials": "Psychologist, PhD · Yale lecturer and science director of Stanford’s compassion research center (CCARE)",
+  "channel": "TEDx Talks",
+  "published": "2016-04-14",
+  "objective": "Lengthen your exhale on purpose when you feel tense.",
+  "ideas": [
+    {
+      "at": 201,
+      "heading": "You can steer your breath",
+      "text": "You have little direct say over your heart rate. Breathing runs by itself too, but you can also take charge of it."
+    },
+    {
+      "at": 231,
+      "heading": "Longer exhales slow things down",
+      "text": "Your heart speeds up a little as you inhale and slows as you exhale. Slow, deep breathing with longer exhales helps your body move toward rest."
+    },
+    {
+      "at": 317,
+      "heading": "Breath and emotion go both ways",
+      "text": "She describes a study where different emotions came with different breathing patterns. When other people copied those patterns, they began to feel the matching emotion."
+    },
+    {
+      "at": 376,
+      "heading": "What the veterans study found",
+      "text": "Veterans who did a week-long breathing program reported less anxiety and better sleep, and she says it lasted a year. The trial was very small, about 20 people, so treat it as promising and not as a replacement for care."
+    },
+    {
+      "at": 491,
+      "heading": "Square breathing under pressure",
+      "text": "She tells how a wounded Marine officer used a four-count pattern to stay clear-headed. Breathe in for four, hold for four, out for four, hold for four."
+    }
+  ],
+  "practice": "For one minute, breathe slowly and make each exhale longer than the inhale. Notice whether anything in your body shifts.",
+  "quote": "When you inhale, you feel energized, and when you exhale, you relax.",
+  "exerciseId": "cyclic-sigh",
+  "sources": [
+    {
+      "title": "Breathing happiness | Emma Seppälä | TEDxSacramento",
+      "by": "Emma Seppälä",
+      "role": "TEDx Talks on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=Uvli7NBUfY4"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "how-your-brain-builds-emotions",
+  "format": "article",
+  "release": "v2",
+  "objective": "Separate a body sensation from the story you have added to it.",
+  "exampleTitle": "Monday at 6 a.m.",
+  "example": "You wake with a tight chest and a heavy stomach. Within seconds your mind offers reasons: the meeting, the bills, the message you never answered. You slept five hours and skipped dinner. By breakfast, some of the dread has gone, and nothing about your life has changed.",
+  "ideas": [
+    {
+      "heading": "Your body speaks in broad strokes",
+      "text": "Lisa Feldman Barrett explains that your body is always sending information to your brain. You do not feel each signal separately. You get a rough summary, such as pleasant or unpleasant, worked up or calm. That summary is real, but it carries very little detail about the cause.",
+      "source": 1
+    },
+    {
+      "heading": "Your brain fills in the meaning",
+      "text": "In Barrett’s account, your brain makes sense of that summary using the situation you are in and what you have lived through before. Her example is a churning stomach. In a bakery it may become hunger, and in a hospital waiting room it may become dread. The sensation is the same, but the experience is very different.",
+      "source": 0
+    },
+    {
+      "heading": "Your first explanation may be wrong",
+      "text": "When you wake up feeling awful, Barrett says your brain goes looking for a reason. It may land on your job or your family when the cause is poor sleep, hunger or thirst. She suggests asking whether intense distress could have a purely physical cause. She also says this is no cure for depression, anxiety or any other serious condition.",
+      "source": 0
+    },
+    {
+      "heading": "Small changes add up",
+      "text": "Barrett does not claim you can switch feelings on and off. Her point is that what you do and learn now becomes material for later predictions. Practice a new response often enough and it can become more automatic. She is also careful to say that being able to change something does not mean you were to blame for it.",
+      "source": 1
+    },
+    {
+      "heading": "Not every scientist agrees",
+      "text": "This is one leading theory and not a settled fact. Emiliana Simon-Thomas of UC Berkeley credits Barrett for showing how much learning shapes emotion, but thinks her case against universal emotions goes too far. She suggests some emotions may be present from birth while others are learned. You can use the practical idea, checking your first explanation, without picking a side.",
+      "source": 2
+    }
+  ],
+  "practice": "Next time a feeling hits hard, describe only the body part first: tight, heavy, hot or buzzing. Then check sleep, food, water and movement. After that, ask what else the feeling could be about, and choose the explanation that fits best.",
+  "exerciseId": "body-scan",
+  "videoId": "barrett-your-brain-creates-emotions",
+  "sources": [
+    {
+      "title": "You aren't at the mercy of your emotions -- your brain creates them | Lisa Feldman Barrett",
+      "by": "Lisa Feldman Barrett",
+      "role": "Psychologist and neuroscientist, PhD, Northeastern University",
+      "url": "https://www.youtube.com/watch?v=0gks6ceq4eQ",
+      "kind": "video"
+    },
+    {
+      "title": "How emotions work | Neuroscientist Lisa Feldman Barrett",
+      "by": "Lisa Feldman Barrett",
+      "role": "Psychologist and neuroscientist, PhD, Northeastern University",
+      "url": "https://www.youtube.com/watch?v=mJLROKV2SzU",
+      "kind": "video"
+    },
+    {
+      "title": "Are Emotions Born or Made?",
+      "by": "Emiliana R. Simon-Thomas",
+      "role": "Science director, Greater Good Science Center, UC Berkeley",
+      "url": "https://greatergood.berkeley.edu/article/item/are_emotions_born_or_made",
+      "kind": "guide"
+    }
+  ]
+}

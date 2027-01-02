@@ -1,0 +1,56 @@
+{
+  "id": "quintane-burnout-relationship-check",
+  "format": "video",
+  "release": "v2",
+  "youtube": "FvV8vMV105E",
+  "seconds": 992,
+  "speaker": "Eric Quintane",
+  "credentials": "Associate professor of organizational behavior, ESMT Berlin",
+  "channel": "TED",
+  "published": "2026-03-04",
+  "objective": "Check your work relationships for four patterns that can drain you.",
+  "ideas": [
+    {
+      "at": 515,
+      "heading": "Close groups can become tight",
+      "text": "A close team gives support. Its unwritten rules can also grow so strong that it feels hard to think or act differently."
+    },
+    {
+      "at": 565,
+      "heading": "Moods echo in close groups",
+      "text": "People who talk often also share feelings. When frustration starts to circulate, a close group can amplify it."
+    },
+    {
+      "at": 633,
+      "heading": "Too many strings",
+      "text": "Another strain comes from relying on many separate people to do your job. A related one is having many separate people rely on you."
+    },
+    {
+      "at": 778,
+      "heading": "Do a check every six months",
+      "text": "Ask whether you can raise new ideas, whether colleagues still energize you, whether you control your work, and whether you are stretched too thin."
+    },
+    {
+      "at": 855,
+      "heading": "Widen or gather",
+      "text": "If your group feels tight, have a monthly coffee with someone new. If you feel pulled apart, bring your separate contacts together so they can help each other."
+    }
+  ],
+  "practice": "Answer one question today: do the people around me at work mostly energize me or drain me? Write down one example.",
+  "exerciseId": "write-it-out",
+  "sources": [
+    {
+      "title": "4 Relationship Traps That Lead to Burnout | Eric Quintane | TED",
+      "by": "Eric Quintane",
+      "role": "TED on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=FvV8vMV105E"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "TED",
+      "kind": "guide",
+      "url": "https://www.ted.com/talks/eric_quintane_4_relationship_traps_that_lead_to_burnout"
+    }
+  ]
+}

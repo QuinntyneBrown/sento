@@ -1,0 +1,35 @@
+{
+  "id": "compare-two-moments",
+  "format": "exercise",
+  "release": "v2",
+  "title": "Compare two moments",
+  "skill": "Notice patterns",
+  "minutes": 4,
+  "purpose": "Seeing two moments together makes it easier to spot a pattern than looking at either one alone.",
+  "actions": [
+    "Pick a reaction you have had at least twice lately, such as snapping, going quiet or reaching for your phone.",
+    "For the first moment, write where you were, what came just before, what you did and how you felt afterward.",
+    "Write the same four things for the second moment.",
+    "Circle anything that appears in both, such as a feeling, a time of day, a place or a person.",
+    "Underline one thing that was different, and ask whether it changed how things went.",
+    "Finish this sentence: When I notice ..., I tend to ..."
+  ],
+  "finish": "Finish when you have written one sentence that describes what the two moments share.",
+  "prompt": "What was already going on before each moment began?",
+  "sources": [
+    {
+      "title": "Free Habit Mapper PDF — Map Your Habits for Change",
+      "by": "Judson Brewer",
+      "role": "Psychiatrist, MD, PhD · Habit and mindfulness researcher",
+      "url": "https://drjud.com/mapmyhabit/",
+      "kind": "guide"
+    },
+    {
+      "title": "A Simple Way to Break a Bad Habit | Judson Brewer | TED",
+      "by": "Judson Brewer",
+      "role": "Psychiatrist, MD, PhD · Habit and mindfulness researcher",
+      "url": "https://www.youtube.com/watch?v=-moW9jvvMr4",
+      "kind": "video"
+    }
+  ]
+}

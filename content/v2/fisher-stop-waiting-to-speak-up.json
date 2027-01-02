@@ -1,0 +1,51 @@
+{
+  "id": "fisher-stop-waiting-to-speak-up",
+  "format": "video",
+  "release": "v2",
+  "youtube": "lQveplAjYzE",
+  "seconds": 1312,
+  "speaker": "Jefferson Fisher",
+  "credentials": "Trial lawyer and communication teacher",
+  "channel": "Jefferson Fisher",
+  "published": "2026-01-27",
+  "objective": "Decide whether a conversation needs to happen now, later or not at all.",
+  "ideas": [
+    {
+      "at": 145,
+      "heading": "The perfect time will not come",
+      "text": "Some times are better than others, but Fisher says none is perfect. Waiting for one is often a way to avoid the talk."
+    },
+    {
+      "at": 343,
+      "heading": "Later usually costs more",
+      "text": "Silence spares you discomfort today. He warns that the problem tends to grow in the meantime."
+    },
+    {
+      "at": 452,
+      "heading": "Some reasons to wait are good",
+      "text": "Wait if speaking could put your safety at risk. Also wait if your emotions have taken over, or if you do not yet know what you want to say."
+    },
+    {
+      "at": 618,
+      "heading": "Ask three questions",
+      "text": "Does it need to be said? Does it need to be said now? Does it need to be said by me?"
+    },
+    {
+      "at": 789,
+      "heading": "Give it 24 hours",
+      "text": "If you are unsure, wait a day. If it still bothers you tomorrow, that is a good sign you need to respond."
+    }
+  ],
+  "practice": "Name one conversation you have been putting off. Run it through the three questions, and if the answers are yes, pick a day and time.",
+  "quote": "There’s only now and not now.",
+  "exerciseId": "frame-a-hard-talk",
+  "sources": [
+    {
+      "title": "Why Waiting to Speak Up Always Makes Things Worse",
+      "by": "Jefferson Fisher",
+      "role": "Jefferson Fisher on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=lQveplAjYzE"
+    }
+  ]
+}

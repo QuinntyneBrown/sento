@@ -1,0 +1,45 @@
+{
+  "id": "brewer-anxiety-habit-loop",
+  "format": "video",
+  "release": "v2",
+  "youtube": "zPw3BbHLHoM",
+  "seconds": 207,
+  "speaker": "Judson Brewer",
+  "credentials": "Psychiatrist, MD, PhD · Habit and mindfulness researcher",
+  "channel": "DrJud",
+  "published": "2019-05-22",
+  "objective": "Spot whether your anxiety loop ends in distraction or in more worry.",
+  "ideas": [
+    {
+      "at": 0,
+      "heading": "A loop starts with a trigger",
+      "text": "A trigger is something that happens in your life, good or bad. What you do next, and how it feels, teaches your brain what to do next time."
+    },
+    {
+      "at": 61,
+      "heading": "Distraction can become the habit",
+      "text": "When you feel stressed about your to-do list, looking at your phone may help a little. That small relief teaches your brain to distract you again."
+    },
+    {
+      "at": 119,
+      "heading": "Worry can feed on itself",
+      "text": "Brewer describes one stressful thought setting off more worried thoughts. Here the worrying itself becomes the behavior in the loop."
+    },
+    {
+      "at": 174,
+      "heading": "Repeating it makes it automatic",
+      "text": "The more you get caught in either loop, the less you choose it. He compares it to running on autopilot, and says recognizing the loop is how you start to step out."
+    }
+  ],
+  "practice": "When you notice anxiety today, name what you did next. Was it a distraction, or more worrying?",
+  "exerciseId": "map-a-habit-loop",
+  "sources": [
+    {
+      "title": "The Habit Loop - Anxiety",
+      "by": "Judson Brewer",
+      "role": "DrJud on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=zPw3BbHLHoM"
+    }
+  ]
+}

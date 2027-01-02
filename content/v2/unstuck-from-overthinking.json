@@ -1,0 +1,75 @@
+{
+  "id": "unstuck-from-overthinking",
+  "format": "article",
+  "release": "v2",
+  "objective": "Recognize when you are circling and choose one way to step out.",
+  "exampleTitle": "After the meeting",
+  "example": "You made a comment in a meeting and nobody replied. At dinner you replay it. In bed you replay it again and add what you should have said. You have now spent two hours on a ten-second moment, and you have nothing to show for it.",
+  "ideas": [
+    {
+      "heading": "Circling is not solving",
+      "text": "Psychiatrist Tracey Marks compares overthinking to a hamster wheel. Your thoughts are moving, but you are not getting anywhere. Problem-solving is different, because it starts with a clear problem and ends with a step. One sign that you are circling is that you feel more stuck or drained than when you began.",
+      "source": 0
+    },
+    {
+      "heading": "Ask one clear question",
+      "text": "Marks suggests asking what exactly you are trying to solve, and whether it is a real problem or a what-if. Then ask what is in your control right now. If there is something to solve, give yourself 15 to 20 minutes to think of options. When the time is up, take a step.",
+      "source": 0
+    },
+    {
+      "heading": "Stop arguing with the thought",
+      "text": "Some worries have no answer tonight. Therapist Emma McAdam says that pushing a thought away, or debating it, tends to make it louder. She suggests greeting it, giving it a name such as the failure story, and bringing your attention back to what you were doing. If it returns, you can do the same again.",
+      "source": 1
+    },
+    {
+      "heading": "Step back and use your name",
+      "text": "Psychologist Ethan Kross calls this looping chatter. His first move is to talk to himself by name, as if he were advising someone else. In the meeting example, you might ask yourself by name how you want to handle this. Across several studies, he and his colleagues found that people who did this felt less distress around stressful social moments.",
+      "source": 3
+    },
+    {
+      "heading": "Ask about tomorrow",
+      "text": "When worry wakes him at 2 AM, Kross asks how he will feel about it in the morning. It reminds him that the feeling will pass, and you can also ask about next week or ten years from now. If you talk it over with someone, choose a person who will listen and then help you see the bigger picture.",
+      "source": 2
+    }
+  ],
+  "practice": "Write your worry as one question. If you can act on it, set a timer for 15 minutes and choose one step. If you cannot, give the worry a name, say we’ll see, and go back to what you were doing.",
+  "exerciseId": "distanced-self-talk",
+  "videoId": "marks-overthinking-or-solving",
+  "sources": [
+    {
+      "title": "How To Stop Overthinking",
+      "by": "Tracey Marks",
+      "role": "Psychiatrist, MD",
+      "url": "https://www.youtube.com/watch?v=TGUouL4ZAN4",
+      "kind": "video"
+    },
+    {
+      "title": "Overthinking and Intrusive Thoughts - 6 Phrases to get Unstuck from Overthinking and Uncertainty",
+      "by": "Emma McAdam",
+      "role": "Licensed marriage and family therapist · Therapy in a Nutshell",
+      "url": "https://www.youtube.com/watch?v=8Ws8_Y_PQ8E",
+      "kind": "video"
+    },
+    {
+      "title": "How to Control Your Inner Voice & Increase Your Resilience | Dr. Ethan Kross",
+      "by": "Ethan Kross",
+      "role": "Psychologist, PhD · Professor, University of Michigan",
+      "url": "https://www.youtube.com/watch?v=Og56hmAspV8",
+      "kind": "video"
+    },
+    {
+      "title": "Self-talk as a regulatory mechanism: How you do it matters",
+      "by": "Ethan Kross and colleagues",
+      "role": "Journal of Personality and Social Psychology, 2014",
+      "url": "https://doi.org/10.1037/a0035173",
+      "kind": "study"
+    },
+    {
+      "title": "Overthinking vs. Problem-Solving: How to Break Free from the Cycle",
+      "by": "Tracey Marks",
+      "role": "Psychiatrist, MD",
+      "url": "https://markspsychiatry.com/overthinking-vs-problem-solving-breaking-free-from-mental-spirals/",
+      "kind": "guide"
+    }
+  ]
+}

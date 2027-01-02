@@ -2,13 +2,13 @@
 |---|---|---:|---:|
 | Follow a guided plan | Work through ordered lessons and exercises towards one clear skill. | 100% | 3 |
 | Practice an emotional skill | Complete a short exercise privately, without writing an answer. | 100% | 2 |
-| Learn from everyday examples | Read a practical article, then open its matching exercise. | 100% | 4 |
-| Watch a video lesson | Play, pause, seek and replay a narrated lesson, then practice. | 100% | 5 |
+| Learn from everyday examples | Read a practical article, then open its matching exercise. | 100% | 6 |
+| Watch a video lesson | Watch experts on YouTube, jump to key moments, then practice. | 100% | 7 |
 | Create a personal plan | Set a goal and choose exercises to practice towards it. | 100% | 3 |
 | Track personal progress | Check off exercises, undo mistakes and see progress towards a goal. | 100% | 2 |
 | Resume guided learning | Return to the next unfinished step or review completed ones. | 100% | 2 |
 | Choose where to start | Open Home and choose learning, planning or saved work without signing in. | 100% | 1 |
-| Browse by topic | Pick a topic, open a lesson and return to the same place. | 100% | 2 |
+| Browse by topic | Pick a topic, open a lesson and return to the same place. | 100% | 3 |
 | Search the catalogue | Find lessons by keyword and topic, and recover from empty results. | 100% | 2 |
 | Choose a video alternative | Follow a video through captions, a transcript or sound alone. | 100% | 3 |
 | Revise a saved plan | Change a goal or its exercises without losing completed work. | 100% | 2 |

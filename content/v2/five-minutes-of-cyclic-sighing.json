@@ -1,0 +1,61 @@
+{
+  "id": "five-minutes-of-cyclic-sighing",
+  "format": "article",
+  "release": "v2",
+  "objective": "Practice cyclic sighing for five minutes and know the limits of the evidence.",
+  "exampleTitle": "Ten minutes before the call",
+  "example": "You have a hard phone call at three. Your shoulders are up and you keep rereading the same line. You put the phone face down, sit back and let out one long breath. The call is still coming, but you have somewhere to put your attention.",
+  "ideas": [
+    {
+      "heading": "The pattern is simple",
+      "text": "Andrew Huberman describes the physiological sigh as two inhales followed by a long exhale. The first inhale is usually longer and the second is a short top-up. Breathe in through your nose and out through your mouth if you can. If that is uncomfortable, use just your nose or just your mouth.",
+      "source": 1
+    },
+    {
+      "heading": "Quick use and daily use",
+      "text": "For a tense moment, Huberman suggests one, two or three sighs. Cyclic sighing repeats the same pattern as a daily practice, and researchers tested it for five minutes a day. These are different uses. The study below looked at the daily five minutes, not at a single sigh in a crisis.",
+      "source": 1
+    },
+    {
+      "heading": "What the study found",
+      "text": "Melis Yilmaz Balban and colleagues ran a remote trial with 108 adults. People did one of three breathing practices or mindfulness meditation, five minutes a day for 28 days. Cyclic sighing raised positive mood more than mindfulness did, and it lowered breathing rate more. Anxiety fell in every group, and cyclic sighing did not beat mindfulness on that.",
+      "source": 0
+    },
+    {
+      "heading": "What it did not show",
+      "text": "The groups were small, with about 30 people assigned to cyclic sighing. Everyone practiced at home for only four weeks, and the authors call the work exploratory. Sleep and resting heart rate did not change. People with moderate to severe medical or psychiatric conditions were left out, and Huberman is one of the authors, so his video is not separate confirmation.",
+      "source": 0
+    },
+    {
+      "heading": "Why a long exhale may help",
+      "text": "Emma Seppälä explains that your heart speeds up slightly as you inhale and slows as you exhale. Slower breathing with longer exhales helps tip your body toward rest. That fits with why sighing may feel settling. It does not make it a treatment for anxiety or any other condition.",
+      "source": 2
+    }
+  ],
+  "practice": "Sit comfortably and set a timer for five minutes. Breathe in through your nose, add a short second sip of air, then exhale slowly through your mouth. Keep it gentle, and go back to normal breathing if you feel dizzy or unwell.",
+  "exerciseId": "cyclic-sigh",
+  "videoId": "huberman-physiological-sigh",
+  "sources": [
+    {
+      "title": "Brief structured respiration practices enhance mood and reduce physiological arousal",
+      "by": "Melis Yilmaz Balban and colleagues",
+      "role": "Researchers, published in Cell Reports Medicine, 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947",
+      "kind": "study"
+    },
+    {
+      "title": "Reduce Anxiety & Stress with the Physiological Sigh | Huberman Lab Quantal Clip",
+      "by": "Andrew Huberman",
+      "role": "Neuroscientist, PhD, Stanford University",
+      "url": "https://www.youtube.com/watch?v=rBdhqBGqiMc",
+      "kind": "video"
+    },
+    {
+      "title": "Breathing happiness | Emma Seppälä | TEDxSacramento",
+      "by": "Emma Seppälä",
+      "role": "Psychologist, PhD",
+      "url": "https://www.youtube.com/watch?v=Uvli7NBUfY4",
+      "kind": "video"
+    }
+  ]
+}

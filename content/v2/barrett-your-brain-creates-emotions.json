@@ -1,0 +1,51 @@
+{
+  "id": "barrett-your-brain-creates-emotions",
+  "format": "video",
+  "release": "v2",
+  "youtube": "0gks6ceq4eQ",
+  "seconds": 1109,
+  "speaker": "Lisa Feldman Barrett",
+  "credentials": "Psychologist and neuroscientist, PhD · University Distinguished Professor, Northeastern University",
+  "channel": "TED",
+  "published": "2018-01-23",
+  "objective": "Look for a physical cause before you decide what a strong feeling means.",
+  "ideas": [
+    {
+      "at": 161,
+      "heading": "Emotions as guesses",
+      "text": "Barrett argues that emotions are guesses your brain puts together in the moment, not fixed circuits that go off. This is her theory, and other emotion scientists disagree with parts of it."
+    },
+    {
+      "at": 364,
+      "heading": "You guess at other people too",
+      "text": "Reading a face feels direct, but your brain is filling in meaning from past experience. Some of the emotion you see in someone else comes from your own head."
+    },
+    {
+      "at": 632,
+      "heading": "One sensation, different meanings",
+      "text": "A churning stomach can become hunger in a bakery or dread in a hospital waiting room. The body signal is the same. The situation changes what your brain makes of it."
+    },
+    {
+      "at": 755,
+      "heading": "A pounding heart can mean readiness",
+      "text": "Before a test, a hammering heart does not have to be anxiety. It may be your body getting ready, and she says students can learn to experience it as determination."
+    },
+    {
+      "at": 905,
+      "heading": "Check the physical cause first",
+      "text": "When you wake with dread, your brain searches for a reason. Sometimes the cause is being tired, hungry or dehydrated. She is clear that this is not a way to talk yourself out of a serious condition."
+    }
+  ],
+  "practice": "Next time you feel intense distress, ask whether it could have a purely physical cause. Check sleep, food and water before you judge your life.",
+  "quote": "emotions are not built into your brain at birth. They are just built.",
+  "exerciseId": "body-scan",
+  "sources": [
+    {
+      "title": "You aren't at the mercy of your emotions -- your brain creates them | Lisa Feldman Barrett",
+      "by": "Lisa Feldman Barrett",
+      "role": "TED on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=0gks6ceq4eQ"
+    }
+  ]
+}

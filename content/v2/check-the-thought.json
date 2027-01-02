@@ -1,0 +1,61 @@
+{
+  "id": "check-the-thought",
+  "format": "article",
+  "release": "v2",
+  "objective": "Write down a painful thought, test it and find a fairer version.",
+  "exampleTitle": "The short reply",
+  "example": "You send a friend a long message and get back one word: fine. You think, they are angry with me. Your chest tightens and you start planning an apology. Later you learn that they were answering from a busy train.",
+  "ideas": [
+    {
+      "heading": "Thoughts shape feelings",
+      "text": "Psychiatrist David Burns explains the starting point of cognitive therapy, which was developed by Aaron Beck. The messages you give yourself have a strong effect on how you feel, so two people can get the same short reply and have very different evenings. Your situation still matters, and some situations are truly hard. The thought is simply one part you can look at.",
+      "source": 0
+    },
+    {
+      "heading": "Learn a few common traps",
+      "text": "Burns says that painful thoughts often follow familiar patterns. All-or-nothing thinking turns a small slip into total failure, and overgeneralization turns one bad event into a pattern that never ends. Should statements and self-blame are two more. Once you can name the trap, the thought can feel less like a fact.",
+      "source": 0
+    },
+    {
+      "heading": "Feeling it does not prove it",
+      "text": "Therapist Emma McAdam describes emotional reasoning as believing something is true because it feels true. For example, you feel guilty, so you must have done something wrong. Your feeling deserves attention, and it may be telling you something useful. It is still not evidence on its own.",
+      "source": 1
+    },
+    {
+      "heading": "Look at the evidence",
+      "text": "Burns tells of a patient who believed she had never accomplished anything. When she was asked to list what she had done, her list included bringing her children to safety from Nazi Germany and speaking five languages. Once it was on paper, the old belief no longer made sense to her. This is checking, not forced positive thinking, and sometimes the thought will turn out to be partly true.",
+      "source": 0
+    },
+    {
+      "heading": "Sometimes, stop debating",
+      "text": "Checking a thought helps many people, but it can turn into an argument that never ends. McAdam suggests another way for worries like that. Notice the thought, say maybe, maybe not, and return to what you were doing. If you have gone around the same question three times, this may be the better choice.",
+      "source": 2
+    }
+  ],
+  "practice": "Take one thought that stung today and write it as a full sentence. Under it, list facts that support it and facts that do not. Finish with one sentence that is fair to both lists.",
+  "exerciseId": "catch-the-thought",
+  "videoId": "burns-check-your-thoughts",
+  "sources": [
+    {
+      "title": "Feeling good | David Burns | TEDxReno",
+      "by": "David Burns",
+      "role": "Psychiatrist, MD · Author of Feeling Good",
+      "url": "https://www.youtube.com/watch?v=H1T5uMeYv9Q",
+      "kind": "video"
+    },
+    {
+      "title": "Emotional Reasoning- The Cognitive Distortion that Makes You Emotionally Reactive – Anxiety 18/30",
+      "by": "Emma McAdam",
+      "role": "Licensed marriage and family therapist · Therapy in a Nutshell",
+      "url": "https://therapyinanutshell.com/emotional-reasoning/",
+      "kind": "guide"
+    },
+    {
+      "title": "Overthinking and Intrusive Thoughts - 6 Phrases to get Unstuck from Overthinking and Uncertainty",
+      "by": "Emma McAdam",
+      "role": "Licensed marriage and family therapist · Therapy in a Nutshell",
+      "url": "https://www.youtube.com/watch?v=8Ws8_Y_PQ8E",
+      "kind": "video"
+    }
+  ]
+}

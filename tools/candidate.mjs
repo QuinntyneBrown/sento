@@ -46,6 +46,30 @@ const staticPage = (html, title, content) => html
 const unplaced = html => html.replace('<main class="narrow"', '<main')
   .replace('<a href="/">Home</a>', '<a class="active" href="/">Home</a>');
 
+// The personal library plays YouTube videos in place. Nothing else may be framed or drawn from elsewhere.
+const policy = library => "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'" +
+  (library ? "; frame-src https://www.youtube-nocookie.com; img-src 'self' https://i.ytimg.com" : '');
+
+const escape = value => String(value).replace(/[&<>"]/g, mark => `&#${mark.charCodeAt()};`);
+
+// Home opens the library with a few videos to watch.
+function featured({ release, cards, featured = [] }) {
+  const videos = featured.map(id => cards.find(card => card.id === id)).filter(Boolean);
+  return `<section class="stack featured" aria-labelledby="watch">
+      <div class="row between">
+        <h2 id="watch">Watch an expert</h2>
+        <a class="quiet" href="/explore?format=video">See all ${cards.filter(card => card.format === 'video').length} videos</a>
+      </div>
+      <div class="grid">${videos.map(card => `
+        <a class="card" data-topic="${escape(card.topics[0])}" href="/lesson/${escape(card.id)}?release=${escape(release)}">
+          <span class="watch-thumb"><img alt="" loading="lazy" referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/${escape(card.youtube)}/mqdefault.jpg"></span>
+          <h3>${escape(card.title)}</h3>
+          <span class="byline">${escape(card.speaker)} · ${card.minutes} min</span>
+        </a>`).join('')}
+      </div>
+    </section>`;
+}
+
 // People get a way back. Missing data and media stay empty.
 async function sendService(request, response, name) {
   const [status, title, message, action] = views[name];
@@ -88,6 +112,8 @@ const assets = new Map([
   ['/exercise/practice.js', 'app/exercise/practice.js'],
   ['/player.js', 'app/player.js'],
   ['/reader.js', 'app/reader.js'],
+  ['/watch.js', 'app/watch.js'],
+  ['/library/watch.css', 'docs/design-system/assets/watch.css'],
   ['/catalog.json', 'tests/candidate/catalog.json']
 ]);
 const types = { '.mjs': 'text/javascript', '.mp4': 'video/mp4', '.vtt': 'text/vtt', '.png': 'image/png',
@@ -114,7 +140,7 @@ function sendClip(request, response, bytes) {
   response.end(bytes);
 }
 
-export function candidate({ secure = false, preview = true, videoFixture = false, discoveryFixture,
+export function candidate({ secure = false, library = false, preview = !library, videoFixture = false, discoveryFixture,
   maintenance = false, read = readFile } = {}) {
   const art = preview && reviewIllustration(grant, {
     id: 'LAND-01', channel: 'web', edit: 'resize', svg: resize
@@ -124,7 +150,9 @@ export function candidate({ secure = false, preview = true, videoFixture = false
   return serve(async (request, response) => {
     if (secure) {
       response.setHeader('Strict-Transport-Security', 'max-age=31536000');
-      response.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+    }
+    if (secure || library) {
+      response.setHeader('Content-Security-Policy', policy(library));
       response.setHeader('X-Content-Type-Options', 'nosniff');
     }
     if (!['GET', 'HEAD'].includes(request.method)) return response.writeHead(401).end();
@@ -174,7 +202,8 @@ export function candidate({ secure = false, preview = true, videoFixture = false
     if (preview && path === '/credits') file = 'app/index.html';
     if (/^\/guides(\/[a-z0-9-]+){0,2}\/?$/.test(path)) file = 'app/index.html';
     if (!file && /^\/(lesson|exercise)\/[^/]+\/?$/.test(path)) file = 'app/index.html';
-    if (!file && /^\/content\/[a-z0-9-]+\/[a-z0-9-]+\.(json|transcript\.json|mp4|vtt|png)$/.test(path)) file = 'tests/candidate' + path;
+    if (!file && /^\/content\/[a-z0-9-]+\/[a-z0-9-]+\.(json|transcript\.json|mp4|vtt|png)$/.test(path)) file = (library ? '' : 'tests/candidate/') + path.slice(1);
+    if (library && path === '/catalog.json') file = 'content/catalog.json';
     try {
       if (file) {
         const body = await read(new URL('../' + file, import.meta.url));
@@ -193,6 +222,15 @@ export function candidate({ secure = false, preview = true, videoFixture = false
           const html = body.toString().replace('<video class=', '<video data-pause-cover="' + previewPauseCover + '" class=');
           return response.end(html.replace('<main ', () => figure + '<main '));
         }
+        if (library && path === '/') {
+          const catalog = await read(new URL('../content/catalog.json', import.meta.url)).then(JSON.parse, () => null);
+          if (catalog) return response.end(body.toString()
+            .replace('</head>', '  <link rel="stylesheet" href="/library/watch.css">\n</head>')
+            .replace('Read · 4 min', `Read · ${catalog.cards.find(card => card.id === 'body-cues')?.minutes ?? 4} min`)
+            .replace('Learn · 24 min', `Learn · ${catalog.guides.length} plans`)
+            .replace('Practice · 3 min', `Practice · ${catalog.cards.find(card => card.id === 'body-scan')?.minutes ?? 3} min`)
+            .replace('</main>', () => featured(catalog) + '</main>'));
+        }
         return response.end(body);
       }
     } catch (error) {
@@ -204,5 +242,5 @@ export function candidate({ secure = false, preview = true, videoFixture = false
 
 if (import.meta.main) {
   const ephemeral = process.argv.includes('--ephemeral');
-  console.log(await redirectTo(candidate({ secure: true, maintenance: process.argv.includes('--maintenance') }), ephemeral ? 0 : 4322, ephemeral ? 0 : 4323));
+  console.log(await redirectTo(candidate({ secure: true, library: process.argv.includes('--library'), maintenance: process.argv.includes('--maintenance') }), ephemeral ? 0 : 4322, ephemeral ? 0 : 4323));
 }

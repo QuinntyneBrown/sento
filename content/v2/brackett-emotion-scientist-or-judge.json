@@ -1,0 +1,51 @@
+{
+  "id": "brackett-emotion-scientist-or-judge",
+  "format": "video",
+  "release": "v2",
+  "youtube": "9bvn7EZZFdY",
+  "seconds": 3319,
+  "speaker": "Marc Brackett",
+  "credentials": "Psychologist, PhD · Founding director, Yale Center for Emotional Intelligence",
+  "channel": "Yale University",
+  "published": "2021-03-03",
+  "objective": "Notice when you are judging a feeling, and replace the verdict with a question.",
+  "ideas": [
+    {
+      "at": 1324,
+      "heading": "Chasing happiness can backfire",
+      "text": "If your goal is to be happy every day, you are likely to be disappointed. Brackett suggests thinking about feelings differently."
+    },
+    {
+      "at": 1961,
+      "heading": "Scientist or judge?",
+      "text": "A scientist is curious, exploring and reflective. A judge says feelings get in the way and tries to leave them at the door."
+    },
+    {
+      "at": 2047,
+      "heading": "Listen to your verdicts",
+      "text": "After a mistake, many people tell themselves they are bad or stupid. He suggests a learner’s view: apologize, forgive, and try to do better."
+    },
+    {
+      "at": 2308,
+      "heading": "Catch the quick guess",
+      "text": "He acts out a stressed colleague and asks how he feels. Listeners name an emotion at once, and he points out that they became judges."
+    },
+    {
+      "at": 2339,
+      "heading": "Ask, and make it safe",
+      "text": "To know how someone feels, you have to ask, and they have to feel safe enough to tell you. Judging by behavior invites stereotypes."
+    }
+  ],
+  "practice": "Once today, catch yourself deciding what someone feels. Turn your guess into a question and listen to the answer.",
+  "quote": "Strive to be that emotion scientist, not the judge.",
+  "exerciseId": "pause-and-ask",
+  "sources": [
+    {
+      "title": "Permission to Feel: The Power of Emotional Intelligence to Change Lives",
+      "by": "Marc Brackett",
+      "role": "Yale University on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=9bvn7EZZFdY"
+    }
+  ]
+}

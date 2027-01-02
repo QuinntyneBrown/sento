@@ -1,0 +1,47 @@
+{
+  "id": "marks-guilt-or-shame",
+  "format": "video",
+  "release": "v2",
+  "youtube": "mxXqYRBwL14",
+  "seconds": 703,
+  "speaker": "Tracey Marks",
+  "credentials": "Psychiatrist, MD",
+  "channel": "Dr. Tracey Marks",
+  "published": "2025-07-23",
+  "objective": "Name shame after a mistake, answer it kindly and choose one next step.",
+  "ideas": [
+    {
+      "heading": "Guilt is about what you did",
+      "text": "Guilt says I did something bad. Shame says I am bad. Marks explains that guilt leaves room to learn, while shame leads to avoiding or giving up."
+    },
+    {
+      "heading": "Put it into words",
+      "text": "Name the feeling and the reason, such as, I feel ashamed because I missed that deadline. Naming it can help you think more clearly."
+    },
+    {
+      "heading": "Create some distance",
+      "text": "Try, I notice I’m having the thought that. Or use your own name and ask what you can learn from this."
+    },
+    {
+      "heading": "Answer like a friend, then act",
+      "text": "Find the belief underneath and say what you would tell a friend. Then take one small step, such as a follow-up message."
+    }
+  ],
+  "practice": "Recall a small mistake from this week. Change I am into I did, then write one thing you learned.",
+  "exerciseId": "self-compassion-break",
+  "sources": [
+    {
+      "title": "The Neurological Difference Between Guilt and Shame",
+      "by": "Tracey Marks",
+      "role": "Dr. Tracey Marks on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=mxXqYRBwL14"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "Dr. Tracey Marks",
+      "kind": "guide",
+      "url": "https://markspsychiatry.com/from-shame-to-strategy/"
+    }
+  ]
+}

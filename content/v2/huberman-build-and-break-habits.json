@@ -1,0 +1,51 @@
+{
+  "id": "huberman-build-and-break-habits",
+  "format": "video",
+  "release": "v2",
+  "youtube": "HXuj7wAt7u8",
+  "seconds": 2176,
+  "speaker": "Andrew Huberman",
+  "credentials": "Neuroscientist, PhD · Professor, Stanford School of Medicine",
+  "channel": "Andrew Huberman",
+  "published": "2025-12-04",
+  "objective": "Rehearse the steps of a habit and plan what to do right after a slip.",
+  "ideas": [
+    {
+      "at": 153,
+      "heading": "Notice what the habit asks of you",
+      "text": "Habits take different amounts of time for different people. Huberman uses his own term, limbic friction, for the effort it takes to act when you are too anxious or too tired."
+    },
+    {
+      "at": 331,
+      "heading": "Find a habit that helps others",
+      "text": "Some habits you enjoy make other good habits easier. For him, exercise supports sleep and focus. Look for the one that does this for you."
+    },
+    {
+      "at": 553,
+      "heading": "Walk through the steps once",
+      "text": "Close your eyes and picture each step from start to finish, like making a coffee. He says this simple rehearsal can make you more likely to follow through."
+    },
+    {
+      "at": 1967,
+      "heading": "Add something good after a slip",
+      "text": "It is hard to catch a habit before it starts. So when you notice you have done it, follow it right away with a small positive action."
+    }
+  ],
+  "practice": "Choose one habit you want. Close your eyes and walk through every step once, from the first movement to the last.",
+  "exerciseId": "map-a-habit-loop",
+  "sources": [
+    {
+      "title": "The Science of Making & Breaking Habits | Huberman Lab Essentials",
+      "by": "Andrew Huberman",
+      "role": "Andrew Huberman on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=HXuj7wAt7u8"
+    },
+    {
+      "title": "Official episode page and notes",
+      "by": "Andrew Huberman",
+      "kind": "guide",
+      "url": "https://www.hubermanlab.com/episode/essentials-science-of-making-breaking-habits"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Sento implementation plan
 
-Execute the 41 paths below in order. Journey IDs follow the value order in [journeys](../journeys.md). The [65 developer-days](../estimates/README.md) plus one day each for 047 and 048 exclude completed preparation. Estimates include acceptance work. See each issue for test evidence and outstanding reviews.
+Execute the 47 paths below in order. Journey IDs follow the value order in [journeys](../journeys.md). The [65 developer-days](../estimates/README.md) plus one day each for 047 and 048 exclude completed preparation. Estimates include acceptance work. See each issue for test evidence and outstanding reviews.
 
 The highest-ranked guided experience needs real articles, exercises, accessible clips and safe progress writes. Deliver one credited pair first. Use it to unlock practice and personal plans where possible while the media work for guided plans matures. Direct links let learners try features before final home navigation. Access, privacy and failure handling start with each view. Later audits exercise the integrated candidate.
 
@@ -73,4 +73,7 @@ These 20 slices exceed the first Tutti batch limit. Run another assignment batch
 | 41 | `docs/issues/049-deploy-locally.md` | J28 Deploy locally | 1 | None |
 | 42 | `docs/issues/050-remove-preview-notice.md` | J28 Deploy locally | 1 | 049 |
 | 43 | `docs/issues/051-apply-the-gold-coral-and-green-palette.md` | J16 Use visual and touch controls | 1 | None |
-| 44 | `docs/issues/046-reject-incomplete-release-evidence.md` | J27 Audit release evidence | 2 | 044, 045, 036, 039, 047, 048 |
+| 44 | `docs/issues/053-watch-expert-videos-in-sento.md` | J04 Watch a video lesson | 2 | None |
+| 45 | `docs/issues/054-replace-every-lesson-with-sourced-material.md` | J03 Learn from everyday examples | 2 | 053 |
+| 46 | `docs/issues/055-find-videos-by-format-and-expert.md` | J09 Browse by topic | 1 | 054 |
+| 47 | `docs/issues/046-reject-incomplete-release-evidence.md` | J27 Audit release evidence | 2 | 044, 045, 036, 039, 047, 048 |

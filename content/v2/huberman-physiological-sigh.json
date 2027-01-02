@@ -1,0 +1,45 @@
+{
+  "id": "huberman-physiological-sigh",
+  "format": "video",
+  "release": "v2",
+  "youtube": "rBdhqBGqiMc",
+  "seconds": 165,
+  "speaker": "Andrew Huberman",
+  "credentials": "Neuroscientist, PhD · Associate professor of neurobiology, Stanford University",
+  "channel": "Andrew Huberman",
+  "published": "2021-04-07",
+  "objective": "Do a physiological sigh: two inhales, then one long exhale.",
+  "ideas": [
+    {
+      "at": 32,
+      "heading": "Two inhales, one long exhale",
+      "text": "A physiological sigh is two inhales followed by an extended exhale. People do it without trying, for example in deep sleep."
+    },
+    {
+      "at": 61,
+      "heading": "How to do it",
+      "text": "Take a longer first inhale and a shorter second one, usually through your nose. Then let out a very long exhale through your mouth."
+    },
+    {
+      "at": 90,
+      "heading": "Adapt it if you need to",
+      "text": "Nose in and mouth out is the version he recommends. If that does not work for you, use only your nose or only your mouth."
+    },
+    {
+      "at": 119,
+      "heading": "One to three may be enough",
+      "text": "He explains that the second inhale helps reopen tiny air sacs in the lungs. He suggests one, two or three sighs when you feel stressed."
+    }
+  ],
+  "practice": "Next time you feel tense, try one to three of these sighs without leaving what you are doing. Stop if you feel dizzy.",
+  "exerciseId": "cyclic-sigh",
+  "sources": [
+    {
+      "title": "Reduce Anxiety & Stress with the Physiological Sigh | Huberman Lab Quantal Clip",
+      "by": "Andrew Huberman",
+      "role": "Andrew Huberman on YouTube",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=rBdhqBGqiMc"
+    }
+  ]
+}
