@@ -321,9 +321,13 @@ matrix(() => {
     await expect.poll(async () => (await library.refreshPlace()).overCount).toBe(false);
     await page.setViewportSize({ width: 376, height: 844 });
     await expect.poll(async () => (await library.refreshPlace()).beside).toBe(true);
-    const shown = await library.clearPlace();
+    // The header settles a frame after the page changes size.
+    const offset = await library.clearOffset();
     await library.leaveResults();
-    expect(await library.clearPlace()).toEqual(shown);
+    expect(await library.clearOffset()).toEqual(offset);
+    const rest = await library.clearPlace();
+    await library.tabToRefresh();
+    await expect.poll(() => library.clearPlace()).toEqual(rest);
   });
 
   test('L2-017.3 the lock notice keeps its words together', async ({ page, origin }) => {

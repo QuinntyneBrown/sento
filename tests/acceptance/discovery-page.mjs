@@ -37,6 +37,13 @@ export class DiscoveryPage extends AppShell {
       return [title.top - tag.bottom, footer.top - title.bottom];
     });
   }
+  // How far Clear all sits from the start of its line.
+  clearOffset() {
+    return this.clear.evaluate(button => {
+      const [at, line] = [button, button.closest('.results')].map(part => part.getBoundingClientRect());
+      return [at.left - line.left, at.top - line.top].map(Math.round);
+    });
+  }
   // Where Clear all sits on the page.
   clearPlace() {
     return this.page.locator('#clear').evaluate(button => {
